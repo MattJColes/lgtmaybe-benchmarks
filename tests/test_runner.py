@@ -1210,6 +1210,15 @@ def test_late_case_failure_retains_completed_observations(
     assert not list((tmp_path / "results" / "raw").glob("*.tmp"))
 
 
+def test_version_probe_that_times_out_reports_unknown(monkeypatch: pytest.MonkeyPatch) -> None:
+    def hung(command: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", hung)
+
+    assert runner._lgtmaybe_version(["lgtmaybe"]) == "unknown"
+
+
 def test_late_version_mismatch_retains_completed_observations(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
