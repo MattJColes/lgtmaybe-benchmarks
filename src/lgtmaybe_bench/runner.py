@@ -639,18 +639,22 @@ def _parse_uv_tool_version(output: str) -> str | None:
     return f"lgtmaybe {match.group(1)}" if match else None
 
 
+def _probe(command: list[str]) -> subprocess.CompletedProcess[str] | None:
+    """Run a version probe; None when it hangs or cannot start."""
+    try:
+        return subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
 def _lgtmaybe_version(executable: list[str]) -> str:
-    direct = subprocess.run(
-        [*executable, "--version"], capture_output=True, text=True, timeout=30, check=False
-    )
-    if direct.returncode == 0 and direct.stdout.strip():
+    direct = _probe([*executable, "--version"])
+    if direct and direct.returncode == 0 and direct.stdout.strip():
         return direct.stdout.strip()
     uv = shutil.which("uv")
     if uv:
-        tools = subprocess.run(
-            [uv, "tool", "list"], capture_output=True, text=True, timeout=30, check=False
-        )
-        parsed = _parse_uv_tool_version(tools.stdout)
+        tools = _probe([uv, "tool", "list"])
+        parsed = _parse_uv_tool_version(tools.stdout) if tools else None
         if parsed:
             return parsed
     return "unknown"
