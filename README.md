@@ -55,9 +55,15 @@ To compare review options, run a baseline and a variant with the same lgtmaybe v
 Each table shows the ten highest-scoring complete canonical runs for its suite, across lgtmaybe versions. The `lgtmaybe` column identifies the version used. Scores from different suites are not comparable.
 
 <!-- BENCH_RESULTS_START -->
-## Validated breadth
+## Validated breadth — top 10
 
-No complete `breadth-validated` canonical runs yet. Historical scores below were recalculated from unchanged raw results.
+Complete `breadth-validated` runs using `canonical-breadth`, ranked by median score across lgtmaybe versions. Where measured, the score is balanced F0.5 multiplied by `completeness`, the share of review calls that returned parseable findings. Successful reflection and other non-finding stages are excluded. Scores are not comparable with long horizon. The first row is the leader.
+
+| date | provider | model | lgtmaybe | score | completeness | balanced recall | precision | false positives | clean pass | adjudication | audit | settings |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 90.8% [90.8–91.6%] provisional | 100.0% | 91.4% [88.6–95.7%] | 91.4% [89.6–91.7%] | 6 [6–8] | 77.8% [77.8–88.9%] | 97.3% [97.2–98.7%] | no | — |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 85.9% [83.7–87.6%] provisional | 100.0% | 91.4% [90.0–94.3%] | 84.6% [82.3–86.1%] | 12 [11–14] | 66.7% | 97.5% [97.5–98.7%] | no | — |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 76.0% [76.0–77.0%] provisional | 97.8% | 78.6% [72.9–81.4%] | 79.1% [78.1–79.7%] | 15 [14–16] | 88.9% [77.8–88.9%] | 98.6% [97.1–98.7%] | no | — |
 
 ## Historical breadth — top 10
 
@@ -76,9 +82,17 @@ Complete `breadth` runs using `canonical-breadth`, ranked by median score across
 | 2026-09-24 | openrouter | moonshotai/kimi-k3 | lgtmaybe 2.8.5 | 64.3% [62.3–65.7%] provisional | 100.0% | 65.7% [61.4–68.6%] | 63.3% [62.5–65.8%] | 27 [25–29] | 0.0% | 98.6% [98.6–98.8%] | no | — |
 | 2026-08-16 | openrouter | x-ai/grok-4.6 | lgtmaybe 2.1.4 | 63.7% [60.6–69.0%] provisional | 100.0% | 57.1% [52.9–62.9%] | 65.6% [62.9–70.8%] | 22 [19–23] | 22.2% [22.2–33.3%] | 98.5% [98.4–98.5%] | no | — |
 
-## Validated long horizon
+## Validated long horizon — top 10
 
-No complete `long-horizon-validated` runs yet.
+Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by score across lgtmaybe versions. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review calls that returned parseable findings. Scores are not comparable with breadth.
+
+### Model summary
+
+| date | provider | model | lgtmaybe | score | completeness | recall | precision | true positives | false positives |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 67.3% | 87.7% | 84.4% | 75.0% | 27 | 9 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 64.9% | 97.9% | 81.2% | 63.4% | 26 | 15 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 55.8% | 100.0% | 90.6% | 50.9% | 29 | 28 |
 
 ## Historical long horizon — top 10
 
