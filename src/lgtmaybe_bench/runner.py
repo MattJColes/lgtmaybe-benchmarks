@@ -27,6 +27,8 @@ CANONICAL_PROFILE_ID = "canonical-breadth"
 LONG_HORIZON_PROFILE_ID = "canonical-long-horizon"
 CANONICAL_MAX_TOKENS = 16_384
 CANONICAL_REASONING_EFFORT = "low"
+# Seconds to wait before re-probing a version that came back unknown (e.g. a network blip).
+VERSION_PROBE_RETRY_DELAYS = (10, 30, 90)
 
 # A full-corpus run under either of these profiles publishes a result only when every
 # observation is failure-free, so it has nothing left to earn after its first failure.
@@ -725,6 +727,11 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     for repeat in range(1, profile.repeats + 1):
         for case in cases:
             observed_version = _lgtmaybe_version(executable_parts)
+            for delay in VERSION_PROBE_RETRY_DELAYS:
+                if observed_version != "unknown" or version == "unknown":
+                    break
+                time.sleep(delay)
+                observed_version = _lgtmaybe_version(executable_parts)
             if observed_version != version:
                 raise ValueError(
                     "lgtmaybe version changed during run: "
