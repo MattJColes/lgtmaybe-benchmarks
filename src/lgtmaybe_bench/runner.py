@@ -580,17 +580,21 @@ def _jsonable_observation(
 
 
 def _review_option_supported(executable: list[str], option: str) -> bool:
-    try:
-        help_result = subprocess.run(
-            [*executable, "review", "--help"],
-            capture_output=True,
-            text=True,
-            timeout=30,
-            check=False,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return help_result.returncode == 0 and option in help_result.stdout
+    # lgtmaybe 3.1+ lists advanced options only under --help-all; older releases lack that flag.
+    for help_flag in ("--help-all", "--help"):
+        try:
+            help_result = subprocess.run(
+                [*executable, "review", help_flag],
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if help_result.returncode == 0 and option in help_result.stdout:
+            return True
+    return False
 
 
 def _audit_supported(executable: list[str]) -> bool:

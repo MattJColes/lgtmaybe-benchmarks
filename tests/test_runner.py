@@ -897,6 +897,28 @@ def test_retains_malformed_and_unavailable_audit_outcomes(tmp_path: Path) -> Non
     assert unsupported.jsonl is None
 
 
+def test_options_listed_only_under_help_all_are_still_used(tmp_path: Path) -> None:
+    fake = _bench_workspace(tmp_path)
+    fake.write_text(
+        fake.read_text(encoding="utf-8").replace(
+            "elif '--help' in sys.argv:\n",
+            "elif '--help-all' in sys.argv:\n"
+            "    print('--audit-jsonl FILE\\n--profile-json PATH')\n"
+            "elif '--help' in sys.argv:\n"
+            "    print('34 advanced tuning options: run `lgtmaybe review --help-all`')\n"
+            "elif False:\n",
+            1,
+        ),
+        encoding="utf-8",
+    )
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+    observation = json.loads(raw_path.read_text(encoding="utf-8"))["observations"][0]
+
+    assert observation["calls"]
+    assert observation["audit"]["state"] == "completed"
+
+
 def test_compatible_cli_writes_one_hashed_gzip_audit_artifact_per_observation(
     tmp_path: Path,
 ) -> None:
@@ -1236,6 +1258,8 @@ def _failing_fake(tmp_path: Path, review_body: str) -> Path:
         "import json, pathlib, sys\n"
         "if '--version' in sys.argv:\n"
         "    print('lgtmaybe fake-1.0')\n"
+        "elif '--help-all' in sys.argv:\n"
+        "    sys.exit(2)\n"
         "elif '--help' in sys.argv:\n"
         "    print('--audit-jsonl FILE')\n"
         "else:\n"
