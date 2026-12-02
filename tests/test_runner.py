@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from argparse import Namespace
 from copy import deepcopy
 from pathlib import Path
@@ -1208,6 +1209,45 @@ def test_late_case_failure_retains_completed_observations(
     assert [observation["case"] for observation in raw["observations"]] == ["sql-injection-basic"]
     assert "secret" not in raw_files[0].read_text(encoding="utf-8")
     assert not list((tmp_path / "results" / "raw").glob("*.tmp"))
+
+
+def test_transient_unknown_version_probe_is_retried(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = _bench_workspace(tmp_path)
+    versions = iter(("lgtmaybe fake-1.0", "lgtmaybe fake-1.0", "unknown", "lgtmaybe fake-1.0"))
+    monkeypatch.setattr(runner, "_lgtmaybe_version", lambda _: next(versions))
+    monkeypatch.setattr(runner, "VERSION_PROBE_RETRY_DELAYS", (0, 0))
+    args = _bench_args(case=["sql-injection-basic", "off-by-one-page"])
+
+    raw_path = execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    assert json.loads(raw_path.read_text(encoding="utf-8"))["status"] == "complete"
+
+
+def test_persistently_unknown_version_probe_stops_the_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = _bench_workspace(tmp_path)
+    versions = iter(("lgtmaybe fake-1.0", "lgtmaybe fake-1.0"))
+    monkeypatch.setattr(runner, "_lgtmaybe_version", lambda _: next(versions, "unknown"))
+    monkeypatch.setattr(runner, "VERSION_PROBE_RETRY_DELAYS", (0, 0))
+    args = _bench_args(case=["sql-injection-basic", "off-by-one-page"])
+
+    with pytest.raises(ValueError, match="expected lgtmaybe fake-1.0, got unknown"):
+        execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+
+def test_version_unknown_from_the_start_is_not_retried(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = _bench_workspace(tmp_path)
+    monkeypatch.setattr(runner, "_lgtmaybe_version", lambda _: "unknown")
+    monkeypatch.setattr(time, "sleep", lambda _: pytest.fail("probe was retried"))
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    assert json.loads(raw_path.read_text(encoding="utf-8"))["status"] == "complete"
 
 
 def test_version_probe_that_times_out_reports_unknown(monkeypatch: pytest.MonkeyPatch) -> None:
