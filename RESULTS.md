@@ -8,6 +8,12 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 90.8% | 100.0% | 91.4% | 91.4% | 66.0 | 6.0 | 77.8% | 97.3% | no | [raw](results/raw/20261202-120813-bedrock-us-anthropic-claude-sonnet-5-5.json) | — | — |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 85.9% | 100.0% | 91.4% | 84.6% | 66.0 | 12.0 | 66.7% | 97.5% | no | [raw](results/raw/20261202-120810-bedrock-us-anthropic-claude-opus-5-5.json) | — | — |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 76.0% | 97.8% | 78.6% | 79.1% | 57.0 | 15.0 | 88.9% | 98.6% | no | [raw](results/raw/20261202-060536-bedrock-us-amazon-ergo-1-0.json) | — | — |
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 67.3% | 87.7% | 84.4% | 75.0% | 27.0 | 9.0 | — | — | no | [raw](results/raw/20261202-055703-bedrock-us-anthropic-claude-sonnet-5-5.json) | — | — |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 64.9% | 97.9% | 81.2% | 63.4% | 26.0 | 15.0 | — | — | no | [raw](results/raw/20261202-055700-bedrock-us-anthropic-claude-opus-5-5.json) | — | — |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 55.8% | 100.0% | 90.6% | 50.9% | 29.0 | 28.0 | — | — | no | [raw](results/raw/20261202-055657-bedrock-us-amazon-ergo-1-0.json) | — | — |
 | 2026-09-24 | openrouter | moonshotai/kimi-k3 | long-horizon | canonical-long-horizon | lgtmaybe 2.8.5 | complete | 33.0% | 76.7% | 100.0% | 37.6% | 32.0 | 53.0 | — | — | no | [raw](results/raw/20260924-060040-openrouter-moonshotai-kimi-k3.json) | — | — |
 | 2026-09-24 | openrouter | z-ai/glm-5.3 | long-horizon | canonical-long-horizon | lgtmaybe 2.8.5 | complete | 8.5% | 56.6% | 81.2% | 12.4% | 26.0 | 183.0 | — | — | no | [raw](results/raw/20260924-050416-openrouter-z-ai-glm-5-3.json) | — | — |
 | 2026-09-24 | openrouter | qwen/qwen3.8-flash | long-horizon | canonical-long-horizon | lgtmaybe 2.8.5 | complete | 29.9% | 48.9% | 78.1% | 58.1% | 25.0 | 18.0 | — | — | no | [raw](results/raw/20260924-050416-openrouter-qwen-qwen3-8-flash.json) | — | — |
@@ -112,6 +118,21 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-small-v2 | 87.5% | 77.8% | 9 | 141,198 | 29,273 | yes | 77.6 |
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-medium-v2 | 100.0% | 88.9% | 9 | 325,097 | 32,501 | yes | 82.5 |
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-large-v2 | 75.0% | 66.7% | 9 | 671,501 | 30,342 | yes | 91.6 |
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-xlarge-v2 | 75.0% | 66.7% | 9 | 1,485,533 | 48,476 | yes | 105.0 |
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-clean-large-v2 | — | 100.0% | 0 | 559,868 | 406 | no | 10.4 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | python-context-small-v2 | 87.5% | 63.6% | 11 | 121,671 | 18,541 | no | 79.1 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | python-context-medium-v2 | 75.0% | 60.0% | 10 | 290,408 | 20,801 | no | 81.4 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | python-context-large-v2 | 75.0% | 60.0% | 10 | 602,272 | 22,075 | no | 185.8 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | python-context-xlarge-v2 | 87.5% | 70.0% | 10 | 1,239,387 | 30,868 | yes | 128.6 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | python-context-clean-large-v2 | — | 100.0% | 0 | 559,868 | 816 | no | 12.2 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | python-context-small-v2 | 75.0% | 54.5% | 11 | 85,405 | 121,386 | no | 113.3 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | python-context-medium-v2 | 100.0% | 57.1% | 14 | 207,940 | 130,643 | no | 95.6 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | python-context-large-v2 | 87.5% | 43.8% | 16 | 436,203 | 120,310 | no | 141.3 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | python-context-xlarge-v2 | 100.0% | 50.0% | 16 | 811,261 | 168,452 | no | 132.5 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | python-context-clean-large-v2 | — | 100.0% | 0 | 404,984 | 16,374 | no | 29.6 |
 | 2026-09-24 | openrouter | moonshotai/kimi-k3 | python-context-small-v1 | 100.0% | 34.8% | 23 | 92,666 | 112,567 | yes | 282.1 |
 | 2026-09-24 | openrouter | moonshotai/kimi-k3 | python-context-medium-v1 | 100.0% | 61.5% | 13 | 313,136 | 133,766 | yes | 306.2 |
 | 2026-09-24 | openrouter | moonshotai/kimi-k3 | python-context-large-v1 | 100.0% | 42.1% | 19 | 718,342 | 127,234 | yes | 316.1 |
@@ -347,6 +368,7 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | stage | failures |
 |---|---|---|---:|
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | reflect | 1 |
 | z-ai/glm-5.3 | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | reflect | 3 |
 | z-ai/glm-5.3-flash | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | reflect | 2 |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | reflect | 1 |
@@ -364,6 +386,27 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 90.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 90.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 90.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 90.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 90.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 90.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 90.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 90.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 90.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 90.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 80.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 60.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 80.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 80.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 80.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 80.0% |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | dart | 80.0% |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | go | 70.0% |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | java | 70.0% |
@@ -677,6 +720,57 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 57.1% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 85.7% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 42.9% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 85.7% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 100.0% |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 100.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 28.6% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 85.7% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 71.4% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 85.7% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 42.9% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 100.0% |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 71.4% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 50.0% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 75.0% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 75.0% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 100.0% |
+| us.anthropic.claude-sonnet-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 50.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 75.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 50.0% |
+| us.anthropic.claude-opus-5-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 50.0% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 87.5% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 100.0% |
+| us.amazon.ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
 | moonshotai/kimi-k3 | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | complexity | 100.0% |
 | moonshotai/kimi-k3 | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | correctness | 100.0% |
 | moonshotai/kimi-k3 | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | deprecation | 100.0% |
@@ -1472,6 +1566,21 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 1.0 |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 4.0 |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 5.0 |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 2.0 |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| us.anthropic.claude-opus-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 4.0 |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 1.0 |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 4.0 |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 10.0 |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | adjudicated | 0.0 |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | clean_case | 10.0 |
 | qwen/qwen3.8-flash | breadth / canonical-breadth / lgtmaybe 2.8.5 | duplicate | 10.0 |
