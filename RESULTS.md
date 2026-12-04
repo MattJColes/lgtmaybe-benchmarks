@@ -8,6 +8,10 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 69.0% | 94.2% | 80.0% | 71.7% | 33.0 | 13.0 | 0.0% | 100.0% | no | [raw](results/raw/20261204-225221-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8; repeats 1 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 53.7% | 77.3% | 62.5% | 71.4% | 10.0 | 4.0 | — | — | no | [raw](results/raw/20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | effort low; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 69.5% | 92.6% | 77.5% | 74.4% | 32.0 | 11.0 | 0.0% | 97.7% | no | [raw](results/raw/20261204-164741-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8001/v1; concurrency 8; repeats 1 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 34.6% | 60.0% | 75.0% | 54.5% | 12.0 | 10.0 | — | — | no | [raw](results/raw/20261204-163721-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8001/v1; concurrency 8 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 69.3% | 94.1% | 77.5% | 72.7% | 32.0 | 12.0 | 0.0% | 100.0% | no | [raw](results/raw/20261204-155825-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8; repeats 1 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 39.6% | 58.1% | 75.0% | 66.7% | 12.0 | 6.0 | — | — | no | [raw](results/raw/20261204-154516-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 36.7% | 62.7% | 68.8% | 56.4% | 22.0 | 17.0 | — | — | no | [raw](results/raw/20261204-150901-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
@@ -396,6 +400,18 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | dart | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | go | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | java | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | javascript | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | python | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | typescript | 71.4% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | dart | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | go | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | java | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | javascript | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | python | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | typescript | 85.7% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | dart | 71.4% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | go | 70.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | java | 71.4% |
@@ -744,6 +760,40 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | complexity | 60.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | deprecation | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | documentation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | intent | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | performance | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | ponytail | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | spec | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | tests | 25.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | complexity | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 75.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | documentation | 0.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | intent | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | performance | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | complexity | 60.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 75.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | deprecation | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | documentation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | intent | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | performance | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | ponytail | 40.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | spec | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | tests | 75.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 0.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | complexity | 40.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 50.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | deprecation | 66.7% |
@@ -1628,6 +1678,16 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | clean_case | 5.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | duplicate | 2.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | unexpected_near | 6.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | duplicate | 3.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | unexpected_near | 6.0 |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | adjudicated | 0.0 |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | clean_case | 3.0 |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | duplicate | 2.0 |
