@@ -8,6 +8,11 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 69.3% | 94.1% | 77.5% | 72.7% | 32.0 | 12.0 | 0.0% | 100.0% | no | [raw](results/raw/20261204-155825-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8; repeats 1 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 39.6% | 58.1% | 75.0% | 66.7% | 12.0 | 6.0 | — | — | no | [raw](results/raw/20261204-154516-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 36.7% | 62.7% | 68.8% | 56.4% | 22.0 | 17.0 | — | — | no | [raw](results/raw/20261204-150901-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 68.7% | 96.4% | 78.6% | 70.0% | 57.0 | 24.0 | 66.7% | 98.8% | no | [raw](results/raw/20261204-134719-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 75.0% | 100.0% | 75.0% | 75.0% | 3.0 | 1.0 | 100.0% | 100.0% | no | [raw](results/raw/20261204-134612-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; repeats 1 |
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 90.8% | 100.0% | 91.4% | 91.4% | 66.0 | 6.0 | 77.8% | 97.3% | no | [raw](results/raw/20261202-120813-bedrock-us-anthropic-claude-sonnet-5-5.json) | — | — |
 | 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 85.9% | 100.0% | 91.4% | 84.6% | 66.0 | 12.0 | 66.7% | 97.5% | no | [raw](results/raw/20261202-120810-bedrock-us-anthropic-claude-opus-5-5.json) | — | — |
 | 2026-12-02 | bedrock | us.amazon.ergo-1.0 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 76.0% | 97.8% | 78.6% | 79.1% | 57.0 | 15.0 | 88.9% | 98.6% | no | [raw](results/raw/20261202-060536-bedrock-us-amazon-ergo-1-0.json) | — | — |
@@ -118,6 +123,11 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 75.0% | 66.7% | 9 | 105,586 | 152,147 | yes | 275.2 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 75.0% | 54.5% | 11 | 334,948 | 228,779 | yes | 404.9 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 62.5% | 55.6% | 9 | 631,482 | 162,745 | yes | 327.5 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-xlarge-v2 | 62.5% | 50.0% | 10 | 1,166,346 | 207,334 | yes | 401.5 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-clean-large-v2 | — | 100.0% | 0 | 405,929 | 26,357 | yes | 99.5 |
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-small-v2 | 87.5% | 77.8% | 9 | 141,198 | 29,273 | yes | 77.6 |
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-medium-v2 | 100.0% | 88.9% | 9 | 325,097 | 32,501 | yes | 82.5 |
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | python-context-large-v2 | 75.0% | 66.7% | 9 | 671,501 | 30,342 | yes | 91.6 |
@@ -386,6 +396,20 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | dart | 71.4% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | go | 70.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | java | 71.4% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | javascript | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | python | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | typescript | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 70.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 70.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 90.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | python | 75.0% |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 100.0% |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 90.0% |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 100.0% |
@@ -720,6 +744,44 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | complexity | 40.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | deprecation | 66.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | documentation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | intent | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | performance | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | ponytail | 80.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | spec | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | tests | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 25.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 87.5% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 50.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 0.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 42.9% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 85.7% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 57.1% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 28.6% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 0.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | security | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | spec | 100.0% |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | tests | 100.0% |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 57.1% |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 100.0% |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
@@ -1566,6 +1628,21 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | clean_case | 3.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | duplicate | 2.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | unexpected_near | 7.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 5.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 5.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 14.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | clean_case | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | duplicate | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | unexpected_near | 1.0 |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
 | us.anthropic.claude-sonnet-5-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 1.0 |

@@ -64,6 +64,7 @@ Complete `breadth-validated` runs using `canonical-breadth`, ranked by median sc
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 90.8% [90.8–91.6%] provisional | 100.0% | 91.4% [88.6–95.7%] | 91.4% [89.6–91.7%] | 6 [6–8] | 77.8% [77.8–88.9%] | 97.3% [97.2–98.7%] | no | — |
 | 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 85.9% [83.7–87.6%] provisional | 100.0% | 91.4% [90.0–94.3%] | 84.6% [82.3–86.1%] | 12 [11–14] | 66.7% | 97.5% [97.5–98.7%] | no | — |
 | 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 76.0% [76.0–77.0%] provisional | 97.8% | 78.6% [72.9–81.4%] | 79.1% [78.1–79.7%] | 15 [14–16] | 88.9% [77.8–88.9%] | 98.6% [97.1–98.7%] | no | — |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.3 | 68.7% [65.7–73.7%] provisional | 96.4% | 78.6% [77.1–78.6%] | 70.0% [67.9–76.0%] | 24 [18–27] | 66.7% [44.4–66.7%] | 98.8% [98.7–98.8%] | no | api base http://127.0.0.1:8000/v1; concurrency 8 |
 
 ## Historical breadth — top 10
 
@@ -93,6 +94,7 @@ Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 67.3% | 87.7% | 84.4% | 75.0% | 27 | 9 |
 | 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 64.9% | 97.9% | 81.2% | 63.4% | 26 | 15 |
 | 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 55.8% | 100.0% | 90.6% | 50.9% | 29 | 28 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.3 | 36.7% | 62.7% | 68.8% | 56.4% | 22 | 17 |
 
 ## Historical long horizon — top 10
 
