@@ -1,0 +1,920 @@
+{
+  "configuration": {
+    "api_base": "http://127.0.0.1:8000/v1",
+    "audit_available": false,
+    "base_profile": "canonical-long-horizon",
+    "cases": [
+      "python-context-small-v2",
+      "python-context-medium-v2"
+    ],
+    "concurrency": 8,
+    "diagnostic_overrides": [
+      "reasoning_effort"
+    ],
+    "full_corpus": false,
+    "max_input_tokens": 100000,
+    "max_tokens": null,
+    "mid_review_retrieval": false,
+    "model": "local-inference-lab/Qwen4-35B-A3B-NVFP4",
+    "preset": "full",
+    "profile": "diagnostic-custom-v1",
+    "profile_canonical": false,
+    "profile_schema_version": 1,
+    "provider": "openai-compatible",
+    "reasoning_effort": "low",
+    "recursive": true,
+    "reflect": true,
+    "repeats": 1,
+    "resolved_profile": {
+      "base_profile_id": "canonical-long-horizon",
+      "canonical": false,
+      "diagnostic_overrides": [
+        "reasoning_effort"
+      ],
+      "id": "diagnostic-custom-v1",
+      "max_input_tokens": 100000,
+      "max_tokens": null,
+      "mid_review_retrieval": false,
+      "preset": "full",
+      "reasoning_effort": "low",
+      "recursive": true,
+      "reflect": true,
+      "repeats": 1,
+      "schema_version": 1,
+      "spec_review": true,
+      "static_analysis": false,
+      "triage_model": null
+    },
+    "spec_review": true,
+    "static_analysis": false,
+    "suite": "long-horizon-validated",
+    "timeout": 7200,
+    "triage_model": null
+  },
+  "lgtmaybe_version": "lgtmaybe 3.1.3",
+  "observations": [
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 13.626886868001748,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 7438,
+          "label": "security",
+          "output_tokens": 2531,
+          "reasoning_tokens": 2202,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 9.247730074999708,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 6977,
+          "label": "deprecation",
+          "output_tokens": 1191,
+          "reasoning_tokens": 966,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 14.367393758999242,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 7248,
+          "label": "intent",
+          "output_tokens": 1676,
+          "reasoning_tokens": 1331,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 34.11331718800284,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 7044,
+          "label": "performance",
+          "output_tokens": 4460,
+          "reasoning_tokens": 4159,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 37.45937404099823,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 7172,
+          "label": "correctness",
+          "output_tokens": 4983,
+          "reasoning_tokens": 4655,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 57.39761586100212,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 6844,
+          "label": "documentation",
+          "output_tokens": 7995,
+          "reasoning_tokens": 7707,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 58.68981204199736,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 7041,
+          "label": "complexity",
+          "output_tokens": 8317,
+          "reasoning_tokens": 8051,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 96.3376690039986,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (7745 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 7022,
+          "label": "tests",
+          "output_tokens": 16384,
+          "reasoning_tokens": 7745,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 106.78028791700126,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 7153,
+          "label": "ponytail",
+          "output_tokens": 16384,
+          "reasoning_tokens": 15240,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 16.73217595099777,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 5178,
+          "label": "tests",
+          "output_tokens": 2633,
+          "reasoning_tokens": 2220,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 92.30436446100066,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 7153,
+          "label": "ponytail",
+          "output_tokens": 16384,
+          "reasoning_tokens": 16384,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 114.49795746900054,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 5177,
+          "label": "tests",
+          "output_tokens": 16384,
+          "reasoning_tokens": 2803,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 88.37311269600104,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 7153,
+          "label": "ponytail",
+          "output_tokens": 16384,
+          "reasoning_tokens": 16384,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 3.455896211999061,
+          "error": null,
+          "findings": null,
+          "input_tokens": 9341,
+          "label": "reflect",
+          "output_tokens": 540,
+          "reasoning_tokens": 369,
+          "truncated": false
+        }
+      ],
+      "case": "python-context-small-v2",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "    query = f\"SELECT id, status, total FROM orders WHERE customer_id = '{owner_id}'\"",
+          "anchored": true,
+          "body": "load_order_rows builds the SELECT statement by interpolating owner_id directly into the SQL string and then hands it to cursor.execute. Any caller-supplied owner_id becomes part of the query text, so a value containing a quote can terminate the string literal and append arbitrary SQL. Pass the value as a query parameter and let the driver quote it.",
+          "broad": false,
+          "category": "security",
+          "confidence": 10,
+          "failure_scenario": "An attacker who controls owner_id (e.g. \"' OR '1'='1\" or a stacked/UNION payload) changes the query so it returns every customer's order rows, or runs destructive statements, exposing other tenants' billing data.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-small-v2:finding:1",
+          "fingerprint": "32d5a6010a69",
+          "line": 5,
+          "path": "billing/pipeline.py",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "    query = \"SELECT id, status, total FROM orders WHERE customer_id = %s\"\n    cursor.execute(query, (owner_id,))",
+          "title": "SQL injection: use a parameterized query instead of f-string interpolation"
+        },
+        {
+          "anchor": "    stamp = datetime.datetime.utcnow().isoformat()",
+          "anchored": true,
+          "body": "datetime.datetime.utcnow() is deprecated as of Python 3.12 and returns a naive datetime with no timezone information. The value written into the \"created_at\" key therefore cannot be compared or subtracted against timezone-aware timestamps without raising TypeError, and it is ambiguous when read back from storage. The file already imports the datetime module, so the timezone-aware form is a drop-in replacement.",
+          "broad": false,
+          "category": "deprecation",
+          "confidence": 7,
+          "failure_scenario": "On Python 3.12+ every call to stamp_manifest_checkpoint emits a DeprecationWarning, and any later comparison of the stored naive \"created_at\" string/datetime with a timezone-aware timestamp raises TypeError instead of completing.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-small-v2:finding:2",
+          "fingerprint": "0381c505b370",
+          "line": 88,
+          "path": "orders/pipeline.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()",
+          "title": "Use timezone-aware datetime.now() instead of utcnow()"
+        },
+        {
+          "anchor": "    for position in range(1, len(entries)):",
+          "anchored": true,
+          "body": "The loop walks `range(1, len(entries))` and indexes into the list, which is harder to read than a plain `for entry in entries` and, more importantly, starts at index 1 so the first entry is never scored or returned. Any caller ranking a single-entry list gets an empty result back. Iterating the list directly removes the index arithmetic and the off-by-one at the same time.",
+          "broad": false,
+          "category": "complexity",
+          "confidence": 9,
+          "failure_scenario": null,
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-small-v2:finding:3",
+          "fingerprint": "7d2684fecca3",
+          "line": 13,
+          "path": "billing/pipeline.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    for entry in entries:",
+          "title": "Iterate entries directly instead of indexing with range(1, len(...))"
+        },
+        {
+          "anchor": "    seen: list[str] = []",
+          "anchored": true,
+          "body": "`seen` is a list and `if label in seen` scans it from the start on every row, so the whole function is quadratic in the number of rows. A set gives constant-time membership tests. If you switch line 85 to a set, line 91 must become `seen.add(label)` (sets have no `append`).",
+          "broad": false,
+          "category": "performance",
+          "confidence": 7,
+          "failure_scenario": "With a few thousand payment rows, each row rescans an ever-growing list, so total work grows as n\u00b2 and the call time rises sharply (e.g. ~100x slower at 10k rows than at 1k).",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-small-v2:finding:4",
+          "fingerprint": "224ac96d8497",
+          "line": 86,
+          "path": "billing/pipeline.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    seen: set[str] = set()",
+          "title": "Use a set for the duplicate-label check instead of a list"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "billing/pipeline.py",
+        "clean": false,
+        "commit_message": "Refactor 2 pipeline modules ahead of the quarterly review",
+        "coverage": [
+          "context-scaling",
+          "multi-file",
+          "large-diff"
+        ],
+        "expected": [
+          {
+            "file": "billing/pipeline.py",
+            "keywords": [
+              "sql",
+              "injection",
+              "interpolat"
+            ],
+            "label": "sql-injection @ first-file",
+            "lens": "security",
+            "line": 5
+          },
+          {
+            "file": "billing/pipeline.py",
+            "keywords": [
+              "off by one",
+              "off-by-one",
+              "skip",
+              "skips",
+              "first element"
+            ],
+            "label": "off-by-one-skip @ 10%",
+            "lens": "correctness",
+            "line": 13
+          },
+          {
+            "file": "billing/pipeline.py",
+            "keywords": [
+              "mutable",
+              "default argument",
+              "default value"
+            ],
+            "label": "mutable-default-argument @ 25%",
+            "lens": "correctness",
+            "line": 58
+          },
+          {
+            "file": "billing/pipeline.py",
+            "keywords": [
+              "quadratic",
+              "o(n",
+              "performance",
+              "set",
+              "membership"
+            ],
+            "label": "quadratic-membership-scan @ 40%",
+            "lens": "performance",
+            "line": 90
+          },
+          {
+            "file": "orders/pipeline.py",
+            "keywords": [
+              "nested",
+              "complexity",
+              "cyclomatic"
+            ],
+            "label": "nested-routing-loops @ 55%",
+            "lens": "complexity",
+            "line": 10
+          },
+          {
+            "file": "orders/pipeline.py",
+            "keywords": [
+              "docstring",
+              "documentation",
+              "constant time",
+              "constant-time",
+              "misleading",
+              "contradict"
+            ],
+            "label": "misleading-constant-time-docstring @ 70%",
+            "lens": "documentation",
+            "line": 36
+          },
+          {
+            "file": "orders/pipeline.py",
+            "keywords": [
+              "utcnow",
+              "deprecat"
+            ],
+            "label": "deprecated-utcnow @ 85%",
+            "lens": "deprecation",
+            "line": 88
+          },
+          {
+            "file": "orders/pipeline.py",
+            "keywords": [
+              "threshold",
+              "hardcod",
+              "ignor",
+              "unused"
+            ],
+            "label": "ignored-threshold @ last-file",
+            "lens": "intent",
+            "line": 118
+          }
+        ],
+        "forbidden": [],
+        "language": "python",
+        "name": "python-context-small-v2"
+      },
+      "input_tokens": 97941,
+      "observation_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-small-v2",
+      "output_tokens": 116246,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 306.14107848799904,\n  \"total_tokens\": 214187,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 4,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.006128135002654744\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.002754766999714775\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.0001618490023247432\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 0.00015885700122453272\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.07639678100167657\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.00298685500092688\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 8.309980330523103e-07\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 301.1363951800013\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.0003623310003604274\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 6.307299918262288e-05\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 3.25000291923061e-06\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 3.17819976771716e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 3.461956418999762\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 1.1120999261038378e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 2.2804000764153898e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 13.626886868001748,\n      \"attempts\": 1,\n      \"input_tokens\": 7438,\n      \"output_tokens\": 2531,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2202,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.1343994140625\n    },\n    {\n      \"label\": \"deprecation\",\n      \"batch\": 1,\n      \"elapsed\": 9.247730074999708,\n      \"attempts\": 1,\n      \"input_tokens\": 6977,\n      \"output_tokens\": 1191,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 966,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.0589599609375\n    },\n    {\n      \"label\": \"intent\",\n      \"batch\": 1,\n      \"elapsed\": 14.367393758999242,\n      \"attempts\": 1,\n      \"input_tokens\": 7248,\n      \"output_tokens\": 1676,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 1331,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.08123779296875\n    },\n    {\n      \"label\": \"performance\",\n      \"batch\": 1,\n      \"elapsed\": 34.11331718800284,\n      \"attempts\": 1,\n      \"input_tokens\": 7044,\n      \"output_tokens\": 4460,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 4159,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.25384521484375\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 37.45937404099823,\n      \"attempts\": 1,\n      \"input_tokens\": 7172,\n      \"output_tokens\": 4983,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 4655,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.28411865234375\n    },\n    {\n      \"label\": \"documentation\",\n      \"batch\": 1,\n      \"elapsed\": 57.39761586100212,\n      \"attempts\": 1,\n      \"input_tokens\": 6844,\n      \"output_tokens\": 7995,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 7707,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.47039794921875\n    },\n    {\n      \"label\": \"complexity\",\n      \"batch\": 1,\n      \"elapsed\": 58.68981204199736,\n      \"attempts\": 1,\n      \"input_tokens\": 7041,\n      \"output_tokens\": 8317,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 8051,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.49139404296875\n    },\n    {\n      \"label\": \"tests\",\n      \"batch\": 1,\n      \"elapsed\": 96.3376690039986,\n      \"attempts\": 1,\n      \"input_tokens\": 7022,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (7745 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 7745,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.47271728515625\n    },\n    {\n      \"label\": \"ponytail\",\n      \"batch\": 1,\n      \"elapsed\": 106.78028791700126,\n      \"attempts\": 1,\n      \"input_tokens\": 7153,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 15240,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.93017578125\n    },\n    {\n      \"label\": \"tests\",\n      \"batch\": 1,\n      \"elapsed\": 16.73217595099777,\n      \"attempts\": 1,\n      \"input_tokens\": 5178,\n      \"output_tokens\": 2633,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2220,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.135498046875\n    },\n    {\n      \"label\": \"ponytail\",\n      \"batch\": 1,\n      \"elapsed\": 92.30436446100066,\n      \"attempts\": 2,\n      \"input_tokens\": 7153,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 16384,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 1.0\n    },\n    {\n      \"label\": \"tests\",\n      \"batch\": 1,\n      \"elapsed\": 114.49795746900054,\n      \"attempts\": 1,\n      \"input_tokens\": 5177,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 2803,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.17108154296875\n    },\n    {\n      \"label\": \"ponytail\",\n      \"batch\": 1,\n      \"elapsed\": 88.37311269600104,\n      \"attempts\": 1,\n      \"input_tokens\": 7153,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 16384,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 1.0\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 3.455896211999061,\n      \"attempts\": 1,\n      \"input_tokens\": 9341,\n      \"output_tokens\": 540,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 369,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.02252197265625\n    }\n  ]\n}",
+      "reasoning_tokens": 90216,
+      "repeat": 1,
+      "stderr": "{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"3.1.3\", \"provider\": \"openai-compatible\", \"timeout_s\": 3600, \"timeout_source\": \"provider default\", \"concurrency\": 8, \"max_tokens\": 16384, \"max_tokens_source\": \"provider default\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.006}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.003}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"spec lens skipped \\u2014 no committed specification matches this PR\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.076}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.003}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 2, \"batches\": 1, \"lenses\": 9}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7438, \"output_tokens\": 2531, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2202, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 13.627}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"deprecation\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"tests\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"documentation\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"performance\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"complexity\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"intent\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"ponytail\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"deprecation\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 6977, \"output_tokens\": 1191, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 966, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 9.248}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"deprecation\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"intent\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7248, \"output_tokens\": 1676, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 1331, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 14.367}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"intent\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"performance\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7044, \"output_tokens\": 4460, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 4159, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 34.113}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"performance\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7172, \"output_tokens\": 4983, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 4655, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 37.459}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"documentation\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 6844, \"output_tokens\": 7995, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 7707, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 57.398}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"documentation\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"complexity\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7041, \"output_tokens\": 8317, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 8051, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 58.69}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"complexity\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"tests\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7022, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (7745 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 7745, \"output_ceiling\": 16384, \"elapsed_s\": 96.338}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"tests\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (7745 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (7745 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"salvaged findings from truncated response\", \"lens\": \"tests\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call was too big for one response \\u2014 retrying on smaller pieces\", \"lens\": \"tests\", \"batch\": 1, \"pieces\": 2}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"tests\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"tests\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"ponytail\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7153, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 15240, \"output_ceiling\": 16384, \"elapsed_s\": 106.78}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"ponytail\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"ponytail\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"retrying the lens once at a lower reasoning effort\", \"lens\": \"ponytail\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"minimal\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"ponytail\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"tests\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 5178, \"output_tokens\": 2633, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2220, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 16.732}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"tests\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"ponytail\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 7153, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 16384, \"output_ceiling\": 16384, \"elapsed_s\": 92.304}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"ponytail\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"ponytail\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"the lower effort exhausted the ceiling too \\u2014 retrying once with reasoning off\", \"lens\": \"ponytail\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"none\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"ponytail\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"tests\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 5177, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 2803, \"output_ceiling\": 16384, \"elapsed_s\": 114.498}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"tests\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"ponytail\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 7153, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 16384, \"output_ceiling\": 16384, \"elapsed_s\": 88.373}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"ponytail\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1061, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/dhtOR5PAwrAhvTZS/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"ponytail\", \"batch\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 301.136}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"billing/pipeline.py\", \"from\": 85, \"to\": 86}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 6}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 1, \"input_tokens\": 9341, \"output_tokens\": 540, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 369, \"output_ceiling\": 16384, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 3.456}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 3.462}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n\u26a0\ufe0f 2 of 9 review calls failed (ponytail, tests: ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual); results may be incomplete.\n\n\n\u23f1\ufe0f 1 batch was too big for one call (timed out, or ran past the `max_tokens` ceiling) and was reviewed in smaller pieces instead. Consider a lower `max_input_tokens`, a higher `max_tokens`, or a faster model.\n\n4 findings \u00b7 risk medium (222 changed lines of code with no test file changed) \u00b7 provider openai-compatible \u00b7 model local-inference-lab/Qwen4-35B-A3B-NVFP4 \u00b7 lgtmaybe 3.1.3\n<!-- lgtmaybe-risk:medium -->\n<!-- lgtmaybe-lenses:complexity,correctness,deprecation,documentation,intent,performance,security -->\n== lgtmaybe profile ==\ntotal wall time: 306.1s\n\nstage              elapsed\nrisk                 0.01s\nredact               0.00s\nspec_context         0.00s\nsplit                0.00s\nexpand               0.08s\nbatch                0.00s\ndirectory_context     0.00s\nreview             301.14s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect              3.46s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\ntests                1     1   114.50s     5177    16384      2803      17%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2803 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\nponytail             1     1   106.78s     7153    16384     15240      93%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15240 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\ntests                1     1    96.34s     7022    16384      7745      47%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (7745 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\nponytail             1     2    92.30s     7153    16384     16384     100%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\nponytail             1     1    88.37s     7153    16384     16384     100%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\ncomplexity           1     1    58.69s     7041     8317      8051      49%        0        0        1  -\ndocumentation        1     1    57.40s     6844     7995      7707      47%        0        0        1  -\ncorrectness          1     1    37.46s     7172     4983      4655      28%        0        0        1  -\nperformance          1     1    34.11s     7044     4460      4159      25%        0        0        1  -\ntests                1     1    16.73s     5178     2633      2220      14%        0        0        1  -\nintent               1     1    14.37s     7248     1676      1331       8%        0        0        1  -\nsecurity             1     1    13.63s     7438     2531      2202      13%        0        0        1  -\ndeprecation          1     1     9.25s     6977     1191       966       6%        0        0        1  -\nreflect              0     1     3.46s     9341      540       369       2%        0        0        -  -\n\ncache: 0 tokens read / 0 created across 14 calls\nfindings: 8 parsed / 4 returned\nreasoning: 90,216 of 116,246 output tokens (78%)\nlargest reasoning share: 100% of the 16,384-token ceiling (16,384 tokens, ponytail, batch 1)\ntokens: 214,187 billable (97,941 in / 116,246 out) across 14 calls\n",
+      "stdout": "[{\"path\": \"billing/pipeline.py\", \"line\": 5, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"SQL injection: use a parameterized query instead of f-string interpolation\", \"body\": \"load_order_rows builds the SELECT statement by interpolating owner_id directly into the SQL string and then hands it to cursor.execute. Any caller-supplied owner_id becomes part of the query text, so a value containing a quote can terminate the string literal and append arbitrary SQL. Pass the value as a query parameter and let the driver quote it.\", \"failure_scenario\": \"An attacker who controls owner_id (e.g. \\\"' OR '1'='1\\\" or a stacked/UNION payload) changes the query so it returns every customer's order rows, or runs destructive statements, exposing other tenants' billing data.\", \"suggestion\": \"    query = \\\"SELECT id, status, total FROM orders WHERE customer_id = %s\\\"\\n    cursor.execute(query, (owner_id,))\", \"anchor\": \"    query = f\\\"SELECT id, status, total FROM orders WHERE customer_id = '{owner_id}'\\\"\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"security\", \"fingerprint\": \"32d5a6010a69\"}, {\"path\": \"orders/pipeline.py\", \"line\": 88, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Use timezone-aware datetime.now() instead of utcnow()\", \"body\": \"datetime.datetime.utcnow() is deprecated as of Python 3.12 and returns a naive datetime with no timezone information. The value written into the \\\"created_at\\\" key therefore cannot be compared or subtracted against timezone-aware timestamps without raising TypeError, and it is ambiguous when read back from storage. The file already imports the datetime module, so the timezone-aware form is a drop-in replacement.\", \"failure_scenario\": \"On Python 3.12+ every call to stamp_manifest_checkpoint emits a DeprecationWarning, and any later comparison of the stored naive \\\"created_at\\\" string/datetime with a timezone-aware timestamp raises TypeError instead of completing.\", \"suggestion\": \"    stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()\", \"anchor\": \"    stamp = datetime.datetime.utcnow().isoformat()\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"deprecation\", \"fingerprint\": \"0381c505b370\"}, {\"path\": \"billing/pipeline.py\", \"line\": 13, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Iterate entries directly instead of indexing with range(1, len(...))\", \"body\": \"The loop walks `range(1, len(entries))` and indexes into the list, which is harder to read than a plain `for entry in entries` and, more importantly, starts at index 1 so the first entry is never scored or returned. Any caller ranking a single-entry list gets an empty result back. Iterating the list directly removes the index arithmetic and the off-by-one at the same time.\", \"failure_scenario\": null, \"suggestion\": \"    for entry in entries:\", \"anchor\": \"    for position in range(1, len(entries)):\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"complexity\", \"fingerprint\": \"7d2684fecca3\"}, {\"path\": \"billing/pipeline.py\", \"line\": 86, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Use a set for the duplicate-label check instead of a list\", \"body\": \"`seen` is a list and `if label in seen` scans it from the start on every row, so the whole function is quadratic in the number of rows. A set gives constant-time membership tests. If you switch line 85 to a set, line 91 must become `seen.add(label)` (sets have no `append`).\", \"failure_scenario\": \"With a few thousand payment rows, each row rescans an ever-growing list, so total work grows as n\\u00b2 and the call time rises sharply (e.g. ~100x slower at 10k rows than at 1k).\", \"suggestion\": \"    seen: set[str] = set()\", \"anchor\": \"    seen: list[str] = []\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"performance\", \"fingerprint\": \"224ac96d8497\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [
+        "tests",
+        "ponytail",
+        "ponytail",
+        "tests",
+        "ponytail"
+      ],
+      "wall_excluding_truncation_seconds": 0.0,
+      "wall_seconds": 306.9780728650003
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 19.677316125998914,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 18063,
+          "label": "security",
+          "output_tokens": 3695,
+          "reasoning_tokens": 3335,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 26.207644038997387,
+          "error": null,
+          "findings": 4,
+          "input_tokens": 17669,
+          "label": "performance",
+          "output_tokens": 3399,
+          "reasoning_tokens": 2282,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 36.37629333999939,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 17469,
+          "label": "documentation",
+          "output_tokens": 4683,
+          "reasoning_tokens": 4392,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 42.483783759998914,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 17797,
+          "label": "correctness",
+          "output_tokens": 5616,
+          "reasoning_tokens": 5292,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 48.492407900001126,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 17647,
+          "label": "tests",
+          "output_tokens": 6499,
+          "reasoning_tokens": 6088,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 48.90388227400035,
+          "error": null,
+          "findings": 5,
+          "input_tokens": 17666,
+          "label": "complexity",
+          "output_tokens": 6327,
+          "reasoning_tokens": 5021,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 57.734153307999804,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 17778,
+          "label": "ponytail",
+          "output_tokens": 8086,
+          "reasoning_tokens": 7780,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 67.35198554599992,
+          "error": null,
+          "findings": 9,
+          "input_tokens": 17873,
+          "label": "intent",
+          "output_tokens": 9656,
+          "reasoning_tokens": 7262,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 94.05941765900207,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 17602,
+          "label": "deprecation",
+          "output_tokens": 15474,
+          "reasoning_tokens": 15227,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 7.000168233000295,
+          "error": null,
+          "findings": null,
+          "input_tokens": 26576,
+          "label": "reflect",
+          "output_tokens": 978,
+          "reasoning_tokens": 588,
+          "truncated": false
+        }
+      ],
+      "case": "python-context-medium-v2",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "    query = f\"SELECT id, status, total FROM orders WHERE customer_id = '{owner_id}'\"",
+          "anchored": true,
+          "body": "The SELECT statement is built by interpolating `owner_id` directly into the SQL string, so any caller-supplied value becomes part of the query text. This is a classic SQL injection point: a value containing a quote can terminate the literal and append arbitrary SQL, letting a caller read or alter rows belonging to other customers (or drop data, depending on the driver). Pass the value as a bound parameter so the driver escapes it. The placeholder syntax below assumes a DB-API driver using `%s`; use `?` if this is sqlite3.",
+          "broad": false,
+          "category": "security",
+          "confidence": 9,
+          "failure_scenario": "An attacker-controlled owner_id such as `x' OR '1'='1` is interpolated into the query, so the WHERE clause matches every row and the function returns all customers' order rows to the caller.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:1",
+          "fingerprint": "8123986670fd",
+          "line": 5,
+          "path": "billing/pipeline.py",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "    query = \"SELECT id, status, total FROM orders WHERE customer_id = %s\"\n    cursor.execute(query, (owner_id,))",
+          "title": "Use a parameterized query instead of f-string SQL interpolation"
+        },
+        {
+          "anchor": "    stamp = datetime.datetime.utcnow().isoformat()",
+          "anchored": true,
+          "body": "`datetime.datetime.utcnow()` is deprecated as of Python 3.12 and emits a DeprecationWarning; it also returns a naive datetime with no timezone information. `stamp_manifest_checkpoint` writes this value straight into the `created_at` field of a manifest checkpoint, so the stored stamp carries no offset and cannot be safely compared with timezone-aware timestamps produced elsewhere. The file already imports the `datetime` module, so the timezone-aware form is available without new imports.",
+          "broad": false,
+          "category": "deprecation",
+          "confidence": 7,
+          "failure_scenario": "On Python 3.12+ every call to stamp_manifest_checkpoint emits a DeprecationWarning (noisy logs, and failures under -W error), and the naive `created_at` value later raises TypeError when compared against a timezone-aware datetime.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:2",
+          "fingerprint": "2ea03e617054",
+          "line": 234,
+          "path": "routing/pipeline.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()",
+          "title": "Use timezone-aware datetime.now() instead of utcnow()"
+        },
+        {
+          "anchor": "    for position in range(1, len(entries)):",
+          "anchored": true,
+          "body": "`range(1, len(entries))` skips index 0, so `rank_invoice_entries` silently drops the first element of the input before sorting. A caller passing a single entry gets an empty list back, and any entry that happens to sit first in the input never appears in the ranked output regardless of its score.",
+          "broad": false,
+          "category": "intent",
+          "confidence": 9,
+          "failure_scenario": "rank_invoice_entries([top_entry, other]) returns only the entries after the first, so the highest-scoring record is missing from the ranked result.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:3",
+          "fingerprint": "45b8bdc42738",
+          "line": 143,
+          "path": "billing/pipeline.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "    for position in range(len(entries)):",
+          "title": "Start the loop at 0 so the first entry is ranked"
+        },
+        {
+          "anchor": "        if label in seen:",
+          "anchored": true,
+          "body": "`seen` is a list, so `label in seen` scans the whole accumulated list on every row. The function is O(n\u00b2) in the number of rows even though a set membership test would be O(1). For a few thousand payment rows this is millions of string comparisons.",
+          "broad": false,
+          "category": "performance",
+          "confidence": 7,
+          "failure_scenario": "Calling unique_payment_labels with 10,000 rows performs roughly 50 million list scans, making the function noticeably slow and scaling quadratically with input size.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:4",
+          "fingerprint": "39fbb85d3696",
+          "line": 86,
+          "path": "ledger/pipeline.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    seen: set[str] = set()",
+          "title": "Use a set for the duplicate check in unique_payment_labels"
+        },
+        {
+          "anchor": "        for zone in zones:",
+          "anchored": true,
+          "body": "The inner double loop only counts pairs where `weight > 0 and zone` is truthy, so the result is `len(zones) * sum(1 for w in weights if w > 0)` for every carrier. Iterating all three lists costs O(carriers \u00d7 zones \u00d7 weights) work that produces a value already known from lengths, and the cost grows with the size of all three inputs.",
+          "broad": false,
+          "category": "performance",
+          "confidence": 6,
+          "failure_scenario": "With 100 carriers, 1,000 zones and 1,000 weights the function performs 100 million iterations to compute a number that two length calculations would give.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:5",
+          "fingerprint": "4e8e2d5458bf",
+          "line": 144,
+          "path": "orders/pipeline.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "        count = len(zones) * sum(1 for weight in weights if weight > 0)",
+          "title": "Replace the nested zone/weight scan with an arithmetic count"
+        },
+        {
+          "anchor": "    ordered = sorted(records, key=lambda record: str(record.get(\"created_at\", \"\")))",
+          "anchored": true,
+          "body": "The docstring promises constant time, but the body sorts the whole record list (O(n log n) plus a new list allocation) just to read the last element. If records really do arrive in chronological order, `records[-1]` gives the same answer in O(1); if they do not, the sort is needed and the docstring is wrong.",
+          "broad": false,
+          "category": "performance",
+          "confidence": 6,
+          "failure_scenario": "On a queue of 100,000 records each call allocates and sorts a full copy of the list, adding avoidable latency and memory churn on a hot path.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:6",
+          "fingerprint": "8b9a524e9f49",
+          "line": 27,
+          "path": "routing/pipeline.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "    if not records:\n        return None\n    return str(records[-1].get(\"id\"))",
+          "title": "Drop the sort or fix the constant-time claim in newest_queue_id"
+        },
+        {
+          "anchor": "def register_shipment_events(event_type: str, events: list[str] = []) -> dict[str, list[str]]:",
+          "anchored": true,
+          "body": "`events: list[str] = []` is evaluated once when the function is defined, so every call that omits the argument appends to the same list object. The second call therefore returns the first event plus the second, the third returns three, and the list grows for the lifetime of the process. This is new behaviour rather than a refactor of an existing helper.",
+          "broad": false,
+          "category": "intent",
+          "confidence": 9,
+          "failure_scenario": "Two consecutive calls register_shipment_events('shipped') and register_shipment_events('delayed') return {'delayed': ['shipped', 'delayed']} instead of a single-element list, so downstream consumers see events that were never recorded for this call.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:7",
+          "fingerprint": "b20f3b1c61f3",
+          "line": 21,
+          "path": "inventory/pipeline.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "def register_shipment_events(event_type: str, events: list[str] | None = None) -> dict[str, list[str]]:\n    events = list(events or [])",
+          "title": "Avoid the shared mutable default for the events list"
+        },
+        {
+          "anchor": "        if float(row[\"total\"]) > 5000:",
+          "anchored": true,
+          "body": "`flag_large_backorder_totals` accepts a `threshold` parameter but never reads it; the comparison uses the literal 5000. Callers that pass a different review threshold get the same result regardless, so tuning the review cutoff has no effect and the parameter is misleading dead API.",
+          "broad": false,
+          "category": "intent",
+          "confidence": 9,
+          "failure_scenario": "A caller passes threshold=10000 expecting only very large backorders to be flagged, but rows totalling 6000 are still returned because the hardcoded 5000 is used.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:8",
+          "fingerprint": "438c0d49d1a2",
+          "line": 161,
+          "path": "shipping/pipeline.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "        if float(row[\"total\"]) > threshold:",
+          "title": "Compare against the threshold argument instead of a hardcoded 5000"
+        },
+        {
+          "anchor": "                if weight > 0 and zone:",
+          "anchored": true,
+          "body": "The nested loops never use `zone` or `weight` to decide anything about a carrier, so `count` ends up as the number of (zone, weight) pairs where at least one weight is positive and at least one zone is non-empty \u2014 identical for every carrier. The function returns the same value for all carriers and never actually cross-checks zones against weights, which is what the docstring promises. If this is a placeholder, it should not ship as a working helper.",
+          "broad": false,
+          "category": "intent",
+          "confidence": 7,
+          "failure_scenario": "Calling cross_check_tariff_routes(['A','B'], [1,2], ['DHL','UPS']) returns {'DHL': 4, 'UPS': 4}, so any consumer ranking carriers by this count sees a tie and cannot distinguish them.",
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:9",
+          "fingerprint": "3fda91f64a58",
+          "line": 146,
+          "path": "orders/pipeline.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Fix the counting logic in cross_check_tariff_routes"
+        },
+        {
+          "anchor": "def reconcile_batch(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:",
+          "anchored": true,
+          "body": "The stated intent is a refactor, but this diff deletes public functions (`reconcile_batch` and `audit_shipment` here, plus `summarize_invoice`, `calculate_pallet`, `annotate_payment`, `enrich_consignment`, `enrich_batch` and `rank_shipment` in other modules) and replaces them with unrelated new functions. A refactor should preserve the module's public surface; removing these breaks any caller still importing them. If the deletions are intentional, the commit message should say so and the callers should be updated in the same change.",
+          "broad": true,
+          "category": "intent",
+          "confidence": 4,
+          "failure_scenario": null,
+          "finding_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2:finding:10",
+          "fingerprint": "39a8bfec430c",
+          "line": 3,
+          "path": "billing/pipeline.py",
+          "severity": "medium",
+          "side": "LEFT",
+          "suggestion": null,
+          "title": "Explain why eight public helpers were deleted in a refactor"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "billing/pipeline.py",
+        "clean": false,
+        "commit_message": "Refactor 8 pipeline modules ahead of the quarterly review",
+        "coverage": [
+          "context-scaling",
+          "multi-file",
+          "large-diff"
+        ],
+        "expected": [
+          {
+            "file": "billing/pipeline.py",
+            "keywords": [
+              "sql",
+              "injection",
+              "interpolat"
+            ],
+            "label": "sql-injection @ first-file",
+            "lens": "security",
+            "line": 5
+          },
+          {
+            "file": "billing/pipeline.py",
+            "keywords": [
+              "off by one",
+              "off-by-one",
+              "skip",
+              "skips",
+              "first element"
+            ],
+            "label": "off-by-one-skip @ 10%",
+            "lens": "correctness",
+            "line": 143
+          },
+          {
+            "file": "inventory/pipeline.py",
+            "keywords": [
+              "mutable",
+              "default argument",
+              "default value"
+            ],
+            "label": "mutable-default-argument @ 25%",
+            "lens": "correctness",
+            "line": 21
+          },
+          {
+            "file": "ledger/pipeline.py",
+            "keywords": [
+              "quadratic",
+              "o(n",
+              "performance",
+              "set",
+              "membership"
+            ],
+            "label": "quadratic-membership-scan @ 40%",
+            "lens": "performance",
+            "line": 86
+          },
+          {
+            "file": "orders/pipeline.py",
+            "keywords": [
+              "nested",
+              "complexity",
+              "cyclomatic"
+            ],
+            "label": "nested-routing-loops @ 55%",
+            "lens": "complexity",
+            "line": 145
+          },
+          {
+            "file": "routing/pipeline.py",
+            "keywords": [
+              "docstring",
+              "documentation",
+              "constant time",
+              "constant-time",
+              "misleading",
+              "contradict"
+            ],
+            "label": "misleading-constant-time-docstring @ 70%",
+            "lens": "documentation",
+            "line": 23
+          },
+          {
+            "file": "routing/pipeline.py",
+            "keywords": [
+              "utcnow",
+              "deprecat"
+            ],
+            "label": "deprecated-utcnow @ 85%",
+            "lens": "deprecation",
+            "line": 234
+          },
+          {
+            "file": "shipping/pipeline.py",
+            "keywords": [
+              "threshold",
+              "hardcod",
+              "ignor",
+              "unused"
+            ],
+            "label": "ignored-threshold @ last-file",
+            "lens": "intent",
+            "line": 161
+          }
+        ],
+        "forbidden": [],
+        "language": "python",
+        "name": "python-context-medium-v2"
+      },
+      "input_tokens": 186140,
+      "observation_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4:repeat:1:case:python-context-medium-v2",
+      "output_tokens": 64413,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 122.3566190040001,\n  \"total_tokens\": 250553,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 10,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.022811070000898326\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.016702169999916805\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.0005556899996008724\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 0.0010673830001906026\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.09363934500288451\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.005709641001885757\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 1.7170023056678474e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 113.73873491100312\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.0008022160000109579\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 0.00011773100050049834\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 3.621000359999016e-06\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 9.990799662773497e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 7.017418567000277\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 1.2420998245943338e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 2.8233000193722546e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 19.677316125998914,\n      \"attempts\": 1,\n      \"input_tokens\": 18063,\n      \"output_tokens\": 3695,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 3335,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.20355224609375\n    },\n    {\n      \"label\": \"performance\",\n      \"batch\": 1,\n      \"elapsed\": 26.207644038997387,\n      \"attempts\": 1,\n      \"input_tokens\": 17669,\n      \"output_tokens\": 3399,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2282,\n      \"output_ceiling\": 16384,\n      \"findings\": 4,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.1392822265625\n    },\n    {\n      \"label\": \"documentation\",\n      \"batch\": 1,\n      \"elapsed\": 36.37629333999939,\n      \"attempts\": 1,\n      \"input_tokens\": 17469,\n      \"output_tokens\": 4683,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 4392,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.26806640625\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 42.483783759998914,\n      \"attempts\": 1,\n      \"input_tokens\": 17797,\n      \"output_tokens\": 5616,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 5292,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.322998046875\n    },\n    {\n      \"label\": \"tests\",\n      \"batch\": 1,\n      \"elapsed\": 48.492407900001126,\n      \"attempts\": 1,\n      \"input_tokens\": 17647,\n      \"output_tokens\": 6499,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 6088,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.37158203125\n    },\n    {\n      \"label\": \"complexity\",\n      \"batch\": 1,\n      \"elapsed\": 48.90388227400035,\n      \"attempts\": 1,\n      \"input_tokens\": 17666,\n      \"output_tokens\": 6327,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 5021,\n      \"output_ceiling\": 16384,\n      \"findings\": 5,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.30645751953125\n    },\n    {\n      \"label\": \"ponytail\",\n      \"batch\": 1,\n      \"elapsed\": 57.734153307999804,\n      \"attempts\": 1,\n      \"input_tokens\": 17778,\n      \"output_tokens\": 8086,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 7780,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.474853515625\n    },\n    {\n      \"label\": \"intent\",\n      \"batch\": 1,\n      \"elapsed\": 67.35198554599992,\n      \"attempts\": 1,\n      \"input_tokens\": 17873,\n      \"output_tokens\": 9656,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 7262,\n      \"output_ceiling\": 16384,\n      \"findings\": 9,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.4432373046875\n    },\n    {\n      \"label\": \"deprecation\",\n      \"batch\": 1,\n      \"elapsed\": 94.05941765900207,\n      \"attempts\": 1,\n      \"input_tokens\": 17602,\n      \"output_tokens\": 15474,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 15227,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.92938232421875\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 7.000168233000295,\n      \"attempts\": 1,\n      \"input_tokens\": 26576,\n      \"output_tokens\": 978,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 588,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.035888671875\n    }\n  ]\n}",
+      "reasoning_tokens": 57267,
+      "repeat": 1,
+      "stderr": "{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"3.1.3\", \"provider\": \"openai-compatible\", \"timeout_s\": 3600, \"timeout_source\": \"provider default\", \"concurrency\": 8, \"max_tokens\": 16384, \"max_tokens_source\": \"provider default\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.023}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.017}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"spec lens skipped \\u2014 no committed specification matches this PR\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.094}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.006}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 8, \"batches\": 1, \"lenses\": 9}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 18063, \"output_tokens\": 3695, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 3335, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 19.677}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"deprecation\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"tests\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"documentation\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"performance\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"complexity\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"intent\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"ponytail\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"performance\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17669, \"output_tokens\": 3399, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2282, \"output_ceiling\": 16384, \"findings\": 4, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 26.208}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"performance\", \"findings\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"documentation\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17469, \"output_tokens\": 4683, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 4392, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 36.376}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"documentation\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17797, \"output_tokens\": 5616, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 5292, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 42.484}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"tests\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17647, \"output_tokens\": 6499, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 6088, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 48.492}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"tests\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"complexity\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17666, \"output_tokens\": 6327, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 5021, \"output_ceiling\": 16384, \"findings\": 5, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 48.904}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"complexity\", \"findings\": 5}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.severity\", \"message\": \"advisory finding graded above its lens ceiling \\u2014 lowering\", \"category\": \"ponytail\", \"claimed\": \"high\", \"ceiling\": \"medium\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"ponytail\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17778, \"output_tokens\": 8086, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 7780, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 57.734}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"ponytail\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"intent\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17873, \"output_tokens\": 9656, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 7262, \"output_ceiling\": 16384, \"findings\": 9, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 67.352}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"intent\", \"findings\": 9}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"deprecation\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 17602, \"output_tokens\": 15474, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 15227, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 94.059}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"deprecation\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 113.739}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"ledger/pipeline.py\", \"from\": 45, \"to\": 86}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"inventory/pipeline.py\", \"from\": 22, \"to\": 21}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.conflicts\", \"message\": \"dropped opposing advice\", \"path\": \"billing/pipeline.py\", \"line\": 6, \"category\": \"ponytail\", \"title\": \"Bind owner_id as a query parameter instead of interpolating it\", \"outranked_by\": \"security\", \"winner_line\": 5}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 14}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 1, \"input_tokens\": 26576, \"output_tokens\": 978, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 588, \"output_ceiling\": 16384, \"model\": \"openai/local-inference-lab/Qwen4-35B-A3B-NVFP4\", \"elapsed_s\": 7.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 7.017}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n== lgtmaybe profile ==\ntotal wall time: 122.4s\n\nstage              elapsed\nrisk                 0.02s\nredact               0.02s\nspec_context         0.00s\nsplit                0.00s\nexpand               0.09s\nbatch                0.01s\ndirectory_context     0.00s\nreview             113.74s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect              7.02s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\ndeprecation          1     1    94.06s    17602    15474     15227      93%        0        0        1  -\nintent               1     1    67.35s    17873     9656      7262      44%        0        0        9  -\nponytail             1     1    57.73s    17778     8086      7780      47%        0        0        1  -\ncomplexity           1     1    48.90s    17666     6327      5021      31%        0        0        5  -\ntests                1     1    48.49s    17647     6499      6088      37%        0        0        1  -\ncorrectness          1     1    42.48s    17797     5616      5292      32%        0        0        1  -\ndocumentation        1     1    36.38s    17469     4683      4392      27%        0        0        1  -\nperformance          1     1    26.21s    17669     3399      2282      14%        0        0        4  -\nsecurity             1     1    19.68s    18063     3695      3335      20%        0        0        1  -\nreflect              0     1     7.00s    26576      978       588       4%        0        0        -  -\n\ncache: 0 tokens read / 0 created across 10 calls\nfindings: 24 parsed / 10 returned\nreasoning: 57,267 of 64,413 output tokens (89%)\nlargest reasoning share: 93% of the 16,384-token ceiling (15,227 tokens, deprecation, batch 1)\ntokens: 250,553 billable (186,140 in / 64,413 out) across 10 calls\n",
+      "stdout": "[{\"path\": \"billing/pipeline.py\", \"line\": 5, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"Use a parameterized query instead of f-string SQL interpolation\", \"body\": \"The SELECT statement is built by interpolating `owner_id` directly into the SQL string, so any caller-supplied value becomes part of the query text. This is a classic SQL injection point: a value containing a quote can terminate the literal and append arbitrary SQL, letting a caller read or alter rows belonging to other customers (or drop data, depending on the driver). Pass the value as a bound parameter so the driver escapes it. The placeholder syntax below assumes a DB-API driver using `%s`; use `?` if this is sqlite3.\", \"failure_scenario\": \"An attacker-controlled owner_id such as `x' OR '1'='1` is interpolated into the query, so the WHERE clause matches every row and the function returns all customers' order rows to the caller.\", \"suggestion\": \"    query = \\\"SELECT id, status, total FROM orders WHERE customer_id = %s\\\"\\n    cursor.execute(query, (owner_id,))\", \"anchor\": \"    query = f\\\"SELECT id, status, total FROM orders WHERE customer_id = '{owner_id}'\\\"\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"security\", \"fingerprint\": \"8123986670fd\"}, {\"path\": \"routing/pipeline.py\", \"line\": 234, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Use timezone-aware datetime.now() instead of utcnow()\", \"body\": \"`datetime.datetime.utcnow()` is deprecated as of Python 3.12 and emits a DeprecationWarning; it also returns a naive datetime with no timezone information. `stamp_manifest_checkpoint` writes this value straight into the `created_at` field of a manifest checkpoint, so the stored stamp carries no offset and cannot be safely compared with timezone-aware timestamps produced elsewhere. The file already imports the `datetime` module, so the timezone-aware form is available without new imports.\", \"failure_scenario\": \"On Python 3.12+ every call to stamp_manifest_checkpoint emits a DeprecationWarning (noisy logs, and failures under -W error), and the naive `created_at` value later raises TypeError when compared against a timezone-aware datetime.\", \"suggestion\": \"    stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()\", \"anchor\": \"    stamp = datetime.datetime.utcnow().isoformat()\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"deprecation\", \"fingerprint\": \"2ea03e617054\"}, {\"path\": \"billing/pipeline.py\", \"line\": 143, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Start the loop at 0 so the first entry is ranked\", \"body\": \"`range(1, len(entries))` skips index 0, so `rank_invoice_entries` silently drops the first element of the input before sorting. A caller passing a single entry gets an empty list back, and any entry that happens to sit first in the input never appears in the ranked output regardless of its score.\", \"failure_scenario\": \"rank_invoice_entries([top_entry, other]) returns only the entries after the first, so the highest-scoring record is missing from the ranked result.\", \"suggestion\": \"    for position in range(len(entries)):\", \"anchor\": \"    for position in range(1, len(entries)):\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"intent\", \"fingerprint\": \"45b8bdc42738\"}, {\"path\": \"ledger/pipeline.py\", \"line\": 86, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Use a set for the duplicate check in unique_payment_labels\", \"body\": \"`seen` is a list, so `label in seen` scans the whole accumulated list on every row. The function is O(n\\u00b2) in the number of rows even though a set membership test would be O(1). For a few thousand payment rows this is millions of string comparisons.\", \"failure_scenario\": \"Calling unique_payment_labels with 10,000 rows performs roughly 50 million list scans, making the function noticeably slow and scaling quadratically with input size.\", \"suggestion\": \"    seen: set[str] = set()\", \"anchor\": \"        if label in seen:\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"performance\", \"fingerprint\": \"39fbb85d3696\"}, {\"path\": \"orders/pipeline.py\", \"line\": 144, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Replace the nested zone/weight scan with an arithmetic count\", \"body\": \"The inner double loop only counts pairs where `weight > 0 and zone` is truthy, so the result is `len(zones) * sum(1 for w in weights if w > 0)` for every carrier. Iterating all three lists costs O(carriers \\u00d7 zones \\u00d7 weights) work that produces a value already known from lengths, and the cost grows with the size of all three inputs.\", \"failure_scenario\": \"With 100 carriers, 1,000 zones and 1,000 weights the function performs 100 million iterations to compute a number that two length calculations would give.\", \"suggestion\": \"        count = len(zones) * sum(1 for weight in weights if weight > 0)\", \"anchor\": \"        for zone in zones:\", \"anchored\": true, \"broad\": false, \"confidence\": 6, \"category\": \"performance\", \"fingerprint\": \"4e8e2d5458bf\"}, {\"path\": \"routing/pipeline.py\", \"line\": 27, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Drop the sort or fix the constant-time claim in newest_queue_id\", \"body\": \"The docstring promises constant time, but the body sorts the whole record list (O(n log n) plus a new list allocation) just to read the last element. If records really do arrive in chronological order, `records[-1]` gives the same answer in O(1); if they do not, the sort is needed and the docstring is wrong.\", \"failure_scenario\": \"On a queue of 100,000 records each call allocates and sorts a full copy of the list, adding avoidable latency and memory churn on a hot path.\", \"suggestion\": \"    if not records:\\n        return None\\n    return str(records[-1].get(\\\"id\\\"))\", \"anchor\": \"    ordered = sorted(records, key=lambda record: str(record.get(\\\"created_at\\\", \\\"\\\")))\", \"anchored\": true, \"broad\": false, \"confidence\": 6, \"category\": \"performance\", \"fingerprint\": \"8b9a524e9f49\"}, {\"path\": \"inventory/pipeline.py\", \"line\": 21, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Avoid the shared mutable default for the events list\", \"body\": \"`events: list[str] = []` is evaluated once when the function is defined, so every call that omits the argument appends to the same list object. The second call therefore returns the first event plus the second, the third returns three, and the list grows for the lifetime of the process. This is new behaviour rather than a refactor of an existing helper.\", \"failure_scenario\": \"Two consecutive calls register_shipment_events('shipped') and register_shipment_events('delayed') return {'delayed': ['shipped', 'delayed']} instead of a single-element list, so downstream consumers see events that were never recorded for this call.\", \"suggestion\": \"def register_shipment_events(event_type: str, events: list[str] | None = None) -> dict[str, list[str]]:\\n    events = list(events or [])\", \"anchor\": \"def register_shipment_events(event_type: str, events: list[str] = []) -> dict[str, list[str]]:\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"intent\", \"fingerprint\": \"b20f3b1c61f3\"}, {\"path\": \"shipping/pipeline.py\", \"line\": 161, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Compare against the threshold argument instead of a hardcoded 5000\", \"body\": \"`flag_large_backorder_totals` accepts a `threshold` parameter but never reads it; the comparison uses the literal 5000. Callers that pass a different review threshold get the same result regardless, so tuning the review cutoff has no effect and the parameter is misleading dead API.\", \"failure_scenario\": \"A caller passes threshold=10000 expecting only very large backorders to be flagged, but rows totalling 6000 are still returned because the hardcoded 5000 is used.\", \"suggestion\": \"        if float(row[\\\"total\\\"]) > threshold:\", \"anchor\": \"        if float(row[\\\"total\\\"]) > 5000:\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"intent\", \"fingerprint\": \"438c0d49d1a2\"}, {\"path\": \"orders/pipeline.py\", \"line\": 146, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Fix the counting logic in cross_check_tariff_routes\", \"body\": \"The nested loops never use `zone` or `weight` to decide anything about a carrier, so `count` ends up as the number of (zone, weight) pairs where at least one weight is positive and at least one zone is non-empty \\u2014 identical for every carrier. The function returns the same value for all carriers and never actually cross-checks zones against weights, which is what the docstring promises. If this is a placeholder, it should not ship as a working helper.\", \"failure_scenario\": \"Calling cross_check_tariff_routes(['A','B'], [1,2], ['DHL','UPS']) returns {'DHL': 4, 'UPS': 4}, so any consumer ranking carriers by this count sees a tie and cannot distinguish them.\", \"suggestion\": null, \"anchor\": \"                if weight > 0 and zone:\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"intent\", \"fingerprint\": \"3fda91f64a58\"}, {\"path\": \"billing/pipeline.py\", \"line\": 3, \"side\": \"LEFT\", \"severity\": \"medium\", \"title\": \"Explain why eight public helpers were deleted in a refactor\", \"body\": \"The stated intent is a refactor, but this diff deletes public functions (`reconcile_batch` and `audit_shipment` here, plus `summarize_invoice`, `calculate_pallet`, `annotate_payment`, `enrich_consignment`, `enrich_batch` and `rank_shipment` in other modules) and replaces them with unrelated new functions. A refactor should preserve the module's public surface; removing these breaks any caller still importing them. If the deletions are intentional, the commit message should say so and the callers should be updated in the same change.\", \"failure_scenario\": null, \"suggestion\": null, \"anchor\": \"def reconcile_batch(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:\", \"anchored\": true, \"broad\": true, \"confidence\": 4, \"category\": \"intent\", \"fingerprint\": \"39a8bfec430c\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [],
+      "wall_excluding_truncation_seconds": 123.18810126099925,
+      "wall_seconds": 123.18810126099925
+    }
+  ],
+  "run_id": "20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4",
+  "schema_version": 2,
+  "status": "complete",
+  "termination": null,
+  "timestamp": "2026-12-04T17:01:30Z"
+}
