@@ -18,6 +18,7 @@ from lgtmaybe_bench.scoring import (
     append_adjudication,
     call_completeness,
     effort_label,
+    lens_completeness,
     load_adjudications,
     parse_case,
     parse_findings,
@@ -613,3 +614,58 @@ class TestCallCompleteness:
         unknown = score_suite(observations, completeness=None)
         assert unknown.balanced_f1 == pytest.approx(score_suite(observations).balanced_f1)
         assert unknown.completeness is None
+
+
+class TestLensCompleteness:
+    """lgtmaybe recovers a truncated call by retrying it at lower effort or
+    splitting its batch, and stores each attempt as another call with the same
+    lens label. Completeness scales the score by lenses that returned findings,
+    so a recovered first attempt is not counted as a lost lens."""
+
+    def test_a_lens_truncated_then_recovered_counts_as_complete(self) -> None:
+        observations = [{"calls": [
+            {"label": "security", "findings": None, "truncated": True},
+            {"label": "security", "findings": 2},
+            {"label": "tests", "findings": 0},
+        ]}]
+        assert lens_completeness(observations) == 1.0
+        assert call_completeness(observations) == pytest.approx(2 / 3)
+
+    def test_a_lens_with_only_failed_calls_counts_as_incomplete(self) -> None:
+        observations = [{"calls": [
+            {"label": "security", "findings": None, "truncated": True},
+            {"label": "security", "findings": None, "truncated": True},
+            {"label": "tests", "findings": 1},
+        ]}]
+        assert lens_completeness(observations) == pytest.approx(1 / 2)
+
+    def test_lenses_are_counted_per_observation(self) -> None:
+        """A lens that recovered in one case does not excuse its failure in another."""
+        observations: list[dict[str, object]] = [
+            {"calls": [{"label": "security", "findings": 1}]},
+            {"calls": [{"label": "security", "findings": None}]},
+        ]
+        assert lens_completeness(observations) == pytest.approx(1 / 2)
+
+    def test_reflection_stays_excluded(self) -> None:
+        observations = [{"calls": [
+            {"label": "security", "findings": 1},
+            {"label": "reflect", "findings": None, "error": "timeout"},
+            {"label": "triage", "findings": None},
+            {"label": "repair:security", "findings": None},
+        ]}]
+        assert lens_completeness(observations) == 1.0
+
+    def test_it_falls_back_to_the_provider_call_log(self) -> None:
+        stderr = "\n".join(
+            [
+                '{"message": "provider call", "label": "security", "findings": null}',
+                '{"message": "provider call", "label": "security", "findings": 2}',
+                '{"message": "provider call", "label": "tests", "findings": null}',
+                '{"message": "stage completed", "stage": "dedupe"}',
+            ]
+        )
+        assert lens_completeness([{"calls": [], "stderr": stderr}]) == pytest.approx(1 / 2)
+
+    def test_completeness_is_unknown_when_nothing_reports_calls(self) -> None:
+        assert lens_completeness([{"calls": [], "stderr": ""}]) is None

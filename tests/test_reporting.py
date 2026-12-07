@@ -1081,3 +1081,45 @@ def test_a_run_that_cannot_report_its_calls_is_marked_not_assumed_complete() -> 
 
     assert "completeness" in rendered
     assert data["runs"][0]["metrics"]["completeness"] is None
+
+
+def test_a_recovered_lens_does_not_scale_the_score_down() -> None:
+    """lgtmaybe retries a truncated call under the same lens label. Once the
+    retry returns findings no lens was lost, so the score is not reduced, but
+    the failed attempt stays visible as call completeness."""
+    run = _with_calls(
+        raw("2026-01-01T00:00:00Z", "recovered", True),
+        [
+            {"label": "security", "findings": None, "truncated": True, "elapsed_seconds": 1.0},
+            {"label": "security", "findings": 1},
+            {"label": "tests", "findings": 0},
+        ],
+    )
+    baseline = _with_calls(
+        raw("2026-01-01T00:00:00Z", "baseline", True),
+        [{"label": "security", "findings": 1}, {"label": "tests", "findings": 0}],
+    )
+
+    data = build_dashboard_data([run, baseline])
+    metrics = {item["model"]: item["metrics"] for item in data["runs"]}
+
+    assert metrics["recovered"]["completeness"] == 1.0
+    assert metrics["recovered"]["balanced_f1"] == metrics["baseline"]["balanced_f1"]
+    assert metrics["recovered"]["call_completeness"] == pytest.approx(2 / 3)
+    rendered = render_detailed_results(data)
+    assert "call completeness" in rendered
+    assert "66.7%" in rendered
+
+
+def test_breadth_scales_by_lens_completeness() -> None:
+    run = _with_calls(
+        v2_raw("2026-08-16T00:00:00Z", "breadth-recovered"),
+        [
+            {"label": "security", "findings": None, "truncated": True, "elapsed_seconds": 1.0},
+            {"label": "security", "findings": 1},
+        ],
+    )
+    metrics = build_dashboard_data([run])["runs"][0]["metrics"]
+
+    assert metrics["completeness"] == 1.0
+    assert metrics["call_completeness"] == pytest.approx(1 / 2)
