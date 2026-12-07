@@ -65,8 +65,14 @@ Complete `breadth-validated` runs using `canonical-breadth`, ranked by median sc
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 90.8% [90.8–91.6%] provisional | 100.0% | 91.4% [88.6–95.7%] | 91.4% [89.6–91.7%] | 6 [6–8] | 77.8% [77.8–88.9%] | 97.3% [97.2–98.7%] | no | — |
 | 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 85.9% [83.7–87.6%] provisional | 100.0% | 91.4% [90.0–94.3%] | 84.6% [82.3–86.1%] | 12 [11–14] | 66.7% | 97.5% [97.5–98.7%] | no | — |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | lgtmaybe 3.1.4 | 82.2% [80.8–87.6%] provisional | 100.0% | 85.7% [84.3–91.4%] | 81.3% [80.0–86.7%] | 14 [10–15] | 77.8% | 98.7% | no | — |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | lgtmaybe 3.1.4 | 80.2% [80.1–84.2%] provisional | 100.0% | 85.7% [84.3–88.6%] | 79.5% [79.2–83.1%] | 16 [13–16] | 77.8% [66.7–77.8%] | 98.7% [97.5–98.7%] | no | — |
 | 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 77.6% [76.0–78.3%] provisional | 97.8% | 78.6% [72.9–81.4%] | 79.1% [78.1–79.7%] | 15 [14–16] | 88.9% [77.8–88.9%] | 98.6% [97.1–98.7%] | no | — |
-| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.3 | 69.7% [66.7–74.2%] provisional | 97.0% | 78.6% [77.1–78.6%] | 70.0% [67.9–76.0%] | 24 [18–27] | 66.7% [44.4–66.7%] | 98.8% [98.7–98.8%] | no | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | lgtmaybe 3.1.3 | 77.3% [71.9–79.8%] provisional | 100.0% | 78.6% [72.9–85.7%] | 77.0% [71.6–78.5%] | 17 [17–21] | 55.6% | 98.7% [97.5–98.7%] | no | — |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | lgtmaybe 3.1.3 | 77.3% [72.4–78.0%] provisional | 100.0% | 75.7% [74.3–80.0%] | 77.3% [72.0–78.6%] | 17 [15–21] | 66.7% | 97.4% [97.4–98.6%] | no | — |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | lgtmaybe 3.1.3 | 76.7% [73.7–81.9%] provisional | 98.5% | 72.9% [68.6–74.3%] | 80.6% [76.8–85.7%] | 12 [9–16] | 77.8% [66.7–77.8%] | 96.9% [96.9–97.2%] | no | — |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 3.1.4 | 75.4% [72.3–75.7%] provisional | 100.0% | 67.1% [64.3–70.0%] | 77.3% [74.6–77.8%] | 15 [14–16] | 77.8% | 96.9% [96.9–98.5%] | no | — |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | lgtmaybe 3.1.3 | 75.1% [69.4–83.2%] provisional | 100.0% | 72.9% [67.1–80.0%] | 75.7% [70.0–84.1%] | 17 [11–21] | 77.8% | 97.2% [97.2–98.6%] | no | — |
 
 ## Historical breadth — top 10
 
@@ -94,9 +100,15 @@ Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by
 | date | provider | model | lgtmaybe | score | completeness | recall | precision | true positives | false positives |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
 | 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 76.7% (1 run) | 100.0% | 84.4% | 75.0% | 27 | 9 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 3.1.4 | 74.3% (1 run) | 100.0% | 68.8% | 75.9% | 22 | 7 |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | lgtmaybe 3.1.4 | 70.5% [61.5–72.7%] | 100.0% | 96.9% [93.8–100.0%] | 66.0% [56.6–68.1%] | 31 [30–32] | 16 [15–23] |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 3.1.4 | 69.4% [62.5–73.5%] | 100.0% | 68.8% [62.5–78.1%] | 67.6% [61.1–76.9%] | 22 [20–25] | 12 [6–14] |
 | 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 66.3% (1 run) | 100.0% | 81.2% | 63.4% | 26 | 15 |
-| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 55.8% (1 run) | 100.0% | 90.6% | 50.9% | 29 | 28 |
-| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.3 | 54.6% (1 run) | 93.3% | 68.8% | 56.4% | 22 | 17 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.4 | 65.1% (1 run) | 100.0% | 78.1% | 62.5% | 25 | 15 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | lgtmaybe 3.1.3 | 64.0% (1 run) | 97.8% | 68.8% | 64.7% | 22 | 12 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | lgtmaybe 3.1.4 | 61.3% [55.9–62.5%] | 100.0% | 84.4% [81.2–84.4%] | 57.8% [52.9–58.7%] | 27 [26–27] | 19 [19–24] |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | lgtmaybe 3.1.4 | 61.3% (1 run) | 100.0% | 78.1% | 58.1% | 25 | 18 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.4 | 61.1% [58.4–65.6%] | 97.8% | 68.8% [65.6–68.8%] | 61.1% [59.5–65.6%] | 22 [21–22] | 14 [11–15] |
 
 ## Historical long horizon — top 10
 
