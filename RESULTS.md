@@ -8,6 +8,45 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 70.5% [61.5–72.7%] | 100.0% | 90.0% | 96.9% | 66.0% | 31.0 | 16.0 | — | — | no | [raw](results/raw/20261207-170842-openrouter-google-gemini-neon-latest.json) | — | — |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | breadth-validated | canonical-breadth | lgtmaybe 3.1.4 | complete | 82.2% [80.8–87.6%] | 100.0% | 100.0% | 85.7% | 81.3% | 61.0 | 14.0 | 77.8% | 98.7% | no | [raw](results/raw/20261207-170839-openrouter-google-gemini-neon-latest.json) | — | — |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 48.0% [40.9–48.2%] | 91.1% | 39.2% | 75.0% | 46.3% | 24.0 | 29.0 | — | — | no | [raw](results/raw/20261207-170729-openrouter-thinkingmachines-inkling-2-mini.json) | — | — |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | breadth-validated | canonical-breadth | lgtmaybe 3.1.4 | complete | 80.2% [80.1–84.2%] | 100.0% | 97.8% | 85.7% | 79.5% | 62.0 | 16.0 | 77.8% | 98.7% | no | [raw](results/raw/20261207-170726-openrouter-thinkingmachines-inkling-2-mini.json) | — | — |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 59.1% [52.4–61.2%] | 91.1% | 43.3% | 84.4% | 61.4% | 27.0 | 17.0 | — | — | no | [raw](results/raw/20261207-170723-openrouter-thinkingmachines-inkling-2-small.json) | — | — |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | breadth-validated | canonical-breadth | lgtmaybe 3.1.4 | complete | 74.7% [71.3–76.0%] | 90.4% | 89.2% | 87.1% | 80.8% | 63.0 | 15.0 | 77.8% | 97.5% | no | [raw](results/raw/20261207-170720-openrouter-thinkingmachines-inkling-2-small.json) | — | — |
+| 2026-12-07 | openrouter | amazon/ergo-1.0 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 37.6% [36.3–49.7%] | 84.4% | 46.7% | 65.6% | 41.2% | 21.0 | 30.0 | — | — | no | [raw](results/raw/20261207-170338-openrouter-amazon-ergo-1-0.json) | — | — |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 69.4% [62.5–73.5%] | 100.0% | 100.0% | 68.8% | 67.6% | 22.0 | 12.0 | — | — | no | [raw](results/raw/20261207-170335-openrouter-anthropic-claude-haiku-5-5.json) | — | — |
+| 2026-12-07 | openrouter | qwen/qwen4-max | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 52.5% [48.9–61.4%] | 100.0% | 100.0% | 87.5% | 47.5% | 28.0 | 32.0 | — | — | no | [raw](results/raw/20261207-170332-openrouter-qwen-qwen4-max.json) | — | — |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 61.3% [55.9–62.5%] | 100.0% | 73.3% | 84.4% | 57.8% | 27.0 | 19.0 | — | — | no | [raw](results/raw/20261207-170329-openrouter-deepseek-deepseek-v4-1-flash-1017.json) | — | — |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 55.0% [46.9–63.8%] | 100.0% | 68.5% | 75.0% | 52.4% | 24.0 | 20.0 | — | — | no | [raw](results/raw/20261207-170326-openrouter-z-ai-glm-5-3-flash.json) | — | — |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 61.1% [58.4–65.6%] | 97.8% | 70.3% | 68.8% | 61.1% | 22.0 | 14.0 | — | — | no | [raw](results/raw/20261207-170323-openai-compatible-radixark-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 74.3% (1 run) | 100.0% | 100.0% | 68.8% | 75.9% | 22.0 | 7.0 | — | — | no | [raw](results/raw/20261207-162937-openrouter-anthropic-claude-haiku-5-5.json) | — | — |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.4 | complete | 75.4% [72.3–75.7%] | 100.0% | 100.0% | 67.1% | 77.3% | 49.0 | 15.0 | 77.8% | 96.9% | no | [raw](results/raw/20261207-162934-openrouter-anthropic-claude-haiku-5-5.json) | — | — |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 65.1% (1 run) | 100.0% | 72.1% | 78.1% | 62.5% | 25.0 | 15.0 | — | — | no | [raw](results/raw/20261207-162732-openai-compatible-radixark-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 49.4% (1 run) | 97.8% | 67.6% | 65.6% | 47.7% | 21.0 | 23.0 | — | — | no | [raw](results/raw/20261207-162729-openai-compatible-radixark-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 38.9% (1 run) | 100.0% | 65.2% | 71.9% | 34.8% | 23.0 | 43.0 | — | — | no | [raw](results/raw/20261207-162544-openrouter-minimax-minimax-m4.json) | — | — |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 36.7% (1 run) | 100.0% | 71.4% | 68.8% | 32.8% | 22.0 | 45.0 | — | — | no | [raw](results/raw/20261207-162541-openrouter-minimax-minimax-m4.json) | — | — |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 61.3% (1 run) | 100.0% | 64.5% | 78.1% | 58.1% | 25.0 | 18.0 | — | — | no | [raw](results/raw/20261207-162538-openrouter-z-ai-glm-5-3-flash.json) | — | — |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 58.5% (1 run) | 100.0% | 63.6% | 90.6% | 53.7% | 29.0 | 25.0 | — | — | no | [raw](results/raw/20261207-162535-openrouter-z-ai-glm-5-3-flash.json) | — | — |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 52.1% (1 run) | 97.8% | 69.1% | 90.6% | 48.3% | 29.0 | 31.0 | — | — | no | [raw](results/raw/20261207-162532-openrouter-deepseek-deepseek-v4-1-flash-1017.json) | — | — |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 59.1% (1 run) | 97.8% | 65.3% | 90.6% | 55.8% | 29.0 | 23.0 | — | — | no | [raw](results/raw/20261207-162529-openrouter-deepseek-deepseek-v4-1-flash-1017.json) | — | — |
+| 2026-12-07 | openrouter | qwen/qwen4-max | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 58.0% (1 run) | 100.0% | 93.8% | 81.2% | 54.2% | 26.0 | 22.0 | — | — | no | [raw](results/raw/20261207-161721-openrouter-qwen-qwen4-max.json) | — | — |
+| 2026-12-07 | openrouter | qwen/qwen4-max | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 77.3% [71.9–79.8%] | 100.0% | 100.0% | 78.6% | 77.0% | 57.0 | 17.0 | 55.6% | 98.7% | no | [raw](results/raw/20261207-161720-openrouter-qwen-qwen4-max.json) | — | — |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 45.9% (1 run) | 100.0% | 100.0% | 56.2% | 43.9% | 18.0 | 23.0 | — | — | no | [raw](results/raw/20261207-160952-openrouter-openai-gpt-6-luna.json) | — | — |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 63.8% [61.9–67.0%] | 100.0% | 100.0% | 42.9% | 75.0% | 32.0 | 10.0 | 77.8% | 100.0% | no | [raw](results/raw/20261207-160950-openrouter-openai-gpt-6-luna.json) | — | — |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 27.2% (1 run) | 100.0% | 100.0% | 46.9% | 24.6% | 15.0 | 46.0 | — | — | no | [raw](results/raw/20261207-160948-openrouter-openai-gpt-6-2-sol.json) | — | — |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 66.6% [66.1–68.2%] | 100.0% | 100.0% | 62.9% | 68.3% | 46.0 | 20.0 | 77.8% | 100.0% | no | [raw](results/raw/20261207-160946-openrouter-openai-gpt-6-2-sol.json) | — | — |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 40.4% (1 run) | 100.0% | 69.2% | 68.8% | 36.7% | 22.0 | 38.0 | — | — | no | [raw](results/raw/20261207-154749-openrouter-minimax-minimax-m4.json) | — | — |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 67.5% [57.4–68.2%] | 100.0% | 100.0% | 50.0% | 73.6% | 37.0 | 14.0 | 77.8% | 98.1% | no | [raw](results/raw/20261207-154747-openrouter-minimax-minimax-m4.json) | — | — |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 37.5% (1 run) | 100.0% | 100.0% | 65.6% | 33.9% | 21.0 | 41.0 | — | — | no | [raw](results/raw/20261207-154745-openrouter-moonshotai-kimi-k3-1-pro.json) | — | — |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 75.1% [69.4–83.2%] | 100.0% | 100.0% | 72.9% | 75.7% | 53.0 | 17.0 | 77.8% | 97.2% | no | [raw](results/raw/20261207-154743-openrouter-moonshotai-kimi-k3-1-pro.json) | — | — |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 64.0% (1 run) | 97.8% | 66.2% | 68.8% | 64.7% | 22.0 | 12.0 | — | — | no | [raw](results/raw/20261207-154741-openrouter-z-ai-glm-5-3-flash.json) | — | — |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 76.7% [73.7–81.9%] | 98.5% | 98.5% | 72.9% | 80.6% | 53.0 | 12.0 | 77.8% | 96.9% | no | [raw](results/raw/20261207-154739-openrouter-z-ai-glm-5-3-flash.json) | — | — |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 53.2% (1 run) | 97.8% | 74.6% | 84.4% | 50.0% | 27.0 | 27.0 | — | — | no | [raw](results/raw/20261207-154737-openrouter-deepseek-deepseek-v4-1-flash-1017.json) | — | — |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 77.3% [72.4–78.0%] | 100.0% | 100.0% | 75.7% | 77.3% | 55.0 | 17.0 | 66.7% | 97.4% | no | [raw](results/raw/20261207-154735-openrouter-deepseek-deepseek-v4-1-flash-1017.json) | — | — |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 56.2% (1 run) | 97.8% | 75.4% | 53.1% | 58.6% | 17.0 | 12.0 | — | — | no | [raw](results/raw/20261207-151453-openai-compatible-radixark-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.3 | complete | 57.1% (1 run) | 100.0% | 72.6% | 65.6% | 55.3% | 21.0 | 17.0 | — | — | no | [raw](results/raw/20261207-151450-openai-compatible-radixark-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated | canonical-breadth | lgtmaybe 3.1.3 | complete | 71.4% [66.7–72.9%] | 98.5% | 97.1% | 74.3% | 71.1% | 54.0 | 22.0 | 66.7% | 98.7% | no | [raw](results/raw/20261207-150925-openai-compatible-radixark-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 72.1% (1 run) | 98.4% | 94.2% | 80.0% | 71.7% | 33.0 | 13.0 | 0.0% | 100.0% | no | [raw](results/raw/20261204-225221-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8; repeats 1 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 65.6% (1 run) | 94.4% | 77.3% | 62.5% | 71.4% | 10.0 | 4.0 | — | — | no | [raw](results/raw/20261204-170130-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | effort low; api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.3 | complete | 73.8% (1 run) | 98.4% | 92.6% | 77.5% | 74.4% | 32.0 | 11.0 | 0.0% | 97.7% | no | [raw](results/raw/20261204-164741-openai-compatible-local-inference-lab-qwen4-35b-a3b-nvfp4.json) | — | api base http://127.0.0.1:8001/v1; concurrency 8; repeats 1 |
@@ -127,6 +166,141 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-small-v2 | 100.0% | 70.0% | 10 | 89,017 | 96,955 | no | 335.6 |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-medium-v2 | 100.0% | 66.7% | 12 | 231,304 | 117,899 | yes | 357.5 |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-large-v2 | 100.0% | 88.9% | 9 | 485,428 | 114,579 | yes | 330.6 |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-xlarge-v2 | 100.0% | 50.0% | 16 | 984,589 | 135,497 | yes | 448.8 |
+| 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-clean-large-v2 | — | 100.0% | 0 | 407,979 | 45,126 | no | 128.9 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | python-context-small-v2 | 62.5% | 50.0% | 8 | 211,821 | 396,620 | yes | 247.4 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | python-context-medium-v2 | 87.5% | 50.0% | 14 | 369,912 | 213,444 | yes | 401.9 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | python-context-large-v2 | 87.5% | 35.0% | 14 | 1,070,410 | 401,946 | yes | 511.2 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | python-context-xlarge-v2 | 75.0% | 50.0% | 12 | 1,977,401 | 351,145 | yes | 384.4 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | python-context-clean-large-v2 | — | 0.0% | 1 | 682,285 | 111,108 | yes | 168.3 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | python-context-small-v2 | 87.5% | 60.0% | 10 | 135,990 | 145,450 | yes | 194.4 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | python-context-medium-v2 | 87.5% | 66.7% | 10 | 413,170 | 194,996 | yes | 362.0 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | python-context-large-v2 | 87.5% | 58.3% | 12 | 1,125,351 | 373,939 | yes | 406.0 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | python-context-xlarge-v2 | 87.5% | 63.6% | 11 | 2,030,772 | 415,914 | yes | 342.1 |
+| 2026-12-07 | openrouter | thinkingmachines/inkling-2-small | python-context-clean-large-v2 | — | 0.0% | 2 | 572,484 | 175,915 | yes | 267.2 |
+| 2026-12-07 | openrouter | amazon/ergo-1.0 | python-context-small-v2 | 87.5% | 53.8% | 13 | 84,470 | 102,504 | yes | 266.2 |
+| 2026-12-07 | openrouter | amazon/ergo-1.0 | python-context-medium-v2 | 37.5% | 30.8% | 10 | 404,104 | 333,811 | yes | 485.2 |
+| 2026-12-07 | openrouter | amazon/ergo-1.0 | python-context-large-v2 | 62.5% | 35.7% | 14 | 762,775 | 258,738 | yes | 545.9 |
+| 2026-12-07 | openrouter | amazon/ergo-1.0 | python-context-xlarge-v2 | 87.5% | 57.1% | 12 | 1,233,469 | 203,853 | yes | 388.0 |
+| 2026-12-07 | openrouter | amazon/ergo-1.0 | python-context-clean-large-v2 | — | 100.0% | 0 | 555,412 | 88,733 | yes | 170.8 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-small-v2 | 62.5% | 100.0% | 5 | 121,370 | 40,654 | no | 63.5 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-medium-v2 | 75.0% | 60.0% | 11 | 290,037 | 53,254 | yes | 69.9 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-large-v2 | 75.0% | 66.7% | 9 | 601,507 | 37,150 | no | 65.3 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-xlarge-v2 | 62.5% | 85.7% | 7 | 1,114,290 | 42,551 | no | 65.0 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-clean-large-v2 | — | 100.0% | 0 | 560,102 | 2,211 | no | 9.0 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-small-v2 | 87.5% | 46.7% | 13 | 82,285 | 77,010 | no | 247.1 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-medium-v2 | 87.5% | 50.0% | 16 | 193,746 | 88,438 | no | 276.0 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-large-v2 | 87.5% | 46.7% | 15 | 401,217 | 75,706 | no | 253.2 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-xlarge-v2 | 87.5% | 46.7% | 15 | 740,182 | 100,335 | yes | 291.6 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-clean-large-v2 | — | 100.0% | 0 | 370,894 | 4,178 | no | 18.9 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-small-v2 | 75.0% | 62.5% | 9 | 74,870 | 83,653 | no | 43.2 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-medium-v2 | 87.5% | 50.0% | 12 | 258,408 | 166,298 | yes | 98.3 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-large-v2 | 87.5% | 50.0% | 14 | 507,343 | 150,767 | yes | 105.6 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-xlarge-v2 | 100.0% | 72.7% | 11 | 1,221,235 | 229,725 | yes | 333.1 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-clean-large-v2 | — | 100.0% | 0 | 356,751 | 12,982 | no | 11.8 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-small-v2 | 75.0% | 55.6% | 9 | 137,639 | 205,061 | yes | 324.0 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-medium-v2 | 87.5% | 58.3% | 12 | 305,813 | 175,042 | yes | 261.1 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-large-v2 | 62.5% | 45.5% | 11 | 401,068 | 148,270 | yes | 228.8 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-xlarge-v2 | 75.0% | 50.0% | 12 | 669,893 | 133,700 | yes | 239.8 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-clean-large-v2 | — | 100.0% | 0 | 375,019 | 75,193 | yes | 245.4 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 75.0% | 60.0% | 8 | 102,785 | 158,361 | yes | 252.3 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 62.5% | 54.5% | 9 | 240,394 | 137,257 | yes | 197.3 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 62.5% | 71.4% | 9 | 554,346 | 131,497 | yes | 161.6 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-xlarge-v2 | 75.0% | 66.7% | 9 | 1,169,705 | 195,143 | yes | 294.9 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-clean-large-v2 | — | 100.0% | 0 | 365,206 | 9,463 | no | 21.6 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-small-v2 | 87.5% | 70.0% | 10 | 121,722 | 40,900 | no | 64.6 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-medium-v2 | 75.0% | 66.7% | 9 | 289,077 | 58,556 | no | 95.1 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-large-v2 | 50.0% | 80.0% | 5 | 601,397 | 34,170 | no | 64.4 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-xlarge-v2 | 62.5% | 100.0% | 5 | 1,114,550 | 40,769 | no | 66.6 |
+| 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | python-context-clean-large-v2 | — | 100.0% | 0 | 568,167 | 2,670 | no | 11.8 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 75.0% | 60.0% | 10 | 126,785 | 199,247 | yes | 325.4 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 50.0% | 44.4% | 9 | 273,692 | 165,916 | yes | 332.9 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 100.0% | 72.7% | 11 | 474,022 | 109,586 | yes | 203.1 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-xlarge-v2 | 87.5% | 70.0% | 10 | 1,119,958 | 189,175 | yes | 585.1 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-clean-large-v2 | — | 100.0% | 0 | 365,206 | 21,731 | no | 75.2 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 50.0% | 40.0% | 10 | 96,074 | 137,106 | yes | 325.3 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 75.0% | 46.2% | 13 | 278,317 | 150,649 | yes | 323.2 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 50.0% | 66.7% | 6 | 620,492 | 166,142 | yes | 418.6 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-xlarge-v2 | 87.5% | 46.7% | 15 | 1,281,273 | 230,001 | yes | 489.4 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-clean-large-v2 | — | 100.0% | 0 | 365,206 | 13,220 | no | 21.0 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-small-v2 | 62.5% | 45.5% | 11 | 94,888 | 133,487 | yes | 549.7 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-medium-v2 | 87.5% | 58.3% | 12 | 297,208 | 187,034 | yes | 913.4 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-large-v2 | 87.5% | 31.8% | 22 | 600,179 | 175,466 | yes | 930.6 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-xlarge-v2 | 50.0% | 19.0% | 21 | 1,264,694 | 188,986 | yes | 982.7 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-clean-large-v2 | — | 100.0% | 0 | 343,596 | 13,008 | no | 63.8 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-small-v2 | 62.5% | 35.7% | 14 | 88,589 | 128,022 | yes | 599.7 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-medium-v2 | 62.5% | 41.7% | 12 | 312,492 | 186,156 | yes | 817.4 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-large-v2 | 75.0% | 30.0% | 20 | 524,277 | 158,985 | yes | 807.5 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-xlarge-v2 | 75.0% | 30.0% | 20 | 976,203 | 164,571 | yes | 973.2 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-clean-large-v2 | — | 0.0% | 1 | 348,509 | 14,120 | no | 118.2 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-small-v2 | 75.0% | 54.5% | 11 | 127,076 | 181,498 | yes | 284.0 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-medium-v2 | 87.5% | 100.0% | 7 | 345,647 | 227,213 | yes | 385.9 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-large-v2 | 75.0% | 60.0% | 10 | 553,764 | 170,261 | yes | 325.7 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-xlarge-v2 | 75.0% | 40.0% | 15 | 669,739 | 128,731 | no | 255.3 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-clean-large-v2 | — | 100.0% | 0 | 407,102 | 67,193 | yes | 86.1 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-small-v2 | 87.5% | 77.8% | 9 | 127,293 | 166,155 | yes | 223.5 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-medium-v2 | 87.5% | 77.8% | 9 | 325,025 | 195,575 | yes | 288.6 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-large-v2 | 87.5% | 50.0% | 14 | 661,154 | 175,504 | yes | 245.8 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-xlarge-v2 | 100.0% | 40.0% | 20 | 812,571 | 160,072 | yes | 351.1 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-clean-large-v2 | — | 0.0% | 2 | 338,194 | 57,068 | no | 84.6 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-small-v2 | 75.0% | 54.5% | 11 | 96,853 | 143,854 | yes | 80.2 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-medium-v2 | 100.0% | 61.5% | 13 | 293,416 | 193,535 | yes | 144.4 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-large-v2 | 87.5% | 46.7% | 15 | 582,263 | 161,062 | yes | 93.5 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-xlarge-v2 | 100.0% | 38.1% | 21 | 1,221,088 | 246,418 | yes | 132.2 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-clean-large-v2 | — | 100.0% | 0 | 356,751 | 11,813 | no | 10.6 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-small-v2 | 75.0% | 40.0% | 15 | 116,765 | 185,411 | yes | 119.1 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-medium-v2 | 100.0% | 61.5% | 13 | 311,221 | 198,221 | yes | 121.9 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-large-v2 | 100.0% | 57.1% | 14 | 425,151 | 116,494 | yes | 111.1 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-xlarge-v2 | 87.5% | 77.8% | 9 | 1,445,589 | 278,953 | yes | 186.1 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-clean-large-v2 | — | 0.0% | 1 | 365,291 | 21,992 | no | 22.5 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-small-v2 | 87.5% | 63.6% | 11 | 82,558 | 89,728 | no | 340.3 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-medium-v2 | 62.5% | 41.7% | 12 | 211,535 | 101,212 | yes | 380.1 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-large-v2 | 87.5% | 46.7% | 15 | 441,828 | 87,122 | yes | 337.5 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-xlarge-v2 | 87.5% | 70.0% | 10 | 817,284 | 109,011 | yes | 333.3 |
+| 2026-12-07 | openrouter | qwen/qwen4-max | python-context-clean-large-v2 | — | 100.0% | 0 | 370,894 | 2,483 | no | 16.5 |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | python-context-small-v2 | 50.0% | 57.1% | 7 | 74,872 | 24,513 | no | 64.3 |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | python-context-medium-v2 | 62.5% | 33.3% | 15 | 176,548 | 32,291 | no | 80.3 |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | python-context-large-v2 | 50.0% | 44.4% | 9 | 366,354 | 27,154 | no | 63.7 |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | python-context-xlarge-v2 | 62.5% | 62.5% | 8 | 682,658 | 31,991 | no | 74.2 |
+| 2026-12-07 | openrouter | openai/gpt-6-luna | python-context-clean-large-v2 | — | 0.0% | 2 | 347,695 | 5,786 | no | 33.9 |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | python-context-small-v2 | 75.0% | 40.0% | 15 | 76,052 | 14,081 | no | 83.7 |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | python-context-medium-v2 | 50.0% | 19.0% | 21 | 177,827 | 15,175 | no | 97.7 |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | python-context-large-v2 | 37.5% | 23.1% | 13 | 367,341 | 14,847 | no | 112.9 |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | python-context-xlarge-v2 | 25.0% | 18.2% | 11 | 678,317 | 15,242 | no | 113.1 |
+| 2026-12-07 | openrouter | openai/gpt-6.2-sol | python-context-clean-large-v2 | — | 0.0% | 1 | 345,385 | 1,187 | no | 21.8 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-small-v2 | 100.0% | 80.0% | 10 | 116,258 | 154,200 | yes | 767.8 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-medium-v2 | 62.5% | 38.5% | 13 | 279,288 | 175,789 | yes | 822.4 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-large-v2 | 50.0% | 23.5% | 17 | 447,260 | 149,091 | yes | 813.0 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-xlarge-v2 | 62.5% | 25.0% | 20 | 1,119,559 | 189,272 | yes | 1051.4 |
+| 2026-12-07 | openrouter | minimax/minimax-m4 | python-context-clean-large-v2 | — | 100.0% | 0 | 343,596 | 11,417 | no | 58.6 |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | python-context-small-v2 | 75.0% | 46.2% | 13 | 77,826 | 77,243 | no | 199.9 |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | python-context-medium-v2 | 75.0% | 33.3% | 18 | 178,772 | 84,266 | no | 234.5 |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | python-context-large-v2 | 62.5% | 27.8% | 18 | 369,531 | 88,475 | no | 174.7 |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | python-context-xlarge-v2 | 50.0% | 33.3% | 12 | 679,912 | 98,318 | no | 380.6 |
+| 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | python-context-clean-large-v2 | — | 0.0% | 1 | 346,925 | 11,881 | no | 50.6 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-small-v2 | 75.0% | 75.0% | 8 | 126,583 | 183,587 | yes | 237.1 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-medium-v2 | 62.5% | 62.5% | 8 | 302,262 | 159,673 | yes | 236.9 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-large-v2 | 62.5% | 62.5% | 8 | 586,387 | 173,432 | yes | 252.8 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-xlarge-v2 | 75.0% | 66.7% | 9 | 669,496 | 140,502 | no | 166.9 |
+| 2026-12-07 | openrouter | z-ai/glm-5.3-flash | python-context-clean-large-v2 | — | 0.0% | 1 | 338,082 | 63,987 | no | 84.5 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-small-v2 | 87.5% | 35.0% | 20 | 76,269 | 96,348 | yes | 110.0 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-medium-v2 | 75.0% | 50.0% | 12 | 221,871 | 151,875 | yes | 87.2 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-large-v2 | 87.5% | 58.3% | 12 | 464,709 | 136,262 | yes | 71.8 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-xlarge-v2 | 87.5% | 70.0% | 10 | 1,369,263 | 255,722 | yes | 174.3 |
+| 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | python-context-clean-large-v2 | — | 100.0% | 0 | 356,779 | 7,363 | no | 12.0 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 62.5% | 71.4% | 7 | 101,703 | 163,752 | yes | 371.5 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 50.0% | 50.0% | 8 | 217,138 | 132,106 | yes | 328.3 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 25.0% | 50.0% | 4 | 419,311 | 88,633 | yes | 221.6 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-xlarge-v2 | 75.0% | 60.0% | 10 | 1,276,240 | 230,812 | yes | 507.2 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-clean-large-v2 | — | 100.0% | 0 | 365,206 | 10,197 | no | 30.9 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 62.5% | 50.0% | 10 | 118,142 | 177,284 | yes | 417.2 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 75.0% | 60.0% | 10 | 294,083 | 171,176 | yes | 301.0 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 62.5% | 62.5% | 8 | 513,835 | 107,361 | yes | 300.9 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-xlarge-v2 | 62.5% | 50.0% | 10 | 886,769 | 139,639 | yes | 412.0 |
+| 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | python-context-clean-large-v2 | — | 100.0% | 0 | 365,206 | 11,557 | no | 41.9 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-small-v2 | 75.0% | 66.7% | 9 | 105,586 | 152,147 | yes | 275.2 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-medium-v2 | 75.0% | 54.5% | 11 | 334,948 | 228,779 | yes | 404.9 |
 | 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | python-context-large-v2 | 62.5% | 55.6% | 9 | 631,482 | 162,745 | yes | 327.5 |
@@ -382,6 +556,15 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | stage | failures |
 |---|---|---|---:|
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 3 |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 1 |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 2 |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 1 |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 1 |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 1 |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 1 |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | reflect | 2 |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | reflect | 1 |
 | us.amazon.ergo-1.0 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | reflect | 1 |
 | z-ai/glm-5.3 | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | reflect | 3 |
 | z-ai/glm-5.3-flash | long-horizon / canonical-long-horizon / lgtmaybe 2.8.5 | reflect | 2 |
@@ -400,6 +583,90 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | dart | 90.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | go | 80.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | java | 90.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | javascript | 80.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | python | 80.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | rust | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | typescript | 80.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | dart | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | go | 80.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | java | 90.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | javascript | 80.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | python | 80.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | rust | 80.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | typescript | 90.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | dart | 80.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | go | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | java | 80.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | javascript | 70.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | python | 90.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | rust | 90.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | typescript | 90.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | dart | 70.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | go | 70.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | java | 60.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | javascript | 60.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | python | 70.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | rust | 60.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | typescript | 80.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 90.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 70.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 80.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 80.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 90.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 70.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 80.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 60.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 60.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 30.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 30.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 30.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 40.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 50.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 80.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 80.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 40.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 60.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 60.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 50.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 70.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 50.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 50.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 50.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 50.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 50.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 40.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 50.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 80.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 90.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 70.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 70.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 80.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 70.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 80.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 70.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 70.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 80.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 70.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 80.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 70.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 70.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 70.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 80.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 70.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 80.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 80.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 80.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 80.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | dart | 90.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | go | 70.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | java | 70.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | javascript | 80.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | python | 70.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | rust | 80.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | typescript | 70.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | dart | 85.7% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | go | 80.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | java | 85.7% |
@@ -760,6 +1027,315 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 100.0% |
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 100.0% |
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 75.0% |
+| ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | complexity | 42.9% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | correctness | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | documentation | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | intent | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | performance | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | ponytail | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | security | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | spec | 100.0% |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | tests | 42.9% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 75.0% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 50.0% |
+| thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | complexity | 57.1% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | correctness | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | documentation | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | intent | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | performance | 71.4% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | ponytail | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | security | 100.0% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | spec | 85.7% |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | tests | 42.9% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 87.5% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 75.0% |
+| thinkingmachines/inkling-2-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | complexity | 57.1% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | correctness | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | documentation | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | intent | 85.7% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | performance | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | ponytail | 85.7% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | security | 100.0% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | spec | 85.7% |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | tests | 57.1% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 50.0% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 37.5% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 75.0% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 75.0% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 100.0% |
+| amazon/ergo-1.0 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 75.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 0.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 75.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 50.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 50.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 0.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 50.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 62.5% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 50.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 62.5% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 75.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 25.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 75.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 50.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 87.5% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 50.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 0.0% |
+| anthropic/claude-haiku-5.5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | complexity | 0.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | correctness | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | deprecation | 42.9% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | documentation | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | intent | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | performance | 71.4% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | ponytail | 14.3% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | security | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | spec | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | tests | 28.6% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 75.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 50.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 0.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 50.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 50.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 50.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 37.5% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 25.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 75.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 50.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 75.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 50.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 50.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 87.5% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 50.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 87.5% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | documentation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | intent | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | performance | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | security | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 0.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 87.5% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 75.0% |
+| qwen/qwen4-max | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 28.6% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 71.4% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 85.7% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 100.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 42.9% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 85.7% |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 85.7% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 50.0% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 0.0% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 50.0% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 75.0% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 75.0% |
+| openai/gpt-6-luna | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 0.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 85.7% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 71.4% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 28.6% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 14.3% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 57.1% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 28.6% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 42.9% |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 0.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 25.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 0.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 50.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 75.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 25.0% |
+| openai/gpt-6.2-sol | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 0.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 57.1% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 71.4% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 71.4% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 14.3% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 14.3% |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 85.7% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 50.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 25.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 75.0% |
+| minimax/minimax-m4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 28.6% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 42.9% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 28.6% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 42.9% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 42.9% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 57.1% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 0.0% |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 42.9% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 25.0% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 12.5% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 75.0% |
+| moonshotai/kimi-k3.1-pro | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 42.9% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 100.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 100.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 71.4% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 28.6% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 71.4% |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 28.6% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 25.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 50.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 75.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 50.0% |
+| z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 14.3% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 100.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 71.4% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 85.7% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 57.1% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 71.4% |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 57.1% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 0.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 87.5% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 14.3% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 85.7% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 85.7% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 28.6% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 100.0% |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 85.7% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 0.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 75.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 75.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | complexity | 25.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | correctness | 62.5% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | deprecation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | documentation | 75.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | intent | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | performance | 0.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3 | security | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | complexity | 42.9% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | correctness | 57.1% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | deprecation | 85.7% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | documentation | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | intent | 71.4% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | performance | 85.7% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | ponytail | 57.1% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | security | 100.0% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | spec | 85.7% |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | tests | 57.1% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | complexity | 60.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | correctness | 100.0% |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | deprecation | 66.7% |
@@ -1678,6 +2254,66 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | adjudicated | 0.0 |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | clean_case | 2.0 |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | duplicate | 2.0 |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | forbidden | 0.0 |
+| ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | unexpected_near | 10.0 |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | adjudicated | 0.0 |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | clean_case | 3.0 |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | duplicate | 3.0 |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | forbidden | 0.0 |
+| thinkingmachines/inkling-2-mini | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | unexpected_near | 10.0 |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | adjudicated | 0.0 |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | clean_case | 3.0 |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | duplicate | 4.0 |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | forbidden | 0.0 |
+| thinkingmachines/inkling-2-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | unexpected_near | 8.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | adjudicated | 0.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | clean_case | 4.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | duplicate | 1.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | forbidden | 0.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | unexpected_near | 9.0 |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 6.0 |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 3.0 |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| qwen/qwen4-max | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 8.0 |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 0.0 |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| openai/gpt-6-luna | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 7.0 |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 1.0 |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| openai/gpt-6.2-sol | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 18.0 |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 4.0 |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| minimax/minimax-m4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 8.0 |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 2.0 |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| moonshotai/kimi-k3.1-pro | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 13.0 |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 2.0 |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 1.0 |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| z-ai/glm-5.3-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 6.0 |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 3.0 |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 5.0 |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| deepseek/deepseek-v4.1-flash-1017 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 10.0 |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | adjudicated | 0.0 |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | clean_case | 5.0 |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | duplicate | 1.0 |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | forbidden | 0.0 |
+| RadixArk/Qwen4-35B-A3B-NVFP4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.3 | unexpected_near | 16.0 |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | adjudicated | 0.0 |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | clean_case | 5.0 |
 | local-inference-lab/Qwen4-35B-A3B-NVFP4 | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3 | duplicate | 2.0 |
