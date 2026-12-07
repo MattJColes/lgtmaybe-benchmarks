@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import median
@@ -90,7 +90,7 @@ class SuiteScore:
     precision: float
     clean_pass_rate: float
     balanced_f1: float
-    # Fraction of lens calls that returned parseable findings, or None when the
+    # Fraction of lenses that returned parseable findings, or None when the
     # run does not report its calls. Carried beside the score it scaled so a
     # reader can separate "scored low" from "barely ran".
     completeness: float | None
@@ -103,7 +103,7 @@ class SuiteScore:
 @dataclass(frozen=True, slots=True)
 class RepeatMetrics:
     score: CaseScore
-    # Run-level, not per-case: see :func:`call_completeness`.
+    # Run-level, not per-case: see :func:`lens_completeness`.
     completeness: float | None
     wall_seconds: float
     wall_excluding_truncation_seconds: float
@@ -112,6 +112,7 @@ class RepeatMetrics:
     output_tokens: int
     reasoning_tokens: int
     failures: int
+    call_completeness: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,6 +125,7 @@ class SuiteRepeatMetrics:
     output_tokens: int
     reasoning_tokens: int
     failures: int
+    call_completeness: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,6 +150,7 @@ class AggregateMetrics:
     reasoning_tokens: Range
     failures: Range
     truncation_lenses: tuple[str, ...]
+    call_completeness: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,6 +175,7 @@ class SuiteAggregateMetrics:
     truncation_lenses: tuple[str, ...]
     per_language: dict[str, Range]
     per_lens: dict[str, Range]
+    call_completeness: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -435,33 +439,63 @@ def _matches(finding: Finding, entry: CatalogEntry) -> bool:
     )
 
 
-def call_completeness(observations: Iterable[dict[str, Any]]) -> float | None:
-    """Fraction of review calls that returned parseable findings, or None if unknown.
+def lens_completeness(observations: Iterable[dict[str, Any]]) -> float | None:
+    """Fraction of review lenses that returned parseable findings, or None if unknown.
 
-    Precision counts only findings that exist, so it cannot see a call that
+    Precision counts only findings that exist, so it cannot see a lens that
     returned nothing; recall can, but F0.5 weights it at half. Without this
-    factor a run whose calls mostly failed is scored on the few that survived —
+    factor a run whose lenses mostly failed is scored on the few that survived —
     measured on the stored corpus, one run failed to parse 73.8% of its calls
     and still out-scored a run that found 24 planted bugs to its 14.
 
-    Non-finding stages such as reflection legitimately report a null finding
-    count. A review call with a null count failed; `0` is a valid answer.
+    lgtmaybe recovers a truncated call by retrying it at lower effort or
+    splitting its batch, storing each attempt under the same lens label. A lens
+    is therefore complete, per observation, when any of its calls returned
+    findings; a lens whose every call failed still counts as lost. The cost of
+    the failed attempts stays visible through :func:`call_completeness`.
 
-    Nine stored runs predate the structured `calls` array, so their stderr
-    `provider call` lines are read instead. When neither is available the answer
-    is None rather than 1.0, because an unmeasured run must not be scored as a
-    complete one.
+    When no calls are reported the answer is None rather than 1.0, because an
+    unmeasured run must not be scored as a complete one.
     """
-    total = failed = 0
+    total = complete = 0
     for observation in observations:
-        calls = observation.get("calls") or []
-        if calls:
-            for call in calls:
-                if _is_non_finding_stage(str(call.get("label", ""))):
-                    continue
-                total += 1
-                failed += call.get("findings") is None
-            continue
+        lenses: dict[str, bool] = {}
+        for label, returned in _review_calls(observation):
+            lenses[label] = lenses.get(label, False) or returned
+        total += len(lenses)
+        complete += sum(lenses.values())
+    if total == 0:
+        return None
+    return complete / total
+
+
+def call_completeness(observations: Iterable[dict[str, Any]]) -> float | None:
+    """Fraction of review calls, including recovered attempts, that returned findings.
+
+    Reported beside truncation and wall time to show attempts lost to looping;
+    it does not scale the score (see :func:`lens_completeness`). A review call
+    with a null count failed; `0` is a valid answer.
+    """
+    total = returned = 0
+    for observation in observations:
+        for _, ok in _review_calls(observation):
+            total += 1
+            returned += ok
+    if total == 0:
+        return None
+    return returned / total
+
+
+def _review_calls(observation: dict[str, Any]) -> Iterator[tuple[str, bool]]:
+    """Yield (lens label, returned findings) for each finding-producing call.
+
+    Non-finding stages such as reflection legitimately report a null finding
+    count and are skipped. Nine stored runs predate the structured `calls`
+    array, so their stderr `provider call` lines are read instead.
+    """
+    calls = observation.get("calls") or []
+    if not calls:
+        calls = []
         for line in (observation.get("stderr") or "").splitlines():
             if '"provider call"' not in line:
                 continue
@@ -469,15 +503,12 @@ def call_completeness(observations: Iterable[dict[str, Any]]) -> float | None:
                 record = json.loads(line)
             except ValueError:
                 continue
-            if record.get("message") != "provider call":
-                continue
-            if _is_non_finding_stage(str(record.get("label", ""))):
-                continue
-            total += 1
-            failed += record.get("findings") is None
-    if total == 0:
-        return None
-    return (total - failed) / total
+            if record.get("message") == "provider call":
+                calls.append(record)
+    for call in calls:
+        label = str(call.get("label", ""))
+        if not _is_non_finding_stage(label):
+            yield label, call.get("findings") is not None
 
 
 def _is_non_finding_stage(label: str) -> bool:
@@ -563,8 +594,8 @@ def score_suite(
 ) -> SuiteScore:
     """Score one repeat with balanced core recall and explicit finding classifications.
 
-    ``completeness`` scales the result by the share of lens calls that returned
-    parseable findings (see :func:`call_completeness`). It is applied here rather
+    ``completeness`` scales the result by the share of lenses that returned
+    parseable findings (see :func:`lens_completeness`). It is applied here rather
     than by the caller so one place decides what the score is. ``None`` means the
     run does not report its calls, and leaves the score unscaled.
     """
@@ -723,6 +754,7 @@ def aggregate_repeats(repeats: list[RepeatMetrics]) -> AggregateMetrics:
         reasoning_tokens=_range([repeat.reasoning_tokens for repeat in repeats]),
         failures=_range([repeat.failures for repeat in repeats]),
         truncation_lenses=tuple(sorted({lens for r in repeats for lens in r.truncation_lenses})),
+        call_completeness=_median_completeness(repeat.call_completeness for repeat in repeats),
     )
 
 
@@ -770,6 +802,7 @@ def aggregate_suite_repeats(repeats: list[SuiteRepeatMetrics]) -> SuiteAggregate
             )
             for lens in lenses
         },
+        call_completeness=_median_completeness(repeat.call_completeness for repeat in repeats),
     )
 
 

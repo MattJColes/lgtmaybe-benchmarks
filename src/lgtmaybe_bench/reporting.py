@@ -23,6 +23,7 @@ from lgtmaybe_bench.scoring import (
     aggregate_suite_repeats,
     call_completeness,
     effort_label,
+    lens_completeness,
     load_adjudications,
     overall_score,
     parse_case,
@@ -113,7 +114,7 @@ def _score_run(raw: dict[str, Any]) -> ScoredRun:
             score_case(parse_case(obs["ground_truth"]), parse_findings(obs["findings"]))
             for obs in repeat_observations
         ]
-        completeness = call_completeness(repeat_observations)
+        completeness = lens_completeness(repeat_observations)
         combined = _combine(scores, completeness)
         clean = clean and combined.clean
         for lens, value in combined.per_lens.items():
@@ -149,6 +150,7 @@ def _score_run(raw: dict[str, Any]) -> ScoredRun:
                 sum(int(obs["output_tokens"]) for obs in repeat_observations),
                 sum(int(obs["reasoning_tokens"]) for obs in repeat_observations),
                 sum(int(obs["failures"]) for obs in repeat_observations),
+                call_completeness(repeat_observations),
             )
         )
     if not repeats:
@@ -182,7 +184,7 @@ def _score_suite_run(
                 for observation in repeat_observations
             ],
             adjudications,
-            call_completeness(repeat_observations),
+            lens_completeness(repeat_observations),
         )
         truncation_lenses: list[str] = []
         wall_excluding_truncation = 0.0
@@ -214,6 +216,7 @@ def _score_suite_run(
                 sum(int(observation["output_tokens"]) for observation in repeat_observations),
                 sum(int(observation["reasoning_tokens"]) for observation in repeat_observations),
                 sum(int(observation["failures"]) for observation in repeat_observations),
+                call_completeness(repeat_observations),
             )
         )
     if not repeats:
@@ -422,8 +425,8 @@ def _render_breadth_canonical(
         f"Complete `{suite_id}` runs using `canonical-breadth`, ranked by median score across "
         "lgtmaybe versions. "
         "Where measured, the score is balanced F0.5 multiplied by `completeness`, the share "
-        "of review calls that returned parseable findings. Successful reflection and other "
-        "non-finding stages are excluded. "
+        "of review lenses that returned parseable findings after lgtmaybe's retries. "
+        "Successful reflection and other non-finding stages are excluded. "
         f"{correction}Scores are not comparable "
         f"with long horizon. {caveat}\n\n"
         "| date | provider | model | lgtmaybe | score | completeness | balanced recall | "
@@ -585,8 +588,8 @@ def _render_context_scaling(
         f"Complete `{suite_id}` runs using `canonical-long-horizon`, ranked by score across "
         "lgtmaybe versions. "
         "Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, "
-        "the score is F0.5 multiplied by `completeness`, the share of review calls that returned "
-        f"parseable findings. {correction}"
+        "the score is F0.5 multiplied by `completeness`, the share of review lenses that returned "
+        f"parseable findings after lgtmaybe's retries. {correction}"
         f"{caveat}\n\n"
         "### Model summary\n\n" + summary_header + "\n".join(summary_rows) + "\n"
     )
@@ -659,6 +662,7 @@ def build_dashboard_data(
                         name: value.median for name, value in aggregate.per_language.items()
                     },
                     "per_lens": {name: value.median for name, value in aggregate.per_lens.items()},
+                    "call_completeness": aggregate.call_completeness,
                     "truncations": aggregate.truncations.median,
                     "truncation_lenses": list(aggregate.truncation_lenses),
                     "failures": aggregate.failures.median,
@@ -696,6 +700,7 @@ def build_dashboard_data(
                     "per_lens": {
                         name: value.median for name, value in scored_legacy.per_lens.items()
                     },
+                    "call_completeness": aggregate_legacy.call_completeness,
                     "truncations": aggregate_legacy.truncations.median,
                     "truncation_lenses": list(aggregate_legacy.truncation_lenses),
                     "failures": aggregate_legacy.failures.median,
@@ -800,6 +805,7 @@ def render_dashboard(data: dict[str, Any]) -> str:
           <th aria-sort="none"><button type="button" data-sort="lgtmaybe_version" data-type="text">lgtmaybe</button></th>
           <th aria-sort="none"><button type="button" data-sort="balanced_f1" data-type="number">Score</button></th>
           <th aria-sort="none"><button type="button" data-sort="completeness" data-type="number">Completeness</button></th>
+          <th aria-sort="none"><button type="button" data-sort="call_completeness" data-type="number">Call completeness</button></th>
           <th aria-sort="none"><button type="button" data-sort="balanced_recall" data-type="number">Recall</button></th>
           <th aria-sort="none"><button type="button" data-sort="precision" data-type="number">Precision</button></th>
           <th aria-sort="none"><button type="button" data-sort="true_positives" data-type="number">True positives</button></th>
@@ -871,6 +877,7 @@ def render_dashboard(data: dict[str, Any]) -> str:
         <td>${escapeHtml(run.date)}</td><td>${escapeHtml(run.provider)}</td><td>${escapeHtml(run.model)}</td>
         <td>${escapeHtml(run.suite)}</td><td>${escapeHtml(run.profile)}</td><td>${escapeHtml(run.lgtmaybe_version)}</td>
         <td class="numeric">${percent(metric(run, 'balanced_f1'))}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
+        <td class="numeric">${percent(metric(run, 'call_completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'balanced_recall'))}</td>
         <td class="numeric">${percent(metric(run, 'precision'))}</td><td class="numeric">${escapeHtml(metric(run, 'true_positives'))}</td>
         <td class="numeric">${escapeHtml(metric(run, 'false_positives'))}</td>
@@ -1049,6 +1056,7 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
                 "recall": result.balanced_recall.median,
                 "false_positives": result.false_positives.median,
                 "completeness": result.completeness,
+                "call_completeness": result.call_completeness,
                 "input_tokens": result.input_tokens.median,
                 "output_tokens": result.output_tokens.median,
                 "wall_seconds": result.wall_seconds.median,
@@ -1059,6 +1067,7 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
                 "recall": result_legacy.recall.median,
                 "false_positives": result_legacy.false_positives.median,
                 "completeness": result_legacy.completeness,
+                "call_completeness": result_legacy.call_completeness,
                 "input_tokens": result_legacy.input_tokens.median,
                 "output_tokens": result_legacy.output_tokens.median,
                 "wall_seconds": result_legacy.wall_seconds.median,
@@ -1139,6 +1148,7 @@ def render_detailed_results(data: dict[str, Any]) -> str:
                     run["status"],
                     percentage(metrics.get("balanced_f1")),
                     _completeness_label(metrics.get("completeness")),
+                    _completeness_label(metrics.get("call_completeness")),
                     percentage(metrics.get("balanced_recall")),
                     percentage(metrics.get("precision")),
                     metrics.get("true_positives", "—"),
@@ -1202,9 +1212,9 @@ def render_detailed_results(data: dict[str, Any]) -> str:
         "Ranked tables compare runs of one suite and profile across lgtmaybe versions; "
         "the suite and profile columns identify what each run measured.\n\n"
         "| date | provider | model | suite | profile | lgtmaybe | status | score | completeness | "
-        "balanced recall | precision | true positives | false positives | clean pass | "
-        "adjudication | audit | raw | traces | settings |\n"
-        "|---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|\n"
+        "call completeness | balanced recall | precision | true positives | false positives | "
+        "clean pass | adjudication | audit | raw | traces | settings |\n"
+        "|---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|\n"
         + "\n".join(rows)
         + "\n"
     ]
