@@ -189,10 +189,10 @@ def test_base_and_changed_trees_differ_broadly(tmp_path: Path) -> None:
     assert differing >= len(changed_files) * 3 // 4
 
 
-def test_context_profile_uses_one_repeat_full_preset_and_canonical_token_cap() -> None:
+def test_context_profile_uses_three_repeats_full_preset_and_canonical_token_cap() -> None:
     profile = get_profile("canonical-long-horizon")
 
-    assert profile.repeats == 1
+    assert profile.repeats == 3
     assert profile.preset == "full"
     assert profile.max_input_tokens == 100_000
     assert profile.max_tokens is None

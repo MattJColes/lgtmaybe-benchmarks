@@ -689,8 +689,8 @@ def test_context_scaling_section_renders_model_summary() -> None:
         "true positives | false positives |" in rendered
     )
     assert (
-        "| 2026-08-14 | openrouter | scaler | lgtmaybe 2.0 | 55.6% | — | 100.0% | 50.0% | 1 | 1 |"
-        in rendered
+        "| 2026-08-14 | openrouter | scaler | lgtmaybe 2.0 | 55.6% (1 run) | — | 100.0% | 50.0% "
+        "| 1 | 1 |" in rendered
     )
 
 
@@ -1123,3 +1123,105 @@ def test_breadth_scales_by_lens_completeness() -> None:
 
     assert metrics["completeness"] == 1.0
     assert metrics["call_completeness"] == pytest.approx(1 / 2)
+
+
+_EXTRA_FINDING = {
+    "file": "orders/pipeline.py",
+    "line": 200,
+    "severity": "medium",
+    "title": "Incorrect extra finding",
+    "body": "not a planted issue",
+}
+
+
+def _repeated(run: dict[str, object], *findings: list[dict[str, object]]) -> dict[str, object]:
+    """Repeat the defect case once per findings list; the clean case stays silent."""
+    template = list(run["observations"])  # type: ignore[call-overload]
+    observations = [
+        {**observation, "repeat": repeat, "findings": found if index == 0 else []}
+        for repeat, found in enumerate(findings, start=1)
+        for index, observation in enumerate(template)
+    ]
+    configuration = {**run["configuration"], "repeats": len(findings)}  # type: ignore[dict-item]
+    return {**run, "configuration": configuration, "observations": observations}
+
+
+def _three_repeat_run(model: str = "repeated") -> dict[str, object]:
+    run = context_raw(
+        "2026-12-07T00:00:00Z",
+        model,
+        suite="long-horizon-validated",
+        profile="canonical-long-horizon",
+    )
+    caught = run["observations"][0]["findings"]  # type: ignore[index]
+    # Scores 100%, 0% and 55.6%: median 55.6%, recall 100% [0–100%], precision 100% [50–100%].
+    return _repeated(run, caught, [], [*caught, _EXTRA_FINDING])
+
+
+def test_three_repeat_long_horizon_run_reports_median_with_range() -> None:
+    rendered = render_results([_three_repeat_run()])
+
+    assert (
+        "| 2026-12-07 | openrouter | repeated | lgtmaybe 2.0 | 55.6% [0.0–100.0%] | — | "
+        "100.0% [0.0–100.0%] | 100.0% [50.0–100.0%] |" in rendered
+    )
+
+
+def test_single_repeat_long_horizon_run_is_listed_and_marked() -> None:
+    single = context_raw(
+        "2026-12-01T00:00:00Z",
+        "single",
+        suite="long-horizon-validated",
+        profile="canonical-long-horizon",
+    )
+
+    rendered = render_results([_three_repeat_run(), single])
+
+    assert "| single | lgtmaybe 2.0 | 100.0% (1 run) |" in rendered
+    assert rendered.count("| 2026-12-") == 2
+
+
+def test_long_horizon_ranks_by_median_not_best_repeat() -> None:
+    template = context_raw(
+        "2026-12-07T00:00:00Z",
+        "lucky",
+        suite="long-horizon-validated",
+        profile="canonical-long-horizon",
+    )
+    caught = template["observations"][0]["findings"]  # type: ignore[index]
+    lucky = _repeated(template, caught, [], [])
+    steady = _repeated(
+        context_raw(
+            "2026-12-01T00:00:00Z",
+            "steady",
+            suite="long-horizon-validated",
+            profile="canonical-long-horizon",
+        ),
+        [*caught, _EXTRA_FINDING],
+    )
+
+    rendered = render_results([lucky, steady])
+
+    assert rendered.index("| steady |") < rendered.index("| lucky |")
+
+
+def test_all_runs_table_and_dashboard_show_score_range_and_single_repeats() -> None:
+    single = context_raw(
+        "2026-12-01T00:00:00Z",
+        "single",
+        suite="long-horizon-validated",
+        profile="canonical-long-horizon",
+    )
+    data = build_dashboard_data([_three_repeat_run(), single])
+    metrics = {run["model"]: run["metrics"] for run in data["runs"]}
+
+    assert metrics["repeated"]["repeats"] == 3
+    assert metrics["repeated"]["score_min"] == 0.0
+    assert metrics["repeated"]["score_max"] == 1.0
+    assert metrics["single"]["repeats"] == 1
+    markdown = render_detailed_results(data)
+    assert "| complete | 55.6% [0.0–100.0%] |" in markdown
+    assert "| complete | 100.0% (1 run) |" in markdown
+    html = render_dashboard(data)
+    assert "score_min" in html
+    assert "(1 run)" in html

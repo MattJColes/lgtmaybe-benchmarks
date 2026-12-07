@@ -234,6 +234,11 @@ def _range(value: Any, *, percent: bool = False) -> str:
     return f"{med} [{value.minimum * scale:.{digits}f}–{value.maximum * scale:.{digits}f}{suffix}]"
 
 
+def _score_label(value: Range, repeats: int) -> str:
+    """Median score with its range, flagging a single repeat as the noisier measurement."""
+    return _range(value, percent=True) + (" (1 run)" if repeats == 1 else "")
+
+
 def _iso_date(timestamp: str) -> str:
     return timestamp.partition("T")[0]
 
@@ -552,7 +557,7 @@ def _render_context_scaling(
                     str(config.get("provider", "")),
                     str(config.get("model", "")),
                     str(raw["lgtmaybe_version"]),
-                    _range(metrics.score, percent=True),
+                    _score_label(metrics.score, len(scored.repeats)),
                     _completeness_label(metrics.completeness),
                     _range(metrics.recall, percent=True),
                     _range(metrics.precision, percent=True),
@@ -585,8 +590,10 @@ def _render_context_scaling(
     )
     return (
         f"## {heading} — top 10\n\n"
-        f"Complete `{suite_id}` runs using `canonical-long-horizon`, ranked by score across "
-        "lgtmaybe versions. "
+        f"Complete `{suite_id}` runs using `canonical-long-horizon`, ranked by median score "
+        "across lgtmaybe versions. Scores show the median with the [min–max] range across "
+        "repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, "
+        "which is noisier. "
         "Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, "
         "the score is F0.5 multiplied by `completeness`, the share of review lenses that returned "
         f"parseable findings after lgtmaybe's retries. {correction}"
@@ -638,6 +645,9 @@ def build_dashboard_data(
                 metrics = {
                     "score_kind": "balanced_f1",
                     "balanced_f1": aggregate.balanced_f1.median,
+                    "score_min": aggregate.balanced_f1.minimum,
+                    "score_max": aggregate.balanced_f1.maximum,
+                    "repeats": len(scored.repeats),
                     "completeness": aggregate.completeness,
                     "stage_failures": stage_failures(raw["observations"]),
                     "balanced_recall": aggregate.balanced_recall.median,
@@ -678,6 +688,9 @@ def build_dashboard_data(
                 metrics = {
                     "score_kind": "legacy_f1",
                     "balanced_f1": aggregate_legacy.score.median,
+                    "score_min": aggregate_legacy.score.minimum,
+                    "score_max": aggregate_legacy.score.maximum,
+                    "repeats": len(scored_legacy.repeats),
                     "completeness": aggregate_legacy.completeness,
                     "stage_failures": stage_failures(raw["observations"]),
                     "balanced_recall": aggregate_legacy.recall.median,
@@ -839,6 +852,12 @@ def render_dashboard(data: dict[str, Any]) -> str:
     const value = (run, key) => key in run ? run[key] : metric(run, key);
     const text = value => value == null ? '—' : String(value);
     const percent = value => value == null ? '—' : `${(value * 100).toFixed(1)}%`;
+    const score = run => {
+      const m = run.metrics;
+      if (!m || m.balanced_f1 == null) return '—';
+      const range = m.score_min !== m.score_max ? ` [${(m.score_min * 100).toFixed(1)}–${(m.score_max * 100).toFixed(1)}%]` : '';
+      return `${percent(m.balanced_f1)}${range}${m.repeats === 1 ? ' (1 run)' : ''}`;
+    };
     const escapeHtml = value => text(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     function addOptions(control, values) {
       [...new Set(values.filter(Boolean))].sort().forEach(value => control.add(new Option(value, value)));
@@ -876,7 +895,7 @@ def render_dashboard(data: dict[str, Any]) -> str:
       document.querySelector('#results-table tbody').innerHTML = filtered.map(run => `<tr>
         <td>${escapeHtml(run.date)}</td><td>${escapeHtml(run.provider)}</td><td>${escapeHtml(run.model)}</td>
         <td>${escapeHtml(run.suite)}</td><td>${escapeHtml(run.profile)}</td><td>${escapeHtml(run.lgtmaybe_version)}</td>
-        <td class="numeric">${percent(metric(run, 'balanced_f1'))}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
+        <td class="numeric">${score(run)}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'call_completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'balanced_recall'))}</td>
         <td class="numeric">${percent(metric(run, 'precision'))}</td><td class="numeric">${escapeHtml(metric(run, 'true_positives'))}</td>
@@ -1146,7 +1165,16 @@ def render_detailed_results(data: dict[str, Any]) -> str:
                     run["profile"],
                     run["lgtmaybe_version"],
                     run["status"],
-                    percentage(metrics.get("balanced_f1")),
+                    (
+                        _score_label(
+                            Range(
+                                metrics["balanced_f1"], metrics["score_min"], metrics["score_max"]
+                            ),
+                            metrics["repeats"],
+                        )
+                        if metrics
+                        else "—"
+                    ),
                     _completeness_label(metrics.get("completeness")),
                     _completeness_label(metrics.get("call_completeness")),
                     percentage(metrics.get("balanced_recall")),
