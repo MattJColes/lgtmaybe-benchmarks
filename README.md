@@ -25,7 +25,7 @@ uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite l
 uv run bench report
 ```
 
-`canonical-long-horizon` uses lgtmaybe's full preset, one repeat per case, a 100,000-token input cap, and no output-token cap. A new run uses the latest stable lgtmaybe release, so it may differ from historical rows made with older versions.
+`canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The leaderboard ranks each run by its median score and shows the [min–max] range, as breadth does. A full run therefore takes about three times as long as before. A new run uses the latest stable lgtmaybe release, so it may differ from historical rows made with older versions.
 
 To run the breadth suite (the default for `bench run`):
 
@@ -34,6 +34,8 @@ uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite b
 ```
 
 `canonical-breadth` uses the fast preset, three repeats, a 16,384-token output cap per provider call, and explicit `low` reasoning effort. The output cap and 100,000-token input cap limit oversized calls. A call that hits a cap is recorded as truncation evidence. Setting reasoning effort explicitly avoids provider defaults that can consume the context before the model returns parseable findings.
+
+Long-horizon runs recorded before 2026-12-07 used one repeat (`profile_schema_version` 1) and are marked `(1 run)`; one long-horizon run is too noisy to separate models that sit within a few points of each other. Runs from `profile_schema_version` 2 use three repeats. Both generations keep the `canonical-long-horizon` ID and rank together, each raw result as its own row.
 
 Historical breadth runs used both provider-resolved reasoning (`profile_schema_version` 1) and explicit `low` reasoning (`profile_schema_version` 2). Their raw results retain the actual setting. They do not share a leaderboard with `breadth-validated`.
 
@@ -85,35 +87,35 @@ Complete `breadth` runs using `canonical-breadth`, ranked by median score across
 
 ## Validated long horizon — top 10
 
-Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by score across lgtmaybe versions. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Scores are not comparable with breadth.
+Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by median score across lgtmaybe versions. Scores show the median with the [min–max] range across repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, which is noisier. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Scores are not comparable with breadth.
 
 ### Model summary
 
 | date | provider | model | lgtmaybe | score | completeness | recall | precision | true positives | false positives |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
-| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 76.7% | 100.0% | 84.4% | 75.0% | 27 | 9 |
-| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 66.3% | 100.0% | 81.2% | 63.4% | 26 | 15 |
-| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 55.8% | 100.0% | 90.6% | 50.9% | 29 | 28 |
-| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.3 | 54.6% | 93.3% | 68.8% | 56.4% | 22 | 17 |
+| 2026-12-02 | bedrock | us.anthropic.claude-sonnet-5-5 | lgtmaybe 3.1.3 | 76.7% (1 run) | 100.0% | 84.4% | 75.0% | 27 | 9 |
+| 2026-12-02 | bedrock | us.anthropic.claude-opus-5-5 | lgtmaybe 3.1.3 | 66.3% (1 run) | 100.0% | 81.2% | 63.4% | 26 | 15 |
+| 2026-12-02 | bedrock | us.amazon.ergo-1.0 | lgtmaybe 3.1.3 | 55.8% (1 run) | 100.0% | 90.6% | 50.9% | 29 | 28 |
+| 2026-12-04 | openai-compatible | local-inference-lab/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.3 | 54.6% (1 run) | 93.3% | 68.8% | 56.4% | 22 | 17 |
 
 ## Historical long horizon — top 10
 
-Complete `long-horizon` runs using `canonical-long-horizon`, ranked by score across lgtmaybe versions. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Historical scores were recalculated from unchanged raw evidence. Scores are not comparable with breadth. Historical cases include unplanted threshold changes; their ranking is archival.
+Complete `long-horizon` runs using `canonical-long-horizon`, ranked by median score across lgtmaybe versions. Scores show the median with the [min–max] range across repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, which is noisier. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Historical scores were recalculated from unchanged raw evidence. Scores are not comparable with breadth. Historical cases include unplanted threshold changes; their ranking is archival.
 
 ### Model summary
 
 | date | provider | model | lgtmaybe | score | completeness | recall | precision | true positives | false positives |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
-| 2026-09-24 | openrouter | google/gemini-3.8-flash | lgtmaybe 2.8.5 | 77.8% | 100.0% | 87.5% | 75.7% | 28 | 9 |
-| 2026-08-18 | openrouter | qwen/qwen3.8-max | lgtmaybe 2.2.0 | 76.9% | 100.0% | 75.0% | 77.4% | 24 | 7 |
-| 2026-09-24 | openrouter | openai/gpt-6-luna | lgtmaybe 2.8.5 | 71.8% | 100.0% | 84.4% | 69.2% | 27 | 12 |
-| 2026-08-15 | openrouter | google/gemini-3.7-flash | lgtmaybe 2.1.4 | 70.5% | 93.3% | 81.2% | 74.3% | 26 | 9 |
-| 2026-08-15 | openrouter | kwaipilot/kat-coder-pro-v2.5 | lgtmaybe 2.1.4 | 68.9% | 97.8% | 68.8% | 71.0% | 22 | 9 |
-| 2026-08-15 | openrouter | x-ai/grok-4.6 | lgtmaybe 2.1.4 | 59.2% | 100.0% | 84.4% | 55.1% | 27 | 22 |
-| 2026-08-15 | openrouter | anthropic/claude-sonnet-5 | lgtmaybe 2.1.4 | 57.7% | 100.0% | 56.2% | 58.1% | 18 | 13 |
-| 2026-08-15 | openrouter | deepseek/deepseek-v4-pro-0813 | lgtmaybe 2.1.4 | 57.6% | 84.4% | 37.5% | 85.7% | 12 | 2 |
-| 2026-09-24 | openrouter | qwen/qwen3.8-flash | lgtmaybe 2.8.5 | 57.2% | 93.3% | 78.1% | 58.1% | 25 | 18 |
-| 2026-08-15 | openrouter | kwaipilot/kat-coder-air-v2.5 | lgtmaybe 2.1.4 | 56.9% | 91.1% | 62.5% | 62.5% | 20 | 12 |
+| 2026-09-24 | openrouter | google/gemini-3.8-flash | lgtmaybe 2.8.5 | 77.8% (1 run) | 100.0% | 87.5% | 75.7% | 28 | 9 |
+| 2026-08-18 | openrouter | qwen/qwen3.8-max | lgtmaybe 2.2.0 | 76.9% (1 run) | 100.0% | 75.0% | 77.4% | 24 | 7 |
+| 2026-09-24 | openrouter | openai/gpt-6-luna | lgtmaybe 2.8.5 | 71.8% (1 run) | 100.0% | 84.4% | 69.2% | 27 | 12 |
+| 2026-08-15 | openrouter | google/gemini-3.7-flash | lgtmaybe 2.1.4 | 70.5% (1 run) | 93.3% | 81.2% | 74.3% | 26 | 9 |
+| 2026-08-15 | openrouter | kwaipilot/kat-coder-pro-v2.5 | lgtmaybe 2.1.4 | 68.9% (1 run) | 97.8% | 68.8% | 71.0% | 22 | 9 |
+| 2026-08-15 | openrouter | x-ai/grok-4.6 | lgtmaybe 2.1.4 | 59.2% (1 run) | 100.0% | 84.4% | 55.1% | 27 | 22 |
+| 2026-08-15 | openrouter | anthropic/claude-sonnet-5 | lgtmaybe 2.1.4 | 57.7% (1 run) | 100.0% | 56.2% | 58.1% | 18 | 13 |
+| 2026-08-15 | openrouter | deepseek/deepseek-v4-pro-0813 | lgtmaybe 2.1.4 | 57.6% (1 run) | 84.4% | 37.5% | 85.7% | 12 | 2 |
+| 2026-09-24 | openrouter | qwen/qwen3.8-flash | lgtmaybe 2.8.5 | 57.2% (1 run) | 93.3% | 78.1% | 58.1% | 25 | 18 |
+| 2026-08-15 | openrouter | kwaipilot/kat-coder-air-v2.5 | lgtmaybe 2.1.4 | 56.9% (1 run) | 91.1% | 62.5% | 62.5% | 20 | 12 |
 <!-- BENCH_RESULTS_END -->
 
 ## Further results
@@ -139,7 +141,7 @@ Compatible lgtmaybe versions also write immutable gzip audit traces under `resul
 
 Score change, 2026-12-07: completeness changed from counting review calls to counting review lenses. A truncated first attempt that lgtmaybe recovered had been counted as a failure, which cut the scores of models that loop even when no findings were lost. Every published score was recalculated from unchanged raw results, so earlier quoted scores are not comparable with the current tables.
 
-Long horizon has 32 planted bugs across four cases; findings on its fifth, clean case are false positives. Breadth averages recall across 70 primary language and lens combinations, giving each equal weight. Breadth uses three repeats; long horizon uses one. A breadth run with unresolved findings is marked provisional until classified.
+Long horizon has 32 planted bugs across four cases; findings on its fifth, clean case are false positives. Breadth averages recall across 70 primary language and lens combinations, giving each equal weight. Both suites use three repeats and rank by the median; long-horizon runs recorded before 2026-12-07 have one repeat and are marked `(1 run)`. A breadth run with unresolved findings is marked provisional until classified.
 
 For a closer comparison, use the dashboard to filter to one lgtmaybe version. It also shows timing, tokens, truncations, and settings.
 

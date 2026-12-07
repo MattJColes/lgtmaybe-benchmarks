@@ -127,12 +127,12 @@ def test_removed_canonical_v1_profile_is_rejected() -> None:
         get_profile("canonical-v1")
 
 
-def test_canonical_long_horizon_runs_the_full_preset_once_without_an_output_cap() -> None:
+def test_canonical_long_horizon_runs_the_full_preset_three_times_without_an_output_cap() -> None:
     profile = get_profile("canonical-long-horizon")
 
     assert profile.id == "canonical-long-horizon"
-    assert profile.schema_version == 1
-    assert profile.repeats == 1
+    assert profile.schema_version == 2
+    assert profile.repeats == 3
     assert profile.preset == "full"
     assert profile.max_tokens is None
     assert profile.max_input_tokens == 100_000
@@ -182,13 +182,13 @@ def test_diagnostic_profiles_have_versioned_noncanonical_overrides(
 
 
 def test_override_of_canonical_profile_gets_diagnostic_identity() -> None:
-    resolved = resolve_profile("canonical-long-horizon", {"max_tokens": 4096, "repeats": 3})
+    resolved = resolve_profile("canonical-long-horizon", {"max_tokens": 4096, "repeats": 1})
 
     assert resolved.id == "diagnostic-custom-v1"
     assert resolved.base_profile_id == "canonical-long-horizon"
     assert resolved.canonical is False
     assert resolved.max_tokens == 4096
-    assert resolved.repeats == 3
+    assert resolved.repeats == 1
     assert resolved.diagnostic_overrides == ("max_tokens", "repeats")
 
 

@@ -94,7 +94,9 @@ PROFILES = {
         max_tokens=CANONICAL_MAX_TOKENS,
         schema_version=2,
     ),
-    LONG_HORIZON_PROFILE_ID: _profile(LONG_HORIZON_PROFILE_ID, repeats=1, preset="full"),
+    LONG_HORIZON_PROFILE_ID: _profile(
+        LONG_HORIZON_PROFILE_ID, repeats=3, preset="full", schema_version=2
+    ),
     "diagnostic-full-v1": _profile("diagnostic-full-v1", preset="full"),
     "diagnostic-4k-v1": _profile("diagnostic-4k-v1", max_tokens=4096),
     "diagnostic-large-diff-v1": _profile("diagnostic-large-diff-v1", max_input_tokens=20_000),
