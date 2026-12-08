@@ -74,23 +74,6 @@ Complete `breadth-validated` runs using `canonical-breadth`, ranked by median sc
 | 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 3.1.4 | 75.4% [72.3–75.7%] provisional | 100.0% | 67.1% [64.3–70.0%] | 77.3% [74.6–77.8%] | 15 [14–16] | 77.8% | 96.9% [96.9–98.5%] | no | — |
 | 2026-12-07 | openrouter | moonshotai/kimi-k3.1-pro | lgtmaybe 3.1.3 | 75.1% [69.4–83.2%] provisional | 100.0% | 72.9% [67.1–80.0%] | 75.7% [70.0–84.1%] | 17 [11–21] | 77.8% | 97.2% [97.2–98.6%] | no | — |
 
-## Historical breadth — top 10
-
-Complete `breadth` runs using `canonical-breadth`, ranked by median score across lgtmaybe versions. Where measured, the score is balanced F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Successful reflection and other non-finding stages are excluded. Historical scores were recalculated from unchanged raw evidence. Scores are not comparable with long horizon. Historical breadth cases contain unvalidated targets; their ranking is archival.
-
-| date | provider | model | lgtmaybe | score | completeness | balanced recall | precision | false positives | clean pass | adjudication | audit | settings |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2026-08-17 | openrouter | qwen/qwen3.8-max | lgtmaybe 2.2.0 | 78.9% [76.3–82.2%] provisional | 100.0% | 61.4% [58.6–67.1%] | 84.9% [79.0–91.5%] | 8 [4–13] | 77.8% [66.7–100.0%] | 98.1% [97.9–98.4%] | no | — |
-| 2026-09-24 | openrouter | google/gemini-3.8-flash | lgtmaybe 2.8.5 | 75.4% [74.4–77.4%] | 100.0% | 62.9% | 79.3% [78.0–82.1%] | 12 [10–13] | 22.2% [22.2–44.4%] | 100.0% | no | — |
-| 2026-08-16 | openrouter | openai/gpt-5.6-sol | lgtmaybe 2.1.4 | 69.3% [68.6–70.5%] provisional | 100.0% | 58.6% [55.7–60.0%] | 72.1% [71.7–75.5%] | 17 [13–17] | 33.3% [33.3–44.4%] | 98.4% [98.1–100.0%] | no | — |
-| 2026-09-24 | openrouter | x-ai/grok-4.7 | lgtmaybe 2.8.5 | 68.9% [66.8–69.9%] provisional | 100.0% | 62.9% [60.0–64.3%] | 70.1% [68.8–71.9%] | 20 [18–20] | 11.1% [11.1–22.2%] | 98.5% [98.5–98.5%] | no | — |
-| 2026-08-17 | openrouter | google/gemini-3.7-flash | lgtmaybe 2.2.0 | 68.7% [68.1–68.7%] | 100.0% | 54.3% [52.9–57.1%] | 72.7% [72.4–75.0%] | 15 [13–16] | 44.4% [33.3–44.4%] | 100.0% | no | — |
-| 2026-09-24 | openrouter | z-ai/glm-5.3-flash | lgtmaybe 2.8.5 | 68.2% [62.8–68.9%] provisional | 99.3% | 62.9% [58.6–67.1%] | 70.0% [65.2–70.3%] | 21 [19–23] | 11.1% [0.0–11.1%] | 98.5% [98.5–98.6%] | no | — |
-| 2026-08-16 | openrouter | google/gemini-3.7-flash | lgtmaybe 2.1.4 | 67.9% [67.8–68.1%] provisional | 97.8% | 48.6% [47.1–52.9%] | 77.8% [77.8–78.0%] | 10 [10–11] | 55.6% [44.4–55.6%] | 100.0% [98.0–100.0%] | no | — |
-| 2026-08-18 | openrouter | z-ai/glm-5.2 | lgtmaybe 2.2.0 | 66.0% [62.3–68.7%] provisional | 93.3% | 72.9% [72.9–75.7%] | 69.6% [65.4–71.6%] | 24 [21–28] | 11.1% [11.1–22.2%] | 98.8% [98.7–98.8%] | no | — |
-| 2026-09-24 | openrouter | moonshotai/kimi-k3 | lgtmaybe 2.8.5 | 64.3% [62.3–65.7%] provisional | 100.0% | 65.7% [61.4–68.6%] | 63.3% [62.5–65.8%] | 27 [25–29] | 0.0% | 98.6% [98.6–98.8%] | no | — |
-| 2026-08-18 | openrouter | minimax/minimax-m3 | lgtmaybe 2.2.0 | 64.2% [56.7–66.9%] provisional | 97.8% | 58.6% [54.3–60.0%] | 67.7% [63.9–71.0%] | 20 [18–22] | 33.3% [22.2–44.4%] | 98.4% [96.9–98.4%] | no | — |
-
 ## Validated long horizon — top 10
 
 Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by median score across lgtmaybe versions. Scores show the median with the [min–max] range across repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, which is noisier. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Scores are not comparable with breadth.
@@ -109,26 +92,6 @@ Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by
 | 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | lgtmaybe 3.1.4 | 61.3% [55.9–62.5%] | 100.0% | 84.4% [81.2–84.4%] | 57.8% [52.9–58.7%] | 27 [26–27] | 19 [19–24] |
 | 2026-12-07 | openrouter | z-ai/glm-5.3-flash | lgtmaybe 3.1.4 | 61.3% (1 run) | 100.0% | 78.1% | 58.1% | 25 | 18 |
 | 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.4 | 61.1% [58.4–65.6%] | 97.8% | 68.8% [65.6–68.8%] | 61.1% [59.5–65.6%] | 22 [21–22] | 14 [11–15] |
-
-## Historical long horizon — top 10
-
-Complete `long-horizon` runs using `canonical-long-horizon`, ranked by median score across lgtmaybe versions. Scores show the median with the [min–max] range across repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, which is noisier. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Historical scores were recalculated from unchanged raw evidence. Scores are not comparable with breadth. Historical cases include unplanted threshold changes; their ranking is archival.
-
-### Model summary
-
-| date | provider | model | lgtmaybe | score | completeness | recall | precision | true positives | false positives |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| 2026-09-24 | openrouter | google/gemini-3.8-flash | lgtmaybe 2.8.5 | 77.8% (1 run) | 100.0% | 87.5% | 75.7% | 28 | 9 |
-| 2026-08-18 | openrouter | qwen/qwen3.8-max | lgtmaybe 2.2.0 | 76.9% (1 run) | 100.0% | 75.0% | 77.4% | 24 | 7 |
-| 2026-09-24 | openrouter | openai/gpt-6-luna | lgtmaybe 2.8.5 | 71.8% (1 run) | 100.0% | 84.4% | 69.2% | 27 | 12 |
-| 2026-08-15 | openrouter | google/gemini-3.7-flash | lgtmaybe 2.1.4 | 70.5% (1 run) | 93.3% | 81.2% | 74.3% | 26 | 9 |
-| 2026-08-15 | openrouter | kwaipilot/kat-coder-pro-v2.5 | lgtmaybe 2.1.4 | 68.9% (1 run) | 97.8% | 68.8% | 71.0% | 22 | 9 |
-| 2026-08-15 | openrouter | x-ai/grok-4.6 | lgtmaybe 2.1.4 | 59.2% (1 run) | 100.0% | 84.4% | 55.1% | 27 | 22 |
-| 2026-08-15 | openrouter | anthropic/claude-sonnet-5 | lgtmaybe 2.1.4 | 57.7% (1 run) | 100.0% | 56.2% | 58.1% | 18 | 13 |
-| 2026-08-15 | openrouter | deepseek/deepseek-v4-pro-0813 | lgtmaybe 2.1.4 | 57.6% (1 run) | 84.4% | 37.5% | 85.7% | 12 | 2 |
-| 2026-09-24 | openrouter | qwen/qwen3.8-flash | lgtmaybe 2.8.5 | 57.2% (1 run) | 93.3% | 78.1% | 58.1% | 25 | 18 |
-| 2026-08-15 | openrouter | kwaipilot/kat-coder-air-v2.5 | lgtmaybe 2.1.4 | 56.9% (1 run) | 91.1% | 62.5% | 62.5% | 20 | 12 |
-<!-- BENCH_RESULTS_END -->
 
 ## Further results
 
