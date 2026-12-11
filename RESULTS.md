@@ -8,6 +8,8 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.5 | complete | 56.6% [51.3–59.1%] | 100.0% | 100.0% | 75.0% | 53.3% | 24.0 | 21.0 | — | — | no | [raw](results/raw/20261211-233058-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated | canonical-breadth | lgtmaybe 3.1.5 | complete | 71.5% | 100.0% | 100.0% | 70.0% | 71.8% | 51.0 | 20.0 | 66.7% | 97.3% | no | [raw](results/raw/20261211-231611-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-07 | openrouter | ~google/gemini-neon-latest | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 70.5% [61.5–72.7%] | 100.0% | 90.0% | 96.9% | 66.0% | 31.0 | 16.0 | — | — | no | [raw](results/raw/20261207-170842-openrouter-google-gemini-neon-latest.json) | — | — |
 | 2026-12-07 | openrouter | ~google/gemini-neon-latest | breadth-validated | canonical-breadth | lgtmaybe 3.1.4 | complete | 82.2% [80.8–87.6%] | 100.0% | 100.0% | 85.7% | 81.3% | 61.0 | 14.0 | 77.8% | 98.7% | no | [raw](results/raw/20261207-170839-openrouter-google-gemini-neon-latest.json) | — | — |
 | 2026-12-07 | openrouter | thinkingmachines/inkling-2-mini | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 48.0% [40.9–48.2%] | 91.1% | 39.2% | 75.0% | 46.3% | 24.0 | 29.0 | — | — | no | [raw](results/raw/20261207-170729-openrouter-thinkingmachines-inkling-2-mini.json) | — | — |
@@ -166,6 +168,11 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-small-v2 | 75.0% | 50.0% | 12 | 75,987 | 88,690 | no | 69.0 |
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-medium-v2 | 75.0% | 50.0% | 12 | 188,579 | 86,442 | no | 79.3 |
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-large-v2 | 87.5% | 63.6% | 11 | 393,788 | 74,034 | no | 86.8 |
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-xlarge-v2 | 75.0% | 60.0% | 10 | 734,544 | 82,449 | no | 101.5 |
+| 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-clean-large-v2 | — | 0.0% | 1 | 370,293 | 11,208 | no | 34.5 |
 | 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-small-v2 | 100.0% | 70.0% | 10 | 89,017 | 96,955 | no | 335.6 |
 | 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-medium-v2 | 100.0% | 66.7% | 12 | 231,304 | 117,899 | yes | 357.5 |
 | 2026-12-07 | openrouter | ~google/gemini-neon-latest | python-context-large-v2 | 100.0% | 88.9% | 9 | 485,428 | 114,579 | yes | 330.6 |
@@ -583,6 +590,13 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | dart | 80.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | go | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | java | 80.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | javascript | 50.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | python | 50.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | rust | 80.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | typescript | 80.0% |
 | ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | dart | 90.0% |
 | ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | go | 80.0% |
 | ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | java | 90.0% |
@@ -1027,6 +1041,23 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | complexity | 25.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | correctness | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | deprecation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | performance | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | complexity | 42.9% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | correctness | 28.6% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | deprecation | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | intent | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | performance | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | ponytail | 57.1% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | spec | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | tests | 28.6% |
 | ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | complexity | 100.0% |
 | ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | correctness | 100.0% |
 | ~google/gemini-neon-latest | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | deprecation | 100.0% |
@@ -2254,6 +2285,11 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | adjudicated | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | clean_case | 4.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | duplicate | 1.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | forbidden | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | unexpected_near | 15.0 |
 | ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | adjudicated | 0.0 |
 | ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | clean_case | 2.0 |
 | ~google/gemini-neon-latest | breadth-validated / canonical-breadth / lgtmaybe 3.1.4 | duplicate | 2.0 |
