@@ -92,6 +92,7 @@ Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by
 | 2026-12-07 | openrouter | deepseek/deepseek-v4.1-flash-1017 | lgtmaybe 3.1.4 | 61.3% [55.9–62.5%] | 100.0% | 84.4% [81.2–84.4%] | 57.8% [52.9–58.7%] | 27 [26–27] | 19 [19–24] |
 | 2026-12-07 | openrouter | z-ai/glm-5.3-flash | lgtmaybe 3.1.4 | 61.3% (1 run) | 100.0% | 78.1% | 58.1% | 25 | 18 |
 | 2026-12-07 | openai-compatible | RadixArk/Qwen4-35B-A3B-NVFP4 | lgtmaybe 3.1.4 | 61.1% [58.4–65.6%] | 97.8% | 68.8% [65.6–68.8%] | 61.1% [59.5–65.6%] | 22 [21–22] | 14 [11–15] |
+<!-- BENCH_RESULTS_END -->
 
 ## Further results
 
