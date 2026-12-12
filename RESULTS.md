@@ -8,6 +8,32 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 59.9% [59.9–63.8%] | 100.0% | 97.9% | 71.9% | 57.5% | 23.0 | 17.0 | — | — | no | [raw](results/raw/20261212-043849-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 70.4% | 99.3% | 99.3% | 74.3% | 70.1% | 54.0 | 23.0 | 88.9% | 98.7% | no | [raw](results/raw/20261212-041058-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 62.5% [60.0–63.8%] | 100.0% | 97.9% | 75.0% | 60.5% | 24.0 | 16.0 | — | — | no | [raw](results/raw/20261212-034911-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 36.4% [34.7–37.5%] | 100.0% | 89.1% | 50.0% | 34.0% | 16.0 | 31.0 | — | — | no | [raw](results/raw/20261212-025722-openrouter-openai-gpt-6-3-astra.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 68.6% [60.2–72.9%] | 100.0% | 75.0% | 87.5% | 65.1% | 28.0 | 15.0 | — | — | no | [raw](results/raw/20261212-025722-openrouter-anthropic-claude-sonnet-5.json) | — | — |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 70.1% | 97.8% | 97.8% | 74.3% | 71.1% | 54.0 | 22.0 | 88.9% | 98.7% | no | [raw](results/raw/20261212-025444-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort xhigh; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 52.6% [50.0–52.6%] | 100.0% | 100.0% | 75.0% | 49.0% | 24.0 | 25.0 | — | — | no | [raw](results/raw/20261212-023136-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort xhigh; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 55.8% [54.8–57.9%] | 100.0% | 100.0% | 78.1% | 52.1% | 25.0 | 23.0 | — | — | no | [raw](results/raw/20261212-021826-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort low; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 84.7% | 100.0% | 100.0% | 65.6% | 91.3% | 21.0 | 2.0 | — | — | no | [raw](results/raw/20261212-015141-openrouter-anthropic-claude-sonnet-4-6.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 44.4% [41.7–46.7%] | 100.0% | 100.0% | 84.4% | 39.7% | 27.0 | 41.0 | — | — | no | [raw](results/raw/20261212-015116-openrouter-anthropic-claude-fable-5-2.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 76.9% | 100.0% | 100.0% | 75.0% | 77.4% | 24.0 | 7.0 | — | — | no | [raw](results/raw/20261212-014649-openrouter-anthropic-claude-opus-4-6.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 73.9% [66.7–74.5%] | 100.0% | 100.0% | 81.2% | 71.8% | 26.0 | 11.0 | — | — | no | [raw](results/raw/20261212-014629-openrouter-anthropic-claude-opus-4-8.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 56.8% [47.4–61.4%] | 100.0% | 100.0% | 78.1% | 53.2% | 25.0 | 22.0 | — | — | no | [raw](results/raw/20261212-014614-openrouter-anthropic-claude-opus-5.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 69.1% [52.3–75.0%] | 100.0% | 100.0% | 81.2% | 66.7% | 26.0 | 13.0 | — | — | no | [raw](results/raw/20261212-014157-openrouter-anthropic-claude-opus-4-7.json) | — | — |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.7 | complete | 66.3% [61.4–68.6%] | 100.0% | 61.8% | 84.4% | 63.4% | 27.0 | 15.0 | — | — | no | [raw](results/raw/20261212-013715-openrouter-z-ai-glm-5-4.json) | — | — |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 73.2% | 98.5% | 98.5% | 77.1% | 73.7% | 56.0 | 20.0 | 77.8% | 98.7% | no | [raw](results/raw/20261212-012726-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 81.2% [80.2–83.0%] | 99.3% | 99.3% | 78.6% | 82.6% | 57.0 | 12.0 | 66.7% | 98.6% | no | [raw](results/raw/20261212-012424-openrouter-z-ai-glm-5-4.json) | — | — |
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 68.2% [63.0–75.7%] | 98.5% | 97.1% | 68.6% | 69.4% | 50.0 | 22.0 | 88.9% | 100.0% | no | [raw](results/raw/20261212-012424-openrouter-openai-gpt-6-3-astra.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 89.2% [85.6–91.2%] | 99.3% | 99.3% | 92.9% | 89.2% | 66.0 | 8.0 | 77.8% | 98.6% | no | [raw](results/raw/20261212-012424-openrouter-anthropic-claude-fable-5-2.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 80.9% [79.6–84.2%] | 100.0% | 100.0% | 81.4% | 80.8% | 59.0 | 14.0 | 77.8% | 97.5% | no | [raw](results/raw/20261212-012206-openrouter-anthropic-claude-sonnet-5.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 74.8% [74.5–77.9%] | 100.0% | 100.0% | 65.7% | 77.4% | 48.0 | 14.0 | 66.7% | 98.4% | no | [raw](results/raw/20261212-012206-openrouter-anthropic-claude-sonnet-4-6.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 83.3% [79.9–85.9%] | 100.0% | 100.0% | 88.6% | 82.1% | 64.0 | 14.0 | 55.6% | 97.5% | no | [raw](results/raw/20261212-012206-openrouter-anthropic-claude-opus-5.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 84.2% [82.9–87.3%] | 100.0% | 100.0% | 90.0% | 83.1% | 65.0 | 13.0 | 77.8% | 97.5% | no | [raw](results/raw/20261212-012206-openrouter-anthropic-claude-opus-4-8.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 89.1% [88.4–90.6%] | 100.0% | 100.0% | 90.0% | 88.9% | 64.0 | 8.0 | 77.8% | 97.3% | no | [raw](results/raw/20261212-012206-openrouter-anthropic-claude-opus-4-7.json) | — | — |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | breadth-validated | canonical-breadth | lgtmaybe 3.1.7 | complete | 83.5% [80.8–84.0%] | 100.0% | 100.0% | 74.3% | 84.8% | 53.0 | 10.0 | 66.7% | 98.4% | no | [raw](results/raw/20261212-012206-openrouter-anthropic-claude-opus-4-6.json) | — | — |
+| 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 50.9% [50.0–52.3%] | 100.0% | 100.0% | 68.8% | 47.8% | 22.0 | 24.0 | — | — | no | [raw](results/raw/20261212-010852-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.5 | complete | 56.6% [51.3–59.1%] | 100.0% | 100.0% | 75.0% | 53.3% | 24.0 | 21.0 | — | — | no | [raw](results/raw/20261211-233058-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated | canonical-breadth | lgtmaybe 3.1.5 | complete | 71.5% | 100.0% | 100.0% | 70.0% | 71.8% | 51.0 | 20.0 | 66.7% | 97.3% | no | [raw](results/raw/20261211-231611-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-07 | openrouter | ~google/gemini-neon-latest | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.4 | complete | 70.5% [61.5–72.7%] | 100.0% | 90.0% | 96.9% | 66.0% | 31.0 | 16.0 | — | — | no | [raw](results/raw/20261207-170842-openrouter-google-gemini-neon-latest.json) | — | — |
@@ -168,6 +194,51 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-small-v2 | 50.0% | 30.8% | 13 | 75,749 | 11,751 | yes | 64.4 |
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-medium-v2 | 37.5% | 27.3% | 11 | 177,448 | 8,968 | yes | 42.0 |
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-large-v2 | 50.0% | 40.0% | 10 | 410,914 | 40,330 | yes | 383.2 |
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-xlarge-v2 | 62.5% | 35.7% | 12 | 827,585 | 57,813 | yes | 380.3 |
+| 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-clean-large-v2 | — | 0.0% | 1 | 344,685 | 518 | yes | 15.9 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | python-context-small-v2 | 87.5% | 63.6% | 11 | 147,180 | 104,444 | yes | 299.8 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | python-context-medium-v2 | 87.5% | 66.7% | 10 | 430,349 | 133,299 | yes | 336.8 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | python-context-large-v2 | 87.5% | 63.6% | 11 | 666,029 | 115,438 | yes | 334.6 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | python-context-xlarge-v2 | 75.0% | 75.0% | 10 | 1,815,135 | 140,412 | yes | 390.1 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | python-context-clean-large-v2 | — | 100.0% | 0 | 560,084 | 3,672 | no | 22.7 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | python-context-small-v2 | 62.5% | 83.3% | 6 | 92,976 | 13,787 | no | 86.2 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | python-context-medium-v2 | 62.5% | 83.3% | 6 | 220,081 | 14,058 | no | 86.6 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | python-context-large-v2 | 62.5% | 100.0% | 5 | 456,030 | 13,856 | no | 90.1 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | python-context-xlarge-v2 | 75.0% | 100.0% | 6 | 845,152 | 14,560 | no | 87.8 |
+| 2026-12-12 | openrouter | anthropic/claude-sonnet-4.6 | python-context-clean-large-v2 | — | 100.0% | 0 | 430,881 | 2,153 | no | 19.4 |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | python-context-small-v2 | 75.0% | 42.9% | 16 | 124,968 | 37,215 | no | 156.5 |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | python-context-medium-v2 | 87.5% | 36.8% | 19 | 292,384 | 40,518 | no | 171.6 |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | python-context-large-v2 | 87.5% | 35.0% | 18 | 604,116 | 38,377 | no | 168.4 |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | python-context-xlarge-v2 | 87.5% | 38.9% | 18 | 1,116,741 | 47,573 | no | 187.2 |
+| 2026-12-12 | openrouter | anthropic/claude-fable-5.2 | python-context-clean-large-v2 | — | 100.0% | 0 | 560,102 | 10,084 | no | 44.5 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | python-context-small-v2 | 75.0% | 75.0% | 8 | 92,473 | 14,509 | no | 90.1 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | python-context-medium-v2 | 75.0% | 75.0% | 8 | 222,234 | 13,739 | no | 89.0 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | python-context-large-v2 | 75.0% | 75.0% | 8 | 456,373 | 14,555 | no | 102.5 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | python-context-xlarge-v2 | 75.0% | 85.7% | 7 | 846,473 | 15,503 | no | 108.0 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.6 | python-context-clean-large-v2 | — | 100.0% | 0 | 424,417 | 108 | no | 9.7 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | python-context-small-v2 | 75.0% | 75.0% | 9 | 122,413 | 11,615 | no | 49.4 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | python-context-medium-v2 | 75.0% | 75.0% | 8 | 290,276 | 13,798 | no | 58.3 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | python-context-large-v2 | 87.5% | 70.0% | 10 | 605,053 | 15,461 | no | 64.4 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | python-context-xlarge-v2 | 87.5% | 66.7% | 12 | 1,120,982 | 15,071 | no | 61.5 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.8 | python-context-clean-large-v2 | — | 100.0% | 0 | 560,084 | 126 | no | 6.8 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | python-context-small-v2 | 87.5% | 70.0% | 10 | 124,014 | 48,524 | no | 194.7 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | python-context-medium-v2 | 75.0% | 50.0% | 11 | 293,043 | 62,408 | no | 274.6 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | python-context-large-v2 | 75.0% | 50.0% | 12 | 606,621 | 55,725 | no | 264.7 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | python-context-xlarge-v2 | 75.0% | 60.0% | 10 | 1,117,666 | 53,395 | no | 228.8 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-5 | python-context-clean-large-v2 | — | 0.0% | 3 | 584,169 | 13,537 | no | 66.2 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | python-context-small-v2 | 87.5% | 77.8% | 9 | 123,595 | 11,931 | no | 45.0 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | python-context-medium-v2 | 75.0% | 50.0% | 12 | 292,137 | 10,683 | no | 48.4 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | python-context-large-v2 | 87.5% | 77.8% | 9 | 603,168 | 15,368 | no | 56.3 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | python-context-xlarge-v2 | 75.0% | 54.5% | 11 | 1,117,166 | 14,950 | no | 61.1 |
+| 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | python-context-clean-large-v2 | — | 100.0% | 0 | 560,129 | 162 | no | 6.8 |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | python-context-small-v2 | 87.5% | 63.6% | 11 | 119,972 | 179,512 | yes | 220.8 |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | python-context-medium-v2 | 87.5% | 58.3% | 12 | 270,423 | 161,007 | yes | 166.7 |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | python-context-large-v2 | 87.5% | 58.3% | 9 | 618,496 | 153,770 | yes | 165.3 |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | python-context-xlarge-v2 | 100.0% | 66.7% | 12 | 1,157,485 | 177,178 | yes | 202.6 |
+| 2026-12-12 | openrouter | z-ai/glm-5.4 | python-context-clean-large-v2 | — | 100.0% | 0 | 374,471 | 62,179 | yes | 91.0 |
 | 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-small-v2 | 75.0% | 50.0% | 12 | 75,987 | 88,690 | no | 69.0 |
 | 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-medium-v2 | 75.0% | 50.0% | 12 | 188,579 | 86,442 | no | 79.3 |
 | 2026-12-11 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | python-context-large-v2 | 87.5% | 63.6% | 11 | 393,788 | 74,034 | no | 86.8 |
@@ -590,6 +661,90 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | dart | 60.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | go | 90.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | java | 80.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | javascript | 80.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | python | 80.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | rust | 60.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | typescript | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | dart | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | go | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | java | 90.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | javascript | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | python | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | rust | 90.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | typescript | 60.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | dart | 90.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | go | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | java | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | javascript | 90.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | python | 70.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | rust | 60.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | typescript | 90.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 80.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 70.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 90.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 90.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 80.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 90.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 70.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 80.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 70.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 70.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 70.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 60.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 60.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 70.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 90.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 80.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 90.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 90.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 90.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 80.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 80.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 90.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 80.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 80.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 70.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 80.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 70.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 80.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 60.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 60.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 70.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 60.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 90.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 90.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 90.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 90.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 90.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 90.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 90.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 90.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 80.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 90.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 90.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 90.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 90.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 90.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 80.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 90.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 90.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 90.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 90.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | dart | 70.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | go | 60.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | java | 90.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | javascript | 80.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | python | 70.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | rust | 70.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | typescript | 70.0% |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | dart | 80.0% |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | go | 70.0% |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | java | 80.0% |
@@ -1041,6 +1196,224 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 87.5% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 42.9% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 57.1% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | ponytail | 42.9% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | spec | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | tests | 57.1% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 25.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 87.5% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 75.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 25.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 0.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 100.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 50.0% |
+| openai/gpt-6.3-astra | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 0.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 50.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 75.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 50.0% |
+| anthropic/claude-sonnet-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 28.6% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | ponytail | 42.9% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | spec | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | tests | 28.6% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 25.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 75.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 25.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 0.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 0.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 25.0% |
+| anthropic/claude-sonnet-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 75.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 50.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 100.0% |
+| anthropic/claude-fable-5.2 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 25.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 75.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 0.0% |
+| anthropic/claude-opus-4.6 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 75.0% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 87.5% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 25.0% |
+| anthropic/claude-opus-4.8 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 0.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 75.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 75.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 100.0% |
+| anthropic/claude-opus-5 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 50.0% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 87.5% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 0.0% |
+| anthropic/claude-opus-4.7 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | complexity | 50.0% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | correctness | 87.5% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | documentation | 100.0% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | intent | 100.0% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | performance | 75.0% |
+| z-ai/glm-5.4 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 28.6% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | ponytail | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | spec | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | tests | 42.9% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 42.9% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 100.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 71.4% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 57.1% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 100.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 71.4% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 85.7% |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 71.4% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 28.6% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 85.7% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 71.4% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 100.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 71.4% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 85.7% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 0.0% |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 42.9% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 71.4% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 85.7% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 85.7% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 85.7% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 100.0% |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 28.6% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 85.7% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 85.7% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 71.4% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 100.0% |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 57.1% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 14.3% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 71.4% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 57.1% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 85.7% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 100.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 42.9% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 71.4% |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 42.9% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 28.6% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 85.7% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 85.7% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 85.7% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 100.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 100.0% |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 71.4% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 85.7% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 85.7% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 85.7% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 100.0% |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 71.4% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 42.9% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 85.7% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 85.7% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 100.0% |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 85.7% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | complexity | 0.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | correctness | 100.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | deprecation | 85.7% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | documentation | 85.7% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | intent | 57.1% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | performance | 100.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | ponytail | 71.4% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | security | 100.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | spec | 100.0% |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | tests | 57.1% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | documentation | 50.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | performance | 0.0% |
+| ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | security | 100.0% |
 | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | complexity | 25.0% |
 | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | correctness | 100.0% |
 | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.5 | deprecation | 100.0% |
@@ -2285,6 +2658,66 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | clean_case | 1.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | duplicate | 7.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | unexpected_near | 15.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | clean_case | 3.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | duplicate | 6.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | unexpected_near | 13.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | clean_case | 4.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | duplicate | 6.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | unexpected_near | 10.0 |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 3.0 |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 2.0 |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| z-ai/glm-5.4 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 8.0 |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 1.0 |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 3.0 |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| openai/gpt-6.3-astra | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 17.0 |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 2.0 |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 2.0 |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-fable-5.2 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 4.0 |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 2.0 |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 3.0 |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-sonnet-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 9.0 |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 3.0 |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 3.0 |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-sonnet-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 7.0 |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 6.0 |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 2.0 |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-opus-5 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 8.0 |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 3.0 |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 3.0 |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-opus-4.8 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 6.0 |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 2.0 |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 0.0 |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-opus-4.7 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 6.0 |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | adjudicated | 0.0 |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | clean_case | 4.0 |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | duplicate | 0.0 |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | forbidden | 0.0 |
+| anthropic/claude-opus-4.6 | breadth-validated / canonical-breadth / lgtmaybe 3.1.7 | unexpected_near | 5.0 |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | adjudicated | 0.0 |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | clean_case | 4.0 |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / canonical-breadth / lgtmaybe 3.1.5 | duplicate | 1.0 |
