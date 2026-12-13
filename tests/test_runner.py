@@ -645,6 +645,25 @@ def test_run_review_parses_current_profile_usage_and_truncation(tmp_path: Path) 
     assert observation.calls[0].error == "ProviderTruncated"
 
 
+def test_run_review_redacts_home_directory_from_stored_output(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "operator"
+    monkeypatch.setenv("HOME", str(home))
+    executable = tmp_path / "fake-lgtmaybe.py"
+    executable.write_text(
+        f"import sys\nprint('[]')\nprint({CURRENT_PROFILE!r})\n"
+        f"print('File \"{home}/.cache/uv/engine.py\", line 1', file=sys.stderr)\n",
+        encoding="utf-8",
+    )
+    config = RunConfig("openrouter", "fake", None, None, None, "full", None, 1, 5)
+
+    observation = run_review(tmp_path, config, [sys.executable, str(executable)])
+
+    assert str(home) not in observation.stderr
+    assert 'File "~/.cache/uv/engine.py", line 1' in observation.stderr
+
+
 def test_run_review_parses_structured_profile_json_when_human_profile_is_on_stderr(
     tmp_path: Path,
 ) -> None:

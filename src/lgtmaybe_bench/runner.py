@@ -468,6 +468,12 @@ def _failure_class(
     return "unparseable_output" if unparseable else "nonzero_exit"
 
 
+def _redact_home(text: str) -> str:
+    """Keep the operator's username out of published tracebacks."""
+    home = str(Path.home())
+    return text.replace(home, "~") if home != "/" else text
+
+
 def run_review(
     repo: Path,
     config: RunConfig,
@@ -524,7 +530,7 @@ def run_review(
     return Observation(
         findings=findings,
         stdout=stdout,
-        stderr=stderr,
+        stderr=_redact_home(stderr),
         profile=profile,
         calls=calls,
         wall_seconds=wall,
