@@ -224,30 +224,24 @@ def _score_suite_run(
     return ScoredSuiteRun(raw, repeats, aggregate_suite_repeats(repeats))
 
 
-def _range(value: Any, *, percent: bool = False) -> str:
+def _median(value: Any, *, percent: bool = False) -> str:
     scale = 100 if percent else 1
     suffix = "%" if percent else ""
     digits = 1 if percent else 2
-    med = f"{value.median * scale:.{digits}f}{suffix}"
-    if value.minimum == value.maximum:
-        return med
-    return f"{med} [{value.minimum * scale:.{digits}f}–{value.maximum * scale:.{digits}f}{suffix}]"
+    return f"{value.median * scale:.{digits}f}{suffix}"
 
 
 def _score_label(value: Range, repeats: int) -> str:
-    """Median score with its range, flagging a single repeat as the noisier measurement."""
-    return _range(value, percent=True) + (" (1 run)" if repeats == 1 else "")
+    """Median score, flagging a single repeat as the noisier measurement."""
+    return _median(value, percent=True) + (" (1 run)" if repeats == 1 else "")
 
 
 def _iso_date(timestamp: str) -> str:
     return timestamp.partition("T")[0]
 
 
-def _count_range(value: Range) -> str:
-    rendered = f"{value.median:g}"
-    if value.minimum == value.maximum:
-        return rendered
-    return f"{rendered} [{value.minimum:g}–{value.maximum:g}]"
+def _count_median(value: Range) -> str:
+    return f"{value.median:g}"
 
 
 def _settings(config: dict[str, Any]) -> str:
@@ -390,7 +384,7 @@ def _render_breadth_canonical(
     )[:README_RESULT_LIMIT]
     rows: list[str] = []
     for run in runs:
-        score = _range(run.aggregate.balanced_f1, percent=True)
+        score = _median(run.aggregate.balanced_f1, percent=True)
         if any(repeat.score.provisional for repeat in run.repeats):
             score += " provisional"
         rows.append(
@@ -403,11 +397,11 @@ def _render_breadth_canonical(
                     str(run.raw["lgtmaybe_version"]),
                     score,
                     _completeness_label(run.aggregate.completeness),
-                    _range(run.aggregate.balanced_recall, percent=True),
-                    _range(run.aggregate.precision, percent=True),
-                    _count_range(run.aggregate.false_positives),
-                    _range(run.aggregate.clean_pass_rate, percent=True),
-                    _range(run.aggregate.adjudication_coverage, percent=True),
+                    _median(run.aggregate.balanced_recall, percent=True),
+                    _median(run.aggregate.precision, percent=True),
+                    _count_median(run.aggregate.false_positives),
+                    _median(run.aggregate.clean_pass_rate, percent=True),
+                    _median(run.aggregate.adjudication_coverage, percent=True),
                     _audit_label(run.raw),
                     _settings(run.raw["configuration"]),
                 )
@@ -461,7 +455,7 @@ def _audit_label(raw: dict[str, Any]) -> str:
     return "no"
 
 
-def _true_positive_range(repeats: list[RepeatMetrics]) -> Range:
+def _true_positive_median(repeats: list[RepeatMetrics]) -> Range:
     values = [float(repeat.score.caught) for repeat in repeats]
     return Range(float(median(values)), min(values), max(values))
 
@@ -559,10 +553,10 @@ def _render_context_scaling(
                     str(raw["lgtmaybe_version"]),
                     _score_label(metrics.score, len(scored.repeats)),
                     _completeness_label(metrics.completeness),
-                    _range(metrics.recall, percent=True),
-                    _range(metrics.precision, percent=True),
-                    _count_range(_true_positive_range(scored.repeats)),
-                    _count_range(metrics.false_positives),
+                    _median(metrics.recall, percent=True),
+                    _median(metrics.precision, percent=True),
+                    _count_median(_true_positive_median(scored.repeats)),
+                    _count_median(metrics.false_positives),
                 )
             )
             + " |"
@@ -591,8 +585,8 @@ def _render_context_scaling(
     return (
         f"## {heading} — top 10\n\n"
         f"Complete `{suite_id}` runs using `canonical-long-horizon`, ranked by median score "
-        "across lgtmaybe versions. Scores show the median with the [min–max] range across "
-        "repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, "
+        "across lgtmaybe versions. Scores show the median across repeats; `(1 run)` marks a "
+        "run recorded before the profile moved to three repeats, "
         "which is noisier. "
         "Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, "
         "the score is F0.5 multiplied by `completeness`, the share of review lenses that returned "
@@ -702,7 +696,7 @@ def build_dashboard_data(
                     "clean_pass_rate": None,
                     "adjudication_coverage": None,
                     "true_positives": (
-                        _true_positive_range(scored_legacy.repeats).median
+                        _true_positive_median(scored_legacy.repeats).median
                         if context_metrics
                         else None
                     ),
@@ -855,8 +849,7 @@ def render_dashboard(data: dict[str, Any]) -> str:
     const score = run => {
       const m = run.metrics;
       if (!m || m.balanced_f1 == null) return '—';
-      const range = m.score_min !== m.score_max ? ` [${(m.score_min * 100).toFixed(1)}–${(m.score_max * 100).toFixed(1)}%]` : '';
-      return `${percent(m.balanced_f1)}${range}${m.repeats === 1 ? ' (1 run)' : ''}`;
+      return `${percent(m.balanced_f1)}${m.repeats === 1 ? ' (1 run)' : ''}`;
     };
     const escapeHtml = value => text(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     function addOptions(control, values) {
@@ -1013,11 +1006,11 @@ def render_results(
             raw["lgtmaybe_version"],
             config["provider"],
             config["model"],
-            _range(metrics.score, percent=True),
-            _count_range(metrics.false_positives),
+            _median(metrics.score, percent=True),
+            _count_median(metrics.false_positives),
         ]
         values.extend(
-            _range(run.per_lens[lens], percent=True) if lens in run.per_lens else "-"
+            _median(run.per_lens[lens], percent=True) if lens in run.per_lens else "-"
             for lens in LENSES
         )
         values.append(_settings(config))
