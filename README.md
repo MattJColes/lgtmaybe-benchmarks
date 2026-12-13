@@ -25,7 +25,7 @@ uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite l
 uv run bench report
 ```
 
-`canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The leaderboard ranks and shows each run by its median score, as breadth does. A full run therefore takes about three times as long as before. A new run uses the latest stable lgtmaybe release, so it may differ from historical rows made with older versions.
+`canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The leaderboard ranks each run by its median score and shows the [min–max] range, as breadth does. A full run therefore takes about three times as long as before. A new run uses the latest stable lgtmaybe release, so it may differ from historical rows made with older versions.
 
 To run the breadth suite (the default for `bench run`):
 
@@ -108,7 +108,7 @@ Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by
 | 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 3.1.4 | 69.4% | 100.0% | 68.8% | 67.6% | 22 | 12 |
 | 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | lgtmaybe 3.1.7 | 69.1% | 100.0% | 81.2% | 66.7% | 26 | 13 |
 | 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | lgtmaybe 3.1.7 | 68.6% | 100.0% | 87.5% | 65.1% | 28 | 15 |
-| 2026-12-12 | openrouter | z-ai/glm-5.4 | lgtmaybe 3.1.7 | 66.3% | 100.0% | 84.4% | 63.4% | 27 | 15 |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | lgtmaybe 3.1.8 | 67.3% | 100.0% | 46.9% | 77.8% | 15 | 4 |
 
 ## Historical long horizon — top 10
 
