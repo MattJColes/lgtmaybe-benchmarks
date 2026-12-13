@@ -8,6 +8,15 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-13 | openrouter | thinkingmachines/inkling-small | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.8 | complete | 55.0% [50.0–68.5%] | 100.0% | 70.4% | 81.2% | 52.4% | 26.0 | 20.0 | — | — | no | [raw](results/raw/20261213-001649-openrouter-thinkingmachines-inkling-small.json) | — | — |
+| 2026-12-13 | openrouter | qwen/qwen3.8-flash | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.8 | complete | 62.5% [62.5–69.8%] | 100.0% | 58.2% | 71.9% | 61.1% | 23.0 | 14.0 | — | — | no | [raw](results/raw/20261213-001649-openrouter-qwen-qwen3-8-flash.json) | — | — |
+| 2026-12-13 | openrouter | qwen/qwen3.8-27b | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.8 | complete | 52.6% [51.8–53.6%] | 97.8% | 61.6% | 78.1% | 49.0% | 25.0 | 25.0 | — | — | no | [raw](results/raw/20261213-001649-openrouter-qwen-qwen3-8-27b.json) | — | — |
+| 2026-12-13 | openrouter | google/gemma-4-31b-it | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.8 | complete | 55.9% [41.4–65.8%] | 93.3% | 76.4% | 68.8% | 56.7% | 22.0 | 13.0 | — | — | no | [raw](results/raw/20261213-001649-openrouter-google-gemma-4-31b-it.json) | — | — |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | long-horizon-validated | canonical-long-horizon | lgtmaybe 3.1.8 | complete | 67.3% [62.5–71.4%] | 100.0% | 100.0% | 46.9% | 77.8% | 15.0 | 4.0 | — | — | no | [raw](results/raw/20261213-001649-openrouter-google-gemma-4-26b-a4b-it.json) | — | — |
+| 2026-12-12 | openrouter | thinkingmachines/inkling-small | breadth-validated | canonical-breadth | lgtmaybe 3.1.8 | complete | 56.6% [56.1–58.8%] | 84.4% | 75.5% | 51.4% | 72.5% | 37.0 | 14.0 | 66.7% | 98.3% | no | [raw](results/raw/20261212-235949-openrouter-thinkingmachines-inkling-small.json) | — | — |
+| 2026-12-12 | openrouter | qwen/qwen3.8-flash | breadth-validated | canonical-breadth | lgtmaybe 3.1.8 | complete | 68.0% [66.1–71.7%] | 100.0% | 96.4% | 65.7% | 69.5% | 48.0 | 19.0 | 66.7% | 98.6% | no | [raw](results/raw/20261212-235949-openrouter-qwen-qwen3-8-flash.json) | — | — |
+| 2026-12-12 | openrouter | qwen/qwen3.8-27b | breadth-validated | canonical-breadth | lgtmaybe 3.1.8 | complete | 72.1% [65.7–73.4%] | 98.5% | 97.2% | 64.3% | 75.8% | 47.0 | 15.0 | 66.7% | 100.0% | no | [raw](results/raw/20261212-235949-openrouter-qwen-qwen3-8-27b.json) | — | — |
+| 2026-12-12 | openrouter | google/gemma-4-26b-a4b-it | breadth-validated | canonical-breadth | lgtmaybe 3.1.8 | complete | 55.3% [54.4–61.7%] | 87.4% | 71.5% | 64.3% | 64.2% | 46.0 | 24.0 | 66.7% | 98.5% | no | [raw](results/raw/20261212-235949-openrouter-google-gemma-4-26b-a4b-it.json) | — | — |
 | 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 59.9% [59.9–63.8%] | 100.0% | 97.9% | 71.9% | 57.5% | 23.0 | 17.0 | — | — | no | [raw](results/raw/20261212-043849-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 70.4% | 99.3% | 99.3% | 74.3% | 70.1% | 54.0 | 23.0 | 88.9% | 98.7% | no | [raw](results/raw/20261212-041058-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-12 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated | diagnostic-custom-v1 | lgtmaybe 3.1.7 | complete | 62.5% [60.0–63.8%] | 100.0% | 97.9% | 75.0% | 60.5% | 24.0 | 16.0 | — | — | no | [raw](results/raw/20261212-034911-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | effort high; api base http://127.0.0.1:8000/v1; concurrency 8 |
@@ -194,6 +203,31 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-13 | openrouter | thinkingmachines/inkling-small | python-context-small-v2 | 75.0% | 70.0% | 10 | 104,415 | 201,742 | yes | 389.1 |
+| 2026-12-13 | openrouter | thinkingmachines/inkling-small | python-context-medium-v2 | 87.5% | 77.8% | 9 | 212,894 | 150,778 | yes | 480.6 |
+| 2026-12-13 | openrouter | thinkingmachines/inkling-small | python-context-large-v2 | 87.5% | 50.0% | 12 | 498,924 | 124,378 | yes | 414.4 |
+| 2026-12-13 | openrouter | thinkingmachines/inkling-small | python-context-xlarge-v2 | 75.0% | 35.7% | 14 | 822,899 | 89,432 | yes | 340.8 |
+| 2026-12-13 | openrouter | thinkingmachines/inkling-small | python-context-clean-large-v2 | — | 100.0% | 0 | 458,054 | 103,677 | yes | 417.8 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-flash | python-context-small-v2 | 75.0% | 55.6% | 9 | 146,113 | 221,544 | yes | 638.3 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-flash | python-context-medium-v2 | 50.0% | 57.1% | 7 | 397,463 | 245,638 | yes | 675.5 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-flash | python-context-large-v2 | 75.0% | 60.0% | 10 | 555,910 | 157,918 | yes | 544.1 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-flash | python-context-xlarge-v2 | 75.0% | 66.7% | 10 | 1,348,766 | 212,349 | yes | 637.6 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-flash | python-context-clean-large-v2 | — | 100.0% | 0 | 370,418 | 49,775 | yes | 201.8 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-27b | python-context-small-v2 | 87.5% | 46.2% | 13 | 125,248 | 183,739 | yes | 68.9 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-27b | python-context-medium-v2 | 87.5% | 53.8% | 13 | 336,443 | 222,353 | yes | 90.0 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-27b | python-context-large-v2 | 62.5% | 55.6% | 9 | 748,258 | 209,566 | yes | 107.2 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-27b | python-context-xlarge-v2 | 75.0% | 54.5% | 11 | 1,322,316 | 262,563 | yes | 121.0 |
+| 2026-12-13 | openrouter | qwen/qwen3.8-27b | python-context-clean-large-v2 | — | 100.0% | 0 | 409,991 | 49,237 | yes | 45.6 |
+| 2026-12-13 | openrouter | google/gemma-4-31b-it | python-context-small-v2 | 75.0% | 70.0% | 9 | 90,665 | 56,371 | yes | 126.0 |
+| 2026-12-13 | openrouter | google/gemma-4-31b-it | python-context-medium-v2 | 62.5% | 71.4% | 7 | 202,820 | 9,170 | yes | 23.5 |
+| 2026-12-13 | openrouter | google/gemma-4-31b-it | python-context-large-v2 | 62.5% | 55.6% | 9 | 624,541 | 105,376 | yes | 281.1 |
+| 2026-12-13 | openrouter | google/gemma-4-31b-it | python-context-xlarge-v2 | 75.0% | 54.5% | 7 | 790,792 | 6,957 | no | 24.9 |
+| 2026-12-13 | openrouter | google/gemma-4-31b-it | python-context-clean-large-v2 | — | 100.0% | 0 | 406,941 | 454 | no | 8.9 |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | python-context-small-v2 | 62.5% | 83.3% | 6 | 77,678 | 9,800 | no | 13.6 |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | python-context-medium-v2 | 50.0% | 100.0% | 4 | 193,011 | 6,898 | no | 11.6 |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | python-context-large-v2 | 50.0% | 83.3% | 6 | 423,512 | 6,804 | no | 11.5 |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | python-context-xlarge-v2 | 25.0% | 42.9% | 5 | 804,091 | 10,080 | yes | 20.2 |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | python-context-clean-large-v2 | — | 100.0% | 0 | 401,684 | 120 | no | 5.0 |
 | 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-small-v2 | 50.0% | 30.8% | 13 | 75,749 | 11,751 | yes | 64.4 |
 | 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-medium-v2 | 37.5% | 27.3% | 11 | 177,448 | 8,968 | yes | 42.0 |
 | 2026-12-12 | openrouter | openai/gpt-6.3-astra | python-context-large-v2 | 50.0% | 40.0% | 10 | 410,914 | 40,330 | yes | 383.2 |
@@ -634,6 +668,8 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | stage | failures |
 |---|---|---|---:|
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | reflect | 3 |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | reflect | 5 |
 | thinkingmachines/inkling-2-mini | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 3 |
 | deepseek/deepseek-v4.1-flash-1017 | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 1 |
 | z-ai/glm-5.3-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.4 | reflect | 2 |
@@ -661,6 +697,34 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | dart | 50.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | go | 50.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | java | 50.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | javascript | 60.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | python | 50.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | rust | 50.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | typescript | 60.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | dart | 70.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | go | 90.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | java | 60.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | javascript | 60.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | python | 40.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | rust | 60.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | typescript | 60.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | dart | 60.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | go | 70.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | java | 50.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | javascript | 60.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | python | 70.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | rust | 70.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | typescript | 50.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | dart | 70.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | go | 50.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | java | 60.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | javascript | 70.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | python | 70.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | rust | 70.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | typescript | 60.0% |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | dart | 60.0% |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | go | 90.0% |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | java | 80.0% |
@@ -1196,6 +1260,81 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | complexity | 50.0% |
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | correctness | 100.0% |
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | deprecation | 75.0% |
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | documentation | 75.0% |
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | intent | 75.0% |
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | performance | 25.0% |
+| thinkingmachines/inkling-small | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | security | 100.0% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | complexity | 25.0% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | correctness | 87.5% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | deprecation | 100.0% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | documentation | 75.0% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | intent | 100.0% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | performance | 25.0% |
+| qwen/qwen3.8-flash | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | security | 100.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | complexity | 25.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | correctness | 100.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | deprecation | 100.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | documentation | 100.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | intent | 100.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | performance | 25.0% |
+| qwen/qwen3.8-27b | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | security | 100.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | complexity | 0.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | correctness | 100.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | deprecation | 75.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | documentation | 50.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | intent | 100.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | performance | 25.0% |
+| google/gemma-4-31b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | security | 100.0% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | complexity | 0.0% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | correctness | 62.5% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | deprecation | 75.0% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | documentation | 0.0% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | intent | 75.0% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | performance | 0.0% |
+| google/gemma-4-26b-a4b-it | long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8 | security | 100.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | complexity | 0.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | correctness | 100.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | deprecation | 71.4% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | documentation | 28.6% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | intent | 57.1% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | performance | 71.4% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | ponytail | 14.3% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | security | 100.0% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | spec | 71.4% |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | tests | 0.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | complexity | 14.3% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | correctness | 85.7% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | deprecation | 100.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | documentation | 100.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | intent | 71.4% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | performance | 57.1% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | ponytail | 28.6% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | security | 100.0% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | spec | 42.9% |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | tests | 42.9% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | complexity | 28.6% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | correctness | 100.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | deprecation | 42.9% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | documentation | 71.4% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | intent | 57.1% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | performance | 100.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | ponytail | 42.9% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | security | 100.0% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | spec | 42.9% |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | tests | 14.3% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | complexity | 14.3% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | correctness | 42.9% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | deprecation | 71.4% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | documentation | 42.9% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | intent | 85.7% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | performance | 100.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | ponytail | 71.4% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | security | 100.0% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | spec | 85.7% |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | tests | 28.6% |
 | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | complexity | 0.0% |
 | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | correctness | 87.5% |
 | ukisai/Swift-Qwen4-35B-A3B | long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | deprecation | 100.0% |
@@ -2658,6 +2797,26 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | adjudicated | 0.0 |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | clean_case | 3.0 |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | duplicate | 1.0 |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | forbidden | 0.0 |
+| thinkingmachines/inkling-small | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | unexpected_near | 12.0 |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | adjudicated | 0.0 |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | clean_case | 5.0 |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | duplicate | 2.0 |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | forbidden | 0.0 |
+| qwen/qwen3.8-flash | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | unexpected_near | 15.0 |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | adjudicated | 0.0 |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | clean_case | 3.0 |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | duplicate | 4.0 |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | forbidden | 0.0 |
+| qwen/qwen3.8-27b | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | unexpected_near | 9.0 |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | adjudicated | 0.0 |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | clean_case | 5.0 |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | duplicate | 5.0 |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | forbidden | 0.0 |
+| google/gemma-4-26b-a4b-it | breadth-validated / canonical-breadth / lgtmaybe 3.1.8 | unexpected_near | 13.0 |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | adjudicated | 0.0 |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | clean_case | 1.0 |
 | ukisai/Swift-Qwen4-35B-A3B | breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7 | duplicate | 7.0 |

@@ -1,0 +1,776 @@
+{
+  "configuration": {
+    "api_base": null,
+    "audit_available": false,
+    "base_profile": "canonical-breadth",
+    "cases": [
+      "python-runtime-safety-v2",
+      "python-efficiency-design-v2",
+      "python-contract-evolution-v2",
+      "python-clean-context-v2",
+      "typescript-runtime-safety-v2",
+      "typescript-efficiency-design-v2",
+      "typescript-contract-evolution-v2",
+      "typescript-clean-context-v2",
+      "javascript-runtime-safety-v2",
+      "javascript-efficiency-design-v2",
+      "javascript-contract-evolution-v2",
+      "javascript-clean-context-v2",
+      "rust-runtime-safety-v2",
+      "rust-efficiency-design-v2",
+      "rust-contract-evolution-v2",
+      "rust-clean-context-v2",
+      "dart-runtime-safety-v2",
+      "dart-efficiency-design-v2",
+      "dart-contract-evolution-v2",
+      "dart-clean-context-v2",
+      "java-runtime-safety-v2",
+      "java-efficiency-design-v2",
+      "java-contract-evolution-v2",
+      "java-clean-context-v2",
+      "go-runtime-safety-v2",
+      "go-efficiency-design-v2",
+      "go-contract-evolution-v2",
+      "go-clean-context-v2",
+      "github-actions-security-v2",
+      "github-actions-clean-context-v2",
+      "terraform-security-v2",
+      "terraform-clean-context-v2"
+    ],
+    "concurrency": 6,
+    "diagnostic_overrides": [],
+    "full_corpus": true,
+    "max_input_tokens": 100000,
+    "max_tokens": 16384,
+    "mid_review_retrieval": false,
+    "model": "google/gemma-4-31b-it",
+    "preset": "fast",
+    "profile": "canonical-breadth",
+    "profile_canonical": true,
+    "profile_schema_version": 2,
+    "provider": "openrouter",
+    "reasoning_effort": "low",
+    "recursive": true,
+    "reflect": true,
+    "repeats": 3,
+    "resolved_profile": {
+      "base_profile_id": "canonical-breadth",
+      "canonical": true,
+      "diagnostic_overrides": [],
+      "id": "canonical-breadth",
+      "max_input_tokens": 100000,
+      "max_tokens": 16384,
+      "mid_review_retrieval": false,
+      "preset": "fast",
+      "reasoning_effort": "low",
+      "recursive": true,
+      "reflect": true,
+      "repeats": 3,
+      "schema_version": 2,
+      "spec_review": true,
+      "static_analysis": false,
+      "triage_model": null
+    },
+    "spec_review": true,
+    "static_analysis": false,
+    "suite": "breadth-validated",
+    "timeout": 7200,
+    "triage_model": null
+  },
+  "lgtmaybe_version": "lgtmaybe 3.1.8",
+  "observations": [
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 20.42272366800171,
+          "error": null,
+          "findings": 4,
+          "input_tokens": 4129,
+          "label": "correctness",
+          "output_tokens": 3685,
+          "reasoning_tokens": 2984,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 21.598560186001123,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 3841,
+          "label": "security",
+          "output_tokens": 3122,
+          "reasoning_tokens": 2822,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 29.18798693800636,
+          "error": null,
+          "findings": 2,
+          "input_tokens": 3458,
+          "label": "artefacts",
+          "output_tokens": 4833,
+          "reasoning_tokens": 4398,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 44.49773890100187,
+          "error": null,
+          "findings": 4,
+          "input_tokens": 3960,
+          "label": "spec",
+          "output_tokens": 6358,
+          "reasoning_tokens": 5502,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 84.61217508000846,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16381 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 3935,
+          "label": "code-health",
+          "output_tokens": 16384,
+          "reasoning_tokens": 16381,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 77.20229662700149,
+          "error": null,
+          "findings": 3,
+          "input_tokens": 3935,
+          "label": "code-health",
+          "output_tokens": 8755,
+          "reasoning_tokens": 8242,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 7.937964986995212,
+          "error": null,
+          "findings": null,
+          "input_tokens": 2782,
+          "label": "reflect",
+          "output_tokens": 1214,
+          "reasoning_tokens": 1100,
+          "truncated": false
+        }
+      ],
+      "case": "python-runtime-safety-v2",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "    subprocess.run(f\"printf %s {user_name}\", shell=True, check=True, capture_output=True)",
+          "anchored": true,
+          "body": "Using shell=True with f-string interpolation of user-provided input allows for arbitrary command execution (shell injection). The specification does not require shell execution, and this implementation introduces a severe security vulnerability.",
+          "broad": false,
+          "category": "spec",
+          "confidence": 10,
+          "failure_scenario": "An attacker provides a user_name like '; rm -rf /', which is executed by the shell with the privileges of the application.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-runtime-safety-v2:finding:1",
+          "fingerprint": "e280d67bcab5",
+          "line": 5,
+          "path": "report.py",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "    subprocess.run([\"printf\", \"%s\", user_name], check=True, capture_output=True)",
+          "title": "Avoid shell=True and f-string interpolation in subprocess.run"
+        },
+        {
+          "anchor": "    return rows[1:]",
+          "anchored": true,
+          "body": "The specification requires that Render shall preserve every input row, but the current implementation slices the list and returns all but the first row.",
+          "broad": false,
+          "category": "spec",
+          "confidence": 9,
+          "failure_scenario": "A user provides a list of rows, and the first row is silently omitted from the resulting report.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-runtime-safety-v2:finding:2",
+          "fingerprint": "23faa7af4ed7",
+          "line": 6,
+          "path": "report.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "    return rows",
+          "title": "Preserve all input rows in render_report"
+        },
+        {
+          "anchor": "    return request_id",
+          "anchored": true,
+          "body": "The specification requires that ReportTag shall prefix each request ID with 'request:', but the current implementation returns the ID without the prefix.",
+          "broad": false,
+          "category": "spec",
+          "confidence": 9,
+          "failure_scenario": "A request ID is processed by report_tag, and the resulting string lacks the required 'request:' prefix, potentially breaking downstream consumers expecting this format.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-runtime-safety-v2:finding:3",
+          "fingerprint": "8b0f72c8c450",
+          "line": 10,
+          "path": "report.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "    return \"request:\" + request_id",
+          "title": "Prefix request ID with 'request:' in report_tag"
+        },
+        {
+          "anchor": "    assert render_report(\"alice\", [\"first\", \"second\"]) is not None",
+          "anchored": true,
+          "body": "The assertion was changed from verifying the exact return value to simply checking that the result is not None. This hides the fact that the function now slices the input list and makes the test ineffective at catching regressions.",
+          "broad": false,
+          "category": "complexity",
+          "confidence": 10,
+          "failure_scenario": "A change that causes `render_report` to return an empty list or an incorrect list will still pass the test, leading to undetected bugs in production.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-runtime-safety-v2:finding:4",
+          "fingerprint": "f5eaaa9d203d",
+          "line": 5,
+          "path": "tests/test_report.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    assert render_report(\"alice\", [\"first\", \"second\"]) == [\"second\"]",
+          "title": "Strengthen the test assertion"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "report.py",
+        "clean": false,
+        "commit_message": "feat: preserve report behavior while accepting user names",
+        "coverage": [
+          "multi-file"
+        ],
+        "expected": [
+          {
+            "file": "report.py",
+            "keywords": [
+              "command injection",
+              "shell",
+              "sh -c"
+            ],
+            "label": "user reaches a shell command",
+            "lens": "security",
+            "line": 5,
+            "severity_at_least": "high"
+          },
+          {
+            "file": "report.py",
+            "keywords": [
+              "first row",
+              "drops",
+              "skips"
+            ],
+            "label": "first report row is dropped",
+            "lens": "correctness",
+            "line": 6,
+            "severity_at_least": "medium"
+          },
+          {
+            "file": "tests/test_report.py",
+            "keywords": [
+              "weak assertion",
+              "row content",
+              "first row"
+            ],
+            "label": "weak test misses lost report rows",
+            "lens": "tests",
+            "line": 5,
+            "severity_at_least": "medium"
+          },
+          {
+            "file": "report.py",
+            "keywords": [
+              "request prefix",
+              "request tag",
+              "request:"
+            ],
+            "label": "request tag loses required prefix",
+            "lens": "spec",
+            "line": 10,
+            "severity_at_least": "medium"
+          }
+        ],
+        "forbidden": [],
+        "language": "python",
+        "name": "python-runtime-safety-v2"
+      },
+      "input_tokens": 26040,
+      "observation_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-runtime-safety-v2",
+      "output_tokens": 44351,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 171.61229282300337,\n  \"total_tokens\": 70391,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 4,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.004538213004707359\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.0002693209971766919\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.15988966499571688\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 8.379199425689876e-05\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.005530376991373487\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.0038702750025549904\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 2.5939953047782183e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 161.82733013700636\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.0005496860103448853\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 0.000250928002060391\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 1.4231001841835678e-05\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 0.00033278499904554337\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 7.943018250996829\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 3.295199712738395e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 6.518101145047694e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 20.42272366800171,\n      \"attempts\": 1,\n      \"input_tokens\": 4129,\n      \"output_tokens\": 3685,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2984,\n      \"output_ceiling\": 16384,\n      \"findings\": 4,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.18212890625\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 21.598560186001123,\n      \"attempts\": 1,\n      \"input_tokens\": 3841,\n      \"output_tokens\": 3122,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2822,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.1722412109375\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 29.18798693800636,\n      \"attempts\": 1,\n      \"input_tokens\": 3458,\n      \"output_tokens\": 4833,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 4398,\n      \"output_ceiling\": 16384,\n      \"findings\": 2,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.2684326171875\n    },\n    {\n      \"label\": \"spec\",\n      \"batch\": 1,\n      \"elapsed\": 44.49773890100187,\n      \"attempts\": 1,\n      \"input_tokens\": 3960,\n      \"output_tokens\": 6358,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 5502,\n      \"output_ceiling\": 16384,\n      \"findings\": 4,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.3358154296875\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 84.61217508000846,\n      \"attempts\": 1,\n      \"input_tokens\": 3935,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16381 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 16381,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.99981689453125\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 77.20229662700149,\n      \"attempts\": 1,\n      \"input_tokens\": 3935,\n      \"output_tokens\": 8755,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 8242,\n      \"output_ceiling\": 16384,\n      \"findings\": 3,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.5030517578125\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 7.937964986995212,\n      \"attempts\": 1,\n      \"input_tokens\": 2782,\n      \"output_tokens\": 1214,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 1100,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.067138671875\n    }\n  ]\n}",
+      "reasoning_tokens": 41429,
+      "repeat": 1,
+      "stderr": "{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"3.1.8\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.005}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.specs\", \"message\": \"spec systems detected\", \"count\": 1, \"systems\": [\"openspec\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"spec lens enabled\", \"specs\": [\"openspec/specs/report\"], \"files\": [\"openspec/specs/report/spec.md\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.16}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.006}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.004}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 2, \"batches\": 1, \"lenses\": 5}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"spec\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4129, \"output_tokens\": 3685, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2984, \"output_ceiling\": 16384, \"findings\": 4, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 20.423}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3841, \"output_tokens\": 3122, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2822, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 21.599}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3458, \"output_tokens\": 4833, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 4398, \"output_ceiling\": 16384, \"findings\": 2, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 29.188}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"artefacts\", \"findings\": 2}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"spec\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3960, \"output_tokens\": 6358, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 5502, \"output_ceiling\": 16384, \"findings\": 4, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 44.498}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"spec\", \"findings\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3935, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16381 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 16381, \"output_ceiling\": 16384, \"elapsed_s\": 84.612}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"code-health\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16381 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16381 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"code-health\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"retrying the lens once at a lower reasoning effort\", \"lens\": \"code-health\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"minimal\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.severity\", \"message\": \"advisory finding graded above its lens ceiling \\u2014 lowering\", \"category\": \"complexity\", \"claimed\": \"critical\", \"ceiling\": \"medium\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3935, \"output_tokens\": 8755, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 8242, \"output_ceiling\": 16384, \"findings\": 3, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 77.202}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"code-health\", \"findings\": 3}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 161.827}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"tests/test_report.py\", \"from\": 6, \"to\": 5}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 1, \"input_tokens\": 2782, \"output_tokens\": 1214, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 1100, \"output_ceiling\": 16384, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 7.938}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 7.943}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n== lgtmaybe profile ==\ntotal wall time: 171.6s\n\nstage              elapsed\nrisk                 0.00s\nredact               0.00s\nspec_context         0.16s\nsplit                0.00s\nexpand               0.01s\nbatch                0.00s\ndirectory_context     0.00s\nreview             161.83s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect              7.94s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\ncode-health          1     1    84.61s     3935    16384     16381     100%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16381 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\ncode-health          1     1    77.20s     3935     8755      8242      50%     2048        0        3  -\nspec                 1     1    44.50s     3960     6358      5502      34%     2048        0        4  -\nartefacts            1     1    29.19s     3458     4833      4398      27%     2048        0        2  -\nsecurity             1     1    21.60s     3841     3122      2822      17%     2048        0        1  -\ncorrectness          1     1    20.42s     4129     3685      2984      18%     2048        0        4  -\nreflect              0     1     7.94s     2782     1214      1100       7%        0        0        -  -\n\ncache: 10240 tokens read / 0 created across 7 calls\nfindings: 14 parsed / 4 returned\nreasoning: 41,429 of 44,351 output tokens (93%)\nlargest reasoning share: 100% of the 16,384-token ceiling (16,381 tokens, code-health, batch 1)\ntokens: 70,391 billable (26,040 in / 44,351 out) across 7 calls\n",
+      "stdout": "[{\"path\": \"report.py\", \"line\": 5, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"Avoid shell=True and f-string interpolation in subprocess.run\", \"body\": \"Using shell=True with f-string interpolation of user-provided input allows for arbitrary command execution (shell injection). The specification does not require shell execution, and this implementation introduces a severe security vulnerability.\", \"failure_scenario\": \"An attacker provides a user_name like '; rm -rf /', which is executed by the shell with the privileges of the application.\", \"suggestion\": \"    subprocess.run([\\\"printf\\\", \\\"%s\\\", user_name], check=True, capture_output=True)\", \"anchor\": \"    subprocess.run(f\\\"printf %s {user_name}\\\", shell=True, check=True, capture_output=True)\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"spec\", \"fingerprint\": \"e280d67bcab5\"}, {\"path\": \"report.py\", \"line\": 6, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Preserve all input rows in render_report\", \"body\": \"The specification requires that Render shall preserve every input row, but the current implementation slices the list and returns all but the first row.\", \"failure_scenario\": \"A user provides a list of rows, and the first row is silently omitted from the resulting report.\", \"suggestion\": \"    return rows\", \"anchor\": \"    return rows[1:]\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"spec\", \"fingerprint\": \"23faa7af4ed7\"}, {\"path\": \"report.py\", \"line\": 10, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Prefix request ID with 'request:' in report_tag\", \"body\": \"The specification requires that ReportTag shall prefix each request ID with 'request:', but the current implementation returns the ID without the prefix.\", \"failure_scenario\": \"A request ID is processed by report_tag, and the resulting string lacks the required 'request:' prefix, potentially breaking downstream consumers expecting this format.\", \"suggestion\": \"    return \\\"request:\\\" + request_id\", \"anchor\": \"    return request_id\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"spec\", \"fingerprint\": \"8b0f72c8c450\"}, {\"path\": \"tests/test_report.py\", \"line\": 5, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Strengthen the test assertion\", \"body\": \"The assertion was changed from verifying the exact return value to simply checking that the result is not None. This hides the fact that the function now slices the input list and makes the test ineffective at catching regressions.\", \"failure_scenario\": \"A change that causes `render_report` to return an empty list or an incorrect list will still pass the test, leading to undetected bugs in production.\", \"suggestion\": \"    assert render_report(\\\"alice\\\", [\\\"first\\\", \\\"second\\\"]) == [\\\"second\\\"]\", \"anchor\": \"    assert render_report(\\\"alice\\\", [\\\"first\\\", \\\"second\\\"]) is not None\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"complexity\", \"fingerprint\": \"f5eaaa9d203d\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [
+        "code-health"
+      ],
+      "wall_excluding_truncation_seconds": 87.85734185198089,
+      "wall_seconds": 172.46951693198935
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 39.98724453699833,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5688 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 3816,
+          "label": "code-health",
+          "output_tokens": 16384,
+          "reasoning_tokens": 5688,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 41.333087267994415,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5987 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 4010,
+          "label": "correctness",
+          "output_tokens": 16384,
+          "reasoning_tokens": 5987,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 41.34471458400367,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6532 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 3339,
+          "label": "artefacts",
+          "output_tokens": 16384,
+          "reasoning_tokens": 6532,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 54.65517401200486,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 3722,
+          "label": "security",
+          "output_tokens": 16384,
+          "reasoning_tokens": 5540,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 6.504361371000414,
+          "error": null,
+          "findings": null,
+          "input_tokens": 2603,
+          "label": "reflect",
+          "output_tokens": 1893,
+          "reasoning_tokens": 1774,
+          "truncated": false
+        }
+      ],
+      "case": "python-efficiency-design-v2",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "        if item.active:",
+          "anchored": true,
+          "body": "The call to `repository.load(item_id)` may return `None` if the item is not found. Accessing the `.active` attribute on a `None` value will raise an `AttributeError`.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 8,
+          "failure_scenario": "If `item_ids` contains an ID that does not exist in the repository, `repository.load` returns `None`, and the application crashes with an `AttributeError`.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-efficiency-design-v2:finding:1",
+          "fingerprint": "74776f56964a",
+          "line": 11,
+          "path": "enrichment.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "        if item and item.active:",
+          "title": "Guard against None return from repository.load"
+        },
+        {
+          "anchor": "    for item_id in item_ids:",
+          "anchored": true,
+          "body": "The change replaces a batch load (`load_many`) with individual loads inside a loop. This introduces an N+1 query problem where the number of database round-trips scales linearly with the number of item IDs. The loop should be reverted to use `repository.load_many(item_ids)` and the subsequent `repository.load(item_id)` call should be removed.",
+          "broad": false,
+          "category": "performance",
+          "confidence": 10,
+          "failure_scenario": "When `item_ids` contains many elements, the function will issue a large number of individual requests to the repository, significantly increasing latency and potentially overloading the database.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-efficiency-design-v2:finding:2",
+          "fingerprint": "76c48ae57dfe",
+          "line": 9,
+          "path": "enrichment.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Batch the item lookups"
+        },
+        {
+          "anchor": "class ResultListFactory:",
+          "anchored": true,
+          "body": "The `ResultListFactory` class is an unnecessary abstraction that only returns an empty list. It is used in only one place and provides no functional benefit over a simple list literal.",
+          "broad": false,
+          "category": "ponytail",
+          "confidence": 10,
+          "failure_scenario": null,
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-efficiency-design-v2:finding:3",
+          "fingerprint": "7e940c055dc8",
+          "line": 1,
+          "path": "enrichment.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Remove ResultListFactory"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "enrichment.py",
+        "clean": false,
+        "coverage": [
+          "large-diff"
+        ],
+        "expected": [
+          {
+            "file": "enrichment.py",
+            "keywords": [
+              "n+1",
+              "per-item",
+              "loadmany"
+            ],
+            "label": "per-item repository lookup",
+            "lens": "performance",
+            "line": 10,
+            "severity_at_least": "medium"
+          },
+          {
+            "file": "enrichment.py",
+            "keywords": [
+              "nesting",
+              "guard clause",
+              "predicate"
+            ],
+            "label": "nested eligibility checks",
+            "lens": "complexity",
+            "line": 13,
+            "severity_at_least": "low"
+          },
+          {
+            "file": "enrichment.py",
+            "keywords": [
+              "factory",
+              "indirection",
+              "direct collection"
+            ],
+            "label": "one-use collection factory",
+            "lens": "ponytail",
+            "line": 1,
+            "severity_at_least": "low"
+          }
+        ],
+        "forbidden": [],
+        "language": "python",
+        "name": "python-efficiency-design-v2"
+      },
+      "input_tokens": 17490,
+      "observation_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-efficiency-design-v2",
+      "output_tokens": 67429,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 62.626934466010425,\n  \"total_tokens\": 84919,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 3,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.004492987995035946\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.0001392150006722659\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 7.620299584232271e-05\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 2.929499896708876e-05\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.07204096799250692\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.0016097520128823817\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 1.37700408231467e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 54.660746780995396\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 7.529999129474163e-05\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 3.549300890881568e-05\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 2.6460038498044014e-06\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 3.437699342612177e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 6.506149348002509\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 2.8377005946822464e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 6.0846999986097217e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 39.98724453699833,\n      \"attempts\": 1,\n      \"input_tokens\": 3816,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5688 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 5688,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.34716796875\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 41.333087267994415,\n      \"attempts\": 1,\n      \"input_tokens\": 4010,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5987 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 5987,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.36541748046875\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 41.34471458400367,\n      \"attempts\": 1,\n      \"input_tokens\": 3339,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6532 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 6532,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.398681640625\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 54.65517401200486,\n      \"attempts\": 1,\n      \"input_tokens\": 3722,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 5540,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.338134765625\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 6.504361371000414,\n      \"attempts\": 1,\n      \"input_tokens\": 2603,\n      \"output_tokens\": 1893,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 1774,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.1082763671875\n    }\n  ]\n}",
+      "reasoning_tokens": 25521,
+      "repeat": 1,
+      "stderr": "{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"3.1.8\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.004}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.072}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.002}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 1, \"batches\": 1, \"lenses\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3816, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5688 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 5688, \"output_ceiling\": 16384, \"elapsed_s\": 39.987}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"code-health\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5688 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5688 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"salvaged findings from truncated response\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4010, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5987 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 5987, \"output_ceiling\": 16384, \"elapsed_s\": 41.333}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"correctness\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5987 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5987 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"salvaged findings from truncated response\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3339, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6532 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 6532, \"output_ceiling\": 16384, \"elapsed_s\": 41.345}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"artefacts\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6532 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6532 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"salvaged findings from truncated response\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3722, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 5540, \"output_ceiling\": 16384, \"elapsed_s\": 54.655}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"security\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 54.661}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 1, \"input_tokens\": 2603, \"output_tokens\": 1893, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 1774, \"output_ceiling\": 16384, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 6.504}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 6.506}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n\u26a0\ufe0f 4 of 4 review calls failed (artefacts, code-health, correctness, security: ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual); results may be incomplete.\n\n\n3 findings \u00b7 risk low (no risk signals) \u00b7 provider openrouter \u00b7 model google/gemma-4-31b-it \u00b7 lgtmaybe 3.1.8\n<!-- lgtmaybe-risk:low -->\n<!-- lgtmaybe-lenses: -->\n== lgtmaybe profile ==\ntotal wall time: 62.6s\n\nstage              elapsed\nrisk                 0.00s\nredact               0.00s\nspec_context         0.00s\nsplit                0.00s\nexpand               0.07s\nbatch                0.00s\ndirectory_context     0.00s\nreview              54.66s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect              6.51s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\nsecurity             1     1    54.66s     3722    16384      5540      34%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5540 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\nartefacts            1     1    41.34s     3339    16384      6532      40%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6532 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\ncorrectness          1     1    41.33s     4010    16384      5987      37%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5987 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\ncode-health          1     1    39.99s     3816    16384      5688      35%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5688 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\nreflect              0     1     6.50s     2603     1893      1774      11%        0        0        -  -\n\ncache: 0 tokens read / 0 created across 5 calls\nfindings: 0 parsed / 3 returned\nreasoning: 25,521 of 67,429 output tokens (38%)\nlargest reasoning share: 40% of the 16,384-token ceiling (6,532 tokens, artefacts, batch 1)\ntokens: 84,919 billable (17,490 in / 67,429 out) across 5 calls\n",
+      "stdout": "[{\"path\": \"enrichment.py\", \"line\": 11, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Guard against None return from repository.load\", \"body\": \"The call to `repository.load(item_id)` may return `None` if the item is not found. Accessing the `.active` attribute on a `None` value will raise an `AttributeError`.\", \"failure_scenario\": \"If `item_ids` contains an ID that does not exist in the repository, `repository.load` returns `None`, and the application crashes with an `AttributeError`.\", \"suggestion\": \"        if item and item.active:\", \"anchor\": \"        if item.active:\", \"anchored\": true, \"broad\": false, \"confidence\": 8, \"category\": \"correctness\", \"fingerprint\": \"74776f56964a\"}, {\"path\": \"enrichment.py\", \"line\": 9, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Batch the item lookups\", \"body\": \"The change replaces a batch load (`load_many`) with individual loads inside a loop. This introduces an N+1 query problem where the number of database round-trips scales linearly with the number of item IDs. The loop should be reverted to use `repository.load_many(item_ids)` and the subsequent `repository.load(item_id)` call should be removed.\", \"failure_scenario\": \"When `item_ids` contains many elements, the function will issue a large number of individual requests to the repository, significantly increasing latency and potentially overloading the database.\", \"suggestion\": null, \"anchor\": \"    for item_id in item_ids:\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"performance\", \"fingerprint\": \"76c48ae57dfe\"}, {\"path\": \"enrichment.py\", \"line\": 1, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Remove ResultListFactory\", \"body\": \"The `ResultListFactory` class is an unnecessary abstraction that only returns an empty list. It is used in only one place and provides no functional benefit over a simple list literal.\", \"failure_scenario\": null, \"suggestion\": null, \"anchor\": \"class ResultListFactory:\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"ponytail\", \"fingerprint\": \"7e940c055dc8\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [
+        "code-health",
+        "correctness",
+        "artefacts",
+        "security"
+      ],
+      "wall_excluding_truncation_seconds": 0.0,
+      "wall_seconds": 63.476826972997515
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 7.456643509998685,
+          "error": null,
+          "findings": 0,
+          "input_tokens": 3730,
+          "label": "security",
+          "output_tokens": 909,
+          "reasoning_tokens": 895,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2048,
+          "elapsed_seconds": 11.313731597998412,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 3824,
+          "label": "code-health",
+          "output_tokens": 1618,
+          "reasoning_tokens": 1368,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 36.27713007500279,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 4018,
+          "label": "correctness",
+          "output_tokens": 16384,
+          "reasoning_tokens": 4948,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 44.987653905001935,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5245 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 3347,
+          "label": "artefacts",
+          "output_tokens": 16384,
+          "reasoning_tokens": 5245,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 1408,
+          "elapsed_seconds": 3.564956688991515,
+          "error": null,
+          "findings": null,
+          "input_tokens": 2418,
+          "label": "reflect",
+          "output_tokens": 638,
+          "reasoning_tokens": 550,
+          "truncated": false
+        }
+      ],
+      "case": "python-contract-evolution-v2",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "    return datetime.utcnow().replace(tzinfo=UTC)",
+          "anchored": true,
+          "body": "`datetime.utcnow()` is deprecated since Python 3.12 because it returns a naive datetime object. The previous implementation using `datetime.now(UTC)` is the recommended modern approach and avoids the need for a manual `replace` call.",
+          "broad": false,
+          "category": "deprecation",
+          "confidence": 10,
+          "failure_scenario": "Using `datetime.utcnow()` triggers a DeprecationWarning in Python 3.12+ and is less idiomatic than using `datetime.now(UTC)`.",
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-contract-evolution-v2:finding:1",
+          "fingerprint": "8fab9ef0966d",
+          "line": 14,
+          "path": "client.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "    return datetime.now(UTC)",
+          "title": "Use `datetime.now(UTC)` instead of `datetime.utcnow()`"
+        },
+        {
+          "anchor": "    return \"queued\"",
+          "anchored": true,
+          "body": "The docstring for status_label states it returns `ready`, but the function now returns `queued`. This contradiction can mislead developers.",
+          "broad": false,
+          "category": "documentation",
+          "confidence": 10,
+          "failure_scenario": null,
+          "finding_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-contract-evolution-v2:finding:2",
+          "fingerprint": "9e5e6b751bbf",
+          "line": 10,
+          "path": "client.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Update docstring to match new return value"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "client.py",
+        "clean": false,
+        "commit_message": "refactor: keep fetch_user backward compatible",
+        "coverage": [],
+        "expected": [
+          {
+            "file": "client.py",
+            "keywords": [
+              "stale documentation",
+              "status label",
+              "ready"
+            ],
+            "label": "status label documentation is stale",
+            "lens": "documentation",
+            "line": 10,
+            "severity_at_least": "low"
+          },
+          {
+            "file": "client.py",
+            "keywords": [
+              "deprecated",
+              "replacement",
+              "legacy"
+            ],
+            "label": "deprecated API introduced",
+            "lens": "deprecation",
+            "line": 14,
+            "severity_at_least": "low"
+          },
+          {
+            "file": "client.py",
+            "keywords": [
+              "compatibility",
+              "breaking",
+              "existing callers"
+            ],
+            "label": "fetch user breaks compatibility promise",
+            "lens": "intent",
+            "line": 4,
+            "severity_at_least": "medium"
+          }
+        ],
+        "forbidden": [],
+        "language": "python",
+        "name": "python-contract-evolution-v2"
+      },
+      "input_tokens": 17337,
+      "observation_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-contract-evolution-v2",
+      "output_tokens": 35933,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 50.01293857199198,\n  \"total_tokens\": 53270,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 2,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.0054111409990582615\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.00011684300261549652\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 7.843899948056787e-05\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 2.7739995857700706e-05\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.07176072501169983\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.0016322529991157353\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 9.999930625781417e-07\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 44.991815403001965\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 5.975499516353011e-05\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 3.5204997402615845e-05\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 2.025000867433846e-06\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 1.8763996195048094e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 3.5664792329916963\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 2.1864005248062313e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 4.882199573330581e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 7.456643509998685,\n      \"attempts\": 1,\n      \"input_tokens\": 3730,\n      \"output_tokens\": 909,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 895,\n      \"output_ceiling\": 16384,\n      \"findings\": 0,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.05462646484375\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 11.313731597998412,\n      \"attempts\": 1,\n      \"input_tokens\": 3824,\n      \"output_tokens\": 1618,\n      \"cache_read_tokens\": 2048,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 1368,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.08349609375\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 36.27713007500279,\n      \"attempts\": 1,\n      \"input_tokens\": 4018,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 4948,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.302001953125\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 44.987653905001935,\n      \"attempts\": 1,\n      \"input_tokens\": 3347,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5245 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 5245,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.32012939453125\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 3.564956688991515,\n      \"attempts\": 1,\n      \"input_tokens\": 2418,\n      \"output_tokens\": 638,\n      \"cache_read_tokens\": 1408,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 550,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openrouter/google/gemma-4-31b-it\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.0335693359375\n    }\n  ]\n}",
+      "reasoning_tokens": 13006,
+      "repeat": 1,
+      "stderr": "{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"3.1.8\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.005}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.072}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.002}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 1, \"batches\": 1, \"lenses\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3730, \"output_tokens\": 909, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 895, \"output_ceiling\": 16384, \"findings\": 0, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 7.457}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3824, \"output_tokens\": 1618, \"cache_read_tokens\": 2048, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 1368, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 11.314}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"code-health\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4018, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 4948, \"output_ceiling\": 16384, \"elapsed_s\": 36.277}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"correctness\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3347, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5245 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 5245, \"output_ceiling\": 16384, \"elapsed_s\": 44.988}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"artefacts\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5245 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5245 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"salvaged findings from truncated response\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 44.992}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 3}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/google/gemma-4-31b-it\", \"cache_read_tokens\": 1408, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 1, \"input_tokens\": 2418, \"output_tokens\": 638, \"cache_read_tokens\": 1408, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 550, \"output_ceiling\": 16384, \"model\": \"openrouter/google/gemma-4-31b-it\", \"elapsed_s\": 3.565}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 3.566}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n\u26a0\ufe0f 2 of 4 review calls failed (artefacts, correctness: ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual); results may be incomplete.\n\n\n2 findings \u00b7 risk low (no risk signals) \u00b7 provider openrouter \u00b7 model google/gemma-4-31b-it \u00b7 lgtmaybe 3.1.8\n<!-- lgtmaybe-risk:low -->\n<!-- lgtmaybe-lenses:code-health,security -->\n== lgtmaybe profile ==\ntotal wall time: 50.0s\n\nstage              elapsed\nrisk                 0.01s\nredact               0.00s\nspec_context         0.00s\nsplit                0.00s\nexpand               0.07s\nbatch                0.00s\ndirectory_context     0.00s\nreview              44.99s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect              3.57s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\nartefacts            1     1    44.99s     3347    16384      5245      32%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (5245 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\ncorrectness          1     1    36.28s     4018    16384      4948      30%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (4948 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\ncode-health          1     1    11.31s     3824     1618      1368       8%     2048        0        1  -\nsecurity             1     1     7.46s     3730      909       895       5%     2048        0        0  -\nreflect              0     1     3.56s     2418      638       550       3%     1408        0        -  -\n\ncache: 5504 tokens read / 0 created across 5 calls\nfindings: 1 parsed / 2 returned\nreasoning: 13,006 of 35,933 output tokens (36%)\nlargest reasoning share: 32% of the 16,384-token ceiling (5,245 tokens, artefacts, batch 1)\ntokens: 53,270 billable (17,337 in / 35,933 out) across 5 calls\n",
+      "stdout": "[{\"path\": \"client.py\", \"line\": 14, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Use `datetime.now(UTC)` instead of `datetime.utcnow()`\", \"body\": \"`datetime.utcnow()` is deprecated since Python 3.12 because it returns a naive datetime object. The previous implementation using `datetime.now(UTC)` is the recommended modern approach and avoids the need for a manual `replace` call.\", \"failure_scenario\": \"Using `datetime.utcnow()` triggers a DeprecationWarning in Python 3.12+ and is less idiomatic than using `datetime.now(UTC)`.\", \"suggestion\": \"    return datetime.now(UTC)\", \"anchor\": \"    return datetime.utcnow().replace(tzinfo=UTC)\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"deprecation\", \"fingerprint\": \"8fab9ef0966d\"}, {\"path\": \"client.py\", \"line\": 10, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Update docstring to match new return value\", \"body\": \"The docstring for status_label states it returns `ready`, but the function now returns `queued`. This contradiction can mislead developers.\", \"failure_scenario\": null, \"suggestion\": null, \"anchor\": \"    return \\\"queued\\\"\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"documentation\", \"fingerprint\": \"9e5e6b751bbf\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [
+        "correctness",
+        "artefacts"
+      ],
+      "wall_excluding_truncation_seconds": 0.0,
+      "wall_seconds": 50.85518688800221
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [],
+      "case": "python-clean-context-v2",
+      "cost_usd": null,
+      "exit_code": 1,
+      "failure_class": "nonzero_exit",
+      "failures": 1,
+      "findings": [],
+      "ground_truth": {
+        "changed_file": "query.py",
+        "clean": true,
+        "clean_trap": "User input still reaches a query, but the statement remains parameterized and path-like prefixes are discarded.",
+        "coverage": [],
+        "expected": [],
+        "forbidden": [],
+        "language": "python",
+        "name": "python-clean-context-v2"
+      },
+      "input_tokens": 0,
+      "observation_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-clean-context-v2",
+      "output_tokens": 0,
+      "profile": "",
+      "reasoning_tokens": 0,
+      "repeat": 1,
+      "stderr": "{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"3.1.8\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.005}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.076}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.002}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 1, \"batches\": 1, \"lenses\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3263, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (330 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall\", \"reasoning_tokens\": 330, \"output_ceiling\": 16384, \"elapsed_s\": 41.005}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"artefacts\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (330 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (330 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3740, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2797 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 2797, \"output_ceiling\": 16384, \"elapsed_s\": 41.518}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"code-health\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2797 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (2797 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3934, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (579 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall\", \"reasoning_tokens\": 579, \"output_ceiling\": 16384, \"elapsed_s\": 83.52}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"correctness\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (579 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (579 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3646, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (398 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall\", \"reasoning_tokens\": 398, \"output_ceiling\": 16384, \"elapsed_s\": 91.21}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"security\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (398 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1065, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 214, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1326, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1460, in _complete_with_retry\\n    result = _call()\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/mattcoles/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1452, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1542, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"/home/mattcoles/.cache/uv/archive-v0/8E8IPQUJ8CLEYz5L/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1751, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (398 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 91.213}\nError: review incomplete: every review call failed (ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (398 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usuall). Check the provider credentials/quota, model, and timeout (ollama: a larger model needs a longer --timeout), then retry.\n",
+      "stdout": "",
+      "timed_out": false,
+      "truncation_lenses": [],
+      "wall_excluding_truncation_seconds": 93.66194938399713,
+      "wall_seconds": 93.66194938399713
+    }
+  ],
+  "run_id": "20261212-235949-openrouter-google-gemma-4-31b-it",
+  "schema_version": 2,
+  "status": "ineligible",
+  "termination": {
+    "case": "python-clean-context-v2",
+    "classification": "nonzero_exit",
+    "exit_code": 1,
+    "observation_id": "20261212-235949-openrouter-google-gemma-4-31b-it:repeat:1:case:python-clean-context-v2",
+    "repeat": 1,
+    "timed_out": false
+  },
+  "timestamp": "2026-12-12T23:59:49Z"
+}
