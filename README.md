@@ -108,7 +108,7 @@ Complete `long-horizon-validated` runs using `canonical-long-horizon`, ranked by
 | 2026-12-07 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 3.1.4 | 69.4% [62.5–73.5%] | 100.0% | 68.8% [62.5–78.1%] | 67.6% [61.1–76.9%] | 22 [20–25] | 12 [6–14] |
 | 2026-12-12 | openrouter | anthropic/claude-opus-4.7 | lgtmaybe 3.1.7 | 69.1% [52.3–75.0%] | 100.0% | 81.2% [71.9–84.4%] | 66.7% [48.9–73.0%] | 26 [23–27] | 13 [10–24] |
 | 2026-12-12 | openrouter | anthropic/claude-sonnet-5 | lgtmaybe 3.1.7 | 68.6% [60.2–72.9%] | 100.0% | 87.5% [81.2–87.5%] | 65.1% [56.5–70.0%] | 28 [26–28] | 15 [12–20] |
-| 2026-12-12 | openrouter | z-ai/glm-5.4 | lgtmaybe 3.1.7 | 66.3% [61.4–68.6%] | 100.0% | 84.4% [81.2–87.5%] | 63.4% [57.4–65.1%] | 27 [26–28] | 15 [15–20] |
+| 2026-12-13 | openrouter | google/gemma-4-26b-a4b-it | lgtmaybe 3.1.8 | 67.3% [62.5–71.4%] | 100.0% | 46.9% [43.8–50.0%] | 77.8% [68.2–80.0%] | 15 [14–16] | 4 [4–7] |
 
 ## Historical long horizon — top 10
 
