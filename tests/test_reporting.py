@@ -1158,13 +1158,14 @@ def _three_repeat_run(model: str = "repeated") -> dict[str, object]:
     return _repeated(run, caught, [], [*caught, _EXTRA_FINDING])
 
 
-def test_three_repeat_long_horizon_run_reports_median_with_range() -> None:
+def test_three_repeat_long_horizon_run_reports_median_only() -> None:
     rendered = render_results([_three_repeat_run()])
 
     assert (
-        "| 2026-12-07 | openrouter | repeated | lgtmaybe 2.0 | 55.6% [0.0–100.0%] | — | "
-        "100.0% [0.0–100.0%] | 100.0% [50.0–100.0%] |" in rendered
+        "| 2026-12-07 | openrouter | repeated | lgtmaybe 2.0 | 55.6% | — | 100.0% | 100.0% |"
+        in rendered
     )
+    assert "–" not in rendered.partition("| repeated |")[2].partition("\n")[0]
 
 
 def test_single_repeat_long_horizon_run_is_listed_and_marked() -> None:
@@ -1205,7 +1206,7 @@ def test_long_horizon_ranks_by_median_not_best_repeat() -> None:
     assert rendered.index("| steady |") < rendered.index("| lucky |")
 
 
-def test_all_runs_table_and_dashboard_show_score_range_and_single_repeats() -> None:
+def test_all_runs_table_and_dashboard_show_one_score_and_single_repeats() -> None:
     single = context_raw(
         "2026-12-01T00:00:00Z",
         "single",
@@ -1220,8 +1221,8 @@ def test_all_runs_table_and_dashboard_show_score_range_and_single_repeats() -> N
     assert metrics["repeated"]["score_max"] == 1.0
     assert metrics["single"]["repeats"] == 1
     markdown = render_detailed_results(data)
-    assert "| complete | 55.6% [0.0–100.0%] |" in markdown
+    assert "| complete | 55.6% |" in markdown
     assert "| complete | 100.0% (1 run) |" in markdown
     html = render_dashboard(data)
-    assert "score_min" in html
+    assert "m.score_min" not in html
     assert "(1 run)" in html

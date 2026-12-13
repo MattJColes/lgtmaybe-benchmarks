@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> None:
             variant = json.loads(args.variant.read_text(encoding="utf-8"))
             print(json.dumps(compare_diagnostic_runs(baseline, variant), indent=2))
             return
-        from lgtmaybe_bench.runner import resolve_profile_args
+        from lgtmaybe_bench.profiles import resolve_profile_args
 
         profile = resolve_profile_args(args)
         _positive(parser, "--repeats", profile.repeats)

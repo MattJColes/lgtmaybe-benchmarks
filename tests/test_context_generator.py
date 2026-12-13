@@ -12,7 +12,7 @@ from lgtmaybe_bench.context_generator import (
     generate_suite,
 )
 from lgtmaybe_bench.corpus import discover_cases, load_suite
-from lgtmaybe_bench.runner import get_profile
+from lgtmaybe_bench.profiles import get_profile
 from lgtmaybe_bench.scoring import parse_case
 
 

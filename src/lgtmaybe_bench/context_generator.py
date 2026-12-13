@@ -181,7 +181,7 @@ BUGS = (
         "ignored-threshold",
         "intent",
         ("threshold", "hardcod", "ignor", "unused"),
-        '> 5000:',
+        "> 5000:",
     ),
 )
 
@@ -271,9 +271,9 @@ def _template_merge(func: PlannedFunction, rng: random.Random, variant: str) -> 
         "",
         "    Later batches win on duplicate identifiers after ordering by arrival.",
         '    """',
-        '    merged: dict[str, dict[str, object]] = {}',
+        "    merged: dict[str, dict[str, object]] = {}",
         f"    for batch in {root}:",
-        '        for entry in batch:',
+        "        for entry in batch:",
         '            merged[str(entry["id"])] = dict(entry)',
         '    ordered = sorted(merged.values(), key=lambda entry: str(entry.get("arrived_at", "")))',
         "    normalized: list[dict[str, object]] = []",
@@ -293,8 +293,7 @@ def _template_allocate(func: PlannedFunction, rng: random.Random, variant: str) 
         "",
         "    Each bucket receives a share proportional to its weight, rounded down.",
         '    """',
-        '    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in '
-        f"{root}}}",
+        f'    weights = {{str(bucket["name"]): float(bucket["weight"]) for bucket in {root}}}',
         "    total_weight = sum(weights.values())",
         "    allocation: dict[str, int] = {}",
         "    if total_weight <= 0:",
@@ -551,9 +550,7 @@ def _emit_module(
         function_lines = TEMPLATES[kind](function, rng, variant)
         if function.bug is not None and variant == "changed":
             offset = next(
-                offset
-                for offset, line in enumerate(function_lines)
-                if function.bug.marker in line
+                offset for offset, line in enumerate(function_lines) if function.bug.marker in line
             )
             key_lines[function.name] = len(lines) + 1 + offset
         lines.extend(function_lines)
@@ -620,6 +617,4 @@ def generate_suite(corpus_root: Path) -> None:
     }
     target = corpus_root / "suites" / f"{SUITE_ID}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
+    target.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")

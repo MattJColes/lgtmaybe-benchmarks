@@ -16,19 +16,21 @@ from typing import Any
 import pytest
 
 from lgtmaybe_bench import runner
+from lgtmaybe_bench.audit import read_audit_trace
 from lgtmaybe_bench.cli import build_parser, main, resolve_lgtmaybe_command, resolved_concurrency
-from lgtmaybe_bench.reporting import regenerate_reports
-from lgtmaybe_bench.runner import (
+from lgtmaybe_bench.profiles import (
     CANONICAL_PROFILE_ID,
+    get_profile,
+    resolve_profile,
+    resolve_profile_args,
+)
+from lgtmaybe_bench.reporting import regenerate_reports
+from lgtmaybe_bench.review_output import parse_review_output
+from lgtmaybe_bench.runner import (
     RunConfig,
     _parse_uv_tool_version,
     build_case_repo,
     execute_benchmark,
-    get_profile,
-    parse_review_output,
-    read_audit_trace,
-    resolve_profile,
-    resolve_profile_args,
     run_review,
     save_raw_result,
 )

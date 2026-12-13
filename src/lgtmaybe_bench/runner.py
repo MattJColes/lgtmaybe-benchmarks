@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-import gzip
-import hashlib
 import json
-import math
 import re
 import shutil
 import subprocess
@@ -17,148 +14,24 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
-from lgtmaybe_bench.scoring import Finding, parse_findings
+from lgtmaybe_bench.audit import AuditCapture, read_audit_trace, store_audit
+from lgtmaybe_bench.profiles import (
+    CANONICAL_PROFILE_ID,
+    LONG_HORIZON_PROFILE_ID,
+    resolve_profile_args,
+)
+from lgtmaybe_bench.review_output import ProfileCall, parse_profile_json, parse_review_output
+from lgtmaybe_bench.scoring import Finding
 
-TRUNCATION_MARKERS = ("truncat", "output_limit", "length", "max_tokens")
 RAW_IN_PROGRESS = "in_progress"
 RAW_COMPLETE = "complete"
 RAW_INELIGIBLE = "ineligible"
-CANONICAL_PROFILE_ID = "canonical-breadth"
-LONG_HORIZON_PROFILE_ID = "canonical-long-horizon"
-CANONICAL_MAX_TOKENS = 16_384
-CANONICAL_REASONING_EFFORT = "low"
 # Seconds to wait before re-probing a version that came back unknown (e.g. a network blip).
 VERSION_PROBE_RETRY_DELAYS = (10, 30, 90)
 
 # A full-corpus run under either of these profiles publishes a result only when every
 # observation is failure-free, so it has nothing left to earn after its first failure.
 FAIL_FAST_PROFILE_IDS = frozenset({CANONICAL_PROFILE_ID, LONG_HORIZON_PROFILE_ID})
-
-
-@dataclass(frozen=True, slots=True)
-class ResolvedProfile:
-    id: str
-    base_profile_id: str
-    schema_version: int
-    canonical: bool
-    repeats: int
-    preset: str
-    reasoning_effort: str | None
-    max_tokens: int | None
-    max_input_tokens: int
-    reflect: bool
-    recursive: bool
-    spec_review: bool
-    static_analysis: bool
-    mid_review_retrieval: bool
-    triage_model: str | None = None
-    diagnostic_overrides: tuple[str, ...] = ()
-
-
-def _profile(
-    profile_id: str,
-    *,
-    canonical: bool = False,
-    repeats: int = 1,
-    preset: str = "fast",
-    reasoning_effort: str | None = None,
-    max_tokens: int | None = None,
-    max_input_tokens: int = 100_000,
-    schema_version: int = 1,
-) -> ResolvedProfile:
-    return ResolvedProfile(
-        id=profile_id,
-        base_profile_id=profile_id,
-        schema_version=schema_version,
-        canonical=canonical,
-        repeats=repeats,
-        preset=preset,
-        reasoning_effort=reasoning_effort,
-        max_tokens=max_tokens,
-        max_input_tokens=max_input_tokens,
-        reflect=True,
-        recursive=True,
-        spec_review=True,
-        static_analysis=False,
-        mid_review_retrieval=False,
-        triage_model=None,
-    )
-
-
-PROFILES = {
-    CANONICAL_PROFILE_ID: _profile(
-        CANONICAL_PROFILE_ID,
-        canonical=True,
-        repeats=3,
-        reasoning_effort=CANONICAL_REASONING_EFFORT,
-        max_tokens=CANONICAL_MAX_TOKENS,
-        schema_version=2,
-    ),
-    LONG_HORIZON_PROFILE_ID: _profile(
-        LONG_HORIZON_PROFILE_ID, repeats=3, preset="full", schema_version=2
-    ),
-    "diagnostic-full-v1": _profile("diagnostic-full-v1", preset="full"),
-    "diagnostic-4k-v1": _profile("diagnostic-4k-v1", max_tokens=4096),
-    "diagnostic-large-diff-v1": _profile("diagnostic-large-diff-v1", max_input_tokens=20_000),
-}
-
-
-def get_profile(profile_id: str) -> ResolvedProfile:
-    try:
-        return PROFILES[profile_id]
-    except KeyError as exc:
-        raise ValueError(f"unknown profile: {profile_id}") from exc
-
-
-def resolve_profile(profile_id: str, overrides: dict[str, Any]) -> ResolvedProfile:
-    base = get_profile(profile_id)
-    allowed = {
-        "repeats",
-        "preset",
-        "reasoning_effort",
-        "max_tokens",
-        "max_input_tokens",
-        "reflect",
-        "recursive",
-        "spec_review",
-        "static_analysis",
-        "mid_review_retrieval",
-        "triage_model",
-    }
-    unknown = sorted(overrides.keys() - allowed)
-    if unknown:
-        raise ValueError(f"unknown profile override(s): {', '.join(unknown)}")
-    changed = tuple(sorted(key for key, value in overrides.items() if getattr(base, key) != value))
-    if not changed:
-        return base
-    values = {key: overrides[key] for key in changed}
-    return replace(
-        base,
-        **values,
-        id="diagnostic-custom-v1",
-        canonical=False,
-        diagnostic_overrides=changed,
-    )
-
-
-def resolve_profile_args(args: Any) -> ResolvedProfile:
-    override_names = (
-        "repeats",
-        "preset",
-        "reasoning_effort",
-        "max_tokens",
-        "max_input_tokens",
-        "reflect",
-        "recursive",
-        "spec_review",
-        "static_analysis",
-        "mid_review_retrieval",
-        "triage_model",
-    )
-    overrides = {
-        name: value for name in override_names if (value := getattr(args, name, None)) is not None
-    }
-    return resolve_profile(getattr(args, "profile", CANONICAL_PROFILE_ID), overrides)
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,29 +54,6 @@ class RunConfig:
 
 
 @dataclass(frozen=True, slots=True)
-class ProfileCall:
-    label: str
-    batch: int
-    attempts: int
-    elapsed_seconds: float
-    input_tokens: int
-    output_tokens: int
-    reasoning_tokens: int
-    cache_read_tokens: int
-    cache_creation_tokens: int
-    findings: int | None
-    error: str | None
-    truncated: bool
-
-
-@dataclass(frozen=True, slots=True)
-class AuditCapture:
-    state: str
-    jsonl: str | None
-    schema_versions: tuple[int, ...] = ()
-
-
-@dataclass(frozen=True, slots=True)
 class Observation:
     findings: tuple[Finding, ...]
     stdout: str
@@ -222,38 +72,6 @@ class Observation:
     reasoning_tokens: int
     audit: AuditCapture
     cost_usd: float | None = None
-
-
-def read_audit_trace(target: Path | None) -> AuditCapture:
-    if target is None:
-        return AuditCapture("unsupported", None)
-    partial = target.with_name(f"{target.name}.partial")
-    source = target if target.is_file() else partial if partial.is_file() else None
-    if source is None:
-        return AuditCapture("unavailable", None)
-    serialized = source.read_text(encoding="utf-8")
-    try:
-        events = [json.loads(line) for line in serialized.splitlines()]
-    except json.JSONDecodeError:
-        return AuditCapture("malformed", serialized)
-    if not events or not all(isinstance(event, dict) for event in events):
-        return AuditCapture("malformed", serialized)
-    versions = tuple(
-        sorted(
-            {
-                version
-                for event in events
-                if isinstance((version := event.get("schema_version")), int)
-            }
-        )
-    )
-    terminal = events[-1]
-    state = (
-        str(terminal.get("status"))
-        if terminal.get("event") == "run_finished" and terminal.get("status")
-        else "partial"
-    )
-    return AuditCapture(state, serialized, versions)
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -280,131 +98,6 @@ def build_case_repo(case_dir: Path, destination: Path) -> Path:
         raise ValueError(f"{case_dir.name}: commit_message must be a non-empty string")
     _git(destination, "commit", "-qm", message)
     return destination
-
-
-def _reported(value: str) -> str:
-    """lgtmaybe renders `-` for a count it never received; that call still happened."""
-    return "0" if value == "-" else value
-
-
-def parse_review_output(stdout: str) -> tuple[tuple[Finding, ...], str, tuple[ProfileCall, ...]]:
-    decoder = json.JSONDecoder()
-    try:
-        raw_findings, end = decoder.raw_decode(stdout.lstrip())
-    except json.JSONDecodeError as exc:
-        raise ValueError("lgtmaybe stdout did not start with valid JSON") from exc
-    profile = stdout.lstrip()[end:].strip()
-    calls: list[ProfileCall] = []
-    columns: list[str] | None = None
-    for line in profile.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("call "):
-            columns = stripped.split()
-            continue
-        if columns is None:
-            continue
-        fields = stripped.split(maxsplit=len(columns) - 1)
-        if len(fields) != len(columns):
-            continue
-        values = dict(zip(columns, fields, strict=True))
-        try:
-            raw_error = values["error"]
-            error = None if raw_error == "-" else raw_error
-            raw_finding_count = values.get("findings")
-            calls.append(
-                ProfileCall(
-                    label=values["call"],
-                    batch=int(_reported(values["batch"])),
-                    attempts=int(_reported(values["tries"])),
-                    elapsed_seconds=float(_reported(values["elapsed"].removesuffix("s"))),
-                    input_tokens=int(_reported(values["in_tok"])),
-                    output_tokens=int(_reported(values["out_tok"])),
-                    reasoning_tokens=int(_reported(values["think_tok"])),
-                    cache_read_tokens=int(_reported(values["cache_rd"])),
-                    cache_creation_tokens=int(_reported(values["cache_wr"])),
-                    findings=(None if raw_finding_count in (None, "-") else int(raw_finding_count)),
-                    error=error,
-                    truncated=bool(
-                        error and any(marker in error.casefold() for marker in TRUNCATION_MARKERS)
-                    ),
-                )
-            )
-        except (KeyError, ValueError):
-            continue
-    return parse_findings(raw_findings), profile, tuple(calls)
-
-
-def parse_profile_json(path: Path) -> tuple[str, tuple[ProfileCall, ...], float | None]:
-    if not path.is_file():
-        raise ValueError("lgtmaybe profile JSON was not written")
-    profile = path.read_text(encoding="utf-8")
-    try:
-        raw = json.loads(profile)
-    except json.JSONDecodeError as exc:
-        raise ValueError("lgtmaybe profile JSON was not valid JSON") from exc
-    if not isinstance(raw, dict):
-        raise ValueError("lgtmaybe profile JSON must be an object")
-    if raw.get("schema_version") != 1:
-        version = raw.get("schema_version")
-        raise ValueError(f"unsupported lgtmaybe profile schema version: {version}")
-    raw_calls = raw.get("calls")
-    if not isinstance(raw_calls, list) or not raw_calls:
-        raise ValueError("lgtmaybe profile JSON contained no calls")
-    raw_cost = raw.get("total_cost_usd")
-    if raw_cost is not None and (
-        isinstance(raw_cost, bool)
-        or not isinstance(raw_cost, int | float)
-        or not math.isfinite(raw_cost)
-        or raw_cost < 0
-    ):
-        raise ValueError("lgtmaybe profile total_cost_usd must be a non-negative number or null")
-
-    def integer(call: dict[str, Any], field: str, *, nullable: bool = False) -> int | None:
-        value = call.get(field)
-        if value is None and nullable:
-            return None
-        if type(value) is not int:
-            raise ValueError(f"lgtmaybe profile call field {field} must be an integer")
-        return value
-
-    calls: list[ProfileCall] = []
-    for raw_call in raw_calls:
-        if not isinstance(raw_call, dict):
-            raise ValueError("lgtmaybe profile call must be an object")
-        label = raw_call.get("label")
-        elapsed = raw_call.get("elapsed")
-        error = raw_call.get("error")
-        if not isinstance(label, str) or not label:
-            raise ValueError("lgtmaybe profile call field label must be a non-empty string")
-        if isinstance(elapsed, bool) or not isinstance(elapsed, int | float):
-            raise ValueError("lgtmaybe profile call field elapsed must be a number")
-        if error is not None and not isinstance(error, str):
-            raise ValueError("lgtmaybe profile call field error must be a string or null")
-        reasoning_tokens = integer(raw_call, "reasoning_tokens", nullable=True)
-        output_ceiling = integer(raw_call, "output_ceiling", nullable=True)
-        findings = integer(raw_call, "findings", nullable=True)
-        output_tokens = integer(raw_call, "output_tokens")
-        assert output_tokens is not None
-        calls.append(
-            ProfileCall(
-                label=label,
-                batch=integer(raw_call, "batch") or 0,
-                attempts=integer(raw_call, "attempts") or 0,
-                elapsed_seconds=float(elapsed),
-                input_tokens=integer(raw_call, "input_tokens") or 0,
-                output_tokens=output_tokens,
-                reasoning_tokens=reasoning_tokens or 0,
-                cache_read_tokens=integer(raw_call, "cache_read_tokens") or 0,
-                cache_creation_tokens=integer(raw_call, "cache_creation_tokens") or 0,
-                findings=findings,
-                error=error,
-                truncated=bool(
-                    (error and any(marker in error.casefold() for marker in TRUNCATION_MARKERS))
-                    or (output_ceiling is not None and output_tokens >= output_ceiling)
-                ),
-            )
-        )
-    return profile, tuple(calls), None if raw_cost is None else float(raw_cost)
 
 
 def _command(
@@ -615,27 +308,6 @@ def _profile_json_supported(executable: list[str]) -> bool:
     return _review_option_supported(executable, "--profile-json")
 
 
-def _store_audit(root: Path, observation_id: str, capture: AuditCapture) -> dict[str, Any]:
-    metadata: dict[str, Any] = {
-        "state": capture.state,
-        "schema_versions": list(capture.schema_versions),
-        "path": None,
-        "sha256": None,
-    }
-    if capture.jsonl is None:
-        return metadata
-    directory = root / "results" / "audit"
-    directory.mkdir(parents=True, exist_ok=True)
-    name = re.sub(r"[^a-zA-Z0-9._-]+", "-", observation_id).strip("-")
-    artifact = directory / f"{name}.jsonl.gz"
-    compressed = gzip.compress(capture.jsonl.encode(), mtime=0)
-    with artifact.open("xb") as stream:
-        stream.write(compressed)
-    metadata["path"] = artifact.relative_to(root).as_posix()
-    metadata["sha256"] = hashlib.sha256(compressed).hexdigest()
-    return metadata
-
-
 def _redact_api_base(value: str | None) -> str | None:
     if value is None:
         return None
@@ -772,7 +444,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                     **_jsonable_observation(
                         observation,
                         observation_id,
-                        _store_audit(root, observation_id, observation.audit),
+                        store_audit(root, observation_id, observation.audit),
                     ),
                 }
             )

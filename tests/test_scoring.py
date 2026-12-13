@@ -555,21 +555,29 @@ class TestCallCompleteness:
         assert call_completeness([{"calls": [{"findings": 0}, {"findings": 0}]}]) == 1.0
 
     def test_successful_non_finding_stages_do_not_lower_completeness(self) -> None:
-        observations = [{"calls": [
-            {"label": "security", "findings": 1, "error": None},
-            {"label": "reflect", "findings": None, "error": None},
-            {"label": "triage", "findings": None, "error": None},
-            {"label": "repair:security", "findings": None, "error": None},
-        ]}]
+        observations = [
+            {
+                "calls": [
+                    {"label": "security", "findings": 1, "error": None},
+                    {"label": "reflect", "findings": None, "error": None},
+                    {"label": "triage", "findings": None, "error": None},
+                    {"label": "repair:security", "findings": None, "error": None},
+                ]
+            }
+        ]
         assert call_completeness(observations) == 1.0
         assert stage_failures(observations) == {}
 
     def test_failed_review_and_stage_are_reported_separately(self) -> None:
-        observations = [{"calls": [
-            {"label": "security", "findings": 1, "error": None},
-            {"label": "correctness", "findings": None, "error": "invalid response"},
-            {"label": "reflect", "findings": None, "error": "timeout"},
-        ]}]
+        observations = [
+            {
+                "calls": [
+                    {"label": "security", "findings": 1, "error": None},
+                    {"label": "correctness", "findings": None, "error": "invalid response"},
+                    {"label": "reflect", "findings": None, "error": "timeout"},
+                ]
+            }
+        ]
         assert call_completeness(observations) == 0.5
         assert stage_failures(observations) == {"reflect": 1}
 
@@ -623,20 +631,28 @@ class TestLensCompleteness:
     so a recovered first attempt is not counted as a lost lens."""
 
     def test_a_lens_truncated_then_recovered_counts_as_complete(self) -> None:
-        observations = [{"calls": [
-            {"label": "security", "findings": None, "truncated": True},
-            {"label": "security", "findings": 2},
-            {"label": "tests", "findings": 0},
-        ]}]
+        observations = [
+            {
+                "calls": [
+                    {"label": "security", "findings": None, "truncated": True},
+                    {"label": "security", "findings": 2},
+                    {"label": "tests", "findings": 0},
+                ]
+            }
+        ]
         assert lens_completeness(observations) == 1.0
         assert call_completeness(observations) == pytest.approx(2 / 3)
 
     def test_a_lens_with_only_failed_calls_counts_as_incomplete(self) -> None:
-        observations = [{"calls": [
-            {"label": "security", "findings": None, "truncated": True},
-            {"label": "security", "findings": None, "truncated": True},
-            {"label": "tests", "findings": 1},
-        ]}]
+        observations = [
+            {
+                "calls": [
+                    {"label": "security", "findings": None, "truncated": True},
+                    {"label": "security", "findings": None, "truncated": True},
+                    {"label": "tests", "findings": 1},
+                ]
+            }
+        ]
         assert lens_completeness(observations) == pytest.approx(1 / 2)
 
     def test_lenses_are_counted_per_observation(self) -> None:
@@ -648,12 +664,16 @@ class TestLensCompleteness:
         assert lens_completeness(observations) == pytest.approx(1 / 2)
 
     def test_reflection_stays_excluded(self) -> None:
-        observations = [{"calls": [
-            {"label": "security", "findings": 1},
-            {"label": "reflect", "findings": None, "error": "timeout"},
-            {"label": "triage", "findings": None},
-            {"label": "repair:security", "findings": None},
-        ]}]
+        observations = [
+            {
+                "calls": [
+                    {"label": "security", "findings": 1},
+                    {"label": "reflect", "findings": None, "error": "timeout"},
+                    {"label": "triage", "findings": None},
+                    {"label": "repair:security", "findings": None},
+                ]
+            }
+        ]
         assert lens_completeness(observations) == 1.0
 
     def test_it_falls_back_to_the_provider_call_log(self) -> None:
