@@ -9,8 +9,8 @@ from statistics import median
 from typing import Any
 
 from lgtmaybe_bench.cli import resolved_concurrency
+from lgtmaybe_bench.profiles import get_profile
 from lgtmaybe_bench.runner import RAW_COMPLETE as COMPLETE
-from lgtmaybe_bench.runner import get_profile
 from lgtmaybe_bench.scoring import (
     AggregateMetrics,
     CaseScore,
@@ -983,8 +983,7 @@ def render_results(
             for part in (
                 context
                 or (
-                    "## Validated long horizon\n\n"
-                    "No complete `long-horizon-validated` runs yet.\n"
+                    "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
                 ),
                 historical_context,
             )
@@ -1033,8 +1032,17 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
     """Compare one review setting using identical cases and model conditions."""
     first, second = baseline["configuration"], variant["configuration"]
     required = (
-        "suite", "provider", "model", "cases", "repeats", "reasoning_effort",
-        "max_tokens", "max_input_tokens", "concurrency", "timeout", "api_base",
+        "suite",
+        "provider",
+        "model",
+        "cases",
+        "repeats",
+        "reasoning_effort",
+        "max_tokens",
+        "max_input_tokens",
+        "concurrency",
+        "timeout",
+        "api_base",
     )
     if any(first.get(name) != second.get(name) for name in required) or baseline.get(
         "lgtmaybe_version"
@@ -1047,9 +1055,7 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
     for raw in (baseline, variant):
         config = raw["configuration"]
         expected = {
-            (case, repeat)
-            for case in config["cases"]
-            for repeat in range(1, config["repeats"] + 1)
+            (case, repeat) for case in config["cases"] for repeat in range(1, config["repeats"] + 1)
         }
         observed = [(item["case"], item["repeat"]) for item in raw["observations"]]
         if len(observed) != len(expected) or set(observed) != expected:
