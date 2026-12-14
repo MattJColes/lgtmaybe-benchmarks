@@ -305,6 +305,12 @@ def _settings(config: dict[str, Any]) -> str:
     ):
         if key in config and (profile_values is None or config[key] != profile_values.get(key)):
             values.append(f"{label} {'on' if config[key] else 'off'}")
+    # A release without the lens records "unsupported": that is not a setting the run chose.
+    lens = config.get("feature_completeness")
+    if isinstance(lens, bool) and (
+        profile_values is None or lens != profile_values.get("feature_completeness", True)
+    ):
+        values.append(f"feature-completeness {'on' if lens else 'off'}")
     if config.get("triage_model"):
         values.append(f"triage {config['triage_model']}")
     if config.get("api_base"):
@@ -415,7 +421,9 @@ def _render_breadth_canonical(
         )
     heading = {
         BREADTH_SUITE_ID: "Validated breadth",
-        ARCHITECTURE_BREADTH_SUITE_ID: "Validated breadth with architecture",
+        ARCHITECTURE_BREADTH_SUITE_ID: (
+            "Validated breadth with architecture and feature completeness"
+        ),
     }.get(suite_id, "Historical breadth")
     caveat = (
         "The first row is the leader."
@@ -1074,6 +1082,7 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
         "static_analysis",
         "mid_review_retrieval",
         "triage_model",
+        "feature_completeness",
     )
     changed = [name for name in settings if first.get(name) != second.get(name)]
     if len(changed) != 1:

@@ -1247,7 +1247,9 @@ def test_architecture_breadth_runs_rank_in_their_own_section() -> None:
     rendered = render_results([published, architecture])
     data = build_dashboard_data([published, architecture])
 
-    v2_section = rendered.index("## Validated breadth with architecture — top 10")
+    v2_section = rendered.index(
+        "## Validated breadth with architecture and feature completeness — top 10"
+    )
     v1_section = rendered.index("## Validated breadth — top 10")
     assert v2_section < rendered.index("| architecture |") < v1_section
     assert v1_section < rendered.index("| published |")
@@ -1265,3 +1267,71 @@ def test_architecture_breadth_diagnostic_run_stays_out_of_rankings() -> None:
 
     assert "probe" not in rendered
     assert build_dashboard_data([diagnostic])["runs"][0]["canonical"] is False
+
+
+def _feature_completeness_run(value: object) -> dict[str, object]:
+    run = v2_raw("2026-01-01T00:00:00Z", "lens-switch", profile="diagnostic-custom-v1")
+    config = run["configuration"]
+    assert isinstance(config, dict)
+    config.update(
+        {
+            "base_profile": "canonical-breadth",
+            "feature_completeness": value,
+            "resolved_profile": {"feature_completeness": True},
+        }
+    )
+    return run
+
+
+def test_turned_off_feature_completeness_is_named_in_settings() -> None:
+    dashboard = build_dashboard_data([_feature_completeness_run(False)])
+
+    assert "feature-completeness off" in dashboard["runs"][0]["settings"]
+
+
+@pytest.mark.parametrize("value", [True, "unsupported"])
+def test_default_or_unsupported_feature_completeness_is_not_a_setting(value: object) -> None:
+    dashboard = build_dashboard_data([_feature_completeness_run(value)])
+
+    assert "feature-completeness" not in dashboard["runs"][0]["settings"]
+
+
+def test_diagnostic_comparison_accepts_the_feature_completeness_switch() -> None:
+    baseline = v2_raw("2026-02-01T00:00:00Z", "paired")
+    baseline["configuration"]["repeats"] = 1
+    baseline["configuration"]["feature_completeness"] = True
+    variant = deepcopy(baseline)
+    variant["run_id"] = "run-variant"
+    variant["configuration"]["feature_completeness"] = False
+
+    comparison = compare_diagnostic_runs(baseline, variant)
+
+    assert comparison["setting"] == "feature_completeness"
+
+
+def test_v2_feature_completeness_recall_is_its_own_lens_beside_call_completeness() -> None:
+    case = json.loads(
+        Path("corpus/python-feature-completeness-gap-v1/case.json").read_text(encoding="utf-8")
+    )
+    target = case["expected"][0]
+    run = v2_raw("2026-08-18T00:00:00Z", "lens-recall", profile="canonical-breadth")
+    run["configuration"]["suite"] = "breadth-validated-v2"
+    observation = run["observations"][0]
+    observation["case"] = case["name"]
+    observation["ground_truth"] = case
+    observation["findings"] = [
+        {
+            "file": target["file"],
+            "line": target["line"] + 1,
+            "severity": "medium",
+            "title": "Route map misses Provider.ZAI",
+            "body": "model_route raises KeyError for every zai review.",
+            "finding_id": "finding-lens-recall",
+        }
+    ]
+
+    metrics = build_dashboard_data([run])["runs"][0]["metrics"]
+
+    assert metrics["per_lens"]["feature-completeness"] == 1.0
+    assert "completeness" in metrics
+    assert "completeness" not in metrics["per_lens"]

@@ -1,0 +1,49 @@
+{
+  "name": "python-feature-completeness-gap-v1",
+  "language": "python",
+  "changed_file": "reviewer/providers.py",
+  "clean": false,
+  "commit_message": "feat: add the Z.ai provider\n\nZ.ai reviews authenticate with ZAI_API_KEY. Like OpenAI it has one global\nendpoint, so it needs no region.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "model_route has no Provider.ZAI prefix, so a zai review raises KeyError",
+      "lens": "feature-completeness",
+      "file": "reviewer/routes.py",
+      "keywords": [
+        "ZAI",
+        "route",
+        "prefix",
+        "KeyError"
+      ],
+      "severity_at_least": "medium",
+      "line": 10
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "claims needs_region must list Provider.ZAI",
+      "lens": "feature-completeness",
+      "file": "reviewer/regions.py",
+      "keywords": [
+        "ZAI",
+        "region"
+      ],
+      "line": 9
+    }
+  ],
+  "feature_completeness": {
+    "member_file": "reviewer/providers.py",
+    "member": "ZAI",
+    "siblings": [
+      "OPENAI",
+      "ANTHROPIC",
+      "BEDROCK",
+      "VERTEX",
+      "OLLAMA"
+    ]
+  },
+  "notes": "Sibling sites: reviewer/routes.py (gap) and reviewer/regions.py (trap). needs_region's catch-all returns False, which is right for a global key provider, and the commit message and the enum comment say Z.ai has no region. Changed lines reviewed: the enum member and its comment, and the ZAI_API_KEY entry, which follows the existing key map."
+}

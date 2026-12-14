@@ -221,7 +221,7 @@ def test_cli_defaults_and_repeatable_cases() -> None:
         ["run", "--provider", "ollama", "--model", "qwen", "--case", "a", "--case", "b"]
     )
 
-    assert args.suite == "breadth-validated"
+    assert args.suite == "breadth-validated-v2"
     assert args.profile == "canonical-breadth"
     assert args.repeats is None
     assert args.preset is None
@@ -1472,3 +1472,121 @@ def test_full_fake_cli_run_records_full_corpus_scope(tmp_path: Path) -> None:
     assert raw["configuration"]["full_corpus"] is True
     assert len(raw["configuration"]["cases"]) == 20
     assert "## Per-lens recall" in (tmp_path / "RESULTS.md").read_text(encoding="utf-8")
+
+
+def test_runner_validates_the_v2_matrix_before_any_review(tmp_path: Path) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, ALWAYS_FAILS)
+    manifest = tmp_path / "corpus" / "suites" / "breadth-validated-v2.json"
+    raw = json.loads(manifest.read_text(encoding="utf-8"))
+    raw["cases"] = raw["cases"][:-1]
+    manifest.write_text(json.dumps(raw), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="breadth requires 53 cases"):
+        execute_benchmark(
+            tmp_path,
+            _full_corpus_args("breadth-validated-v2", "canonical-breadth"),
+            [sys.executable, str(fake)],
+        )
+
+    assert _reviews(tmp_path) == 0
+    assert not list((tmp_path / "results" / "raw").glob("*.json"))
+
+
+def test_canonical_profile_keeps_the_feature_completeness_lens_on() -> None:
+    assert get_profile(CANONICAL_PROFILE_ID).feature_completeness is True
+
+
+def test_turning_feature_completeness_off_is_a_diagnostic_override() -> None:
+    args = build_parser().parse_args(
+        ["run", "--provider", "ollama", "--model", "local", "--no-feature-completeness"]
+    )
+    profile = resolve_profile_args(args)
+
+    assert profile.id == "diagnostic-custom-v1"
+    assert profile.feature_completeness is False
+    assert profile.diagnostic_overrides == ("feature_completeness",)
+
+
+def _switch_fake(tmp_path: Path, *, supports_lens: bool) -> Path:
+    """A fake lgtmaybe that logs each review's argv and optionally lists the lens option."""
+    _bench_workspace(tmp_path)
+    help_text = "--audit-jsonl FILE\\n--feature-completeness" if supports_lens else "--audit-jsonl"
+    fake = tmp_path / "switch_lgtmaybe.py"
+    fake.write_text(
+        "import json, pathlib, sys\n"
+        "if '--version' in sys.argv:\n"
+        "    print('lgtmaybe fake-1.0')\n"
+        "elif '--help-all' in sys.argv:\n"
+        "    sys.exit(2)\n"
+        "elif '--help' in sys.argv:\n"
+        f"    print('{help_text}')\n"
+        "else:\n"
+        "    log = pathlib.Path(sys.argv[0]).with_name('invocations.log')\n"
+        "    with log.open('a', encoding='utf-8') as stream:\n"
+        "        stream.write('review ' + json.dumps(sys.argv[1:]) + '\\n')\n"
+        "    print(json.dumps([]))\n"
+        f"    print({PROFILE!r})\n",
+        encoding="utf-8",
+    )
+    return fake
+
+
+def _review_argv(tmp_path: Path) -> list[str]:
+    line = (tmp_path / "invocations.log").read_text(encoding="utf-8").splitlines()[0]
+    argv: list[str] = json.loads(line.removeprefix("review "))
+    return argv
+
+
+def test_release_with_the_lens_gets_the_switch_and_records_it(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True)
+    args = _bench_args(suite="breadth-validated-v2", case=["python-feature-completeness-gap-v1"])
+
+    raw_path = execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    assert "--feature-completeness" in _review_argv(tmp_path)
+    configuration = json.loads(raw_path.read_text(encoding="utf-8"))["configuration"]
+    assert configuration["feature_completeness"] is True
+
+
+def test_turned_off_lens_passes_the_negative_switch(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True)
+    args = _bench_args(feature_completeness=False)
+
+    raw_path = execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    assert "--no-feature-completeness" in _review_argv(tmp_path)
+    configuration = json.loads(raw_path.read_text(encoding="utf-8"))["configuration"]
+    assert configuration["feature_completeness"] is False
+    assert "feature_completeness" in configuration["diagnostic_overrides"]
+
+
+def test_older_release_omits_the_switch_and_records_unsupported(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=False)
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    assert not any("feature-completeness" in part for part in _review_argv(tmp_path))
+    configuration = json.loads(raw_path.read_text(encoding="utf-8"))["configuration"]
+    assert configuration["feature_completeness"] == "unsupported"
+
+
+@pytest.mark.parametrize("case", [["python-feature-completeness-gap-v1"], None])
+def test_feature_completeness_cases_need_a_release_with_the_lens(
+    tmp_path: Path, case: list[str] | None
+) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=False)
+    args = _full_corpus_args("breadth-validated-v2", "canonical-breadth")
+    args.case = case
+
+    with pytest.raises(ValueError) as failure:
+        execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    message = str(failure.value)
+    assert "lgtmaybe fake-1.0" in message
+    assert "--feature-completeness" in message
+    assert "--suite breadth-validated" in message
+    assert _reviews(tmp_path) == 0
+    assert not (tmp_path / "results" / "raw").exists() or not list(
+        (tmp_path / "results" / "raw").iterdir()
+    )

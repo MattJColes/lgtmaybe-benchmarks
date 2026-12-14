@@ -28,6 +28,7 @@ class ResolvedProfile:
     static_analysis: bool
     mid_review_retrieval: bool
     triage_model: str | None = None
+    feature_completeness: bool = True
     diagnostic_overrides: tuple[str, ...] = ()
 
 
@@ -100,6 +101,7 @@ def resolve_profile(profile_id: str, overrides: dict[str, Any]) -> ResolvedProfi
         "static_analysis",
         "mid_review_retrieval",
         "triage_model",
+        "feature_completeness",
     }
     unknown = sorted(overrides.keys() - allowed)
     if unknown:
@@ -130,6 +132,7 @@ def resolve_profile_args(args: Any) -> ResolvedProfile:
         "static_analysis",
         "mid_review_retrieval",
         "triage_model",
+        "feature_completeness",
     )
     overrides = {
         name: value for name in override_names if (value := getattr(args, name, None)) is not None

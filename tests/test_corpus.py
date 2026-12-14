@@ -288,9 +288,36 @@ def _v2_matrix_suite() -> CorpusSuite:
             clean_trap="a design preference, not a defect",
         )
         cases.append(CorpusCase(Path(name), truth, {"coverage": []}))
+    for language in ("python", "typescript", "javascript", "rust", "java", "go"):
+        name = f"{language}-feature-completeness-gap-v1"
+        expected = (CatalogEntry("gap", "feature-completeness", "site.txt", 1, ("member",)),)
+        truth = CaseTruth(name, "app.txt", expected, (), language=language)
+        cases.append(CorpusCase(Path(name), truth, {"coverage": ["multi-file"]}))
+    truth = CaseTruth(
+        "dart-feature-completeness-clean-v1",
+        "app.txt",
+        (),
+        (),
+        language="dart",
+        clean=True,
+        clean_trap="every sibling site is updated in the diff",
+    )
+    cases.append(CorpusCase(Path(truth.name), truth, {"coverage": []}))
     return CorpusSuite(
         "breadth-validated-v2", tuple(case.truth.name for case in cases), tuple(cases)
     )
+
+
+def _with_expected(
+    suite: CorpusSuite, name: str, expected: tuple[CatalogEntry, ...]
+) -> CorpusSuite:
+    cases = tuple(
+        replace(case, truth=replace(case.truth, expected=expected))
+        if case.truth.name == name
+        else case
+        for case in suite.cases
+    )
+    return replace(suite, cases=cases)
 
 
 def test_architecture_is_a_catalogued_lens(tmp_path: Path) -> None:
@@ -303,8 +330,8 @@ def test_architecture_is_a_catalogued_lens(tmp_path: Path) -> None:
 def test_v2_breadth_matrix_adds_architecture_cells_and_clean_traps() -> None:
     coverage = validate_breadth_matrix(_v2_matrix_suite())
 
-    assert coverage.language_lens_cells == 77
-    assert coverage.clean_language_cases == 14
+    assert coverage.language_lens_cells == 83
+    assert coverage.clean_language_cases == 15
     assert coverage.cross_cutting_cases == 4
 
 
@@ -332,21 +359,80 @@ def test_v2_breadth_matrix_requires_two_clean_cases_per_language() -> None:
         validate_breadth_matrix(replace(suite, cases=cases))
 
 
-def test_ten_lens_breadth_rejects_an_architecture_cell() -> None:
-    suite = _matrix_suite()
+@pytest.mark.parametrize("suite_id", ["breadth", "breadth-validated"])
+@pytest.mark.parametrize("lens", ["architecture", "feature-completeness"])
+def test_ten_lens_breadth_rejects_newer_lens_cells(suite_id: str, lens: str) -> None:
+    suite = replace(_matrix_suite(), id=suite_id)
     first = suite.cases[0]
     extra = replace(
         first,
         truth=replace(
             first.truth,
-            expected=(
-                *first.truth.expected,
-                CatalogEntry("boundary", "architecture", "app.txt", 9, ("adapter",)),
-            ),
+            expected=(*first.truth.expected, CatalogEntry("new", lens, "app.txt", 9, ("new",))),
         ),
     )
-    with pytest.raises(ValueError, match="architecture is not a breadth lens"):
+    with pytest.raises(ValueError, match=f"{lens} is not a breadth lens"):
         validate_breadth_matrix(replace(suite, cases=(extra, *suite.cases[1:])))
+
+
+def test_feature_completeness_is_a_catalogued_lens() -> None:
+    assert "feature-completeness" in LENSES
+
+
+def test_v2_breadth_matrix_rejects_missing_feature_completeness_cell() -> None:
+    suite = _with_expected(_v2_matrix_suite(), "go-feature-completeness-gap-v1", ())
+
+    with pytest.raises(ValueError, match="missing language/lens cell: go/feature-completeness"):
+        validate_breadth_matrix(suite)
+
+
+def test_v2_breadth_matrix_rejects_duplicate_feature_completeness_cell() -> None:
+    entry = CatalogEntry("gap", "feature-completeness", "site.txt", 1, ("member",))
+    suite = _with_expected(_v2_matrix_suite(), "go-feature-completeness-gap-v1", (entry, entry))
+
+    with pytest.raises(ValueError, match="duplicate language/lens cell: go/feature-completeness"):
+        validate_breadth_matrix(suite)
+
+
+def test_v2_breadth_matrix_rejects_an_exempt_dart_feature_completeness_cell() -> None:
+    suite = _v2_matrix_suite()
+    entry = CatalogEntry("gap", "feature-completeness", "site.txt", 1, ("member",))
+    cases = tuple(
+        replace(case, truth=replace(case.truth, expected=(*case.truth.expected, entry)))
+        if case.truth.name == "dart-runtime-v1"
+        else case
+        for case in suite.cases
+    )
+
+    with pytest.raises(ValueError, match="dart/feature-completeness is exempt"):
+        validate_breadth_matrix(replace(suite, cases=cases))
+
+
+def test_v2_breadth_matrix_requires_three_clean_dart_cases() -> None:
+    suite = _v2_matrix_suite()
+    cases = tuple(
+        replace(case, truth=replace(case.truth, clean=False, clean_trap=None))
+        if case.truth.name == "dart-feature-completeness-clean-v1"
+        else case
+        for case in suite.cases
+    )
+
+    with pytest.raises(ValueError, match=r"three clean dart case\(s\), found 2"):
+        validate_breadth_matrix(replace(suite, cases=cases))
+
+
+def test_published_breadth_shapes_are_unchanged() -> None:
+    from lgtmaybe_bench.corpus import BREADTH_SHAPES, TEN_LENSES
+
+    for suite_id in ("breadth", "breadth-validated"):
+        shape = BREADTH_SHAPES[suite_id]
+        assert (shape.cases, shape.cases_per_language, shape.clean_per_language) == (32, 4, 1)
+        assert shape.lenses == TEN_LENSES
+        assert not shape.clean_overrides
+        assert not shape.exempt_cells
+    assert "feature-completeness" not in TEN_LENSES
+    assert "architecture" not in TEN_LENSES
+    assert len(TEN_LENSES) == 10
 
 
 def test_repository_corpus_has_complete_coverage() -> None:
@@ -384,8 +470,9 @@ def test_validated_breadth_v2_adds_architecture_targets_and_design_traps() -> No
     coverage = validate_breadth_matrix(suite)
 
     assert suite.case_ids[: len(published.case_ids)] == published.case_ids
-    assert coverage.language_lens_cells == 77
-    assert sum(case.truth.clean for case in suite.cases) == 16
+    assert coverage.language_lens_cells == 83
+    assert coverage.clean_language_cases == 15
+    assert sum(case.truth.clean for case in suite.cases) == 17
     for case in suite.cases:
         if case.truth.name.endswith("-design-clean-v1"):
             assert case.truth.clean_trap
@@ -400,6 +487,39 @@ def test_validated_breadth_v2_adds_architecture_targets_and_design_traps() -> No
             )
             matches = [entry.label for entry in case.truth.expected if _matches(example, entry)]
             assert matches == [target.label], (case.truth.name, target.label, matches)
+
+
+def test_validated_breadth_v2_appends_feature_completeness_cases() -> None:
+    suite = load_suite(Path("corpus"), "breadth-validated-v2")
+    added = suite.cases[46:]
+
+    assert [case.truth.name for case in added] == [
+        f"{language}-feature-completeness-gap-v1"
+        for language in ("python", "typescript", "javascript", "go", "java", "rust")
+    ] + ["dart-feature-completeness-clean-v1"]
+    for case in added:
+        entries = (*case.truth.expected, *case.truth.forbidden)
+        sites = {entry.file for entry in entries if entry.lens == "feature-completeness"}
+        for site in sites:
+            assert (case.path / "base" / site).read_bytes() == (
+                case.path / "changed" / site
+            ).read_bytes()
+        if case.truth.clean:
+            assert case.truth.language == "dart"
+            assert case.truth.clean_trap
+            continue
+        assert [entry.lens for entry in case.truth.expected] == ["feature-completeness"]
+        assert [entry.lens for entry in case.truth.forbidden] == ["feature-completeness"]
+        assert case.truth.expected[0].severity_at_least in {"low", "medium"}
+        member = case.raw["feature_completeness"]["member"]
+        assert any(member.casefold() in k.casefold() for k in case.truth.expected[0].keywords)
+
+
+def test_older_breadth_manifests_are_unchanged() -> None:
+    for suite_id, cases in (("breadth", 32), ("breadth-validated", 32)):
+        suite = load_suite(Path("corpus"), suite_id)
+        assert len(suite.case_ids) == cases
+        assert not any("feature-completeness" in name for name in suite.case_ids)
 
 
 def test_retrieval_probe_requires_unchanged_policy_context() -> None:
@@ -417,3 +537,139 @@ def test_retrieval_probe_requires_unchanged_policy_context() -> None:
         )
         outcomes.append(result.stdout.strip())
     assert outcomes == ["False", "True"]
+
+
+_SIBLINGS = ["UsEast", "UsWest", "EuCentral", "ApSouth"]
+_MEMBER_BASE = "enum Region {\n    UsEast,\n    UsWest,\n    EuCentral,\n    ApSouth,\n}\n"
+_MEMBER_CHANGED = _MEMBER_BASE.replace("    ApSouth,\n", "    ApSouth,\n    ApNorth,\n")
+_SITE = (
+    'match s {\n    "us-east" => UsEast,\n    "us-west" => UsWest,\n'
+    '    "eu-central" => EuCentral,\n    "ap-south" => ApSouth,\n    _ => err,\n}\n'
+)
+
+
+def make_sibling_case(
+    root: Path,
+    *,
+    lens: str = "feature-completeness",
+    site: str = _SITE,
+    changed_site: str | None = None,
+    member: str = "ApNorth",
+    siblings: list[str] | None = None,
+    member_changed: str = _MEMBER_CHANGED,
+    metadata: dict[str, object] | None = None,
+) -> Path:
+    case = root / "sibling-gap"
+    for revision, member_text, site_text in (
+        ("base", _MEMBER_BASE, site),
+        ("changed", member_changed, site if changed_site is None else changed_site),
+    ):
+        (case / revision).mkdir(parents=True)
+        (case / revision / "region.rs").write_text(member_text, encoding="utf-8")
+        (case / revision / "config.rs").write_text(site_text, encoding="utf-8")
+    feature = {
+        "member_file": "region.rs",
+        "member": member,
+        "siblings": _SIBLINGS if siblings is None else siblings,
+    }
+    (case / "case.json").write_text(
+        json.dumps(
+            {
+                "name": "sibling-gap",
+                "changed_file": "region.rs",
+                "expected": [
+                    {
+                        "label": "parser misses ApNorth",
+                        "lens": lens,
+                        "file": "config.rs",
+                        "line": 5,
+                        "keywords": ["ApNorth"],
+                    }
+                ],
+                "forbidden": [],
+                "feature_completeness": feature if metadata is None else metadata,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return case
+
+
+def test_sibling_site_target_on_an_unchanged_file_is_accepted(tmp_path: Path) -> None:
+    make_sibling_case(tmp_path)
+
+    assert discover_cases(tmp_path)[0].truth.expected[0].lens == "feature-completeness"
+
+
+def test_sibling_site_target_on_a_changed_file_is_rejected(tmp_path: Path) -> None:
+    make_sibling_case(tmp_path, changed_site=_SITE + "// edited\n")
+
+    with pytest.raises(ValueError, match="config.rs must be identical in base and changed"):
+        discover_cases(tmp_path)
+
+
+def test_sibling_site_that_already_names_the_member_is_rejected(tmp_path: Path) -> None:
+    site = _SITE.replace("    _ => err,\n", '    "ap-north" => todo,\n    _ => err,\n')
+    make_sibling_case(tmp_path, site=site)
+
+    with pytest.raises(ValueError, match="config.rs already names ApNorth"):
+        discover_cases(tmp_path)
+
+
+def test_sibling_site_with_too_few_siblings_is_rejected(tmp_path: Path) -> None:
+    site = 'match s {\n    "us-east" => UsEast,\n    "us-west" => UsWest,\n    _ => err,\n}\n'
+    make_sibling_case(tmp_path, site=site)
+
+    with pytest.raises(ValueError, match="config.rs names 2 of 4 siblings, needs 3"):
+        discover_cases(tmp_path)
+
+
+def test_sibling_site_needs_declared_member_metadata(tmp_path: Path) -> None:
+    make_sibling_case(tmp_path, metadata={"member_file": "region.rs", "member": "ApNorth"})
+
+    with pytest.raises(ValueError, match="feature_completeness needs member_file, member"):
+        discover_cases(tmp_path)
+
+
+def test_sibling_site_needs_the_member_added_in_the_changed_revision(tmp_path: Path) -> None:
+    make_sibling_case(tmp_path, member_changed=_MEMBER_BASE)
+
+    with pytest.raises(ValueError, match="ApNorth is not added in region.rs"):
+        discover_cases(tmp_path)
+
+
+def test_sibling_site_needs_each_sibling_in_the_member_file(tmp_path: Path) -> None:
+    make_sibling_case(tmp_path, siblings=[*_SIBLINGS[:3], "SaEast"])
+
+    with pytest.raises(ValueError, match="sibling SaEast is not in base region.rs"):
+        discover_cases(tmp_path)
+
+
+def test_other_lenses_keep_the_changed_file_rule(tmp_path: Path) -> None:
+    make_sibling_case(tmp_path, lens="correctness")
+
+    assert discover_cases(tmp_path)[0].truth.expected[0].file == "config.rs"
+
+
+@pytest.mark.parametrize(
+    ("name", "text", "named"),
+    [
+        ("ApNorth", "ApNorth =>", True),
+        ("ApNorth", '"ap-north" =>', True),
+        ("ApNorth", "AP_NORTH = 1", True),
+        ("ApNorth", "ap_north: str", True),
+        ("ApNorth", "apNorth: true", True),
+        ("ApNorth", "ApNorthEast =>", False),
+        ("ApNorth", "SOUTH_AP_NORTH", False),
+        ("ZAI", 'case "zai":', True),
+        ("ZAI", "Provider.ZAI:", True),
+        ("ZAI", "zaire", False),
+        ("CRYPTO", "case CRYPTO ->", True),
+        ("KindAdjustment", "KindAdjustment: post", True),
+        ("KindAdjustment", "adjustment", False),
+    ],
+)
+def test_sibling_spellings(name: str, text: str, named: bool) -> None:
+    from lgtmaybe_bench.corpus import names_member
+
+    assert names_member(text, name) is named
