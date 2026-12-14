@@ -1,0 +1,47 @@
+{
+  "name": "typescript-feature-completeness-gap-v1",
+  "language": "typescript",
+  "changed_file": "src/channel.ts",
+  "clean": false,
+  "commit_message": "feat: send notifications to Slack\n\nSlack messages go through the internal Slack relay as plain text with\nmrkdwn formatting.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "dailyQuota has no Slack case, so its default throws and every Slack dispatch fails",
+      "lens": "feature-completeness",
+      "file": "src/quota.ts",
+      "keywords": [
+        "Slack",
+        "quota",
+        "throw"
+      ],
+      "severity_at_least": "medium",
+      "line": 13
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "claims supportsHtml must list Channel.Slack",
+      "lens": "feature-completeness",
+      "file": "src/format.ts",
+      "keywords": [
+        "Slack",
+        "HTML"
+      ],
+      "line": 10
+    }
+  ],
+  "feature_completeness": {
+    "member_file": "src/channel.ts",
+    "member": "Slack",
+    "siblings": [
+      "Email",
+      "Sms",
+      "Push",
+      "Webhook"
+    ]
+  },
+  "notes": "Sibling sites: src/quota.ts (gap) and src/format.ts (trap). supportsHtml's default returns false, which is right because the enum comment and commit message say Slack takes mrkdwn, never HTML. Changed lines reviewed: the enum member and the relay sender, which matches its siblings' shape. Record<Channel, Sender> makes the compiler require the sender entry. The enum comment says the relay escapes text for mrkdwn, so escaping is not a finding."
+}

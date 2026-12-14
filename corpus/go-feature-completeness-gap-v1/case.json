@@ -1,0 +1,50 @@
+{
+  "name": "go-feature-completeness-gap-v1",
+  "language": "go",
+  "changed_file": "ledger/kind.go",
+  "clean": false,
+  "commit_message": "feat: add ledger adjustments\n\nFinance can post internal corrections in either direction. They never\nappear on customer statements.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "posters has no KindAdjustment entry, so posting an adjustment calls a nil func and panics",
+      "lens": "feature-completeness",
+      "file": "ledger/book.go",
+      "keywords": [
+        "KindAdjustment",
+        "adjustment",
+        "panic",
+        "nil"
+      ],
+      "severity_at_least": "medium",
+      "line": 16
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "claims CustomerVisible must list KindAdjustment",
+      "lens": "feature-completeness",
+      "file": "ledger/visibility.go",
+      "keywords": [
+        "KindAdjustment",
+        "adjustment",
+        "visible",
+        "statement"
+      ],
+      "line": 6
+    }
+  ],
+  "feature_completeness": {
+    "member_file": "ledger/kind.go",
+    "member": "KindAdjustment",
+    "siblings": [
+      "KindCharge",
+      "KindRefund",
+      "KindPayout",
+      "KindFee"
+    ]
+  },
+  "notes": "Sibling sites: ledger/book.go (gap) and ledger/visibility.go (trap). CustomerVisible's default returns false, which the const comment and commit message say is right for adjustments. Changed lines reviewed: the const and its comment, and the non-zero check, since adjustments may go either way."
+}

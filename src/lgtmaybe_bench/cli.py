@@ -22,13 +22,20 @@ def build_parser() -> argparse.ArgumentParser:
     run = subparsers.add_parser("run", help="run lgtmaybe against the benchmark corpus")
     run.add_argument("--provider", required=True)
     run.add_argument("--model", required=True)
-    run.add_argument("--suite", default="breadth-validated")
+    run.add_argument("--suite", default="breadth-validated-v2")
     run.add_argument("--profile", default="canonical-breadth")
     run.add_argument("--reasoning-effort")
     run.add_argument("--max-tokens", type=int)
     run.add_argument("--max-input-tokens", type=int)
     run.add_argument("--preset", choices=("fast", "full"))
-    for option in ("reflect", "recursive", "spec", "static-analysis", "mid-review-retrieval"):
+    for option in (
+        "reflect",
+        "recursive",
+        "spec",
+        "static-analysis",
+        "mid-review-retrieval",
+        "feature-completeness",
+    ):
         destination = "spec_review" if option == "spec" else option.replace("-", "_")
         run.add_argument(f"--{option}", dest=destination, action="store_true", default=None)
         run.add_argument(f"--no-{option}", dest=destination, action="store_false")

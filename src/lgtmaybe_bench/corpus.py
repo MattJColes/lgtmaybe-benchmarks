@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 from collections import Counter
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +25,7 @@ LENSES = {
     "ponytail",
     "spec",
     "architecture",
+    "feature-completeness",
 }
 LANGUAGES = {
     "python",
@@ -36,8 +40,76 @@ LANGUAGES = {
 }
 CORE_LANGUAGES = frozenset({"python", "typescript", "javascript", "rust", "dart", "java", "go"})
 CROSS_CUTTING = frozenset({"github-actions", "terraform"})
-TEN_LENSES = frozenset(LENSES - {"architecture"})
-_COUNT_WORDS = {1: "one", 2: "two", 4: "four", 6: "six"}
+TEN_LENSES = frozenset(LENSES - {"architecture", "feature-completeness"})
+_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 6: "six", 7: "seven"}
+
+
+FEATURE_COMPLETENESS = "feature-completeness"
+# lgtmaybe's sibling-site bar: a site names at least this share of the siblings, never fewer
+# than SIBLING_SITE_MINIMUM of them (lgtmaybe change add-completeness-lens).
+SIBLING_SITE_SHARE = 0.75
+SIBLING_SITE_MINIMUM = 3
+_NAME_WORD = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+")
+
+
+def _spellings(name: str) -> set[str]:
+    """The spellings lgtmaybe matches: as written, snake, kebab, SCREAMING, camel, Pascal."""
+    words = [word.lower() for word in _NAME_WORD.findall(name)]
+    if not words:
+        return {name}
+    return {
+        name,
+        "_".join(words),
+        "-".join(words),
+        "_".join(words).upper(),
+        words[0] + "".join(word.capitalize() for word in words[1:]),
+        "".join(word.capitalize() for word in words),
+    }
+
+
+def names_member(text: str, name: str) -> bool:
+    """Whether text names a member in any spelling, never inside a longer identifier."""
+    return any(
+        re.search(rf"(?<![A-Za-z0-9_]){re.escape(spelling)}(?![A-Za-z0-9_])", text)
+        for spelling in _spellings(name)
+    )
+
+
+def _sibling_site_errors(case_dir: Path, raw: dict[str, Any], file: str) -> str | None:
+    base_site = case_dir / "base" / file
+    changed_site = case_dir / "changed" / file
+    if not base_site.is_file() or base_site.read_bytes() != changed_site.read_bytes():
+        return f"{file} must be identical in base and changed"
+    feature = raw.get("feature_completeness")
+    member_file = feature.get("member_file") if isinstance(feature, dict) else None
+    member = feature.get("member") if isinstance(feature, dict) else None
+    siblings = feature.get("siblings") if isinstance(feature, dict) else None
+    if (
+        not isinstance(member_file, str)
+        or not isinstance(member, str)
+        or not isinstance(siblings, list)
+        or len(siblings) < SIBLING_SITE_MINIMUM
+        or not all(isinstance(sibling, str) and sibling for sibling in siblings)
+    ):
+        return "feature_completeness needs member_file, member and at least three siblings"
+    base_members = case_dir / "base" / member_file
+    changed_members = case_dir / "changed" / member_file
+    base_text = base_members.read_text(encoding="utf-8") if base_members.is_file() else ""
+    changed_text = changed_members.read_text(encoding="utf-8") if changed_members.is_file() else ""
+    written = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(member)}(?![A-Za-z0-9_])")
+    if written.search(base_text) or not written.search(changed_text):
+        return f"{member} is not added in {member_file}"
+    for sibling in siblings:
+        if not re.search(rf"(?<![A-Za-z0-9_]){re.escape(sibling)}(?![A-Za-z0-9_])", base_text):
+            return f"sibling {sibling} is not in base {member_file}"
+    site = changed_site.read_text(encoding="utf-8")
+    if names_member(site, member):
+        return f"{file} already names {member}"
+    named = sum(names_member(site, sibling) for sibling in siblings)
+    needed = max(SIBLING_SITE_MINIMUM, math.ceil(SIBLING_SITE_SHARE * len(siblings)))
+    if named < needed:
+        return f"{file} names {named} of {len(siblings)} siblings, needs {needed}"
+    return None
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,12 +120,28 @@ class BreadthShape:
     cases_per_language: int
     clean_per_language: int
     lenses: frozenset[str]
+    # Per-language clean counts that differ from clean_per_language.
+    clean_overrides: Mapping[str, int] = field(default_factory=dict)
+    # Language/lens cells the suite cannot measure; an entry in one is an error.
+    exempt_cells: frozenset[tuple[str, str]] = frozenset()
+
+    def clean_for(self, language: str) -> int:
+        return self.clean_overrides.get(language, self.clean_per_language)
 
 
 BREADTH_SHAPES = {
     "breadth": BreadthShape(32, 4, 1, TEN_LENSES),
     "breadth-validated": BreadthShape(32, 4, 1, TEN_LENSES),
-    "breadth-validated-v2": BreadthShape(46, 6, 2, frozenset(LENSES)),
+    # lgtmaybe cannot parse Dart, so it can never show a Dart sibling site: Dart's
+    # feature-completeness case is clean instead.
+    "breadth-validated-v2": BreadthShape(
+        53,
+        7,
+        2,
+        frozenset(LENSES),
+        clean_overrides={"dart": 3},
+        exempt_cells=frozenset({("dart", "feature-completeness")}),
+    ),
 }
 
 
@@ -104,6 +192,10 @@ def discover_cases(root: Path, *, require_coverage: bool = False) -> list[Corpus
             line_count = len(source.read_text(encoding="utf-8").splitlines())
             if entry.line > line_count:
                 raise ValueError(f"{truth.name}: line {entry.line} is outside {entry.file}")
+            if entry.lens == FEATURE_COMPLETENESS:
+                error = _sibling_site_errors(metadata.parent, raw, entry.file)
+                if error:
+                    raise ValueError(f"{truth.name}: {error}")
         if not (metadata.parent / "base").is_dir():
             raise ValueError(f"{truth.name}: missing base tree")
         cases.append(CorpusCase(metadata.parent, truth, raw))
@@ -208,6 +300,10 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
             for entry in case.truth.expected:
                 if entry.lens not in shape.lenses:
                     raise ValueError(f"{case.truth.name}: {entry.lens} is not a breadth lens")
+                if (language, entry.lens) in shape.exempt_cells:
+                    raise ValueError(
+                        f"{case.truth.name}: {language}/{entry.lens} is exempt in {suite.id}"
+                    )
                 cells[(language, entry.lens)] += 1
         else:
             cross_clean[language] += int(case.truth.clean)
@@ -223,9 +319,9 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
                 f"breadth requires {_COUNT_WORDS[shape.cases_per_language]} {language} cases, "
                 f"found {cases_by_language[language]}"
             )
-        if clean_by_language[language] != shape.clean_per_language:
+        if clean_by_language[language] != shape.clean_for(language):
             raise ValueError(
-                f"breadth requires {_COUNT_WORDS[shape.clean_per_language]} clean {language} "
+                f"breadth requires {_COUNT_WORDS[shape.clean_for(language)]} clean {language} "
                 f"case(s), found {clean_by_language[language]}"
             )
     for technology in sorted(CROSS_CUTTING):
@@ -234,6 +330,8 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
 
     for language in sorted(CORE_LANGUAGES):
         for lens in sorted(shape.lenses):
+            if (language, lens) in shape.exempt_cells:
+                continue
             count = cells[(language, lens)]
             if count > 1:
                 raise ValueError(f"duplicate language/lens cell: {language}/{lens}")

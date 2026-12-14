@@ -5,7 +5,7 @@ The `breadth-validated-v2` suite SHALL contain every `breadth-validated` case pl
 
 #### Scenario: Validate the v2 breadth matrix
 - **WHEN** `breadth-validated-v2` is validated
-- **THEN** all 77 language/lens cells have exactly one primary target, each core language has six cases including two clean ones, and the cross-cutting cases are unchanged
+- **THEN** each core language has exactly one primary `architecture` target and one design-clean case, and the cross-cutting cases are unchanged
 
 #### Scenario: Validate the published breadth matrix
 - **WHEN** `breadth-validated` is validated after `architecture` joins the lens catalogue

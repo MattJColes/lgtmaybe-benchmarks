@@ -1,0 +1,49 @@
+{
+  "name": "rust-feature-completeness-gap-v1",
+  "language": "rust",
+  "changed_file": "src/region.rs",
+  "clean": false,
+  "commit_message": "feat: launch the ap-north region\n\nap-north launches without GPU capacity, so batch jobs stay in the other\nregions.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "Region::from_str has no ap-north arm, so a config naming ap-north fails to parse",
+      "lens": "feature-completeness",
+      "file": "src/config.rs",
+      "keywords": [
+        "ap-north",
+        "ApNorth",
+        "parse",
+        "from_str"
+      ],
+      "severity_at_least": "medium",
+      "line": 13
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "claims GPU_REGIONS must include ApNorth",
+      "lens": "feature-completeness",
+      "file": "src/capacity.rs",
+      "keywords": [
+        "ApNorth",
+        "ap-north",
+        "GPU"
+      ],
+      "line": 4
+    }
+  ],
+  "feature_completeness": {
+    "member_file": "src/region.rs",
+    "member": "ApNorth",
+    "siblings": [
+      "UsEast",
+      "UsWest",
+      "EuCentral",
+      "ApSouth"
+    ]
+  },
+  "notes": "Sibling sites: src/config.rs (gap) and src/capacity.rs (trap). GPU_REGIONS is a deliberate subset, and the variant doc and commit message say ap-north has no GPUs. endpoint() is an exhaustive match, so the compiler forced its new arm. Changed lines reviewed: the variant, its doc comment and the endpoint arm."
+}

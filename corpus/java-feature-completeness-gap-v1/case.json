@@ -1,0 +1,49 @@
+{
+  "name": "java-feature-completeness-gap-v1",
+  "language": "java",
+  "changed_file": "src/main/java/shop/PaymentMethod.java",
+  "clean": false,
+  "commit_message": "feat: accept crypto payments\n\nCrypto payments settle through the crypto gateway. Settled crypto payments\nare final and cannot be refunded.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "FeeSchedule.rate has no CRYPTO case, so Checkout.total throws IllegalArgumentException for every crypto order",
+      "lens": "feature-completeness",
+      "file": "src/main/java/shop/FeeSchedule.java",
+      "keywords": [
+        "CRYPTO",
+        "fee",
+        "IllegalArgumentException",
+        "rate"
+      ],
+      "severity_at_least": "medium",
+      "line": 16
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "claims Refunds.refundable must list CRYPTO",
+      "lens": "feature-completeness",
+      "file": "src/main/java/shop/Refunds.java",
+      "keywords": [
+        "CRYPTO",
+        "crypto",
+        "refund"
+      ],
+      "line": 13
+    }
+  ],
+  "feature_completeness": {
+    "member_file": "src/main/java/shop/PaymentMethod.java",
+    "member": "CRYPTO",
+    "siblings": [
+      "CARD",
+      "PAYPAL",
+      "BANK_TRANSFER",
+      "GIFT_CARD"
+    ]
+  },
+  "notes": "Sibling sites: FeeSchedule.java (gap) and Refunds.java (trap). refundable's default returns false, which the enum Javadoc and commit message say is right for final crypto payments. Checkout.java changes but is not a site; its unchanged total() calls FeeSchedule.rate. Changed lines reviewed: the constant, its Javadoc and the processor case."
+}

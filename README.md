@@ -4,12 +4,13 @@ Repeatable benchmarks for [lgtmaybe](https://github.com/MattJColes/lgtmaybe), me
 
 ## The two benchmarks
 
-The two suites measure different properties. Compare models within a suite, not across suites.
+The two benchmarks measure different properties. Compare models within a suite, not across suites.
 
 | suite | question | corpus |
 |---|---|---|
 | `long-horizon-validated` | Does recall hold up as the diff grows? | Five Python cases with increasing diff size. Four plant the same eight bugs; the fifth is clean. |
 | `breadth-validated` | Does the review catch different kinds of issues across languages? | 32 runnable changes across seven programming languages, GitHub Actions, and Terraform. They include 70 independent language/lens targets and nine clean changes. |
+| `breadth-validated-v2` | The same question, with lgtmaybe's architecture and feature-completeness lenses. | The 32 `breadth-validated` changes plus 21 more: 83 independent language/lens targets and 17 clean changes. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. |
 
 Published `long-horizon` and `breadth` runs remain visible as historical results. Their cases have known validation problems, so compare new models within the validated suites instead.
 
@@ -27,11 +28,15 @@ uv run bench report
 
 `canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The leaderboard ranks each run by its median score and shows the [min–max] range, as breadth does. A full run therefore takes about three times as long as before. A new run uses the latest stable lgtmaybe release, so it may differ from historical rows made with older versions.
 
-To run the breadth suite (the default for `bench run`):
+To run the breadth suite (`breadth-validated-v2` is the default for `bench run`):
 
 ```sh
-uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite breadth-validated --profile canonical-breadth
+uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite breadth-validated-v2 --profile canonical-breadth
 ```
+
+`breadth-validated-v2` needs an lgtmaybe release with the feature-completeness lens. On an older release the run stops before any model call, so no cell is scored as missed. Use `--suite breadth-validated` to run the previous suite.
+
+A feature-completeness case adds a member to a set, such as an enum value, and leaves one unchanged file that lists the other members without it. That file is the target. Each case also has a trap: a listing whose default branch is already right for the new member.
 
 `canonical-breadth` uses the fast preset, three repeats, a 16,384-token output cap per provider call, and explicit `low` reasoning effort. The output cap and 100,000-token input cap limit oversized calls. A call that hits a cap is recorded as truncation evidence. Setting reasoning effort explicitly avoids provider defaults that can consume the context before the model returns parseable findings.
 
@@ -50,7 +55,7 @@ Full runs can cost provider money and take hours. To try one case first, add `--
 
 The `diagnostic-full-v1`, `diagnostic-4k-v1`, and `diagnostic-large-diff-v1` profiles are for investigation. A setting override that changes a named profile is recorded as `diagnostic-custom-v1`. Diagnostic runs do not enter the leaderboards.
 
-To compare review options, run a baseline and a variant with the same lgtmaybe version, model, and cases, changing one of `--preset`, `--reflect`, `--recursive`, `--static-analysis`, `--mid-review-retrieval`, or `--triage-model` at a time. `--suite review-options` provides small cross-file retrieval and triage probes. Then use `uv run bench compare --baseline results/raw/<baseline>.json --variant results/raw/<variant>.json`. The comparison checks pairing and reports recall, false positives, completeness, tokens, time, and cost when the raw runs contain it. These diagnostics never enter either leaderboard.
+To compare review options, run a baseline and a variant with the same lgtmaybe version, model, and cases, changing one of `--preset`, `--reflect`, `--recursive`, `--static-analysis`, `--mid-review-retrieval`, `--feature-completeness`, or `--triage-model` at a time. `--suite review-options` provides small cross-file retrieval and triage probes. Then use `uv run bench compare --baseline results/raw/<baseline>.json --variant results/raw/<variant>.json`. The comparison checks pairing and reports recall, false positives, completeness, tokens, time, and cost when the raw runs contain it. These diagnostics never enter either leaderboard.
 
 ## Results
 

@@ -13,33 +13,37 @@ Every expected finding SHALL be discoverable from the changed diff itself, excep
 
 ## ADDED Requirements
 
-### Requirement: Sibling-site feature-completeness targets
-A `feature-completeness` entry SHALL name a file present and byte-identical in `base/` and `changed/`. The changed revision SHALL add one member to a container holding at least three other members, and the named file SHALL name at least three quarters of those members but not the new one. Every other lens SHALL keep requiring a changed file.
+### Requirement: Sibling-site feature-completeness entries
+A `feature-completeness` entry SHALL name a file that is byte-identical in `base/` and `changed/`. Its case SHALL declare the member file, the added member and at least three siblings. The changed member file SHALL add the member, and the named file SHALL name at least three quarters of the siblings, and never fewer than three, in some spelling, but no spelling of the member.
 
 #### Scenario: Valid sibling-site target
-- **WHEN** a case adds `zai` to a five-member enum and catalogues an unchanged factory map naming all five
+- **WHEN** a case adds `ZAI` to a five-member enum and catalogues an unchanged factory map naming all five siblings
 - **THEN** corpus validation accepts the entry
 
 #### Scenario: Target on a changed file
 - **WHEN** a `feature-completeness` entry names a file that differs between `base/` and `changed/`
 - **THEN** corpus validation fails before any model call
 
-#### Scenario: Another lens on an unchanged file
-- **WHEN** a `correctness` entry names a file that is identical in both revisions
+#### Scenario: Site that already names the member
+- **WHEN** the named file contains the member in any spelling, such as `ap-north` for `ApNorth`
+- **THEN** corpus validation fails before any model call
+
+#### Scenario: Too few siblings
+- **WHEN** the named file names fewer than three quarters of the declared siblings
 - **THEN** corpus validation fails before any model call
 
 ### Requirement: Feature-completeness breadth cases
-The `breadth-feature-completeness` suite SHALL contain every `breadth-validated` case unchanged plus one gap case each for Python, TypeScript, JavaScript, Go, Java and Rust, and one clean Dart case. Each gap case SHALL have exactly one `feature-completeness` target and at least one forbidden trap on a sibling site whose default branch is right for the new member. Both revisions SHALL build or parse with the language's normal tooling.
+`breadth-validated-v2` SHALL append to its existing cases one feature-completeness gap case each for Python, TypeScript, JavaScript, Go, Java and Rust, and one clean Dart case. Each gap case SHALL have exactly one `feature-completeness` target and at least one forbidden trap on a sibling site whose default branch is right for the new member. Both revisions SHALL build or parse with the language's normal tooling.
 
-#### Scenario: Validate the feature-completeness matrix
-- **WHEN** the `breadth-feature-completeness` suite is validated
-- **THEN** it has 39 cases, the 70 `breadth-validated` cells, and exactly one `feature-completeness` cell for each of the six gap languages
+#### Scenario: Validate the v2 matrix
+- **WHEN** `breadth-validated-v2` is validated
+- **THEN** it has 53 cases and 83 language/lens cells, each core language has seven cases, and each has two clean cases except Dart, which has three
 
 #### Scenario: Dart has no feature-completeness cell
-- **WHEN** the matrix is checked for Dart
-- **THEN** it requires no `feature-completeness` cell, and Dart has two clean cases
+- **WHEN** the v2 matrix is checked for Dart
+- **THEN** it requires no `feature-completeness` cell, and a Dart `feature-completeness` target fails validation
 
-#### Scenario: Existing breadth suites
+#### Scenario: Older breadth suites
 - **WHEN** `breadth` or `breadth-validated` is validated
 - **THEN** the ten-lens matrix applies unchanged and a `feature-completeness` entry in either fails validation
 

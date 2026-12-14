@@ -46,6 +46,13 @@
     "java-architecture-v1",
     "java-design-clean-v1",
     "go-architecture-v1",
-    "go-design-clean-v1"
+    "go-design-clean-v1",
+    "python-feature-completeness-gap-v1",
+    "typescript-feature-completeness-gap-v1",
+    "javascript-feature-completeness-gap-v1",
+    "go-feature-completeness-gap-v1",
+    "java-feature-completeness-gap-v1",
+    "rust-feature-completeness-gap-v1",
+    "dart-feature-completeness-clean-v1"
   ]
 }

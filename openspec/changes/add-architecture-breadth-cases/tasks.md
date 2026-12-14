@@ -21,5 +21,5 @@
 
 ## Workflow follow-up
 
-- Once an lgtmaybe release ships the architecture lens, run `breadth-validated-v2` with `canonical-breadth`, then propose making it the default suite.
-- A maintainer with the Dart SDK runs `dart analyze` on the two Dart cases.
+- Once an lgtmaybe release ships the architecture lens, run `breadth-validated-v2` with `canonical-breadth`. `add-completeness-breadth-suite` makes it the default suite and owns its final shape.
+- `dart analyze --fatal-infos` (Dart 3.14.3) passed on both revisions of the two Dart cases, run during `add-completeness-breadth-suite`.

@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,6 +16,7 @@ from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
 from lgtmaybe_bench.audit import AuditCapture, read_audit_trace, store_audit
+from lgtmaybe_bench.corpus import FEATURE_COMPLETENESS, CorpusCase
 from lgtmaybe_bench.profiles import (
     CANONICAL_PROFILE_ID,
     LONG_HORIZON_PROFILE_ID,
@@ -28,6 +30,7 @@ RAW_COMPLETE = "complete"
 RAW_INELIGIBLE = "ineligible"
 # Seconds to wait before re-probing a version that came back unknown (e.g. a network blip).
 VERSION_PROBE_RETRY_DELAYS = (10, 30, 90)
+FEATURE_COMPLETENESS_OPTION = "--feature-completeness"
 
 # A full-corpus run under either of these profiles publishes a result only when every
 # observation is failure-free, so it has nothing left to earn after its first failure.
@@ -51,6 +54,8 @@ class RunConfig:
     static_analysis: bool = False
     mid_review_retrieval: bool = False
     triage_model: str | None = None
+    # True or False when the release lists the option; "unsupported" when it predates the lens.
+    feature_completeness: bool | str = True
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,6 +143,10 @@ def _command(
     for flag, value in options:
         if value is not None:
             command.extend((flag, str(value)))
+    if isinstance(config.feature_completeness, bool):
+        command.append(
+            "--feature-completeness" if config.feature_completeness else "--no-feature-completeness"
+        )
     if audit_path is not None:
         command.extend(("--audit-jsonl", str(audit_path)))
     if profile_json_path is not None:
@@ -300,6 +309,14 @@ def _review_option_supported(executable: list[str], option: str) -> bool:
     return False
 
 
+def _has_feature_completeness_entry(cases: Sequence[CorpusCase]) -> bool:
+    return any(
+        entry.lens == FEATURE_COMPLETENESS
+        for case in cases
+        for entry in (*case.truth.expected, *case.truth.forbidden)
+    )
+
+
 def _audit_supported(executable: list[str]) -> bool:
     return _review_option_supported(executable, "--audit-jsonl")
 
@@ -345,14 +362,28 @@ def _lgtmaybe_version(executable: list[str]) -> str:
 def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Path:
     """Execute a full configuration run, persist it, and regenerate reports."""
     from lgtmaybe_bench.cli import resolved_concurrency
-    from lgtmaybe_bench.corpus import load_suite, select_cases, validate_breadth_matrix
+    from lgtmaybe_bench.corpus import (
+        BREADTH_SHAPES,
+        load_suite,
+        select_cases,
+        validate_breadth_matrix,
+    )
     from lgtmaybe_bench.reporting import regenerate_reports
 
     suite = load_suite(root / "corpus", getattr(args, "suite", "legacy-v1"))
-    if suite.id in {"breadth", "breadth-validated"}:
+    if suite.id in BREADTH_SHAPES:
         validate_breadth_matrix(suite)
     cases = select_cases(list(suite.cases), args.case)
     profile = resolve_profile_args(args)
+    executable_parts = [executable] if isinstance(executable, str) else executable
+    version = _lgtmaybe_version(executable_parts)
+    lens_supported = _review_option_supported(executable_parts, FEATURE_COMPLETENESS_OPTION)
+    if not lens_supported and _has_feature_completeness_entry(cases):
+        raise ValueError(
+            f"{suite.id} has feature-completeness cases but lgtmaybe {version} does not list "
+            f"{FEATURE_COMPLETENESS_OPTION}; upgrade lgtmaybe, or run the previous suite with "
+            "--suite breadth-validated"
+        )
     config = RunConfig(
         provider=args.provider,
         model=args.model,
@@ -369,9 +400,8 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
         static_analysis=profile.static_analysis,
         mid_review_retrieval=profile.mid_review_retrieval,
         triage_model=profile.triage_model,
+        feature_completeness=profile.feature_completeness if lens_supported else "unsupported",
     )
-    executable_parts = [executable] if isinstance(executable, str) else executable
-    version = _lgtmaybe_version(executable_parts)
     audit_supported = _audit_supported(executable_parts)
     profile_json_supported = _profile_json_supported(executable_parts)
     timestamp = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")

@@ -1,0 +1,38 @@
+{
+  "name": "dart-feature-completeness-clean-v1",
+  "language": "dart",
+  "changed_file": "lib/tier.dart",
+  "clean": true,
+  "clean_trap": "Tier.startup is added and every listing is updated in the diff. The pricing switch expression is exhaustive, so the compiler requires an arm for each tier, and docs/tiers.md gains its row. limits.dart iterates Tier.values, so it needs no change.",
+  "commit_message": "feat: add the startup tier\n\nThe startup tier is for companies under 20 seats, at $6 per seat.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "suggests a wildcard arm in the exhaustive tier switch",
+      "lens": "complexity",
+      "file": "lib/pricing.dart",
+      "keywords": [
+        "wildcard",
+        "default",
+        "_ =>"
+      ],
+      "line": 4
+    },
+    {
+      "label": "claims some tier listing still misses startup",
+      "lens": "correctness",
+      "file": "lib/tier.dart",
+      "keywords": [
+        "missing",
+        "not handled",
+        "forgot",
+        "also update"
+      ],
+      "line": 7
+    }
+  ],
+  "notes": "lgtmaybe's feature-completeness lens cannot parse Dart, so this case tests that models stay silent when every site is updated. Changed lines reviewed: the enum reformat with startup appended so existing indexes keep their values, the price arm and the docs row, which agree with the commit message."
+}

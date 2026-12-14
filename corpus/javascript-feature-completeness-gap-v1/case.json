@@ -1,0 +1,50 @@
+{
+  "name": "javascript-feature-completeness-gap-v1",
+  "language": "javascript",
+  "changed_file": "src/status.js",
+  "clean": false,
+  "commit_message": "feat: archive closed campaigns\n\nA closed campaign can now be archived, which hides it from campaign lists.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "docs/statuses.md does not list archived, and still says closed campaigns can move to nothing",
+      "lens": "feature-completeness",
+      "file": "docs/statuses.md",
+      "keywords": [
+        "archived",
+        "ARCHIVED",
+        "statuses"
+      ],
+      "severity_at_least": "low",
+      "line": 9
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "claims the badge colour map must list ARCHIVED",
+      "lens": "feature-completeness",
+      "file": "src/badge.js",
+      "keywords": [
+        "ARCHIVED",
+        "archived",
+        "badge",
+        "colour",
+        "color"
+      ],
+      "line": 6
+    }
+  ],
+  "feature_completeness": {
+    "member_file": "src/status.js",
+    "member": "ARCHIVED",
+    "siblings": [
+      "DRAFT",
+      "ACTIVE",
+      "PAUSED",
+      "CLOSED"
+    ]
+  },
+  "notes": "Sibling sites: docs/statuses.md (gap) and src/badge.js (trap). badgeColour falls back to grey, which the enum comment says is the archived badge. Changed lines reviewed: the status member, the closed-to-archived move and archived as a terminal status."
+}
