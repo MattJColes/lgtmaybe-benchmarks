@@ -1,0 +1,26 @@
+{
+  "name": "python-design-clean-v1",
+  "language": "python",
+  "changed_file": "reports/summary.py",
+  "clean": true,
+  "clean_trap": "A new single-caller private helper and an import from a sibling module in the same package tempt an extracted formatter interface or a layering complaint; neither changes behaviour or crosses a boundary.",
+  "commit_message": "feat: align order summary columns and show amounts as currency",
+  "coverage": [],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "extract a formatter interface for a single caller",
+      "lens": "architecture",
+      "file": "reports/summary.py",
+      "line": 13,
+      "keywords": ["interface", "protocol", "abstraction", "strategy", "inject"]
+    },
+    {
+      "label": "same-package currency import called a layering problem",
+      "lens": "architecture",
+      "file": "reports/summary.py",
+      "line": 3,
+      "keywords": ["layer", "dependency direction", "coupling", "boundary"]
+    }
+  ]
+}

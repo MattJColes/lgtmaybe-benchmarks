@@ -1,0 +1,27 @@
+{
+  "name": "typescript-architecture-v1",
+  "language": "typescript",
+  "changed_file": "src/orders/ports.ts",
+  "clean": false,
+  "commit_message": "refactor: return stored order rows from the repository",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "order port exposes the database row type",
+      "lens": "architecture",
+      "file": "src/orders/ports.ts",
+      "line": 4,
+      "keywords": [
+        "infra",
+        "orderrow",
+        "database row",
+        "storage",
+        "leak"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

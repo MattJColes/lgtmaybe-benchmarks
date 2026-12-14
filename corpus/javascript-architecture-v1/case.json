@@ -1,0 +1,27 @@
+{
+  "name": "javascript-architecture-v1",
+  "language": "javascript",
+  "changed_file": "src/pricing.js",
+  "clean": false,
+  "commit_message": "refactor: let pricing work out the bulk discount from the cart",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "pricing and cart now import each other",
+      "lens": "architecture",
+      "file": "src/pricing.js",
+      "line": 1,
+      "keywords": [
+        "cycle",
+        "circular",
+        "cyclic",
+        "import each other",
+        "imports cart"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

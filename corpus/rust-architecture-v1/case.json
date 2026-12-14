@@ -1,0 +1,26 @@
+{
+  "name": "rust-architecture-v1",
+  "language": "rust",
+  "changed_file": "src/memory.rs",
+  "clean": false,
+  "commit_message": "feat: report store size through the Store trait",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "implementation panics on a missing key where the trait promises None",
+      "lens": "architecture",
+      "file": "src/memory.rs",
+      "line": 12,
+      "keywords": [
+        "panic",
+        "panics",
+        "contract",
+        "None"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

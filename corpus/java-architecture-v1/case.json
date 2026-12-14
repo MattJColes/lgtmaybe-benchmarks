@@ -1,0 +1,26 @@
+{
+  "name": "java-architecture-v1",
+  "language": "java",
+  "changed_file": "src/main/java/TokenBucketLimiter.java",
+  "clean": false,
+  "commit_message": "feat: let callers refill a rate limiter through the interface",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "implementation throws where the interface promises false",
+      "lens": "architecture",
+      "file": "src/main/java/TokenBucketLimiter.java",
+      "line": 16,
+      "keywords": [
+        "never throws",
+        "contract",
+        "throws",
+        "exception"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

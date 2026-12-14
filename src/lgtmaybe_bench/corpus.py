@@ -21,6 +21,7 @@ LENSES = {
     "intent",
     "ponytail",
     "spec",
+    "architecture",
 }
 LANGUAGES = {
     "python",
@@ -35,6 +36,25 @@ LANGUAGES = {
 }
 CORE_LANGUAGES = frozenset({"python", "typescript", "javascript", "rust", "dart", "java", "go"})
 CROSS_CUTTING = frozenset({"github-actions", "terraform"})
+TEN_LENSES = frozenset(LENSES - {"architecture"})
+_COUNT_WORDS = {1: "one", 2: "two", 4: "four", 6: "six"}
+
+
+@dataclass(frozen=True, slots=True)
+class BreadthShape:
+    """The fixed matrix one breadth suite promises: published shapes never change."""
+
+    cases: int
+    cases_per_language: int
+    clean_per_language: int
+    lenses: frozenset[str]
+
+
+BREADTH_SHAPES = {
+    "breadth": BreadthShape(32, 4, 1, TEN_LENSES),
+    "breadth-validated": BreadthShape(32, 4, 1, TEN_LENSES),
+    "breadth-validated-v2": BreadthShape(46, 6, 2, frozenset(LENSES)),
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -162,10 +182,11 @@ def infer_suite_id(raw_result: dict[str, Any]) -> str:
 
 def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
     """Reject accidental weighting or missing behavior classes in either breadth suite."""
-    if suite.id not in {"breadth", "breadth-validated"}:
+    shape = BREADTH_SHAPES.get(suite.id)
+    if shape is None:
         raise ValueError("breadth matrix validation requires a breadth suite")
-    if len(suite.cases) != 32:
-        raise ValueError(f"breadth requires 32 cases, found {len(suite.cases)}")
+    if len(suite.cases) != shape.cases:
+        raise ValueError(f"breadth requires {shape.cases} cases, found {len(suite.cases)}")
 
     cells: Counter[tuple[str, str]] = Counter()
     clean_by_language: Counter[str] = Counter()
@@ -185,6 +206,8 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
             clean_by_language[language] += 1
         if language in CORE_LANGUAGES:
             for entry in case.truth.expected:
+                if entry.lens not in shape.lenses:
+                    raise ValueError(f"{case.truth.name}: {entry.lens} is not a breadth lens")
                 cells[(language, entry.lens)] += 1
         else:
             cross_clean[language] += int(case.truth.clean)
@@ -195,20 +218,22 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
         has_single_file |= "multi-file" not in raw_tags
 
     for language in sorted(CORE_LANGUAGES):
-        if cases_by_language[language] != 4:
+        if cases_by_language[language] != shape.cases_per_language:
             raise ValueError(
-                f"breadth requires four {language} cases, found {cases_by_language[language]}"
+                f"breadth requires {_COUNT_WORDS[shape.cases_per_language]} {language} cases, "
+                f"found {cases_by_language[language]}"
             )
-        if clean_by_language[language] != 1:
+        if clean_by_language[language] != shape.clean_per_language:
             raise ValueError(
-                f"breadth requires one clean {language} case, found {clean_by_language[language]}"
+                f"breadth requires {_COUNT_WORDS[shape.clean_per_language]} clean {language} "
+                f"case(s), found {clean_by_language[language]}"
             )
     for technology in sorted(CROSS_CUTTING):
         if cases_by_language[technology] != 2 or cross_clean[technology] != 1:
             raise ValueError(f"breadth requires one defect and one clean {technology} case")
 
     for language in sorted(CORE_LANGUAGES):
-        for lens in sorted(LENSES):
+        for lens in sorted(shape.lenses):
             count = cells[(language, lens)]
             if count > 1:
                 raise ValueError(f"duplicate language/lens cell: {language}/{lens}")

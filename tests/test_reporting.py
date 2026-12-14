@@ -1226,3 +1226,42 @@ def test_all_runs_table_and_dashboard_show_one_score_and_single_repeats() -> Non
     html = render_dashboard(data)
     assert "m.score_min" not in html
     assert "(1 run)" in html
+
+
+def test_architecture_breadth_section_is_absent_without_a_v2_run() -> None:
+    current = v2_raw("2026-08-17T00:00:00Z", "current")
+    current["configuration"]["suite"] = "breadth-validated"
+
+    rendered = render_results([current])
+
+    assert "with architecture" not in rendered
+    assert "breadth-validated-v2" not in rendered
+
+
+def test_architecture_breadth_runs_rank_in_their_own_section() -> None:
+    published = v2_raw("2026-08-17T00:00:00Z", "published")
+    published["configuration"]["suite"] = "breadth-validated"
+    architecture = v2_raw("2026-08-18T00:00:00Z", "architecture")
+    architecture["configuration"]["suite"] = "breadth-validated-v2"
+
+    rendered = render_results([published, architecture])
+    data = build_dashboard_data([published, architecture])
+
+    v2_section = rendered.index("## Validated breadth with architecture — top 10")
+    v1_section = rendered.index("## Validated breadth — top 10")
+    assert v2_section < rendered.index("| architecture |") < v1_section
+    assert v1_section < rendered.index("| published |")
+    assert "`breadth-validated-v2`" in rendered
+    runs = {run["model"]: run for run in data["runs"]}
+    assert runs["architecture"]["canonical"] is True
+    assert runs["architecture"]["metrics"]["score_kind"] == "balanced_f1"
+
+
+def test_architecture_breadth_diagnostic_run_stays_out_of_rankings() -> None:
+    diagnostic = v2_raw("2026-08-18T00:00:00Z", "probe", profile="diagnostic-custom-v1")
+    diagnostic["configuration"]["suite"] = "breadth-validated-v2"
+
+    rendered = render_results([diagnostic])
+
+    assert "probe" not in rendered
+    assert build_dashboard_data([diagnostic])["runs"][0]["canonical"] is False
