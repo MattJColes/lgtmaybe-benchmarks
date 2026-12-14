@@ -4,12 +4,12 @@ lgtmaybe is adding a feature-completeness lens (lgtmaybe change `add-completenes
 
 ## What Changes
 
-- Add a new breadth suite, `breadth-completeness`, that keeps all 32 `breadth-validated` cases unchanged and adds seven new cases, one per core language. It measures the same property as `breadth-validated` with one more lens.
-- Six gap cases (Python, TypeScript, JavaScript, Go, Java, Rust) each add a member to a set and leave exactly one sibling site without it. That site is the case's one primary completeness target. Each also plants a forbidden trap: a sibling site whose default branch is already right for the new member.
+- Add a new breadth suite, `breadth-feature-completeness`, that keeps all 32 `breadth-validated` cases unchanged and adds seven new cases, one per core language. It measures the same property as `breadth-validated` with one more lens.
+- Six gap cases (Python, TypeScript, JavaScript, Go, Java, Rust) each add a member to a set and leave exactly one sibling site without it. That site is the case's one primary feature-completeness target. Each also plants a forbidden trap: a sibling site whose default branch is already right for the new member.
 - One Dart case is clean. lgtmaybe's parser table has no Dart, so lgtmaybe can never show a Dart sibling site and a Dart gap would not be discoverable. The Dart case adds a member and updates every site in the diff, testing that models stay silent.
-- Accept `completeness` as a lens in case metadata, and let a completeness target name an unchanged file. Matrix validation keeps the ten-lens rule for `breadth` and `breadth-validated`, and adds six completeness cells (76 in all) for the new suite.
-- Add a `completeness` review switch to profiles, recorded with the other feature switches. The canonical profile keeps lgtmaybe's default, which is on. A `breadth-completeness` run against an lgtmaybe release without the lens fails before any model call instead of scoring every completeness cell as missed.
-- Report `breadth-completeness` as its own leaderboard section once it has complete canonical runs, and make it the default suite from then on. `breadth-validated` runs stay ranked in their own section. Scores never mix across the two.
+- Accept `feature-completeness` as a lens in case metadata, and let a feature-completeness target name an unchanged file. Matrix validation keeps the ten-lens rule for `breadth` and `breadth-validated`, and adds six feature-completeness cells (76 in all) for the new suite.
+- Add a `feature_completeness` review switch to profiles, recorded with the other feature switches. The canonical profile keeps lgtmaybe's default, which is on. A `breadth-feature-completeness` run against an lgtmaybe release without the lens fails before any model call instead of scoring every feature-completeness cell as missed.
+- Report `breadth-feature-completeness` as its own leaderboard section once it has complete canonical runs, and make it the default suite from then on. `breadth-validated` runs stay ranked in their own section. Scores never mix across the two.
 
 ## Capabilities
 
@@ -19,9 +19,9 @@ lgtmaybe is adding a feature-completeness lens (lgtmaybe change `add-completenes
 
 ### Modified Capabilities
 
-- `benchmark-corpus`: completeness targets on unchanged sibling-site files, and the `breadth-completeness` suite and its matrix.
-- `benchmark-execution`: the `completeness` review switch and the fail-fast check for releases without it.
-- `benchmark-scoring-reporting`: a separate `breadth-completeness` ranking and its 76-cell balanced recall.
+- `benchmark-corpus`: feature-completeness targets on unchanged sibling-site files, and the `breadth-feature-completeness` suite and its matrix.
+- `benchmark-execution`: the `feature_completeness` review switch and the fail-fast check for releases without it.
+- `benchmark-scoring-reporting`: a separate `breadth-feature-completeness` ranking and its 76-cell balanced recall.
 
 ## Impact
 
