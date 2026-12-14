@@ -22,4 +22,5 @@
 ## Workflow follow-up
 
 - Once an lgtmaybe release ships the architecture lens, run `breadth-validated-v2` with `canonical-breadth`. `add-completeness-breadth-suite` makes it the default suite and owns its final shape.
+- Carried from the archived `add-completeness-breadth-suite` (tasks 6.1 and 6.2). Once an lgtmaybe release ships the feature-completeness lens (lgtmaybe change `add-completeness-lens`), first run each of the seven `*-feature-completeness-*-v1` cases once (`--case <name> --repeats 1`) on one canonical model. Confirm from the audit trace that the lens ran and its evidence named the target and trap sites, and fix any case where it did not with a versioned replacement. Only then run `breadth-validated-v2` on the leaderboard models.
 - `dart analyze --fatal-infos` (Dart 3.14.3) passed on both revisions of the two Dart cases, run during `add-completeness-breadth-suite`.
