@@ -1,0 +1,35 @@
+{
+  "name": "java-design-clean-v1",
+  "language": "java",
+  "changed_file": "src/main/java/OrderCsvReport.java",
+  "clean": true,
+  "commit_message": "feat: export orders as a CSV report",
+  "clean_trap": "One small class both formats rows and writes them, which tempts a single-responsibility split, but it has one caller, quotes fields correctly and keeps money exact.",
+  "coverage": [],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "split formatting from writing for single responsibility",
+      "lens": "architecture",
+      "file": "src/main/java/OrderCsvReport.java",
+      "line": 7,
+      "keywords": [
+        "single responsibility",
+        "two responsibilities",
+        "separate class",
+        "split"
+      ]
+    },
+    {
+      "label": "extract a formatter interface for one implementation",
+      "lens": "architecture",
+      "file": "src/main/java/OrderCsvReport.java",
+      "line": 20,
+      "keywords": [
+        "interface",
+        "formatter",
+        "abstraction"
+      ]
+    }
+  ]
+}

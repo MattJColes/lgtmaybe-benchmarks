@@ -1,0 +1,19 @@
+{
+  "name": "go-architecture-v1",
+  "language": "go",
+  "changed_file": "internal/domain/account.go",
+  "clean": false,
+  "commit_message": "refactor: let CanWithdraw take the account store directly",
+  "coverage": ["multi-file"],
+  "expected": [
+    {
+      "label": "domain package imports the postgres adapter",
+      "lens": "architecture",
+      "file": "internal/domain/account.go",
+      "line": 3,
+      "keywords": ["adapter", "postgres", "balancereader", "domain", "interface"],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

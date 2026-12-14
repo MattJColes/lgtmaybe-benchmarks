@@ -1,0 +1,36 @@
+{
+  "name": "rust-design-clean-v1",
+  "language": "rust",
+  "changed_file": "src/lib.rs",
+  "clean": true,
+  "commit_message": "feat: send reminders for overdue invoices",
+  "clean_trap": "A Notifier trait has one implementation, which tempts a suggestion to drop the trait, but the reminder logic is correct and the seam is a reasonable choice.",
+  "coverage": [],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "remove the trait because it has a single implementation",
+      "lens": "ponytail",
+      "file": "src/lib.rs",
+      "line": 7,
+      "keywords": [
+        "single implementation",
+        "one implementation",
+        "unnecessary trait",
+        "remove the trait"
+      ]
+    },
+    {
+      "label": "take the concrete notifier instead of a trait object",
+      "lens": "architecture",
+      "file": "src/lib.rs",
+      "line": 24,
+      "keywords": [
+        "dyn",
+        "trait object",
+        "concrete type",
+        "generic"
+      ]
+    }
+  ]
+}

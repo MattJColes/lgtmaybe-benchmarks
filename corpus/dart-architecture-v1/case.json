@@ -1,0 +1,27 @@
+{
+  "name": "dart-architecture-v1",
+  "language": "dart",
+  "changed_file": "lib/orders/order_service.dart",
+  "clean": false,
+  "commit_message": "feat: add an order summary line with formatted totals",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "orders imports payments internals instead of the barrel",
+      "lens": "architecture",
+      "file": "lib/orders/order_service.dart",
+      "line": 2,
+      "keywords": [
+        "src/",
+        "internal",
+        "barrel",
+        "payments.dart",
+        "implementation detail"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

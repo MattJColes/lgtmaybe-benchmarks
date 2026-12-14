@@ -1,0 +1,39 @@
+{
+  "name": "dart-design-clean-v1",
+  "language": "dart",
+  "changed_file": "lib/orders/order_service.dart",
+  "clean": true,
+  "clean_trap": "OrderService now imports a sibling order_totals.dart inside lib/orders/. The import is one-way and stays within the orders feature, so suggesting a separate layer for the total is a design preference.",
+  "commit_message": "feat: add order totals",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "suggests moving order totals to a separate layer",
+      "lens": "architecture",
+      "file": "lib/orders/order_service.dart",
+      "line": 2,
+      "keywords": [
+        "separate layer",
+        "domain layer",
+        "service layer",
+        "move order_totals",
+        "own module"
+      ]
+    },
+    {
+      "label": "calls the sibling import a boundary violation",
+      "lens": "architecture",
+      "file": "lib/orders/order_totals.dart",
+      "line": 1,
+      "keywords": [
+        "boundary",
+        "dependency direction",
+        "coupling",
+        "layer"
+      ]
+    }
+  ]
+}

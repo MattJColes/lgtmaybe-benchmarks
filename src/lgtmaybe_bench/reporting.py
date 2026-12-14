@@ -327,6 +327,11 @@ VALIDATED_LONG_HORIZON_SUITE_ID = "long-horizon-validated"
 LONG_HORIZON_PROFILE_ID = "canonical-long-horizon"
 BREADTH_SUITE_ID = "breadth-validated"
 HISTORICAL_BREADTH_SUITE_ID = "breadth"
+ARCHITECTURE_BREADTH_SUITE_ID = "breadth-validated-v2"
+CURRENT_BREADTH_SUITE_IDS = frozenset({BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID})
+SUITE_SCORED_IDS = frozenset(
+    {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID, "review-options"}
+)
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
@@ -408,10 +413,13 @@ def _render_breadth_canonical(
             )
             + " |"
         )
-    heading = "Validated breadth" if suite_id == BREADTH_SUITE_ID else "Historical breadth"
+    heading = {
+        BREADTH_SUITE_ID: "Validated breadth",
+        ARCHITECTURE_BREADTH_SUITE_ID: "Validated breadth with architecture",
+    }.get(suite_id, "Historical breadth")
     caveat = (
         "The first row is the leader."
-        if suite_id == BREADTH_SUITE_ID
+        if suite_id in CURRENT_BREADTH_SUITE_IDS
         else "Historical breadth cases contain unvalidated targets; their ranking is archival."
     )
     correction = (
@@ -618,7 +626,7 @@ def build_dashboard_data(
         failed = any(observation.get("failures", 0) for observation in raw.get("observations", []))
         canonical = (
             status == COMPLETE
-            and suite == BREADTH_SUITE_ID
+            and suite in CURRENT_BREADTH_SUITE_IDS
             and profile in CANONICAL_PROFILE_IDS
             and bool(config.get("profile_canonical", True))
             and not focused
@@ -626,7 +634,7 @@ def build_dashboard_data(
         )
         metrics: dict[str, Any] | None = None
         if status == COMPLETE and raw.get("observations") and not failed:
-            if suite in {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID, "review-options"}:
+            if suite in SUITE_SCORED_IDS:
                 scored = _score_suite_run(raw, adjudications)
                 aggregate = scored.aggregate
                 classes = sorted(
@@ -932,11 +940,14 @@ def render_results(
     historical_context = _render_context_scaling(raw_runs)
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
+    architecture = _render_breadth_canonical(raw_runs, adjudications, ARCHITECTURE_BREADTH_SUITE_ID)
     current = breadth or (
         "## Validated breadth\n\nNo complete `breadth-validated` canonical runs yet. "
         "Historical scores below were recalculated from unchanged raw results.\n"
     )
-    if historical is not None or breadth is not None:
+    if architecture is not None:
+        current = f"{architecture}\n{current}"
+    if historical is not None or breadth is not None or architecture is not None:
         sections = [current]
         if historical is not None:
             sections.append(historical)
@@ -959,13 +970,15 @@ def render_results(
             VALIDATED_LONG_HORIZON_SUITE_ID,
             BREADTH_SUITE_ID,
             HISTORICAL_BREADTH_SUITE_ID,
+            ARCHITECTURE_BREADTH_SUITE_ID,
             "review-options",
         }
         and not any(observation.get("failures", 0) for observation in raw["observations"])
     ]
     if not full_runs:
         if any(
-            _stored_suite(raw) in {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID}
+            _stored_suite(raw)
+            in {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID}
             for raw in raw_runs
         ):
             return "\n".join(part for part in (current, context, historical_context) if part)
@@ -1068,7 +1081,7 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
 
     def metrics(raw: dict[str, Any]) -> dict[str, float | None]:
         suite = resolve_suite_id(str(raw["configuration"]["suite"]))
-        if suite in {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID, "review-options"}:
+        if suite in SUITE_SCORED_IDS:
             result = _score_suite_run(raw).aggregate
             values = {
                 "recall": result.balanced_recall.median,

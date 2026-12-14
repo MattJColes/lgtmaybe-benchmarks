@@ -1,0 +1,36 @@
+{
+  "name": "javascript-design-clean-v1",
+  "language": "javascript",
+  "changed_file": "src/receipt.js",
+  "clean": true,
+  "clean_trap": "Receipts now format money with Intl for the store's one locale and currency; a pluggable formatter or strategy would serve a second currency the store does not have.",
+  "coverage": [],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "single formatter called for a strategy or plug-in",
+      "lens": "architecture",
+      "file": "src/receipt.js",
+      "line": 4,
+      "keywords": [
+        "strategy",
+        "pluggable",
+        "formatter interface",
+        "inject the formatter",
+        "extensible"
+      ]
+    },
+    {
+      "label": "one store currency called hard-coded",
+      "lens": "complexity",
+      "file": "src/receipt.js",
+      "line": 2,
+      "keywords": [
+        "hard-coded currency",
+        "hardcoded currency",
+        "configurable currency",
+        "make the currency configurable"
+      ]
+    }
+  ]
+}

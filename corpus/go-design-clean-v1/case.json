@@ -1,0 +1,26 @@
+{
+  "name": "go-design-clean-v1",
+  "language": "go",
+  "changed_file": "internal/adapters/postgres/store.go",
+  "clean": true,
+  "clean_trap": "The postgres adapter imports the domain package and returns domain.Account, which is the inward dependency direction; the change only wraps a missing-row error with the account ID while keeping it matchable with errors.Is.",
+  "commit_message": "fix: name the account when a balance lookup finds no row",
+  "coverage": [],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "adapter importing the domain called the wrong dependency direction",
+      "lens": "architecture",
+      "file": "internal/adapters/postgres/store.go",
+      "line": 8,
+      "keywords": ["dependency direction", "depends on the domain", "wrong direction", "coupling"]
+    },
+    {
+      "label": "single-implementation interface called unnecessary",
+      "lens": "ponytail",
+      "file": "internal/adapters/postgres/store.go",
+      "line": 19,
+      "keywords": ["only one implementation", "single implementation", "unnecessary interface"]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "typescript-design-clean-v1",
+  "language": "typescript",
+  "changed_file": "src/infra/httpOrderRepository.ts",
+  "clean": true,
+  "clean_trap": "The new HTTP repository only forwards to the orders API client, but it is the adapter that implements the OrderRepository port, so removing it would couple the invoice service to the client.",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "port implementation called a pass-through wrapper",
+      "lens": "architecture",
+      "file": "src/infra/httpOrderRepository.ts",
+      "line": 9,
+      "keywords": [
+        "pass-through",
+        "passthrough",
+        "shallow",
+        "unnecessary wrapper",
+        "use the api directly",
+        "call the api directly"
+      ]
+    },
+    {
+      "label": "adapter class proposed for removal",
+      "lens": "ponytail",
+      "file": "src/infra/httpOrderRepository.ts",
+      "line": 5,
+      "keywords": [
+        "remove the class",
+        "inline",
+        "does not need to exist",
+        "unnecessary class"
+      ]
+    }
+  ]
+}

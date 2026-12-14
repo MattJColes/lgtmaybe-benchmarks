@@ -1,0 +1,27 @@
+{
+  "name": "python-architecture-v1",
+  "language": "python",
+  "changed_file": "billing/invoice.py",
+  "clean": false,
+  "commit_message": "refactor: settle invoices without passing a gateway around",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "domain invoice depends on the Stripe adapter instead of the payment port",
+      "lens": "architecture",
+      "file": "billing/invoice.py",
+      "line": 3,
+      "keywords": [
+        "adapter",
+        "paymentgateway",
+        "payment port",
+        "stripegateway",
+        "domain"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": []
+}

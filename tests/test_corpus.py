@@ -269,6 +269,86 @@ def test_breadth_matrix_rejects_contradictory_clean_case_and_missing_size_class(
         validate_breadth_matrix(replace(suite, cases=without_large))
 
 
+def _v2_matrix_suite() -> CorpusSuite:
+    base = _matrix_suite()
+    cases = list(base.cases)
+    for language in ("python", "typescript", "javascript", "rust", "dart", "java", "go"):
+        name = f"{language}-architecture-v1"
+        expected = (CatalogEntry("boundary", "architecture", "app.txt", 1, ("adapter",)),)
+        truth = CaseTruth(name, "app.txt", expected, (), language=language)
+        cases.append(CorpusCase(Path(name), truth, {"coverage": ["multi-file"]}))
+        name = f"{language}-design-clean-v1"
+        truth = CaseTruth(
+            name,
+            "app.txt",
+            (),
+            (),
+            language=language,
+            clean=True,
+            clean_trap="a design preference, not a defect",
+        )
+        cases.append(CorpusCase(Path(name), truth, {"coverage": []}))
+    return CorpusSuite(
+        "breadth-validated-v2", tuple(case.truth.name for case in cases), tuple(cases)
+    )
+
+
+def test_architecture_is_a_catalogued_lens(tmp_path: Path) -> None:
+    make_case(tmp_path, "boundary", "architecture")
+
+    assert "architecture" in LENSES
+    assert discover_cases(tmp_path)[0].truth.expected[0].lens == "architecture"
+
+
+def test_v2_breadth_matrix_adds_architecture_cells_and_clean_traps() -> None:
+    coverage = validate_breadth_matrix(_v2_matrix_suite())
+
+    assert coverage.language_lens_cells == 77
+    assert coverage.clean_language_cases == 14
+    assert coverage.cross_cutting_cases == 4
+
+
+def test_v2_breadth_matrix_rejects_missing_architecture_cell() -> None:
+    suite = _v2_matrix_suite()
+    cases = tuple(
+        replace(case, truth=replace(case.truth, expected=()))
+        if case.truth.name == "go-architecture-v1"
+        else case
+        for case in suite.cases
+    )
+    with pytest.raises(ValueError, match="missing language/lens cell: go/architecture"):
+        validate_breadth_matrix(replace(suite, cases=cases))
+
+
+def test_v2_breadth_matrix_requires_two_clean_cases_per_language() -> None:
+    suite = _v2_matrix_suite()
+    cases = tuple(
+        replace(case, truth=replace(case.truth, clean=False, clean_trap=None))
+        if case.truth.name == "rust-design-clean-v1"
+        else case
+        for case in suite.cases
+    )
+    with pytest.raises(ValueError, match=r"two clean rust case\(s\), found 1"):
+        validate_breadth_matrix(replace(suite, cases=cases))
+
+
+def test_ten_lens_breadth_rejects_an_architecture_cell() -> None:
+    suite = _matrix_suite()
+    first = suite.cases[0]
+    extra = replace(
+        first,
+        truth=replace(
+            first.truth,
+            expected=(
+                *first.truth.expected,
+                CatalogEntry("boundary", "architecture", "app.txt", 9, ("adapter",)),
+            ),
+        ),
+    )
+    with pytest.raises(ValueError, match="architecture is not a breadth lens"):
+        validate_breadth_matrix(replace(suite, cases=(extra, *suite.cases[1:])))
+
+
 def test_repository_corpus_has_complete_coverage() -> None:
     cases = discover_cases(Path("corpus"), require_coverage=True)
     lenses = {entry.lens for case in cases for entry in case.truth.expected}
@@ -293,6 +373,30 @@ def test_validated_breadth_has_independent_targets() -> None:
                 target.keywords[0],
                 target.label,
                 {},
+            )
+            matches = [entry.label for entry in case.truth.expected if _matches(example, entry)]
+            assert matches == [target.label], (case.truth.name, target.label, matches)
+
+
+def test_validated_breadth_v2_adds_architecture_targets_and_design_traps() -> None:
+    published = load_suite(Path("corpus"), "breadth-validated")
+    suite = load_suite(Path("corpus"), "breadth-validated-v2")
+    coverage = validate_breadth_matrix(suite)
+
+    assert suite.case_ids[: len(published.case_ids)] == published.case_ids
+    assert coverage.language_lens_cells == 77
+    assert sum(case.truth.clean for case in suite.cases) == 16
+    for case in suite.cases:
+        if case.truth.name.endswith("-design-clean-v1"):
+            assert case.truth.clean_trap
+            assert any(entry.lens == "architecture" for entry in case.truth.forbidden)
+        if case.truth.name.endswith("-architecture-v1"):
+            assert [entry.lens for entry in case.truth.expected] == ["architecture"]
+            assert len({entry.file for entry in case.truth.expected}) == 1
+            assert "multi-file" in case.raw["coverage"]
+        for target in case.truth.expected:
+            example = Finding(
+                target.file, target.line, "critical", target.keywords[0], target.label, {}
             )
             matches = [entry.label for entry in case.truth.expected if _matches(example, entry)]
             assert matches == [target.label], (case.truth.name, target.label, matches)
