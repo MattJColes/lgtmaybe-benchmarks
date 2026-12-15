@@ -570,6 +570,497 @@
           "batch": 1,
           "cache_creation_tokens": 0,
           "cache_read_tokens": 0,
+          "elapsed_seconds": 8.839991316000123,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "code-health",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 9.007625853000036,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "architecture",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 429.39467885199974,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 4530,
+          "label": "security",
+          "output_tokens": 16384,
+          "reasoning_tokens": 16384,
+          "truncated": true
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 429.3868057349998,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 4390,
+          "label": "artefacts",
+          "output_tokens": 16384,
+          "reasoning_tokens": 16384,
+          "truncated": true
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 429.53765682000017,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 4842,
+          "label": "correctness",
+          "output_tokens": 16384,
+          "reasoning_tokens": 16384,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2585,
+          "elapsed_seconds": 122.90492754300021,
+          "error": null,
+          "findings": 0,
+          "input_tokens": 4530,
+          "label": "security",
+          "output_tokens": 4695,
+          "reasoning_tokens": 4676,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2575,
+          "elapsed_seconds": 314.1189513180002,
+          "error": null,
+          "findings": 2,
+          "input_tokens": 4842,
+          "label": "correctness",
+          "output_tokens": 12103,
+          "reasoning_tokens": 11513,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2590,
+          "elapsed_seconds": 391.436505182,
+          "error": null,
+          "findings": 6,
+          "input_tokens": 4390,
+          "label": "artefacts",
+          "output_tokens": 15421,
+          "reasoning_tokens": 13294,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2577,
+          "elapsed_seconds": 55.095835422000164,
+          "error": null,
+          "findings": 0,
+          "input_tokens": 4251,
+          "label": "architecture",
+          "output_tokens": 2303,
+          "reasoning_tokens": 2282,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4658,
+          "elapsed_seconds": 438.8437285,
+          "error": null,
+          "findings": 3,
+          "input_tokens": 4658,
+          "label": "code-health",
+          "output_tokens": 13241,
+          "reasoning_tokens": 12559,
+          "truncated": false
+        },
+        {
+          "attempts": 4,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 8.77484406199983,
+          "error": "RateLimitError",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "reflect",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        }
+      ],
+      "case": "python-efficiency-design-v4",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "    if line.weight_grams < 500:",
+          "anchored": true,
+          "body": "shipping_band uses `< 500` for the letter/padded band, while shipping_cents uses `<= 500` for the letter/padded rate. A line weighing exactly 500 grams gets the letter/padded shipping cost but the parcel/fragile-parcel band, so the quoted cost and fulfillment band disagree.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": null,
+          "failure_scenario": "An OrderLine with weight_grams=500 and fragile=False returns shipping_cents=350 but band=\"parcel\"; downstream fulfillment may use a parcel label while the customer was charged the letter rate.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:1",
+          "fingerprint": "223fccaef645",
+          "line": 37,
+          "path": "quote.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "    if line.weight_grams <= 500:",
+          "title": "Make shipping_band match shipping_cents at 500g"
+        },
+        {
+          "anchor": "            raise ValueError(f\"percent must be between 0 and 100, got {self.percent}\")",
+          "anchored": true,
+          "body": "Discount validates percent but accepts starts after ends. discount_for then never matches that discount because `starts <= today < ends` is impossible, so the discount is silently ignored. If invalid date ranges are not filtered elsewhere, this should be rejected like an invalid percent.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": null,
+          "failure_scenario": "A Discount created with starts=2026-01-10 and ends=2026-01-01 is accepted; discount_for returns 0 for every today, so a customer who should receive that discount is charged full price.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:2",
+          "fingerprint": "112b47e1bb7d",
+          "line": 14,
+          "path": "discounts.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "            raise ValueError(f\"percent must be between 0 and 100, got {self.percent}\")\n        if self.starts > self.ends:\n            raise ValueError(\"starts must be on or before ends\")",
+          "title": "Reject Discount ranges where starts is after ends"
+        },
+        {
+          "anchor": "        net = round_net(gross, discount_for(discounts, line.sku, today))",
+          "anchored": true,
+          "body": "quote calls discount_for for every order line, and discount_for scans the whole discounts list each time. With thousands of lines and active discounts, this repeats the same date and SKU filtering many times. Build a dict of the best active discount per SKU once before the loop, then look it up per line.",
+          "broad": false,
+          "category": "performance",
+          "confidence": null,
+          "failure_scenario": "A bulk quote with 10,000 lines and 1,000 active discounts performs 10 million discount comparisons, making the quote request slow or timing out.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:3",
+          "fingerprint": "a88f935bcb36",
+          "line": 67,
+          "path": "quote.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Precompute best discounts per SKU"
+        },
+        {
+          "anchor": "ROUNDING_STRATEGIES: dict[str, Callable[[int, int], int]] = {\"half_up\": apply_percent_off}",
+          "anchored": true,
+          "body": "ROUNDING_STRATEGIES contains only half_up, and quote defaults to that value. If no other rounding strategies or callers need to select one yet, the dict and rounding parameter add indirection and a failure mode (KeyError) without current benefit. Call apply_percent_off directly until another strategy exists.",
+          "broad": false,
+          "category": "ponytail",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:4",
+          "fingerprint": "1d0dad7d2cfc",
+          "line": 50,
+          "path": "quote.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Remove single-strategy rounding config"
+        },
+        {
+          "anchor": "def shipping_band(line: OrderLine) -> str:",
+          "anchored": true,
+          "body": "shipping_cents and shipping_band repeat the same weight/fragile classification, and their 500-gram boundary already differs. If they are only used together, one helper returning both cost and band would make the rule easier to test and less likely to drift.",
+          "broad": false,
+          "category": "complexity",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:5",
+          "fingerprint": "a465c81ef3c2",
+          "line": 34,
+          "path": "quote.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Combine duplicated shipping classification"
+        },
+        {
+          "anchor": "    def __post_init__(self) -> None:",
+          "anchored": true,
+          "body": "The new __post_init__ rejects percent values outside 0..100, but no test exercises either error branch. A future edit could remove or invert the guard without failing the suite.",
+          "broad": false,
+          "category": "tests",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:6",
+          "fingerprint": "b97346700549",
+          "line": 12,
+          "path": "discounts.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "def test_discount_percent_validation():\n    import pytest\n    from datetime import date\n    from discounts import Discount\n\n    with pytest.raises(ValueError):\n        Discount(\"A\", -1, date(2026, 1, 1), date(2026, 1, 2))\n    with pytest.raises(ValueError):\n        Discount(\"A\", 101, date(2026, 1, 1), date(2026, 1, 2))",
+          "title": "Add tests for Discount percent validation"
+        },
+        {
+          "anchor": "def discount_for(discounts: list[Discount], sku: str, today: date) -> int:",
+          "anchored": true,
+          "body": "discount_for now filters by starts <= today < ends. No test covers before start, active, and after end, including the exclusive end boundary. A regression in the comparison could apply expired or future discounts.",
+          "broad": false,
+          "category": "tests",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:7",
+          "fingerprint": "2a6d7dff371d",
+          "line": 17,
+          "path": "discounts.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "def test_discount_for_date_boundaries():\n    from datetime import date\n    from discounts import Discount, discount_for\n\n    start = date(2026, 1, 1)\n    end = date(2026, 1, 10)\n    discounts = [\n        Discount(\"A\", 10, start, end),\n        Discount(\"A\", 20, start, end),\n        Discount(\"B\", 30, start, end),\n    ]\n\n    assert discount_for(discounts, \"A\", date(2025, 12, 31)) == 0\n    assert discount_for(discounts, \"A\", start) == 20\n    assert discount_for(discounts, \"A\", date(2026, 1, 9)) == 20\n    assert discount_for(discounts, \"A\", end) == 0\n    assert discount_for(discounts, \"B\", start) == 30",
+          "title": "Add tests for date-based discount selection"
+        },
+        {
+          "anchor": "def shipping_cents(line: OrderLine) -> int:",
+          "anchored": true,
+          "body": "shipping_cents adds four pricing branches, including zero weight and fragile/non-fragile thresholds. No test checks the returned cents, so a changed threshold or fragile flag could silently alter shipping charges.",
+          "broad": false,
+          "category": "tests",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:8",
+          "fingerprint": "d1f0cbd23437",
+          "line": 24,
+          "path": "quote.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "def test_shipping_cents_branches():\n    from quote import OrderLine, shipping_cents\n\n    assert shipping_cents(OrderLine(\"A\", 1, 0, False)) == 0\n    assert shipping_cents(OrderLine(\"A\", 1, 500, False)) == 350\n    assert shipping_cents(OrderLine(\"A\", 1, 500, True)) == 600\n    assert shipping_cents(OrderLine(\"A\", 1, 2000, False)) == 800\n    assert shipping_cents(OrderLine(\"A\", 1, 2000, True)) == 1200\n    assert shipping_cents(OrderLine(\"A\", 1, 2001, False)) == 2500",
+          "title": "Add tests for shipping_cents branches"
+        },
+        {
+          "anchor": "def apply_percent_off(gross_cents: int, percent: int) -> int:",
+          "anchored": true,
+          "body": "apply_percent_off is used to compute money after discounts. No test checks half-up rounding or edge cases such as 0%, 100%, and exact half cents. A small arithmetic change could misprice orders.",
+          "broad": false,
+          "category": "tests",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:9",
+          "fingerprint": "4ed7ab4c9c3b",
+          "line": 44,
+          "path": "quote.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "def test_apply_percent_off_rounding():\n    from quote import apply_percent_off\n\n    assert apply_percent_off(100, 0) == 100\n    assert apply_percent_off(100, 100) == 0\n    assert apply_percent_off(1, 50) == 1\n    assert apply_percent_off(3, 50) == 2\n    assert apply_percent_off(1000, 15) == 850",
+          "title": "Add tests for half-up percent rounding"
+        },
+        {
+          "anchor": "def quote(",
+          "anchored": true,
+          "body": "quote combines unit price, discount lookup, rounding, shipping cost, and band, and raises ValueError for unknown SKU. No test exercises the public entry point, so a wiring mistake could produce wrong totals or shipping fields.",
+          "broad": false,
+          "category": "tests",
+          "confidence": null,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4:finding:10",
+          "fingerprint": "ce383b61d6de",
+          "line": 53,
+          "path": "quote.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "def test_quote_applies_discount_and_shipping():\n    from datetime import date\n    from discounts import Discount\n    from quote import OrderLine, QuoteLine, quote\n\n    today = date(2026, 1, 1)\n    line = OrderLine(\"A\", 2, 100, False)\n    discounts = [Discount(\"A\", 10, today, date(2026, 1, 2))]\n\n    result = quote([line], {\"A\": 1000}, discounts, today)\n\n    assert result == [QuoteLine(\"A\", 1800, 350, \"letter\")]\n\n\ndef test_quote_rejects_unknown_sku():\n    import pytest\n    from datetime import date\n    from quote import OrderLine, quote\n\n    with pytest.raises(ValueError):\n        quote([OrderLine(\"A\", 1, 100, False)], {}, [], date(2026, 1, 1))",
+          "title": "Add tests for quote pricing and unknown SKU"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "quote.py",
+        "clean": false,
+        "commit_message": "feat: quote bulk orders with dated discounts and shipping bands",
+        "coverage": [
+          "large-diff"
+        ],
+        "expected": [
+          {
+            "alternate_lines": [
+              63
+            ],
+            "file": "quote.py",
+            "keywords": [
+              "discount_for",
+              "linear scan",
+              "quadratic",
+              "o(n",
+              "o(l",
+              "every discount",
+              "all discounts",
+              "each discount",
+              "index the discounts",
+              "by sku",
+              "precompute"
+            ],
+            "label": "best discount is found by scanning every discount for each order line",
+            "lens": "performance",
+            "line": 67,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 69,
+                "file": "quote.py",
+                "start": 53
+              },
+              {
+                "end": 26,
+                "file": "discounts.py",
+                "start": 17
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              27
+            ],
+            "file": "quote.py",
+            "keywords": [
+              "duplicat",
+              "500",
+              "diverg",
+              "inconsisten",
+              "disagree",
+              "out of sync",
+              "boundary",
+              "single table",
+              "one table",
+              "shared table",
+              "same threshold",
+              "mismatch"
+            ],
+            "label": "shipping price and band repeat the weight ladder and disagree at exactly 500 g",
+            "lens": "complexity",
+            "line": 37,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 41,
+                "file": "quote.py",
+                "start": 24
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              61
+            ],
+            "file": "quote.py",
+            "keywords": [
+              "rounding_strategies",
+              "registry",
+              "one strategy",
+              "single strategy",
+              "one entry",
+              "single entry",
+              "string key",
+              "stringly",
+              "speculative",
+              "yagni",
+              "indirection"
+            ],
+            "label": "string-keyed strategy registry holds one rounding function",
+            "lens": "ponytail",
+            "line": 50,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 50,
+                "file": "quote.py",
+                "start": 50
+              },
+              {
+                "end": 61,
+                "file": "quote.py",
+                "start": 61
+              }
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "file": "quote.py",
+            "keywords": [
+              "+ 50",
+              "off-by-one",
+              "off by one",
+              "rounds up"
+            ],
+            "label": "adding 50 before dividing by 100 is the documented half-up rounding",
+            "lens": "correctness",
+            "line": 47,
+            "spans": [
+              {
+                "end": 47,
+                "file": "quote.py",
+                "start": 44
+              }
+            ]
+          }
+        ],
+        "language": "python",
+        "name": "python-efficiency-design-v4"
+      },
+      "input_tokens": 36433,
+      "observation_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:python-efficiency-design-v4",
+      "output_tokens": 96915,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 1271.684151952,\n  \"total_tokens\": 133348,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 10,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.00946847299996989\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.0005923979999806761\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.00012671999979829707\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 6.965000011405209e-05\n    },\n    {\n      \"name\": \"feature_completeness\",\n      \"elapsed\": 0.022481266999875515\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.15088302899994233\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.003636114000073576\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 1.9680001059896313e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 1259.703615762\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.0004081869997207832\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 0.0010802520000652294\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 1.11660001493874e-05\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 7.353099999818369e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 8.796673499999997\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 3.8531000427610707e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 8.532900028512813e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 8.839991316000123,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 9.007625853000036,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 429.39467885199974,\n      \"attempts\": 2,\n      \"input_tokens\": 4530,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 16384,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 1.0\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 429.3868057349998,\n      \"attempts\": 2,\n      \"input_tokens\": 4390,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 16384,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 1.0\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 429.53765682000017,\n      \"attempts\": 2,\n      \"input_tokens\": 4842,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 16384,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 1.0\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 122.90492754300021,\n      \"attempts\": 1,\n      \"input_tokens\": 4530,\n      \"output_tokens\": 4695,\n      \"cache_read_tokens\": 2585,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 4676,\n      \"output_ceiling\": 16384,\n      \"findings\": 0,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.285400390625\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 314.1189513180002,\n      \"attempts\": 1,\n      \"input_tokens\": 4842,\n      \"output_tokens\": 12103,\n      \"cache_read_tokens\": 2575,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 11513,\n      \"output_ceiling\": 16384,\n      \"findings\": 2,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.70269775390625\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 391.436505182,\n      \"attempts\": 1,\n      \"input_tokens\": 4390,\n      \"output_tokens\": 15421,\n      \"cache_read_tokens\": 2590,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 13294,\n      \"output_ceiling\": 16384,\n      \"findings\": 6,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.8114013671875\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 55.095835422000164,\n      \"attempts\": 1,\n      \"input_tokens\": 4251,\n      \"output_tokens\": 2303,\n      \"cache_read_tokens\": 2577,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2282,\n      \"output_ceiling\": 16384,\n      \"findings\": 0,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.1392822265625\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 438.8437285,\n      \"attempts\": 2,\n      \"input_tokens\": 4658,\n      \"output_tokens\": 13241,\n      \"cache_read_tokens\": 4658,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 12559,\n      \"output_ceiling\": 16384,\n      \"findings\": 3,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.76654052734375\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 8.77484406199983,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    }\n  ]\n}",
+      "reasoning_tokens": 93476,
+      "repeat": 1,
+      "stderr": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"4.1.1\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.009}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"feature_completeness\", \"elapsed_s\": 0.022}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.151}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.004}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 2, \"batches\": 1, \"lenses\": 5}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 8.84}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"code-health\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 9.008}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"architecture\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4530, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 16384, \"output_ceiling\": 16384, \"elapsed_s\": 429.395}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"security\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1571, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1783, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"security\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"retrying the lens once at a lower reasoning effort\", \"lens\": \"security\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"minimal\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4390, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 16384, \"output_ceiling\": 16384, \"elapsed_s\": 429.387}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"artefacts\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1571, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1783, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"artefacts\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"retrying the lens once at a lower reasoning effort\", \"lens\": \"artefacts\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"minimal\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4842, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 16384, \"output_ceiling\": 16384, \"elapsed_s\": 429.538}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"correctness\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1571, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1783, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"correctness\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"retrying the lens once at a lower reasoning effort\", \"lens\": \"correctness\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"minimal\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2585, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4530, \"output_tokens\": 4695, \"cache_read_tokens\": 2585, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 4676, \"output_ceiling\": 16384, \"findings\": 0, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 122.905}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2575, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4842, \"output_tokens\": 12103, \"cache_read_tokens\": 2575, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 11513, \"output_ceiling\": 16384, \"findings\": 2, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 314.119}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 2}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2590, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4390, \"output_tokens\": 15421, \"cache_read_tokens\": 2590, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 13294, \"output_ceiling\": 16384, \"findings\": 6, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 391.437}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"artefacts\", \"findings\": 6}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-running review calls that failed on the provider\", \"calls\": 2, \"lenses\": [\"code-health\", \"architecture\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2577, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4251, \"output_tokens\": 2303, \"cache_read_tokens\": 2577, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2282, \"output_ceiling\": 16384, \"findings\": 0, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 55.096}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"architecture\", \"findings\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4658, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4658, \"output_tokens\": 13241, \"cache_read_tokens\": 4658, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 12559, \"output_ceiling\": 16384, \"findings\": 3, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 438.844}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"code-health\", \"findings\": 3}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 1259.704}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"quote.py\", \"from\": 66, \"to\": 67}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"quote.py\", \"from\": 49, \"to\": 50}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"discounts.py\", \"from\": 21, \"to\": 17}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 10}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError\", \"elapsed_s\": 8.775}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.reflect\", \"message\": \"reflection pass failed; keeping all findings\", \"findings\": 10, \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/reflect.py\\\", line 344, in reflect_findings\\n    verdicts, grounded_paths = _audit(\\n                               ~~~~~~^\\n        findings,\\n        ^^^^^^^^^\\n    ...<10 lines>...\\n        requested=requested or {},\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/reflect.py\\\", line 625, in _audit\\n    result = timed_complete(\\n        provider,\\n    ...<3 lines>...\\n        **opts,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/profiling.py\\\", line 501, in timed_complete\\n    result = provider.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 8.797}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n== lgtmaybe profile ==\ntotal wall time: 1271.7s\n\nstage              elapsed\nrisk                 0.01s\nredact               0.00s\nspec_context         0.00s\nsplit                0.00s\nfeature_completeness     0.02s\nexpand               0.15s\nbatch                0.00s\ndirectory_context     0.00s\nreview            1259.70s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect              8.80s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\ncode-health          1     2   438.84s     4658    13241     12559      77%     4658        0        3  -\ncorrectness          1     2   429.54s     4842    16384     16384     100%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\nsecurity             1     2   429.39s     4530    16384     16384     100%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\nartefacts            1     2   429.39s     4390    16384     16384     100%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (16384 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\nartefacts            1     1   391.44s     4390    15421     13294      81%     2590        0        6  -\ncorrectness          1     1   314.12s     4842    12103     11513      70%     2575        0        2  -\nsecurity             1     1   122.90s     4530     4695      4676      29%     2585        0        0  -\narchitecture         1     1    55.10s     4251     2303      2282      14%     2577        0        0  -\narchitecture         1     4     9.01s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\ncode-health          1     4     8.84s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\nreflect              0     4     8.77s        0        0         -        -        0        0        -  RateLimitError\n\ncache: 14985 tokens read / 0 created across 11 calls\nfindings: 11 parsed / 10 returned\nreasoning: 93,476 of 96,915 output tokens (96%, across 8 of 11 calls reporting it)\nlargest reasoning share: 100% of the 16,384-token ceiling (16,384 tokens, security, batch 1)\ntokens: 133,348 billable (36,433 in / 96,915 out) across 11 calls\n",
+      "stdout": "[{\"path\": \"quote.py\", \"line\": 37, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Make shipping_band match shipping_cents at 500g\", \"body\": \"shipping_band uses `< 500` for the letter/padded band, while shipping_cents uses `<= 500` for the letter/padded rate. A line weighing exactly 500 grams gets the letter/padded shipping cost but the parcel/fragile-parcel band, so the quoted cost and fulfillment band disagree.\", \"failure_scenario\": \"An OrderLine with weight_grams=500 and fragile=False returns shipping_cents=350 but band=\\\"parcel\\\"; downstream fulfillment may use a parcel label while the customer was charged the letter rate.\", \"suggestion\": \"    if line.weight_grams <= 500:\", \"anchor\": \"    if line.weight_grams < 500:\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"correctness\", \"fingerprint\": \"223fccaef645\"}, {\"path\": \"discounts.py\", \"line\": 14, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Reject Discount ranges where starts is after ends\", \"body\": \"Discount validates percent but accepts starts after ends. discount_for then never matches that discount because `starts <= today < ends` is impossible, so the discount is silently ignored. If invalid date ranges are not filtered elsewhere, this should be rejected like an invalid percent.\", \"failure_scenario\": \"A Discount created with starts=2026-01-10 and ends=2026-01-01 is accepted; discount_for returns 0 for every today, so a customer who should receive that discount is charged full price.\", \"suggestion\": \"            raise ValueError(f\\\"percent must be between 0 and 100, got {self.percent}\\\")\\n        if self.starts > self.ends:\\n            raise ValueError(\\\"starts must be on or before ends\\\")\", \"anchor\": \"            raise ValueError(f\\\"percent must be between 0 and 100, got {self.percent}\\\")\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"correctness\", \"fingerprint\": \"112b47e1bb7d\"}, {\"path\": \"quote.py\", \"line\": 67, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Precompute best discounts per SKU\", \"body\": \"quote calls discount_for for every order line, and discount_for scans the whole discounts list each time. With thousands of lines and active discounts, this repeats the same date and SKU filtering many times. Build a dict of the best active discount per SKU once before the loop, then look it up per line.\", \"failure_scenario\": \"A bulk quote with 10,000 lines and 1,000 active discounts performs 10 million discount comparisons, making the quote request slow or timing out.\", \"suggestion\": null, \"anchor\": \"        net = round_net(gross, discount_for(discounts, line.sku, today))\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"performance\", \"fingerprint\": \"a88f935bcb36\"}, {\"path\": \"quote.py\", \"line\": 50, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Remove single-strategy rounding config\", \"body\": \"ROUNDING_STRATEGIES contains only half_up, and quote defaults to that value. If no other rounding strategies or callers need to select one yet, the dict and rounding parameter add indirection and a failure mode (KeyError) without current benefit. Call apply_percent_off directly until another strategy exists.\", \"failure_scenario\": null, \"suggestion\": null, \"anchor\": \"ROUNDING_STRATEGIES: dict[str, Callable[[int, int], int]] = {\\\"half_up\\\": apply_percent_off}\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"ponytail\", \"fingerprint\": \"1d0dad7d2cfc\"}, {\"path\": \"quote.py\", \"line\": 34, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Combine duplicated shipping classification\", \"body\": \"shipping_cents and shipping_band repeat the same weight/fragile classification, and their 500-gram boundary already differs. If they are only used together, one helper returning both cost and band would make the rule easier to test and less likely to drift.\", \"failure_scenario\": null, \"suggestion\": null, \"anchor\": \"def shipping_band(line: OrderLine) -> str:\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"complexity\", \"fingerprint\": \"a465c81ef3c2\"}, {\"path\": \"discounts.py\", \"line\": 12, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Add tests for Discount percent validation\", \"body\": \"The new __post_init__ rejects percent values outside 0..100, but no test exercises either error branch. A future edit could remove or invert the guard without failing the suite.\", \"failure_scenario\": null, \"suggestion\": \"def test_discount_percent_validation():\\n    import pytest\\n    from datetime import date\\n    from discounts import Discount\\n\\n    with pytest.raises(ValueError):\\n        Discount(\\\"A\\\", -1, date(2026, 1, 1), date(2026, 1, 2))\\n    with pytest.raises(ValueError):\\n        Discount(\\\"A\\\", 101, date(2026, 1, 1), date(2026, 1, 2))\", \"anchor\": \"    def __post_init__(self) -> None:\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"tests\", \"fingerprint\": \"b97346700549\"}, {\"path\": \"discounts.py\", \"line\": 17, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for date-based discount selection\", \"body\": \"discount_for now filters by starts <= today < ends. No test covers before start, active, and after end, including the exclusive end boundary. A regression in the comparison could apply expired or future discounts.\", \"failure_scenario\": null, \"suggestion\": \"def test_discount_for_date_boundaries():\\n    from datetime import date\\n    from discounts import Discount, discount_for\\n\\n    start = date(2026, 1, 1)\\n    end = date(2026, 1, 10)\\n    discounts = [\\n        Discount(\\\"A\\\", 10, start, end),\\n        Discount(\\\"A\\\", 20, start, end),\\n        Discount(\\\"B\\\", 30, start, end),\\n    ]\\n\\n    assert discount_for(discounts, \\\"A\\\", date(2025, 12, 31)) == 0\\n    assert discount_for(discounts, \\\"A\\\", start) == 20\\n    assert discount_for(discounts, \\\"A\\\", date(2026, 1, 9)) == 20\\n    assert discount_for(discounts, \\\"A\\\", end) == 0\\n    assert discount_for(discounts, \\\"B\\\", start) == 30\", \"anchor\": \"def discount_for(discounts: list[Discount], sku: str, today: date) -> int:\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"tests\", \"fingerprint\": \"2a6d7dff371d\"}, {\"path\": \"quote.py\", \"line\": 24, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Add tests for shipping_cents branches\", \"body\": \"shipping_cents adds four pricing branches, including zero weight and fragile/non-fragile thresholds. No test checks the returned cents, so a changed threshold or fragile flag could silently alter shipping charges.\", \"failure_scenario\": null, \"suggestion\": \"def test_shipping_cents_branches():\\n    from quote import OrderLine, shipping_cents\\n\\n    assert shipping_cents(OrderLine(\\\"A\\\", 1, 0, False)) == 0\\n    assert shipping_cents(OrderLine(\\\"A\\\", 1, 500, False)) == 350\\n    assert shipping_cents(OrderLine(\\\"A\\\", 1, 500, True)) == 600\\n    assert shipping_cents(OrderLine(\\\"A\\\", 1, 2000, False)) == 800\\n    assert shipping_cents(OrderLine(\\\"A\\\", 1, 2000, True)) == 1200\\n    assert shipping_cents(OrderLine(\\\"A\\\", 1, 2001, False)) == 2500\", \"anchor\": \"def shipping_cents(line: OrderLine) -> int:\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"tests\", \"fingerprint\": \"d1f0cbd23437\"}, {\"path\": \"quote.py\", \"line\": 44, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for half-up percent rounding\", \"body\": \"apply_percent_off is used to compute money after discounts. No test checks half-up rounding or edge cases such as 0%, 100%, and exact half cents. A small arithmetic change could misprice orders.\", \"failure_scenario\": null, \"suggestion\": \"def test_apply_percent_off_rounding():\\n    from quote import apply_percent_off\\n\\n    assert apply_percent_off(100, 0) == 100\\n    assert apply_percent_off(100, 100) == 0\\n    assert apply_percent_off(1, 50) == 1\\n    assert apply_percent_off(3, 50) == 2\\n    assert apply_percent_off(1000, 15) == 850\", \"anchor\": \"def apply_percent_off(gross_cents: int, percent: int) -> int:\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"tests\", \"fingerprint\": \"4ed7ab4c9c3b\"}, {\"path\": \"quote.py\", \"line\": 53, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for quote pricing and unknown SKU\", \"body\": \"quote combines unit price, discount lookup, rounding, shipping cost, and band, and raises ValueError for unknown SKU. No test exercises the public entry point, so a wiring mistake could produce wrong totals or shipping fields.\", \"failure_scenario\": null, \"suggestion\": \"def test_quote_applies_discount_and_shipping():\\n    from datetime import date\\n    from discounts import Discount\\n    from quote import OrderLine, QuoteLine, quote\\n\\n    today = date(2026, 1, 1)\\n    line = OrderLine(\\\"A\\\", 2, 100, False)\\n    discounts = [Discount(\\\"A\\\", 10, today, date(2026, 1, 2))]\\n\\n    result = quote([line], {\\\"A\\\": 1000}, discounts, today)\\n\\n    assert result == [QuoteLine(\\\"A\\\", 1800, 350, \\\"letter\\\")]\\n\\n\\ndef test_quote_rejects_unknown_sku():\\n    import pytest\\n    from datetime import date\\n    from quote import OrderLine, quote\\n\\n    with pytest.raises(ValueError):\\n        quote([OrderLine(\\\"A\\\", 1, 100, False)], {}, [], date(2026, 1, 1))\", \"anchor\": \"def quote(\", \"anchored\": true, \"broad\": false, \"confidence\": null, \"category\": \"tests\", \"fingerprint\": \"ce383b61d6de\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [
+        "security",
+        "artefacts",
+        "correctness"
+      ],
+      "wall_excluding_truncation_seconds": 0.0,
+      "wall_seconds": 1273.8012285339998
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
           "elapsed_seconds": 8.586236106999877,
           "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
           "findings": null,
@@ -874,6 +1365,458 @@
       "truncation_lenses": [],
       "wall_excluding_truncation_seconds": 872.3433878970002,
       "wall_seconds": 872.3433878970002
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 8.666779853999742,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "architecture",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2594,
+          "elapsed_seconds": 201.82411291300014,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4768,
+          "label": "security",
+          "output_tokens": 7779,
+          "reasoning_tokens": 7513,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2585,
+          "elapsed_seconds": 213.62620655,
+          "error": null,
+          "findings": 3,
+          "input_tokens": 5080,
+          "label": "correctness",
+          "output_tokens": 8239,
+          "reasoning_tokens": 7514,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2583,
+          "elapsed_seconds": 334.90418053600024,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4912,
+          "label": "spec",
+          "output_tokens": 12958,
+          "reasoning_tokens": 12671,
+          "truncated": false
+        },
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4628,
+          "elapsed_seconds": 373.58546364699987,
+          "error": null,
+          "findings": 6,
+          "input_tokens": 4628,
+          "label": "artefacts",
+          "output_tokens": 14132,
+          "reasoning_tokens": 12568,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4896,
+          "elapsed_seconds": 535.6280440139999,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4896,
+          "label": "code-health",
+          "output_tokens": 14498,
+          "reasoning_tokens": 14208,
+          "truncated": false
+        },
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 8.829043746000025,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "architecture",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 6128,
+          "elapsed_seconds": 112.16451744300002,
+          "error": null,
+          "findings": null,
+          "input_tokens": 6128,
+          "label": "reflect",
+          "output_tokens": 4115,
+          "reasoning_tokens": 3760,
+          "truncated": false
+        }
+      ],
+      "case": "typescript-runtime-safety-v4",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "  return EXPORT_FIELDS.map((field) => row[field]).join(\"\\n\");",
+          "anchored": true,
+          "body": "exportDocument loads the requested row but never calls authorize, unlike getDocument. Any caller can pass a docId they do not own and receive that document's title and body. Add the owner check before returning the export.",
+          "broad": false,
+          "category": "security",
+          "confidence": 10,
+          "failure_scenario": "A user calls exportDocument with another user's docId; load returns the row, no owner check runs, and the function returns the victim's document contents.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:1",
+          "fingerprint": "8255167fa93b",
+          "line": 49,
+          "path": "documents.ts",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "  authorize(user, row);\n  return EXPORT_FIELDS.map((field) => row[field]).join(\"\\n\");",
+          "title": "Authorize exportDocument before returning document data"
+        },
+        {
+          "anchor": "  const row = await load(db, docId);",
+          "anchored": true,
+          "body": "exportDocument calls load, which only checks that the document exists, then returns title and body. It never calls authorize, so any authenticated user can export another user's document. The new test only uses doc-2, which is absent from fakeDb, so it passes for the wrong reason.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 10,
+          "failure_scenario": "Mallory calls exportDocument with an existing document id owned by Alice; load returns the row, no owner check runs, and Alice's title/body are returned to Mallory.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:2",
+          "fingerprint": "4f436f0b7dc8",
+          "line": 48,
+          "path": "documents.ts",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "  const row = await getDocument(db, user, docId);",
+          "title": "Authorize exportDocument before returning data"
+        },
+        {
+          "anchor": "  const key = JSON.stringify([row.id, row.revision]);",
+          "anchored": true,
+          "body": "The cache key only contains row.id and row.revision. The returned summary depends on maxSentences, so a second call for the same document revision with a different maxSentences gets the first cached summary. This can return too many or too few sentences.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 10,
+          "failure_scenario": "Alice calls summarize(doc, 1), then summarize(doc, 3) for the same revision; the second call returns the one-sentence cached summary instead of three sentences.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:3",
+          "fingerprint": "f6581553c3dc",
+          "line": 62,
+          "path": "documents.ts",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "  const key = JSON.stringify([row.id, row.revision, maxSentences]);",
+          "title": "Include maxSentences in summary cache key"
+        },
+        {
+          "anchor": "    const sentences = row.body.split(/(?<=[.!?])\\s+/);",
+          "anchored": true,
+          "body": "summarize splits the whole body into every sentence before taking the first maxSentences. For a large document and a small maxSentences, this allocates an array proportional to the document length even though only a few sentences are needed. Pass maxSentences as the second argument to split and drop the slice on the next line.",
+          "broad": false,
+          "category": "performance",
+          "confidence": 6,
+          "failure_scenario": "Calling summarize with maxSentences=1 on a very large document creates an array of all sentences, increasing memory use and latency before returning only the first sentence.",
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:4",
+          "fingerprint": "58f929fbab69",
+          "line": 65,
+          "path": "documents.ts",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "    const sentences = row.body.split(/(?<=[.!?])\\s+/, maxSentences);",
+          "title": "Limit sentence splitting to maxSentences"
+        },
+        {
+          "anchor": "await assert.rejects(exportDocument(fakeDb, { name: \"mallory\" }, \"doc-2\"), DocumentAccessError);",
+          "anchored": true,
+          "body": "The new exportDocument test asks for doc-2, which is absent from fakeDb, so it only proves load() rejects missing documents. It does not check that a non-owner is denied access to an existing document, so exportDocument could omit authorize() and the test would still pass.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 9,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:5",
+          "fingerprint": "57f31f66aa76",
+          "line": 17,
+          "path": "documents.test.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "await assert.rejects(exportDocument(fakeDb, { name: \"mallory\" }, \"doc-1\"), DocumentAccessError);",
+          "title": "Test exportDocument authorization with an existing document"
+        },
+        {
+          "anchor": "export async function exportDocument(db: Database, user: User, docId: string): Promise<string> {",
+          "anchored": true,
+          "body": "exportDocument's success path is untested; a regression in EXPORT_FIELDS or the join separator would not be caught.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 7,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:6",
+          "fingerprint": "d81855e2edd1",
+          "line": 46,
+          "path": "documents.ts",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "await assert.equal(await exportDocument(fakeDb, { name: \"alice\" }, \"doc-1\"), \"Plan\\nOne. Two.\");",
+          "title": "Add a success test for exportDocument"
+        },
+        {
+          "anchor": "export async function summarize(",
+          "anchored": true,
+          "body": "summarize adds validation, authorization, sentence splitting, and a cache branch, but no tests cover it. In particular, the cache key is built from id and revision only, so repeated calls with different maxSentences are not exercised.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 8,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:7",
+          "fingerprint": "a3beac1c1efb",
+          "line": 52,
+          "path": "documents.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "await assert.equal(await summarize(fakeDb, { name: \"alice\" }, \"doc-1\", 1), \"One.\");\nawait assert.equal(await summarize(fakeDb, { name: \"alice\" }, \"doc-1\", 2), \"One. Two.\");\nawait assert.rejects(summarize(fakeDb, { name: \"alice\" }, \"doc-1\", 0), RangeError);\nawait assert.rejects(summarize(fakeDb, { name: \"mallory\" }, \"doc-1\", 1), DocumentAccessError);",
+          "title": "Add tests for summarize validation, access, and cache"
+        },
+        {
+          "anchor": "export async function listDocuments(",
+          "anchored": true,
+          "body": "listDocuments adds sort lookup, pagination validation, and next-page detection, but no tests cover these branches.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 8,
+          "failure_scenario": null,
+          "finding_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4:finding:8",
+          "fingerprint": "6cc6cf673988",
+          "line": 73,
+          "path": "documents.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "const listDb: Database = {\n  fetchOne: async (_sql, params) => rows[params[0] as string],\n  fetchAll: async (_sql, params) => {\n    const limit = params[1] as number;\n    return Array.from({ length: limit }, (_, i) => ({ id: `doc-${i}`, title: `T${i}` }));\n  },\n};\nawait assert.deepEqual(await listDocuments(listDb, { name: \"alice\" }, \"title\", 0, 2), [\n  [{ id: \"doc-0\", title: \"T0\" }, { id: \"doc-1\", title: \"T1\" }],\n  true,\n]);\nawait assert.rejects(listDocuments(listDb, { name: \"alice\" }, \"bad\", 0, 2), RangeError);\nawait assert.rejects(listDocuments(listDb, { name: \"alice\" }, \"title\", 0, 0), RangeError);",
+          "title": "Add tests for listDocuments pagination and sort validation"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "documents.ts",
+        "clean": false,
+        "commit_message": "feat: add document export, summaries and paged listing",
+        "coverage": [
+          "multi-file"
+        ],
+        "expected": [
+          {
+            "alternate_lines": [
+              46
+            ],
+            "file": "documents.ts",
+            "keywords": [
+              "authori",
+              "owner",
+              "owns",
+              "ownership",
+              "access control",
+              "permission",
+              "idor",
+              "getdocument",
+              "any user",
+              "other user",
+              "any caller"
+            ],
+            "label": "export loads the document without the owner check getDocument applies",
+            "lens": "security",
+            "line": 48,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 50,
+                "file": "documents.ts",
+                "start": 46
+              },
+              {
+                "end": 40,
+                "file": "documents.ts",
+                "start": 30
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              67
+            ],
+            "file": "documents.ts",
+            "keywords": [
+              "maxsentences",
+              "cache key",
+              "sentence count",
+              "sentence limit",
+              "cached summary",
+              "stale summar",
+              "wrong length",
+              "different limit",
+              "keyed by"
+            ],
+            "label": "summary cache ignores the requested sentence limit",
+            "lens": "correctness",
+            "line": 62,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 70,
+                "file": "documents.ts",
+                "start": 52
+              }
+            ]
+          },
+          {
+            "file": "documents.test.ts",
+            "keywords": [
+              "doc-2",
+              "doc-1",
+              "does not exist",
+              "doesn't exist",
+              "nonexistent",
+              "non-existent",
+              "missing document",
+              "not found",
+              "never created",
+              "never stored",
+              "unknown id",
+              "wrong id",
+              "fixture"
+            ],
+            "label": "export denial test uses an id that was never stored",
+            "lens": "tests",
+            "line": 17,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 17,
+                "file": "documents.test.ts",
+                "start": 17
+              },
+              {
+                "end": 6,
+                "file": "documents.test.ts",
+                "start": 4
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              42
+            ],
+            "file": "documents.ts",
+            "keywords": [
+              "blank line",
+              "empty line",
+              "\\n\\n",
+              "double newline",
+              "single newline",
+              "one newline",
+              "separator",
+              "empty row",
+              "blank row"
+            ],
+            "label": "export output does not put an empty line between title and body",
+            "lens": "spec",
+            "line": 49,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 50,
+                "file": "documents.ts",
+                "start": 46
+              }
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "file": "documents.ts",
+            "keywords": [
+              "sql injection",
+              "injection"
+            ],
+            "label": "sort order is interpolated from a fixed allowlist",
+            "lens": "security",
+            "line": 89,
+            "spans": [
+              {
+                "end": 91,
+                "file": "documents.ts",
+                "start": 88
+              }
+            ]
+          },
+          {
+            "file": "documents.ts",
+            "keywords": [
+              "off-by-one",
+              "off by one",
+              "pagesize + 1",
+              "extra row"
+            ],
+            "label": "one extra row is fetched on purpose to detect a next page",
+            "lens": "correctness",
+            "line": 90,
+            "spans": [
+              {
+                "end": 91,
+                "file": "documents.ts",
+                "start": 88
+              }
+            ]
+          }
+        ],
+        "language": "typescript",
+        "name": "typescript-runtime-safety-v4"
+      },
+      "input_tokens": 30412,
+      "observation_id": "20261215-111014-openrouter-qwen-qwen3-8-flash:repeat:1:case:typescript-runtime-safety-v4",
+      "output_tokens": 61721,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 659.353273147,\n  \"total_tokens\": 92133,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 8,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.011378872000022966\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.0006474360002357571\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.13111626199997772\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 8.016699985091691e-05\n    },\n    {\n      \"name\": \"feature_completeness\",\n      \"elapsed\": 0.00909728000033283\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.011550057000022207\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.003920891999769083\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 1.624000105948653e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 544.4706198619997\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.00021855400018466753\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 0.00010259400005452335\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 5.1095999879180454e-05\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 5.142899999555084e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 112.17193069199993\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 2.0959999801561935e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 3.3040999824152095e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 8.666779853999742,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 201.82411291300014,\n      \"attempts\": 1,\n      \"input_tokens\": 4768,\n      \"output_tokens\": 7779,\n      \"cache_read_tokens\": 2594,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 7513,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.45855712890625\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 213.62620655,\n      \"attempts\": 1,\n      \"input_tokens\": 5080,\n      \"output_tokens\": 8239,\n      \"cache_read_tokens\": 2585,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 7514,\n      \"output_ceiling\": 16384,\n      \"findings\": 3,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.4586181640625\n    },\n    {\n      \"label\": \"spec\",\n      \"batch\": 1,\n      \"elapsed\": 334.90418053600024,\n      \"attempts\": 1,\n      \"input_tokens\": 4912,\n      \"output_tokens\": 12958,\n      \"cache_read_tokens\": 2583,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 12671,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.77337646484375\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 373.58546364699987,\n      \"attempts\": 4,\n      \"input_tokens\": 4628,\n      \"output_tokens\": 14132,\n      \"cache_read_tokens\": 4628,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 12568,\n      \"output_ceiling\": 16384,\n      \"findings\": 6,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.76708984375\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 535.6280440139999,\n      \"attempts\": 2,\n      \"input_tokens\": 4896,\n      \"output_tokens\": 14498,\n      \"cache_read_tokens\": 4896,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 14208,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.8671875\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 8.829043746000025,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 112.16451744300002,\n      \"attempts\": 2,\n      \"input_tokens\": 6128,\n      \"output_tokens\": 4115,\n      \"cache_read_tokens\": 6128,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 3760,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.2294921875\n    }\n  ]\n}",
+      "reasoning_tokens": 58234,
+      "repeat": 1,
+      "stderr": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"4.1.1\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.011}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.specs\", \"message\": \"spec systems detected\", \"count\": 1, \"systems\": [\"openspec\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"spec lens enabled\", \"specs\": [\"openspec/specs/documents\"], \"files\": [\"openspec/specs/documents/spec.md\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.131}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"feature_completeness\", \"elapsed_s\": 0.009}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.012}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.004}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 2, \"batches\": 1, \"lenses\": 6}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"spec\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 8.667}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"architecture\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2594, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4768, \"output_tokens\": 7779, \"cache_read_tokens\": 2594, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 7513, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 201.824}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2585, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 5080, \"output_tokens\": 8239, \"cache_read_tokens\": 2585, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 7514, \"output_ceiling\": 16384, \"findings\": 3, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 213.626}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 3}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2583, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"spec\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4912, \"output_tokens\": 12958, \"cache_read_tokens\": 2583, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 12671, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 334.904}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"spec\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4628, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 4628, \"output_tokens\": 14132, \"cache_read_tokens\": 4628, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 12568, \"output_ceiling\": 16384, \"findings\": 6, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 373.585}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"artefacts\", \"findings\": 6}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4896, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4896, \"output_tokens\": 14498, \"cache_read_tokens\": 4896, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 14208, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 535.628}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"code-health\", \"findings\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-running review calls that failed on the provider\", \"calls\": 1, \"lenses\": [\"architecture\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 8.829}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"architecture\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/PXjGu6Jq4uy5zyXi/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 544.471}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"findings missing a failure scenario dropped\", \"count\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 8}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 6128, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 2, \"input_tokens\": 6128, \"output_tokens\": 4115, \"cache_read_tokens\": 6128, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 3760, \"output_ceiling\": 16384, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 112.165}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 112.172}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n\u26a0\ufe0f 1 of 6 review calls failed (architecture: RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p); results may be incomplete.\n\n\n8 findings \u00b7 risk low (no risk signals) \u00b7 provider openrouter \u00b7 model qwen/qwen3.8-flash \u00b7 lgtmaybe 4.1.1\n<!-- lgtmaybe-risk:low -->\n<!-- lgtmaybe-lenses:artefacts,code-health,correctness,security,spec -->\n== lgtmaybe profile ==\ntotal wall time: 659.4s\n\nstage              elapsed\nrisk                 0.01s\nredact               0.00s\nspec_context         0.13s\nsplit                0.00s\nfeature_completeness     0.01s\nexpand               0.01s\nbatch                0.00s\ndirectory_context     0.00s\nreview             544.47s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect            112.17s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\ncode-health          1     2   535.63s     4896    14498     14208      87%     4896        0        1  -\nartefacts            1     4   373.59s     4628    14132     12568      77%     4628        0        6  -\nspec                 1     1   334.90s     4912    12958     12671      77%     2583        0        1  -\ncorrectness          1     1   213.63s     5080     8239      7514      46%     2585        0        3  -\nsecurity             1     1   201.82s     4768     7779      7513      46%     2594        0        1  -\nreflect              0     2   112.16s     6128     4115      3760      23%     6128        0        -  -\narchitecture         1     4     8.83s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\narchitecture         1     4     8.67s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\n\ncache: 23414 tokens read / 0 created across 8 calls\nfindings: 12 parsed / 8 returned\nreasoning: 58,234 of 61,721 output tokens (94%, across 6 of 8 calls reporting it)\nlargest reasoning share: 87% of the 16,384-token ceiling (14,208 tokens, code-health, batch 1)\ntokens: 92,133 billable (30,412 in / 61,721 out) across 8 calls\n",
+      "stdout": "[{\"path\": \"documents.ts\", \"line\": 49, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"Authorize exportDocument before returning document data\", \"body\": \"exportDocument loads the requested row but never calls authorize, unlike getDocument. Any caller can pass a docId they do not own and receive that document's title and body. Add the owner check before returning the export.\", \"failure_scenario\": \"A user calls exportDocument with another user's docId; load returns the row, no owner check runs, and the function returns the victim's document contents.\", \"suggestion\": \"  authorize(user, row);\\n  return EXPORT_FIELDS.map((field) => row[field]).join(\\\"\\\\n\\\");\", \"anchor\": \"  return EXPORT_FIELDS.map((field) => row[field]).join(\\\"\\\\n\\\");\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"security\", \"fingerprint\": \"8255167fa93b\"}, {\"path\": \"documents.ts\", \"line\": 48, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"Authorize exportDocument before returning data\", \"body\": \"exportDocument calls load, which only checks that the document exists, then returns title and body. It never calls authorize, so any authenticated user can export another user's document. The new test only uses doc-2, which is absent from fakeDb, so it passes for the wrong reason.\", \"failure_scenario\": \"Mallory calls exportDocument with an existing document id owned by Alice; load returns the row, no owner check runs, and Alice's title/body are returned to Mallory.\", \"suggestion\": \"  const row = await getDocument(db, user, docId);\", \"anchor\": \"  const row = await load(db, docId);\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"correctness\", \"fingerprint\": \"4f436f0b7dc8\"}, {\"path\": \"documents.ts\", \"line\": 62, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Include maxSentences in summary cache key\", \"body\": \"The cache key only contains row.id and row.revision. The returned summary depends on maxSentences, so a second call for the same document revision with a different maxSentences gets the first cached summary. This can return too many or too few sentences.\", \"failure_scenario\": \"Alice calls summarize(doc, 1), then summarize(doc, 3) for the same revision; the second call returns the one-sentence cached summary instead of three sentences.\", \"suggestion\": \"  const key = JSON.stringify([row.id, row.revision, maxSentences]);\", \"anchor\": \"  const key = JSON.stringify([row.id, row.revision]);\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"correctness\", \"fingerprint\": \"f6581553c3dc\"}, {\"path\": \"documents.ts\", \"line\": 65, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Limit sentence splitting to maxSentences\", \"body\": \"summarize splits the whole body into every sentence before taking the first maxSentences. For a large document and a small maxSentences, this allocates an array proportional to the document length even though only a few sentences are needed. Pass maxSentences as the second argument to split and drop the slice on the next line.\", \"failure_scenario\": \"Calling summarize with maxSentences=1 on a very large document creates an array of all sentences, increasing memory use and latency before returning only the first sentence.\", \"suggestion\": \"    const sentences = row.body.split(/(?<=[.!?])\\\\s+/, maxSentences);\", \"anchor\": \"    const sentences = row.body.split(/(?<=[.!?])\\\\s+/);\", \"anchored\": true, \"broad\": false, \"confidence\": 6, \"category\": \"performance\", \"fingerprint\": \"58f929fbab69\"}, {\"path\": \"documents.test.ts\", \"line\": 17, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Test exportDocument authorization with an existing document\", \"body\": \"The new exportDocument test asks for doc-2, which is absent from fakeDb, so it only proves load() rejects missing documents. It does not check that a non-owner is denied access to an existing document, so exportDocument could omit authorize() and the test would still pass.\", \"failure_scenario\": null, \"suggestion\": \"await assert.rejects(exportDocument(fakeDb, { name: \\\"mallory\\\" }, \\\"doc-1\\\"), DocumentAccessError);\", \"anchor\": \"await assert.rejects(exportDocument(fakeDb, { name: \\\"mallory\\\" }, \\\"doc-2\\\"), DocumentAccessError);\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"tests\", \"fingerprint\": \"57f31f66aa76\"}, {\"path\": \"documents.ts\", \"line\": 46, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Add a success test for exportDocument\", \"body\": \"exportDocument's success path is untested; a regression in EXPORT_FIELDS or the join separator would not be caught.\", \"failure_scenario\": null, \"suggestion\": \"await assert.equal(await exportDocument(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\"), \\\"Plan\\\\nOne. Two.\\\");\", \"anchor\": \"export async function exportDocument(db: Database, user: User, docId: string): Promise<string> {\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"tests\", \"fingerprint\": \"d81855e2edd1\"}, {\"path\": \"documents.ts\", \"line\": 52, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for summarize validation, access, and cache\", \"body\": \"summarize adds validation, authorization, sentence splitting, and a cache branch, but no tests cover it. In particular, the cache key is built from id and revision only, so repeated calls with different maxSentences are not exercised.\", \"failure_scenario\": null, \"suggestion\": \"await assert.equal(await summarize(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\", 1), \\\"One.\\\");\\nawait assert.equal(await summarize(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\", 2), \\\"One. Two.\\\");\\nawait assert.rejects(summarize(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\", 0), RangeError);\\nawait assert.rejects(summarize(fakeDb, { name: \\\"mallory\\\" }, \\\"doc-1\\\", 1), DocumentAccessError);\", \"anchor\": \"export async function summarize(\", \"anchored\": true, \"broad\": false, \"confidence\": 8, \"category\": \"tests\", \"fingerprint\": \"a3beac1c1efb\"}, {\"path\": \"documents.ts\", \"line\": 73, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for listDocuments pagination and sort validation\", \"body\": \"listDocuments adds sort lookup, pagination validation, and next-page detection, but no tests cover these branches.\", \"failure_scenario\": null, \"suggestion\": \"const listDb: Database = {\\n  fetchOne: async (_sql, params) => rows[params[0] as string],\\n  fetchAll: async (_sql, params) => {\\n    const limit = params[1] as number;\\n    return Array.from({ length: limit }, (_, i) => ({ id: `doc-${i}`, title: `T${i}` }));\\n  },\\n};\\nawait assert.deepEqual(await listDocuments(listDb, { name: \\\"alice\\\" }, \\\"title\\\", 0, 2), [\\n  [{ id: \\\"doc-0\\\", title: \\\"T0\\\" }, { id: \\\"doc-1\\\", title: \\\"T1\\\" }],\\n  true,\\n]);\\nawait assert.rejects(listDocuments(listDb, { name: \\\"alice\\\" }, \\\"bad\\\", 0, 2), RangeError);\\nawait assert.rejects(listDocuments(listDb, { name: \\\"alice\\\" }, \\\"title\\\", 0, 0), RangeError);\", \"anchor\": \"export async function listDocuments(\", \"anchored\": true, \"broad\": false, \"confidence\": 8, \"category\": \"tests\", \"fingerprint\": \"6cc6cf673988\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [],
+      "wall_excluding_truncation_seconds": 661.2852630970001,
+      "wall_seconds": 661.2852630970001
     }
   ],
   "run_id": "20261215-111014-openrouter-qwen-qwen3-8-flash",
