@@ -67,7 +67,45 @@ To compare review options, run a baseline and a variant with the same lgtmaybe v
 Each table shows the ten highest-scoring complete canonical runs for its suite on lgtmaybe 4.x. The `lgtmaybe` column identifies the version used. Scores from different suites are not comparable.
 
 <!-- BENCH_RESULTS_START -->
-No benchmark runs recorded.
+## Validated breadth with harder targets and decoys — top 10
+
+Complete `breadth-validated-v3` runs using `canonical-breadth`, ranked by median score across lgtmaybe versions. Where measured, the score is balanced F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Successful reflection and other non-finding stages are excluded. Scores are not comparable with long horizon. The first row is the leader.
+
+| date | provider | model | lgtmaybe | score | est. cost / small PR | completeness | balanced recall | precision | false positives | clean pass | adjudication | audit | settings |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-15 | openrouter | google/gemini-4-neon | lgtmaybe 4.1.0 | 81.2% | $0.20 (best value) | 100.0% | 96.4% | 78.1% | 23 | 76.5% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.0 | 78.7% | $0.11 (best value) | 100.0% | 72.3% | 80.5% | 15 | 70.6% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-4.8 | lgtmaybe 4.1.0 | 78.4% | $0.27 | 100.0% | 75.9% | 78.3% | 18 | 82.4% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.1 | 77.0% | $0.11 | 100.0% | 78.3% | 76.4% | 21 | 70.6% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-fable-5.2 | lgtmaybe 4.1.0 | 76.8% | $0.46 | 99.6% | 85.5% | 75.2% | 25 | 88.2% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.0 | 76.5% | $0.21 | 100.0% | 83.1% | 74.3% | 25 | 52.9% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-4.6 | lgtmaybe 4.1.0 | 75.2% | $0.13 | 100.0% | 71.1% | 76.2% | 19 | 41.2% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.1 | 74.8% | $0.21 | 100.0% | 94.0% | 71.6% | 31 | 52.9% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-4.6 | lgtmaybe 4.1.0 | 74.1% | $0.20 | 100.0% | 66.3% | 77.0% | 17 | 76.5% | 100.0% | no | — |
+| 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.1 | 72.8% | $0.042 (best value) | 100.0% | 77.1% | 71.7% | 26 | 70.6% | 100.0% | no | — |
+
+Costs are estimates from OpenRouter list prices recorded on 2026-12-15. `best value` marks a run that no other run here beats on both score and cost.
+
+## Validated long horizon with cross-file bugs — top 10
+
+Complete `long-horizon-validated-v3` runs using `canonical-long-horizon`, ranked by median score across lgtmaybe versions. Scores show the median across repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, which is noisier. Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Scores are not comparable with breadth.
+
+### Model summary
+
+| date | provider | model | lgtmaybe | score | est. cost / 1k lines | completeness | recall | precision | true positives | false positives |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-15 | openrouter | google/gemini-4-neon | lgtmaybe 4.1.0 | 100.0% | $2.94 (best value) | 100.0% | 100.0% | 100.0% | 32 | 0 |
+| 2026-12-15 | openrouter | google/gemini-4-carbon | lgtmaybe 4.1.0 | 100.0% | $3.17 | 100.0% | 100.0% | 100.0% | 32 | 0 |
+| 2026-12-15 | openrouter | meta/muse-ember | lgtmaybe 4.1.0 | 98.0% | $0.086 (best value) | 100.0% | 100.0% | 100.0% | 32 | 0 |
+| 2026-12-15 | openrouter | anthropic/claude-fable-5.2 | lgtmaybe 4.1.0 | 95.2% | $6.85 | 100.0% | 100.0% | 94.1% | 32 | 2 |
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.0 | 93.8% | $1.47 | 100.0% | 93.8% | 93.8% | 30 | 2 |
+| 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.0 | 92.3% | $2.90 | 100.0% | 100.0% | 91.2% | 32 | 3 |
+| 2026-12-15 | openrouter | moonshotai/kimi-k3.1-pro | lgtmaybe 4.1.0 | 88.9% | $0.77 | 100.0% | 100.0% | 86.5% | 32 | 5 |
+| 2026-12-15 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.1.0 | 88.8% | $0.077 (best value) | 100.0% | 84.4% | 90.0% | 27 | 3 |
+| 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.0 | 87.5% | $1.38 | 100.0% | 90.6% | 87.5% | 29 | 4 |
+| 2026-12-15 | openrouter | openai/gpt-6-luna | lgtmaybe 4.1.0 | 86.5% | $0.048 (best value) | 100.0% | 84.4% | 87.1% | 27 | 4 |
+
+Costs are estimates from OpenRouter list prices recorded on 2026-12-15. `best value` marks a run that no other run here beats on both score and cost.
 <!-- BENCH_RESULTS_END -->
 
 ## Further results
