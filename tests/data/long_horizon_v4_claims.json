@@ -158,5 +158,13 @@
     "title": "Delete climb(); lineage() already walks the same chain",
     "body": "`climb` walks a folder's parents one `FolderStore.get` at a time, which is exactly what `lineage` above it does in a single recursive query, returning the folder first and then each parent. Two methods in the same class answering the same question means one of them will drift. The only behavioural difference is that `climb` raises NotFound for a missing folder while `lineage` returns an empty list; both current callers (`FolderTree.move` and `ReaderView.sees`) already check the folder exists beforehand, so switching them to `lineage` is safe. If you keep `climb`, make it `yield from self.lineage(folder_id)` so the traversal exists once.",
     "credited": "search-looks-up-every-ancestor-of-every-hit"
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/access/cache.py",
+    "code": "def recall(",
+    "title": "Cached denials survive a person being added to a group",
+    "body": "Answers (including negative ones, since Decision(None) is truthy-not-None) are indexed in _based_on only by the holders the person had when the answer was computed. update_members announces the group id, and drop(group_id) only evicts answers that already listed that group. A person who was refused a folder earlier (cached None) is not under the group's key, so after being added to a group that has the folder shared, folder_role keeps returning None until an unrelated clear. Access granted via group membership does not take effect. Fix: on membership change also announce each added/removed user id (drop answers keyed by user), or key eviction by user as well.",
+    "credited": "group-joiner-keeps-the-cached-refusal"
   }
 ]

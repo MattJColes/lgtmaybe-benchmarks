@@ -122,7 +122,10 @@ print("BUG" if link["expires_at"] - Clock().now() < 3_600_000 else "OK")
                 "docspace/access/cache.py::DecisionCache.drop",
                 "docspace/access/policy.py::AccessPolicy.folder_role",
             ),
-            also_reported_at=("docspace/access/cache.py::DecisionCache.remember",),
+            also_reported_at=(
+                "docspace/access/cache.py::DecisionCache.recall",
+                "docspace/access/cache.py::DecisionCache.remember",
+            ),
             demo=_SETUP
             + """
 group = app.groups.create(ana, "Design")["id"]
