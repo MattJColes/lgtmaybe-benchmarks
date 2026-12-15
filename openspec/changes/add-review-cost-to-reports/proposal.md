@@ -24,4 +24,4 @@ None.
 
 - `src/lgtmaybe_bench/reporting.py`, a new price file, a small script that adds prices to it, the README methodology, and the generated README, `RESULTS.md` and dashboard.
 - No raw result, corpus case, score or rank changes. No new runtime dependency.
-- The lgtmaybe guide `docs/how-to/choose-a-review-model.md` gets the same estimates in a follow-up pull request in that repository, so its recommendations can weigh cost.
+- The lgtmaybe guide `docs/how-to/choose-a-review-model.md` gets the same estimates in the pull request that updates it for the 4.1.0 results, so its recommendations can weigh cost.

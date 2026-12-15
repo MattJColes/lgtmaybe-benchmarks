@@ -8,7 +8,7 @@ The two benchmarks measure different properties. Compare models within a suite, 
 
 | suite | question | corpus |
 |---|---|---|
-| `long-horizon-validated-v3` | Does recall hold up as the diff grows? | Five Python cases of 4 to 43 modules whose diffs change about 570 to 2,600 lines. Four plant the same eight bugs; the fifth is clean. Each bug only shows when two functions are read together, a producer and a consumer in different modules about half the diff apart, so the distance grows with the diff. Which bug sits where rotates with size. Each case also adds four decoys that look wrong but are correct. A finding anywhere in either function counts, and a repeat finding on a caught bug is neutral. |
+| `long-horizon-validated-v3` | Does recall hold up as the diff grows? | Five Python cases of 4 to 43 modules whose diffs change about 540 to 2,270 lines. Four plant the same eight bugs; the fifth is clean. Each bug only shows when two functions are read together, a producer and a consumer in different modules about half the diff apart, so the distance grows with the diff. Which bug sits where rotates with size. Each case also adds four decoys that look wrong but are correct. A finding anywhere in either function counts, and a repeat finding on a caught bug is neutral. |
 | `breadth-validated-v3` | Does the review catch different kinds of issues across languages? | 53 runnable changes across seven programming languages, GitHub Actions, and Terraform: 83 independent language/lens targets and 17 clean changes. Each language's security, correctness, tests, performance, documentation, intent and architecture targets need reasoning across functions or files: an export that skips its sibling's owner check, a cache key missing a parameter, a lookup hidden behind a helper in another file, a retry count that changes behaviour. Every new case also carries decoys, code that looks wrong but is correct, so flagging it costs precision. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. |
 
 The README and `RESULTS.md` report only runs made with lgtmaybe 4.0 or later. lgtmaybe 4.0 restored the architecture lens to the `fast` preset and added the feature-completeness lens, so earlier scores measure a different review. Older runs and suites stay in `results/raw/` and the dashboard.
@@ -92,6 +92,18 @@ Compatible lgtmaybe versions also write immutable gzip audit traces under `resul
 5. Each repeat is scored separately. Tables show the median across repeats.
 
 Long horizon has 32 planted bugs across four cases; findings on its fifth, clean case are false positives. Breadth averages recall across 83 language and lens combinations, giving each equal weight. Both suites use three repeats and rank by the median. In `breadth-validated-v3` every finding is classified, so runs are never provisional; on older breadth suites a finding far from every target and decoy stays unresolved, and the run is marked provisional until it is classified.
+
+## How the cost is estimated
+
+Costs are rough guides for comparing models, not invoices. They never affect scores or ranks.
+
+- A case costs its input and output tokens at the model's OpenRouter list price, taking the median across repeats.
+- Long horizon shows the cost per 1,000 changed lines: the total cost of its cases divided by the lines they add and delete. Breadth shows the cost per small PR: its median case, because fixed overhead makes a per-line figure misleading on small diffs.
+- Every model uses OpenRouter prices, including models run locally or through another provider. A build without its own listing is priced as the model it is built from, which the table names.
+- Prices are dated in `results/prices.json`. A run keeps the price in force on its date, or the earliest one recorded after it. `uv run python scripts/record_prices.py` adds current prices.
+- `best value` marks a run that no other run in the same table beats on both score and cost.
+
+Estimates ignore caching discounts, long-prompt surcharges, and differences between OpenRouter's providers. Real pull requests also vary with language and how much surrounding code the review reads.
 
 The dashboard also shows timing, tokens, truncations, settings, and runs from older lgtmaybe versions.
 

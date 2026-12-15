@@ -4,12 +4,20 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
+from functools import cache
 from pathlib import Path
 from statistics import median
 from typing import Any
 
 from lgtmaybe_bench.adjudication import load_adjudications
 from lgtmaybe_bench.cli import resolved_concurrency
+from lgtmaybe_bench.costs import (
+    best_value,
+    changed_lines,
+    estimate_cost,
+    load_prices,
+    usd_label,
+)
 from lgtmaybe_bench.profiles import get_profile
 from lgtmaybe_bench.report_versions import reported_version
 from lgtmaybe_bench.runner import RAW_COMPLETE as COMPLETE
@@ -395,6 +403,62 @@ def _stored_profile(raw: dict[str, Any]) -> str:
     return resolve_profile_id(str(raw.get("configuration", {}).get("profile", "")))
 
 
+def _attach_costs(root: Path, raw_runs: list[dict[str, Any]]) -> None:
+    """Give each full-corpus run of a ranked suite its estimated cost, where one is known."""
+    book = load_prices(root)
+
+    @cache
+    def lines_in(case: str) -> int | None:
+        return changed_lines(root, case)
+
+    for raw in raw_runs:
+        suite = _stored_suite(raw)
+        per_lines = suite in CURRENT_LONG_HORIZON_SUITE_IDS
+        if (
+            (per_lines or suite in CURRENT_BREADTH_SUITE_IDS)
+            and raw.get("status", COMPLETE) == COMPLETE
+            and raw["configuration"].get("full_corpus", False)
+        ):
+            raw["_cost"] = estimate_cost(raw, book, per_lines=per_lines, lines_in=lines_in)
+
+
+def _cost_labels(ranked: list[tuple[dict[str, Any], float]]) -> list[str]:
+    """Each ranked run's estimated cost, marking those no other run beats on score and cost."""
+    costs = [raw.get("_cost") for raw, _ in ranked]
+    marks = best_value(
+        [
+            (score, cost["usd"] if cost else None)
+            for (_, score), cost in zip(ranked, costs, strict=True)
+        ]
+    )
+    return [
+        "—" if not cost else usd_label(cost["usd"]) + (" (best value)" if mark else "")
+        for cost, mark in zip(costs, marks, strict=True)
+    ]
+
+
+def _cost_note(raw_runs: list[dict[str, Any]]) -> str:
+    """Where the table's costs come from, naming every borrowed OpenRouter listing."""
+    priced = [(raw, raw["_cost"]) for raw in raw_runs if raw.get("_cost")]
+    if not priced:
+        return ""
+    days = sorted({cost["price_date"] for _, cost in priced})
+    borrowed = sorted(
+        {
+            (str(raw["configuration"]["model"]), cost["listing"])
+            for raw, cost in priced
+            if raw["configuration"]["model"] != cost["listing"]
+        }
+    )
+    note = (
+        f"\nCosts are estimates from OpenRouter list prices recorded on {', '.join(days)}. "
+        "`best value` marks a run that no other run here beats on both score and cost."
+    )
+    for model, listing in borrowed:
+        note += f" `{model}` is priced as `{listing}`."
+    return note + "\n"
+
+
 def _render_breadth_canonical(
     raw_runs: list[dict[str, Any]],
     adjudications: dict[str, str] | None,
@@ -421,8 +485,9 @@ def _render_breadth_canonical(
         ),
         reverse=True,
     )[:README_RESULT_LIMIT]
+    cost_labels = _cost_labels([(run.raw, run.aggregate.balanced_f1.median) for run in runs])
     rows: list[str] = []
-    for run in runs:
+    for run, cost_label in zip(runs, cost_labels, strict=True):
         score = _median(run.aggregate.balanced_f1, percent=True)
         if any(repeat.score.provisional for repeat in run.repeats):
             score += " provisional"
@@ -435,6 +500,7 @@ def _render_breadth_canonical(
                     run.raw["configuration"]["model"],
                     str(run.raw["lgtmaybe_version"]),
                     score,
+                    cost_label,
                     _completeness_label(run.aggregate.completeness),
                     _median(run.aggregate.balanced_recall, percent=True),
                     _median(run.aggregate.precision, percent=True),
@@ -473,9 +539,13 @@ def _render_breadth_canonical(
         "Successful reflection and other non-finding stages are excluded. "
         f"{correction}Scores are not comparable "
         f"with long horizon. {caveat}\n\n"
-        "| date | provider | model | lgtmaybe | score | completeness | balanced recall | "
-        "precision | false positives | clean pass | adjudication | audit | settings |\n"
-        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|\n" + "\n".join(rows) + "\n"
+        "| date | provider | model | lgtmaybe | score | est. cost / small PR | "
+        "completeness | balanced recall | precision | false positives | clean pass | "
+        "adjudication | audit | settings |\n"
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|\n"
+        + "\n".join(rows)
+        + "\n"
+        + _cost_note([run.raw for run in runs])
     )
 
 
@@ -575,7 +645,7 @@ def _render_context_scaling(
         metrics = aggregate_repeats(scored.repeats)
         summaries.append((raw, scored, metrics))
     summary_rows: list[str] = []
-    for raw, scored, metrics in sorted(
+    ranked = sorted(
         summaries,
         key=lambda item: (
             item[2].score.median,
@@ -583,7 +653,9 @@ def _render_context_scaling(
             str(item[0].get("run_id", "")),
         ),
         reverse=True,
-    )[:README_RESULT_LIMIT]:
+    )[:README_RESULT_LIMIT]
+    cost_labels = _cost_labels([(raw, metrics.score.median) for raw, _, metrics in ranked])
+    for (raw, scored, metrics), cost_label in zip(ranked, cost_labels, strict=True):
         config = raw["configuration"]
         summary_rows.append(
             "| "
@@ -594,6 +666,7 @@ def _render_context_scaling(
                     str(config.get("model", "")),
                     str(raw["lgtmaybe_version"]),
                     _score_label(metrics.score, len(scored.repeats)),
+                    cost_label,
                     _completeness_label(metrics.completeness),
                     _median(metrics.recall, percent=True),
                     _median(metrics.precision, percent=True),
@@ -604,9 +677,9 @@ def _render_context_scaling(
             + " |"
         )
     summary_header = (
-        "| date | provider | model | lgtmaybe | score | completeness | recall | precision | "
-        "true positives | false positives |\n"
-        "|---|---|---|---|---:|---:|---:|---:|---:|---:|\n"
+        "| date | provider | model | lgtmaybe | score | est. cost / 1k lines | "
+        "completeness | recall | precision | true positives | false positives |\n"
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|\n"
     )
     heading = {
         VALIDATED_LONG_HORIZON_SUITE_ID: "Validated long horizon",
@@ -634,7 +707,11 @@ def _render_context_scaling(
         "the score is F0.5 multiplied by `completeness`, the share of review lenses that returned "
         f"parseable findings after lgtmaybe's retries. {correction}"
         f"{caveat}\n\n"
-        "### Model summary\n\n" + summary_header + "\n".join(summary_rows) + "\n"
+        "### Model summary\n\n"
+        + summary_header
+        + "\n".join(summary_rows)
+        + "\n"
+        + _cost_note([raw for raw, _, _ in ranked])
     )
 
 
@@ -792,6 +869,7 @@ def build_dashboard_data(
                 ),
                 "settings": _settings(config),
                 "metrics": metrics,
+                "cost": raw.get("_cost"),
                 "context_cases": (
                     _context_case_metrics(raw)
                     if any(
@@ -855,6 +933,8 @@ def render_dashboard(data: dict[str, Any]) -> str:
           <th aria-sort="none"><button type="button" data-sort="profile" data-type="text">Profile</button></th>
           <th aria-sort="none"><button type="button" data-sort="lgtmaybe_version" data-type="text">lgtmaybe</button></th>
           <th aria-sort="none"><button type="button" data-sort="balanced_f1" data-type="number">Score</button></th>
+          <th aria-sort="none"><button type="button" data-sort="cost_lines" data-type="number">Est. cost / 1k lines</button></th>
+          <th aria-sort="none"><button type="button" data-sort="cost_pr" data-type="number">Est. cost / small PR</button></th>
           <th aria-sort="none"><button type="button" data-sort="completeness" data-type="number">Completeness</button></th>
           <th aria-sort="none"><button type="button" data-sort="call_completeness" data-type="number">Call completeness</button></th>
           <th aria-sort="none"><button type="button" data-sort="balanced_recall" data-type="number">Recall</button></th>
@@ -887,7 +967,10 @@ def render_dashboard(data: dict[str, Any]) -> str:
     let sortKey = 'balanced_f1';
     let sortDirection = -1;
     const metric = (run, key) => run.metrics && run.metrics[key] != null ? run.metrics[key] : null;
-    const value = (run, key) => key in run ? run[key] : metric(run, key);
+    const costUnits = {cost_lines: '1k lines', cost_pr: 'small PR'};
+    const cost = (run, key) => run.cost?.unit === costUnits[key] ? run.cost.usd : null;
+    const value = (run, key) => key in costUnits ? cost(run, key) : key in run ? run[key] : metric(run, key);
+    const usd = (run, key) => cost(run, key) == null ? '—' : `<span title="Priced as ${escapeHtml(run.cost.listing)} on ${escapeHtml(run.cost.price_date)}">$${cost(run, key) >= 1 ? cost(run, key).toFixed(2) : Number(cost(run, key).toPrecision(2))}</span>`;
     const text = value => value == null ? '—' : String(value);
     const percent = value => value == null ? '—' : `${(value * 100).toFixed(1)}%`;
     const score = run => {
@@ -932,7 +1015,7 @@ def render_dashboard(data: dict[str, Any]) -> str:
       document.querySelector('#results-table tbody').innerHTML = filtered.map(run => `<tr>
         <td>${escapeHtml(run.date)}</td><td>${escapeHtml(run.provider)}</td><td>${escapeHtml(run.model)}</td>
         <td>${escapeHtml(run.suite)}</td><td>${escapeHtml(run.profile)}</td><td>${escapeHtml(run.lgtmaybe_version)}</td>
-        <td class="numeric">${score(run)}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
+        <td class="numeric">${score(run)}</td><td class="numeric">${usd(run, 'cost_lines')}</td><td class="numeric">${usd(run, 'cost_pr')}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'call_completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'balanced_recall'))}</td>
         <td class="numeric">${percent(metric(run, 'precision'))}</td><td class="numeric">${escapeHtml(metric(run, 'true_positives'))}</td>
@@ -1227,6 +1310,7 @@ def render_detailed_results(data: dict[str, Any]) -> str:
     stage_failure_rows: list[str] = []
     for run in runs:
         metrics = run["metrics"] or {}
+        cost = run["cost"]
         raw_link = f"[raw]({run['raw_path']})" if isinstance(run.get("raw_path"), str) else "—"
         audit_links = (
             ", ".join(
@@ -1257,6 +1341,8 @@ def render_detailed_results(data: dict[str, Any]) -> str:
                         if metrics
                         else "—"
                     ),
+                    f"{usd_label(cost['usd'])} / {cost['unit']}" if cost else "—",
+                    cost["listing"] if cost else "—",
                     _completeness_label(metrics.get("completeness")),
                     _completeness_label(metrics.get("call_completeness")),
                     percentage(metrics.get("balanced_recall")),
@@ -1321,10 +1407,13 @@ def render_detailed_results(data: dict[str, Any]) -> str:
         "evidence and are archival because their corpora have known validation issues. "
         "Ranked tables compare runs of one suite and profile across lgtmaybe versions; "
         "the suite and profile columns identify what each run measured.\n\n"
-        "| date | provider | model | suite | profile | lgtmaybe | status | score | completeness | "
-        "call completeness | balanced recall | precision | true positives | false positives | "
-        "clean pass | adjudication | audit | raw | traces | settings |\n"
-        "|---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|\n"
+        "| date | provider | model | suite | profile | lgtmaybe | status | score | est. cost | "
+        "priced as | completeness | call completeness | balanced recall | precision | "
+        "true positives | false positives | clean pass | adjudication | audit | raw | traces | "
+        "settings |\n"
+        "|---|---|---|---|---|---|---|---:|---:|---|"
+        + "---:|" * 8
+        + "---|---|---|---|\n"
         + "\n".join(rows)
         + "\n"
     ]
@@ -1405,6 +1494,7 @@ def stored_finding_adjudications(root: Path, raw: dict[str, Any]) -> dict[str, s
 def regenerate_reports(root: Path) -> None:
     raw_runs = _stored_raw_runs(root)
     adjudications = _finding_adjudications(root, raw_runs)
+    _attach_costs(root, raw_runs)
     reported = [raw for raw in raw_runs if reported_version(raw)]
     rendered = render_results(reported, adjudications)
     dashboard_data = build_dashboard_data(raw_runs, adjudications)
