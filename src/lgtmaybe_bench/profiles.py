@@ -29,6 +29,9 @@ class ResolvedProfile:
     mid_review_retrieval: bool
     triage_model: str | None = None
     feature_completeness: bool = True
+    # Canonical runs measure every lens unfiltered: newer lgtmaybe releases turn both filters on.
+    min_confidence: int = 0
+    drop_broad_findings: bool = False
     diagnostic_overrides: tuple[str, ...] = ()
 
 
@@ -102,6 +105,8 @@ def resolve_profile(profile_id: str, overrides: dict[str, Any]) -> ResolvedProfi
         "mid_review_retrieval",
         "triage_model",
         "feature_completeness",
+        "min_confidence",
+        "drop_broad_findings",
     }
     unknown = sorted(overrides.keys() - allowed)
     if unknown:
@@ -133,6 +138,8 @@ def resolve_profile_args(args: Any) -> ResolvedProfile:
         "mid_review_retrieval",
         "triage_model",
         "feature_completeness",
+        "min_confidence",
+        "drop_broad_findings",
     )
     overrides = {
         name: value for name in override_names if (value := getattr(args, name, None)) is not None

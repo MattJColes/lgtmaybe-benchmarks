@@ -39,6 +39,11 @@ def build_parser() -> argparse.ArgumentParser:
         destination = "spec_review" if option == "spec" else option.replace("-", "_")
         run.add_argument(f"--{option}", dest=destination, action="store_true", default=None)
         run.add_argument(f"--no-{option}", dest=destination, action="store_false")
+    run.add_argument("--min-confidence", type=int, choices=range(11), metavar="0-10")
+    run.add_argument(
+        "--drop-broad-findings", dest="drop_broad_findings", action="store_true", default=None
+    )
+    run.add_argument("--keep-broad-findings", dest="drop_broad_findings", action="store_false")
     run.add_argument("--triage-model")
     run.add_argument("--repeats", type=int)
     run.add_argument("--case", action="append")

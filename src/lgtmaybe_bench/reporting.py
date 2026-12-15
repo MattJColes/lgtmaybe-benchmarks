@@ -311,6 +311,17 @@ def _settings(config: dict[str, Any]) -> str:
         profile_values is None or lens != profile_values.get("feature_completeness", True)
     ):
         values.append(f"feature-completeness {'on' if lens else 'off'}")
+    # Same for the review filters; runs before the filters existed record neither.
+    confidence = config.get("min_confidence")
+    if isinstance(confidence, int) and not isinstance(confidence, bool):
+        expected = profile_values.get("min_confidence", 0) if profile_values else 0
+        if confidence != expected:
+            values.append(f"min confidence {confidence}")
+    broad = config.get("drop_broad_findings")
+    if isinstance(broad, bool):
+        expected = profile_values.get("drop_broad_findings", False) if profile_values else False
+        if broad != expected:
+            values.append("broad findings dropped" if broad else "broad findings kept")
     if config.get("triage_model"):
         values.append(f"triage {config['triage_model']}")
     if config.get("api_base"):
@@ -1099,6 +1110,8 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
         "mid_review_retrieval",
         "triage_model",
         "feature_completeness",
+        "min_confidence",
+        "drop_broad_findings",
     )
     changed = [name for name in settings if first.get(name) != second.get(name)]
     if len(changed) != 1:

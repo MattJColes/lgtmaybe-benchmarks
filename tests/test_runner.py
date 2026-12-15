@@ -1508,10 +1508,15 @@ def test_turning_feature_completeness_off_is_a_diagnostic_override() -> None:
     assert profile.diagnostic_overrides == ("feature_completeness",)
 
 
-def _switch_fake(tmp_path: Path, *, supports_lens: bool) -> Path:
-    """A fake lgtmaybe that logs each review's argv and optionally lists the lens option."""
+def _switch_fake(tmp_path: Path, *, supports_lens: bool, options: tuple[str, ...] = ()) -> Path:
+    """A fake lgtmaybe that logs each review's argv and lists the options it supports."""
     _bench_workspace(tmp_path)
-    help_text = "--audit-jsonl FILE\\n--feature-completeness" if supports_lens else "--audit-jsonl"
+    listed = (
+        "--audit-jsonl FILE",
+        *(("--feature-completeness",) if supports_lens else ()),
+        *options,
+    )
+    help_text = "\\n".join(listed)
     fake = tmp_path / "switch_lgtmaybe.py"
     fake.write_text(
         "import json, pathlib, sys\n"
@@ -1586,6 +1591,117 @@ def test_feature_completeness_cases_need_a_release_with_the_lens(
     assert "lgtmaybe fake-1.0" in message
     assert "--feature-completeness" in message
     assert "--suite breadth-validated" in message
+    assert _reviews(tmp_path) == 0
+    assert not (tmp_path / "results" / "raw").exists() or not list(
+        (tmp_path / "results" / "raw").iterdir()
+    )
+
+
+FILTER_OPTIONS = ("--min-confidence INTEGER", "--drop-broad-findings / --keep-broad-findings")
+
+
+@pytest.mark.parametrize("profile_id", [CANONICAL_PROFILE_ID, "canonical-long-horizon"])
+def test_canonical_profiles_measure_every_lens_unfiltered(profile_id: str) -> None:
+    profile = get_profile(profile_id)
+
+    assert profile.min_confidence == 0
+    assert profile.drop_broad_findings is False
+
+
+def test_turning_the_review_filters_on_is_a_diagnostic_override() -> None:
+    args = build_parser().parse_args(
+        [
+            "run",
+            "--provider",
+            "ollama",
+            "--model",
+            "local",
+            "--min-confidence",
+            "5",
+            "--drop-broad-findings",
+        ]
+    )
+    profile = resolve_profile_args(args)
+
+    assert profile.id == "diagnostic-custom-v1"
+    assert profile.min_confidence == 5
+    assert profile.drop_broad_findings is True
+    assert profile.diagnostic_overrides == ("drop_broad_findings", "min_confidence")
+
+
+def test_release_with_the_filters_gets_them_pinned_off(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True, options=FILTER_OPTIONS)
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    argv = _review_argv(tmp_path)
+    assert argv[argv.index("--min-confidence") + 1] == "0"
+    assert "--keep-broad-findings" in argv
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    assert raw["configuration"]["min_confidence"] == 0
+    assert raw["configuration"]["drop_broad_findings"] is False
+    assert "min_confidence" not in raw["configuration"]["diagnostic_overrides"]
+    assert "drop_broad_findings" not in raw["configuration"]["diagnostic_overrides"]
+
+
+def test_turned_on_filters_pass_their_values(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True, options=FILTER_OPTIONS)
+    args = _bench_args(min_confidence=5, drop_broad_findings=True)
+
+    raw_path = execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    argv = _review_argv(tmp_path)
+    assert argv[argv.index("--min-confidence") + 1] == "5"
+    assert "--drop-broad-findings" in argv
+    configuration = json.loads(raw_path.read_text(encoding="utf-8"))["configuration"]
+    assert configuration["min_confidence"] == 5
+    assert configuration["drop_broad_findings"] is True
+
+
+def test_older_release_omits_the_filters_and_records_unsupported(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True, options=("--min-confidence INTEGER",))
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    argv = _review_argv(tmp_path)
+    assert argv[argv.index("--min-confidence") + 1] == "0"
+    assert not any("broad-findings" in part for part in argv)
+    configuration = json.loads(raw_path.read_text(encoding="utf-8"))["configuration"]
+    assert configuration["min_confidence"] == 0
+    assert configuration["drop_broad_findings"] == "unsupported"
+
+
+def test_release_without_either_filter_records_both_unsupported(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True)
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    argv = _review_argv(tmp_path)
+    assert "--min-confidence" not in argv
+    assert not any("broad-findings" in part for part in argv)
+    configuration = json.loads(raw_path.read_text(encoding="utf-8"))["configuration"]
+    assert configuration["min_confidence"] == "unsupported"
+    assert configuration["drop_broad_findings"] == "unsupported"
+
+
+@pytest.mark.parametrize(
+    ("override", "option"),
+    [
+        ({"min_confidence": 5}, "--min-confidence"),
+        ({"drop_broad_findings": True}, "--drop-broad-findings"),
+    ],
+)
+def test_a_filter_the_release_cannot_apply_fails_before_any_review(
+    tmp_path: Path, override: dict[str, object], option: str
+) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True)
+
+    with pytest.raises(ValueError) as failure:
+        execute_benchmark(tmp_path, _bench_args(**override), [sys.executable, str(fake)])
+
+    message = str(failure.value)
+    assert "lgtmaybe fake-1.0" in message
+    assert option in message
     assert _reviews(tmp_path) == 0
     assert not (tmp_path / "results" / "raw").exists() or not list(
         (tmp_path / "results" / "raw").iterdir()
