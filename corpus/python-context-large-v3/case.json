@@ -83,7 +83,17 @@
         "hoist",
         "carrier loop",
         "outer loop",
-        "invariant"
+        "invariant",
+        "per-carrier",
+        "per carrier",
+        "count once",
+        "depend on the carrier",
+        "carrier-independent",
+        "carrier-invariant",
+        "for all carriers",
+        "triple loop",
+        "inner loop",
+        "instead of enumerating"
       ],
       "alternate_lines": [
         24
