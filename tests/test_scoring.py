@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from lgtmaybe_bench.adjudication import append_adjudication, load_adjudications
 from lgtmaybe_bench.scoring import (
     LINE_WINDOW,
     CaseTruth,
@@ -15,11 +16,9 @@ from lgtmaybe_bench.scoring import (
     SuiteRepeatMetrics,
     aggregate_repeats,
     aggregate_suite_repeats,
-    append_adjudication,
     call_completeness,
     effort_label,
     lens_completeness,
-    load_adjudications,
     parse_case,
     parse_findings,
     score_case,
@@ -722,3 +721,79 @@ def test_entry_without_alternate_lines_matches_as_before() -> None:
 def test_invalid_alternate_lines_are_rejected(alternate: object) -> None:
     with pytest.raises(ValueError, match="alternate_lines"):
         parse_case(_truth_with_alternate(alternate))
+
+
+def _spanned_truth() -> dict[str, object]:
+    case = truth()
+    expected = case["expected"]
+    assert isinstance(expected, list)
+    expected[0]["spans"] = [
+        {"file": "app.py", "start": 4, "end": 18},
+        {"file": "producer.py", "start": 40, "end": 52},
+    ]
+    return case
+
+
+def test_finding_anywhere_in_a_span_matches_even_in_another_file() -> None:
+    case = parse_case(_spanned_truth())
+    signature = finding(4, "Off-by-one")
+    producer = {**finding(52, "Off-by-one"), "file": "producer.py"}
+
+    assert score_case(case, parse_findings([signature])).caught == 1
+    assert score_case(case, parse_findings([producer])).caught == 1
+
+
+def test_finding_just_outside_every_span_and_window_is_a_false_positive() -> None:
+    case = parse_case(_spanned_truth())
+    outside = {**finding(53 + LINE_WINDOW + 1, "Off-by-one"), "file": "producer.py"}
+
+    result = score_case(case, parse_findings([outside]))
+
+    assert result.caught == 0
+    assert result.unexpected == 1
+
+
+@pytest.mark.parametrize(
+    "span",
+    [
+        {"file": "app.py", "start": 9, "end": 8},
+        {"file": "app.py", "start": 0, "end": 8},
+        {"file": "", "start": 1, "end": 8},
+        {"file": "app.py", "start": True, "end": 8},
+    ],
+)
+def test_invalid_spans_are_rejected(span: dict[str, object]) -> None:
+    case = truth()
+    expected = case["expected"]
+    assert isinstance(expected, list)
+    expected[0]["spans"] = [span]
+
+    with pytest.raises(ValueError, match="spans"):
+        parse_case(case)
+
+
+def test_duplicates_can_be_left_out_of_precision() -> None:
+    case = parse_case(truth())
+    findings = parse_findings([finding(10, "Off-by-one"), finding(11, "Final item is skipped")])
+
+    result = score_case(case, findings, count_duplicates=False)
+
+    assert result.caught == 1
+    assert result.duplicates == 1
+    assert result.false_positives == 0
+    assert result.precision == 1.0
+
+
+def test_suite_duplicates_can_be_left_out_of_precision() -> None:
+    case = _suite_case("python", "security")
+    findings = (
+        _scored_finding("a", 10, "python-security"),
+        _scored_finding("b", 11, "python-security again"),
+    )
+
+    counted = score_suite([SuiteObservation(case, findings)])
+    neutral = score_suite([SuiteObservation(case, findings)], count_duplicates=False)
+
+    assert counted.precision == 0.5
+    assert neutral.precision == 1.0
+    assert neutral.duplicates == 1

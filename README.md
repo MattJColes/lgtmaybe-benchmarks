@@ -86,8 +86,8 @@ Compatible lgtmaybe versions also write immutable gzip audit traces under `resul
 ## How the score is calculated
 
 1. Each case has a clean Git revision and a changed revision. The runner asks lgtmaybe to review their diff.
-2. A finding catches a planted bug when the file matches, its line is within three lines of the bug or of an alternate line listed for it, an expected keyword appears in the title or body, and it meets any minimum severity. Each bug can be caught once.
-3. Every other finding is a false positive, including plausible issues not listed in the corpus. `precision = true positives / (true positives + false positives)`.
+2. A finding catches a planted bug when it is near the bug, an expected keyword appears in the title or body, and it meets any minimum severity. Near means in the same file and within three lines of the bug or of an alternate line listed for it, or anywhere inside a function span listed for it, which may be in another file. Each bug can be caught once.
+3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3` and `breadth-validated-v3`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `precision = true positives / (true positives + false positives)`.
 4. Both suites use F0.5: `score = 1.25 × precision × recall / (0.25 × precision + recall)`, or 0% when the denominator is zero. It weights precision twice as heavily as recall. Long horizon uses recall over planted bugs; breadth uses balanced recall across language and lens combinations. Where call data is available, the score is also scaled by completeness: the share of review lenses that returned parseable findings. lgtmaybe retries a truncated call at lower effort or splits its batch, so a lens counts as complete when any of its calls returned findings. Call completeness, the share of individual calls that returned findings, is reported separately with truncations and time and does not affect the score.
 5. Each repeat is scored separately. Tables show the median across repeats.
 

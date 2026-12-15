@@ -1479,3 +1479,23 @@ def test_harder_breadth_runs_lead_the_breadth_sections() -> None:
     assert "`breadth-validated-v3`" in rendered
     assert runs["harder"]["canonical"] is True
     assert runs["harder"]["metrics"]["score_kind"] == "balanced_f1"
+
+
+def _with_duplicate_catch(run: dict[str, Any]) -> dict[str, Any]:
+    findings = run["observations"][0]["findings"]
+    findings.append({**findings[0], "line": 13, "title": "SQL built by interpolation"})
+    return run
+
+
+@pytest.mark.parametrize(
+    ("suite", "precision"),
+    [("long-horizon-validated-v2", 0.5), ("long-horizon-validated-v3", 1.0)],
+)
+def test_only_newer_suites_leave_duplicates_out_of_precision(suite: str, precision: float) -> None:
+    run = _with_duplicate_catch(
+        context_raw("2026-12-16T00:00:00Z", "dup", suite=suite, profile="canonical-long-horizon")
+    )
+
+    metrics = build_dashboard_data([run])["runs"][0]["metrics"]
+
+    assert metrics["precision"] == pytest.approx(precision)
