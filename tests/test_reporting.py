@@ -266,8 +266,9 @@ def test_v2_leaderboard_exposes_balanced_quality_false_positives_and_audit() -> 
 
     header = next(line for line in rendered.splitlines() if line.startswith("| date"))
     assert header == (
-        "| date | provider | model | lgtmaybe | score | completeness | balanced recall | "
-        "precision | false positives | clean pass | adjudication | audit | settings |"
+        "| date | provider | model | lgtmaybe | score | est. cost / small PR | "
+        "completeness | balanced recall | precision | false positives | clean pass | "
+        "adjudication | audit | settings |"
     )
     row = next(line for line in rendered.splitlines() if line.startswith("| 2026-"))
     assert "100.0%" in row
@@ -686,12 +687,12 @@ def test_context_scaling_section_renders_model_summary() -> None:
     rendered = render_results([run])
 
     assert (
-        "| date | provider | model | lgtmaybe | score | completeness | recall | precision | "
-        "true positives | false positives |" in rendered
+        "| date | provider | model | lgtmaybe | score | est. cost / 1k lines | completeness | "
+        "recall | precision | true positives | false positives |" in rendered
     )
     assert (
-        "| 2026-08-14 | openrouter | scaler | lgtmaybe 2.0 | 55.6% (1 run) | — | 100.0% | 50.0% "
-        "| 1 | 1 |" in rendered
+        "| 2026-08-14 | openrouter | scaler | lgtmaybe 2.0 | 55.6% (1 run) | — | — | 100.0% | "
+        "50.0% | 1 | 1 |" in rendered
     )
 
 
@@ -1163,7 +1164,7 @@ def test_three_repeat_long_horizon_run_reports_median_only() -> None:
     rendered = render_results([_three_repeat_run()])
 
     assert (
-        "| 2026-12-07 | openrouter | repeated | lgtmaybe 2.0 | 55.6% | — | 100.0% | 100.0% |"
+        "| 2026-12-07 | openrouter | repeated | lgtmaybe 2.0 | 55.6% | — | — | 100.0% | 100.0% |"
         in rendered
     )
     assert "–" not in rendered.partition("| repeated |")[2].partition("\n")[0]
@@ -1532,3 +1533,71 @@ def test_only_newer_breadth_suites_count_distant_findings(suite: str, precision:
     metrics = build_dashboard_data([run])["runs"][0]["metrics"]
 
     assert metrics["precision"] == pytest.approx(precision)
+
+
+def _priced_repository(root: Path, runs: list[dict[str, Any]]) -> None:
+    raw_dir = root / "results" / "raw"
+    raw_dir.mkdir(parents=True)
+    for index, run in enumerate(runs):
+        (raw_dir / f"{index}.json").write_text(json.dumps(run), encoding="utf-8")
+    entry = {"date": "2026-12-01", "input_per_million": 100, "output_per_million": 0}
+    prices = {"dear": [{**entry, "input_per_million": 1000}], "cheap": [entry]}
+    (root / "results" / "prices.json").write_text(
+        json.dumps({"priced_as": {"me/build": "cheap"}, "prices": prices}), encoding="utf-8"
+    )
+    (root / "README.md").write_text(
+        "<!-- BENCH_RESULTS_START -->\n<!-- BENCH_RESULTS_END -->\n", encoding="utf-8"
+    )
+
+
+def _current(run: dict[str, Any], suite: str, profile: str) -> dict[str, Any]:
+    run["lgtmaybe_version"] = "lgtmaybe 4.1.0"
+    run["configuration"].update(suite=suite, profile=profile)
+    for observation in run["observations"]:
+        observation["input_tokens"] = 1000
+    return run
+
+
+def _rows(path: Path, model: str) -> str:
+    return next(line for line in path.read_text().splitlines() if f"| {model} |" in line)
+
+
+def test_breadth_reports_show_cost_per_small_pr_and_best_value(tmp_path: Path) -> None:
+    runs = [
+        _current(v2_raw("2026-12-15T00:00:00Z", model), "breadth-validated-v3", "canonical-breadth")
+        for model in ("dear", "me/build", "unpriced")
+    ]
+    _priced_repository(tmp_path, runs)
+
+    regenerate_reports(tmp_path)
+
+    readme = tmp_path / "README.md"
+    assert "| $1.00 |" in _rows(readme, "dear")
+    assert "| $0.10 (best value) |" in _rows(readme, "me/build")
+    assert "| 100.0% | — |" in _rows(readme, "unpriced")
+    assert "`me/build` is priced as `cheap`." in readme.read_text()
+    assert "| $0.10 / small PR | cheap |" in _rows(tmp_path / "RESULTS.md", "me/build")
+    data = json.loads((tmp_path / "dashboard" / "data.json").read_text())
+    assert {run["model"]: run["cost"] and run["cost"]["usd"] for run in data["runs"]} == {
+        "dear": pytest.approx(1.0),
+        "me/build": pytest.approx(0.1),
+        "unpriced": None,
+    }
+
+
+def test_long_horizon_reports_show_cost_per_thousand_changed_lines(tmp_path: Path) -> None:
+    run = _current(
+        context_raw("2026-12-15T00:00:00Z", "cheap"),
+        "long-horizon-validated-v3",
+        "canonical-long-horizon",
+    )
+    _priced_repository(tmp_path, [run])
+    for observation in run["observations"]:
+        for side, content in (("base", ""), ("changed", "x\n" * 50)):
+            directory = tmp_path / "corpus" / observation["case"] / side
+            directory.mkdir(parents=True)
+            (directory / "a.py").write_text(content, encoding="utf-8")
+
+    regenerate_reports(tmp_path)
+
+    assert "| $2.00 (best value) |" in _rows(tmp_path / "README.md", "cheap")

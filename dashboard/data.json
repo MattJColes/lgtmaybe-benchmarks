@@ -6,6 +6,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -26,6 +27,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -97,6 +99,12 @@
           "wall_seconds": 417.8251072839921
         }
       ],
+      "cost": {
+        "listing": "thinkingmachines/inkling-small",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.535052199816682
+      },
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -214,6 +222,12 @@
           "wall_seconds": 201.76662007599953
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen3.8-flash",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.25653210815765354
+      },
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -331,6 +345,12 @@
           "wall_seconds": 45.55390249899938
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen3.8-27b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.4574666651390162
+      },
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -397,6 +417,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -468,6 +489,12 @@
           "wall_seconds": 8.912303254997823
         }
       ],
+      "cost": {
+        "listing": "google/gemma-4-31b-it",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.14732068438741217
+      },
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -585,6 +612,12 @@
           "wall_seconds": 4.99710235800012
         }
       ],
+      "cost": {
+        "listing": "google/gemma-4-26b-a4b-it",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.055011805682859766
+      },
       "date": "2026-12-13",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -643,6 +676,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": {
+        "listing": "thinkingmachines/inkling-small",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0275307
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -722,6 +761,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen3.8-flash",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.016062624999999997
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -801,6 +846,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen3.8-27b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.014864465
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -880,6 +931,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -900,6 +952,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -920,6 +973,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.8",
       "context_cases": [],
+      "cost": {
+        "listing": "google/gemma-4-26b-a4b-it",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.014115555
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.8",
@@ -1002,6 +1061,12 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.033117037580201646
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1060,6 +1125,12 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0020847360000000002
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1135,6 +1206,12 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.03305853712190651
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1244,6 +1321,12 @@
           "wall_seconds": 15.888852365000275
         }
       ],
+      "cost": {
+        "listing": "openai/gpt-6.3-astra",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 5.9475245951726246
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1358,6 +1441,12 @@
           "wall_seconds": 22.71596863400009
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-sonnet-5",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 3.7376559731133514
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1422,6 +1511,12 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0034308
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1497,6 +1592,12 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.033289532538955086
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1553,6 +1654,12 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.022388986251145736
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1660,6 +1767,12 @@
           "wall_seconds": 19.37847357100054
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-sonnet-4.6",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 2.14224564619615
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1767,6 +1880,12 @@
           "wall_seconds": 44.47685091400035
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-fable-5.2",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 8.719183623586924
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1874,6 +1993,12 @@
           "wall_seconds": 9.671176435999769
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-opus-4.6",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 3.565597311335166
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -1981,6 +2106,12 @@
           "wall_seconds": 6.784426269000505
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-opus-4.8",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 4.55113351665139
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2088,6 +2219,12 @@
           "wall_seconds": 66.1977009050006
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-opus-5",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 5.950644668499847
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2144,6 +2281,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2215,6 +2353,12 @@
           "wall_seconds": 6.819083811000382
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-opus-4.7",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 4.525879926672777
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2322,6 +2466,12 @@
           "wall_seconds": 91.00833166399934
         }
       ],
+      "cost": {
+        "listing": "z-ai/glm-5.4",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 2.083286281698747
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2387,6 +2537,12 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.00199068
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2462,6 +2618,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "z-ai/glm-5.4",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0305726
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2537,6 +2699,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "openai/gpt-6.3-astra",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.197432
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2613,6 +2781,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-fable-5.2",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.31723199999999996
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2686,6 +2860,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-sonnet-5",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.080928
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2759,6 +2939,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-sonnet-4.6",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0964845
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2832,6 +3018,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-opus-5",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.215255
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2905,6 +3097,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-opus-4.8",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.20469749999999998
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -2978,6 +3176,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-opus-4.7",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.18551
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -3051,6 +3255,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-opus-4.6",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.1491925
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -3124,6 +3334,12 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.7",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.02803846012832264
+      },
       "date": "2026-12-12",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.7",
@@ -3231,6 +3447,12 @@
           "wall_seconds": 34.535350167017896
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.028013118240146656
+      },
       "date": "2026-12-11",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.5",
@@ -3287,6 +3509,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.5",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.001237488
+      },
       "date": "2026-12-11",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.5",
@@ -3411,6 +3639,12 @@
           "wall_seconds": 128.8575948689977
         }
       ],
+      "cost": {
+        "listing": "~google/gemini-neon-latest",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 4.380409715857012
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -3472,6 +3706,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.4",
       "context_cases": [],
+      "cost": {
+        "listing": "~google/gemini-neon-latest",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.1493535
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -3596,6 +3836,12 @@
           "wall_seconds": 168.25668650899024
         }
       ],
+      "cost": {
+        "listing": "thinkingmachines/inkling-2-mini",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.23428070577451882
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -3665,6 +3911,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.4",
       "context_cases": [],
+      "cost": {
+        "listing": "thinkingmachines/inkling-2-mini",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0028090125
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -3794,6 +4046,12 @@
           "wall_seconds": 267.16083595099917
         }
       ],
+      "cost": {
+        "listing": "thinkingmachines/inkling-2-small",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.7912230980751603
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -3860,6 +4118,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.4",
       "context_cases": [],
+      "cost": {
+        "listing": "thinkingmachines/inkling-2-small",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.013706349999999999
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -3989,6 +4253,12 @@
           "wall_seconds": 170.76297327400243
         }
       ],
+      "cost": {
+        "listing": "amazon/ergo-1.0",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.8446914146043385
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4106,6 +4376,12 @@
           "wall_seconds": 9.038702099001966
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-haiku-5.5",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.1089804155209288
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4215,6 +4491,12 @@
           "wall_seconds": 18.911660954996478
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-max",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.229801558203483
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4324,6 +4606,12 @@
           "wall_seconds": 11.838736588004394
         }
       ],
+      "cost": {
+        "listing": "deepseek/deepseek-v4.1-flash-1017",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.12489631164069659
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4443,6 +4731,12 @@
           "wall_seconds": 245.40665441399324
         }
       ],
+      "cost": {
+        "listing": "z-ai/glm-5.3-flash",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.0659241680415521
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4563,6 +4857,12 @@
           "wall_seconds": 21.607333378997282
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.045629785517873514
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4680,6 +4980,12 @@
           "wall_seconds": 11.787095234001754
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-haiku-5.5",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.10938704552398412
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4736,6 +5042,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.4",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-haiku-5.5",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0057658499999999994
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4860,6 +5172,12 @@
           "wall_seconds": 75.19339316399419
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.047469059578368465
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -4976,6 +5294,12 @@
           "wall_seconds": 20.96569768799236
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.050039010082493125
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5092,6 +5416,12 @@
           "wall_seconds": 63.78108876099577
         }
       ],
+      "cost": {
+        "listing": "minimax/minimax-m4",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.2967287198289033
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5211,6 +5541,12 @@
           "wall_seconds": 118.22292490000837
         }
       ],
+      "cost": {
+        "listing": "minimax/minimax-m4",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.1673704246868317
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5330,6 +5666,12 @@
           "wall_seconds": 86.12471957699745
         }
       ],
+      "cost": {
+        "listing": "z-ai/glm-5.3-flash",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.07055320501069356
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5447,6 +5789,12 @@
           "wall_seconds": 84.58819696100545
         }
       ],
+      "cost": {
+        "listing": "z-ai/glm-5.3-flash",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.071464335472044
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5567,6 +5915,12 @@
           "wall_seconds": 10.58034668500477
         }
       ],
+      "cost": {
+        "listing": "deepseek/deepseek-v4.1-flash-1017",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.14364630491903455
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5686,6 +6040,12 @@
           "wall_seconds": 22.481709913990926
         }
       ],
+      "cost": {
+        "listing": "deepseek/deepseek-v4.1-flash-1017",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.15167739443935227
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.4",
@@ -5802,6 +6162,12 @@
           "wall_seconds": 16.49176203001116
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-max",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.346530087076077
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -5862,6 +6228,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-max",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.059272875
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -5986,6 +6358,12 @@
           "wall_seconds": 33.91742293399875
         }
       ],
+      "cost": {
+        "listing": "openai/gpt-6-luna",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.06895209288114879
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6042,6 +6420,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "openai/gpt-6-luna",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0029712000000000002
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6166,6 +6550,12 @@
           "wall_seconds": 21.800498698998126
         }
       ],
+      "cost": {
+        "listing": "openai/gpt-6.2-sol",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.1900898258478458
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6222,6 +6612,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "openai/gpt-6.2-sol",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.050322000000000006
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6346,6 +6742,12 @@
           "wall_seconds": 58.607320092996815
         }
       ],
+      "cost": {
+        "listing": "minimax/minimax-m4",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.207471035747021
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6414,6 +6816,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "minimax/minimax-m4",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.029981600000000004
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6538,6 +6946,12 @@
           "wall_seconds": 50.56527703600295
         }
       ],
+      "cost": {
+        "listing": "moonshotai/kimi-k3.1-pro",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.9974351237396882
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6594,6 +7008,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "moonshotai/kimi-k3.1-pro",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.02915583
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6718,6 +7138,12 @@
           "wall_seconds": 84.48844478199317
         }
       ],
+      "cost": {
+        "listing": "z-ai/glm-5.3-flash",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.06650025175679804
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6784,6 +7210,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "z-ai/glm-5.3-flash",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0010776100000000001
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6912,6 +7344,12 @@
           "wall_seconds": 12.040702618993237
         }
       ],
+      "cost": {
+        "listing": "deepseek/deepseek-v4.1-flash-1017",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.12630158142377024
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -6980,6 +7418,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "deepseek/deepseek-v4.1-flash-1017",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.005201304
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7106,6 +7550,12 @@
           "wall_seconds": 30.90659892700205
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.04496863794683776
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7223,6 +7673,12 @@
           "wall_seconds": 41.854595955010154
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.04267744821264894
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7288,6 +7744,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.001423836
+      },
       "date": "2026-12-07",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7367,6 +7829,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7443,6 +7906,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7502,6 +7966,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7578,6 +8043,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7643,6 +8109,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7718,6 +8185,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7832,6 +8300,12 @@
           "wall_seconds": 99.48923561000265
         }
       ],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 0.05359092942254812
+      },
       "date": "2026-12-04",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7898,6 +8372,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "qwen/qwen4-35b-a3b",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0015031439999999997
+      },
       "date": "2026-12-04",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -7977,6 +8457,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / diagnostic-custom-v1 / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-04",
       "focused": true,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8038,6 +8519,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8058,6 +8540,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-sonnet-5.5",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.081157
+      },
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8131,6 +8619,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "anthropic/claude-opus-5.5",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.15861
+      },
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8204,6 +8698,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8224,6 +8719,12 @@
       "canonical": true,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": {
+        "listing": "amazon/ergo-1.0",
+        "price_date": "2026-12-15",
+        "unit": "small PR",
+        "usd": 0.0672365
+      },
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8302,6 +8803,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8322,6 +8824,7 @@
       "canonical": false,
       "comparison_key": "breadth-validated / canonical-breadth / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8342,6 +8845,7 @@
       "canonical": false,
       "comparison_key": "long-horizon-validated / canonical-long-horizon / lgtmaybe 3.1.3",
       "context_cases": [],
+      "cost": null,
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8413,6 +8917,12 @@
           "wall_seconds": 10.379558874992654
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-sonnet-5.5",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 2.3759162847540485
+      },
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8524,6 +9034,12 @@
           "wall_seconds": 12.168263333005598
         }
       ],
+      "cost": {
+        "listing": "anthropic/claude-opus-5.5",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 4.007468377635196
+      },
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8633,6 +9149,12 @@
           "wall_seconds": 29.62801520799985
         }
       ],
+      "cost": {
+        "listing": "amazon/ergo-1.0",
+        "price_date": "2026-12-15",
+        "unit": "1k lines",
+        "usd": 1.1051903452490068
+      },
       "date": "2026-12-02",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 3.1.3",
@@ -8740,6 +9262,7 @@
           "wall_seconds": 258.6446859580028
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -8853,6 +9376,7 @@
           "wall_seconds": 119.69720850000158
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -8973,6 +9497,7 @@
           "wall_seconds": 799.1430844999995
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9089,6 +9614,7 @@
           "wall_seconds": 218.66885545900004
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9209,6 +9735,7 @@
           "wall_seconds": 168.12366904199735
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9325,6 +9852,7 @@
           "wall_seconds": 1004.861280582998
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9442,6 +9970,7 @@
           "wall_seconds": 60.76798070800578
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9549,6 +10078,7 @@
           "wall_seconds": 682.3350417499969
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9663,6 +10193,7 @@
           "wall_seconds": 44.5434336670005
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9770,6 +10301,7 @@
           "wall_seconds": 93.12381916699815
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9877,6 +10409,7 @@
           "wall_seconds": 55.871879124999396
         }
       ],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -9933,6 +10466,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10015,6 +10549,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10088,6 +10623,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10166,6 +10702,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10245,6 +10782,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10324,6 +10862,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10397,6 +10936,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10470,6 +11010,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10543,6 +11084,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10619,6 +11161,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10692,6 +11235,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.8.5",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-24",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.8.5",
@@ -10771,6 +11315,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.7.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-09-04",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.7.0",
@@ -10901,6 +11446,7 @@
           "wall_seconds": 336.60205733400016
         }
       ],
+      "cost": null,
       "date": "2026-09-04",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.7.0",
@@ -10967,6 +11513,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.3.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-19",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.3.0",
@@ -11049,6 +11596,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / diagnostic-custom-v1 / lgtmaybe 2.3.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-19",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.3.0",
@@ -11165,6 +11713,7 @@
           "wall_seconds": 4259.396381285973
         }
       ],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.3.0",
@@ -11231,6 +11780,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11360,6 +11910,7 @@
           "wall_seconds": 4286.538430785004
         }
       ],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11477,6 +12028,7 @@
           "wall_seconds": 933.0897739290376
         }
       ],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11597,6 +12149,7 @@
           "wall_seconds": 615.580874377978
         }
       ],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11653,6 +12206,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11734,6 +12288,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11816,6 +12371,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11894,6 +12450,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -11973,6 +12530,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-18",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12102,6 +12660,7 @@
           "wall_seconds": 2346.1180062420026
         }
       ],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12165,6 +12724,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12238,6 +12798,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12315,6 +12876,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12388,6 +12950,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12464,6 +13027,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12539,6 +13103,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / diagnostic-custom-v1 / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12600,6 +13165,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / diagnostic-custom-v1 / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12661,6 +13227,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12734,6 +13301,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.2.0",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.2.0",
@@ -12812,6 +13380,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -12936,6 +13505,7 @@
           "wall_seconds": 1353.3635125580186
         }
       ],
+      "cost": null,
       "date": "2026-08-17",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -12992,6 +13562,7 @@
       "canonical": false,
       "comparison_key": "breadth / diagnostic-custom-v1 / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13065,6 +13636,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13138,6 +13710,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13214,6 +13787,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13287,6 +13861,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13362,6 +13937,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / diagnostic-custom-v1 / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13418,6 +13994,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13494,6 +14071,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13573,6 +14151,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13646,6 +14225,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13719,6 +14299,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13792,6 +14373,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13871,6 +14453,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -13944,6 +14527,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14020,6 +14604,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14144,6 +14729,7 @@
           "wall_seconds": 2588.0768929600017
         }
       ],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14200,6 +14786,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14278,6 +14865,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14360,6 +14948,7 @@
       "canonical": false,
       "comparison_key": "breadth / canonical-breadth / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14493,6 +15082,7 @@
           "wall_seconds": 4573.488704507006
         }
       ],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14610,6 +15200,7 @@
           "wall_seconds": 32.53249680600129
         }
       ],
+      "cost": null,
       "date": "2026-08-16",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14723,6 +15314,7 @@
           "wall_seconds": 989.1147128249868
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14784,6 +15376,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / canonical-long-horizon / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14855,6 +15448,7 @@
           "wall_seconds": 304.3464833240141
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -14964,6 +15558,7 @@
           "wall_seconds": 898.9259546159883
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15080,6 +15675,7 @@
           "wall_seconds": 177.94495953299338
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15187,6 +15783,7 @@
           "wall_seconds": 1355.0845481819997
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15245,6 +15842,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / canonical-long-horizon / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15316,6 +15914,7 @@
           "wall_seconds": 1515.758584066003
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15385,6 +15984,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / canonical-long-horizon / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15456,6 +16056,7 @@
           "wall_seconds": 1097.6990540050028
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15568,6 +16169,7 @@
           "wall_seconds": 21.42951021200861
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15627,6 +16229,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / canonical-long-horizon / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15698,6 +16301,7 @@
           "wall_seconds": 1845.7694438839972
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15812,6 +16416,7 @@
           "wall_seconds": 287.7099239300005
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -15925,6 +16530,7 @@
           "wall_seconds": 1012.4162857219926
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16040,6 +16646,7 @@
           "wall_seconds": 176.356423626974
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16150,6 +16757,7 @@
           "wall_seconds": 701.1557005160139
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16213,6 +16821,7 @@
       "canonical": false,
       "comparison_key": "long-horizon / canonical-long-horizon / lgtmaybe 2.1.4",
       "context_cases": [],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16284,6 +16893,7 @@
           "wall_seconds": 1705.2084742239967
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16393,6 +17003,7 @@
           "wall_seconds": 38.503078734000155
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16500,6 +17111,7 @@
           "wall_seconds": 280.4289875839895
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16607,6 +17219,7 @@
           "wall_seconds": 837.7094411849976
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16714,6 +17327,7 @@
           "wall_seconds": 77.68812952097505
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16821,6 +17435,7 @@
           "wall_seconds": 46.988566825020825
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -16928,6 +17543,7 @@
           "wall_seconds": 315.2277878699824
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -17037,6 +17653,7 @@
           "wall_seconds": 11.051941893005278
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -17144,6 +17761,7 @@
           "wall_seconds": 134.48006263701245
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -17251,6 +17869,7 @@
           "wall_seconds": 3781.9870958560023
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -17358,6 +17977,7 @@
           "wall_seconds": 157.81294995601638
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
@@ -17465,6 +18085,7 @@
           "wall_seconds": 205.7872686549963
         }
       ],
+      "cost": null,
       "date": "2026-08-15",
       "focused": false,
       "lgtmaybe_version": "lgtmaybe 2.1.4",
