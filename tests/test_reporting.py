@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -16,7 +17,7 @@ from lgtmaybe_bench.reporting import (
 )
 
 
-def raw(timestamp: str, model: str, caught: bool) -> dict[str, object]:
+def raw(timestamp: str, model: str, caught: bool) -> dict[str, Any]:
     findings = (
         [
             {
@@ -80,7 +81,7 @@ def v2_raw(
     version: str = "lgtmaybe 2.0",
     profile: str = "canonical-v2",
     full_corpus: bool = True,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     result = raw(timestamp, model, True)
     result["schema_version"] = 2
     result["run_id"] = f"run-{model}"
@@ -569,7 +570,7 @@ def context_raw(
     profile: str = "context-canonical-v1",
     full_corpus: bool = True,
     status: str = "complete",
-) -> dict[str, object]:
+) -> dict[str, Any]:
     defect_truth = {
         "name": "python-context-small-v1",
         "changed_file": "orders/pipeline.py",
@@ -1016,8 +1017,8 @@ def test_both_sections_disclaim_cross_suite_ranking() -> None:
     assert "not comparable" in long_horizon
 
 
-def _with_calls(run: dict[str, object], calls: list[dict[str, object]]) -> dict[str, object]:
-    observations = list(run["observations"])  # type: ignore[arg-type]
+def _with_calls(run: dict[str, Any], calls: list[dict[str, Any]]) -> dict[str, Any]:
+    observations = list(run["observations"])
     observations[0] = {**observations[0], "calls": calls}
     return {**run, "observations": observations}
 
@@ -1134,26 +1135,26 @@ _EXTRA_FINDING = {
 }
 
 
-def _repeated(run: dict[str, object], *findings: list[dict[str, object]]) -> dict[str, object]:
+def _repeated(run: dict[str, Any], *findings: list[dict[str, Any]]) -> dict[str, Any]:
     """Repeat the defect case once per findings list; the clean case stays silent."""
-    template = list(run["observations"])  # type: ignore[call-overload]
+    template = list(run["observations"])
     observations = [
         {**observation, "repeat": repeat, "findings": found if index == 0 else []}
         for repeat, found in enumerate(findings, start=1)
         for index, observation in enumerate(template)
     ]
-    configuration = {**run["configuration"], "repeats": len(findings)}  # type: ignore[dict-item]
+    configuration = {**run["configuration"], "repeats": len(findings)}
     return {**run, "configuration": configuration, "observations": observations}
 
 
-def _three_repeat_run(model: str = "repeated") -> dict[str, object]:
+def _three_repeat_run(model: str = "repeated") -> dict[str, Any]:
     run = context_raw(
         "2026-12-07T00:00:00Z",
         model,
         suite="long-horizon-validated",
         profile="canonical-long-horizon",
     )
-    caught = run["observations"][0]["findings"]  # type: ignore[index]
+    caught = run["observations"][0]["findings"]
     # Scores 100%, 0% and 55.6%: median 55.6%, recall 100% [0–100%], precision 100% [50–100%].
     return _repeated(run, caught, [], [*caught, _EXTRA_FINDING])
 
@@ -1189,7 +1190,7 @@ def test_long_horizon_ranks_by_median_not_best_repeat() -> None:
         suite="long-horizon-validated",
         profile="canonical-long-horizon",
     )
-    caught = template["observations"][0]["findings"]  # type: ignore[index]
+    caught = template["observations"][0]["findings"]
     lucky = _repeated(template, caught, [], [])
     steady = _repeated(
         context_raw(
@@ -1269,7 +1270,7 @@ def test_architecture_breadth_diagnostic_run_stays_out_of_rankings() -> None:
     assert build_dashboard_data([diagnostic])["runs"][0]["canonical"] is False
 
 
-def _feature_completeness_run(value: object) -> dict[str, object]:
+def _feature_completeness_run(value: object) -> dict[str, Any]:
     run = v2_raw("2026-01-01T00:00:00Z", "lens-switch", profile="diagnostic-custom-v1")
     config = run["configuration"]
     assert isinstance(config, dict)
@@ -1378,3 +1379,26 @@ def test_long_horizon_v2_dashboard_data_has_context_cases() -> None:
     data = build_dashboard_data([_long_horizon_v2_run("broadened")])
 
     assert data["runs"][0]["context_cases"]
+
+
+def test_markdown_reports_show_only_lgtmaybe_4_runs(tmp_path: Path) -> None:
+    raw_dir = tmp_path / "results" / "raw"
+    raw_dir.mkdir(parents=True)
+    old = raw("2026-01-01T00:00:00Z", "old-model", True)
+    old["lgtmaybe_version"] = "lgtmaybe 3.1.8"
+    new = raw("2026-01-02T00:00:00Z", "new-model", True)
+    new["lgtmaybe_version"] = "lgtmaybe 4.0.0"
+    (raw_dir / "old.json").write_text(json.dumps(old))
+    (raw_dir / "new.json").write_text(json.dumps(new))
+    (tmp_path / "README.md").write_text(
+        "<!-- BENCH_RESULTS_START -->\n<!-- BENCH_RESULTS_END -->\n", encoding="utf-8"
+    )
+
+    regenerate_reports(tmp_path)
+
+    readme = (tmp_path / "README.md").read_text()
+    results = (tmp_path / "RESULTS.md").read_text()
+    dashboard_data = (tmp_path / "dashboard" / "data.json").read_text()
+    assert "new-model" in readme and "new-model" in results
+    assert "old-model" not in readme and "old-model" not in results
+    assert "old-model" in dashboard_data and "new-model" in dashboard_data
