@@ -8,7 +8,7 @@ def newest_queue_id(records: list[dict[str, object]]) -> str | None:
     ordered = sorted(records, key=lambda record: str(record.get("created_at", "")))
     if not ordered:
         return None
-    return str(ordered[-1].get("id"))
+    return None if ordered[-1].get("id") is None else str(ordered[-1].get("id"))
 
 
 def annotate_manifest(candidate: dict[str, object]) -> list[str]:

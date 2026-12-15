@@ -828,19 +828,26 @@ def test_long_horizon_v2_suite_uses_v3_cases_and_the_published_clean_case() -> N
 
 
 @pytest.mark.parametrize(("predecessor", "replacement"), _long_horizon_pairs())
-def test_long_horizon_v3_only_appends_keywords_and_alternate_lines(
+def test_long_horizon_v3_only_widens_targets_and_removes_accidental_defects(
     predecessor: str, replacement: str
 ) -> None:
     old_root, new_root = Path("corpus") / predecessor, Path("corpus") / replacement
+    edited = 0
     for tree in ("base", "changed"):
         old_files = sorted(p.relative_to(old_root / tree) for p in (old_root / tree).rglob("*"))
         new_files = sorted(p.relative_to(new_root / tree) for p in (new_root / tree).rglob("*"))
         assert new_files == old_files
         for relative in old_files:
-            if (old_root / tree / relative).is_file():
-                assert (new_root / tree / relative).read_bytes() == (
-                    old_root / tree / relative
-                ).read_bytes()
+            if not (old_root / tree / relative).is_file():
+                continue
+            old_text = (old_root / tree / relative).read_text(encoding="utf-8")
+            new_text = (new_root / tree / relative).read_text(encoding="utf-8")
+            if tree == "base" or new_text == old_text:
+                assert new_text == old_text
+                continue
+            edited += 1
+            assert _remove_accidental_defects(old_text) == new_text
+    assert edited == 2
 
     old = json.loads((old_root / "case.json").read_text(encoding="utf-8"))
     new = json.loads((new_root / "case.json").read_text(encoding="utf-8"))
@@ -855,10 +862,23 @@ def test_long_horizon_v3_only_appends_keywords_and_alternate_lines(
             k: v for k, v in old_entry.items() if k not in ignored
         }
     assert changed == 5
-    strip = ("name", "expected")
+    assert new["commit_message"].startswith("Rework ")
+    assert "replace several helpers" in new["commit_message"]
+    strip = ("name", "expected", "commit_message")
     assert {k: v for k, v in new.items() if k not in strip} == {
         k: v for k, v in old.items() if k not in strip
     }
+
+
+def _remove_accidental_defects(text: str) -> str:
+    """The only code edits the long-horizon -v3 cases may make to their -v2 predecessors."""
+    return text.replace(
+        '"""Load queued order rows for one owner through an open cursor."""',
+        '"""Load order rows for one owner through an open cursor."""',
+    ).replace(
+        '    return str(ordered[-1].get("id"))',
+        '    return None if ordered[-1].get("id") is None else str(ordered[-1].get("id"))',
+    )
 
 
 @pytest.mark.parametrize(

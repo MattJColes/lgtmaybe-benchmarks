@@ -3,7 +3,7 @@
   "language": "python",
   "changed_file": "billing/pipeline.py",
   "clean": false,
-  "commit_message": "Refactor 8 pipeline modules ahead of the quarterly review",
+  "commit_message": "Rework 8 pipeline modules: replace several helpers with new loading, ranking, routing and queue functions",
   "coverage": [
     "context-scaling",
     "multi-file",
