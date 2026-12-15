@@ -27,6 +27,8 @@ class CatalogEntry:
     line: int
     keywords: tuple[str, ...]
     severity_at_least: str | None = None
+    # Other lines that are part of the same defect, such as the declaration a fix changes.
+    alternate_lines: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -349,6 +351,16 @@ def _entry(data: Any, changed_file: str) -> CatalogEntry:
     severity = data.get("severity_at_least")
     if severity is not None and severity not in SEVERITY_ORDER:
         raise ValueError(f"invalid severity_at_least: {severity}")
+    alternate = data.get("alternate_lines", [])
+    if (
+        not isinstance(alternate, list)
+        or not all(isinstance(n, int) and not isinstance(n, bool) and n >= 1 for n in alternate)
+        or line in alternate
+        or len(set(alternate)) != len(alternate)
+    ):
+        raise ValueError(
+            "alternate_lines must be distinct positive integers other than the catalogue line"
+        )
     return CatalogEntry(
         label=_string(data.get("label"), "label"),
         lens=_string(data.get("lens"), "lens"),
@@ -356,6 +368,7 @@ def _entry(data: Any, changed_file: str) -> CatalogEntry:
         line=line,
         keywords=tuple(keywords),
         severity_at_least=severity,
+        alternate_lines=tuple(alternate),
     )
 
 
@@ -422,9 +435,8 @@ def parse_findings(data: Any) -> tuple[Finding, ...]:
 
 
 def _near(finding: Finding, entry: CatalogEntry) -> bool:
-    return (
-        finding.file.replace("\\", "/") == entry.file.replace("\\", "/")
-        and abs(finding.line - entry.line) <= LINE_WINDOW
+    return finding.file.replace("\\", "/") == entry.file.replace("\\", "/") and any(
+        abs(finding.line - line) <= LINE_WINDOW for line in (entry.line, *entry.alternate_lines)
     )
 
 

@@ -689,3 +689,36 @@ class TestLensCompleteness:
 
     def test_completeness_is_unknown_when_nothing_reports_calls(self) -> None:
         assert lens_completeness([{"calls": [], "stderr": ""}]) is None
+
+
+def _truth_with_alternate(alternate: object) -> dict[str, object]:
+    data = truth()
+    entry = dict(data["expected"][0])  # type: ignore[index]
+    entry["alternate_lines"] = alternate
+    data["expected"] = [entry, data["expected"][1]]  # type: ignore[index]
+    return data
+
+
+def test_finding_near_an_alternate_line_matches() -> None:
+    case = parse_case(_truth_with_alternate([2]))
+
+    near_alternate = score_case(case, parse_findings([finding(2 - LINE_WINDOW + 4, "Off-by-one")]))
+    assert near_alternate.caught == 1
+
+    outside = score_case(case, parse_findings([finding(2 + LINE_WINDOW + 1, "Off-by-one")]))
+    assert outside.caught == 0
+    assert outside.unexpected == 1
+
+
+def test_entry_without_alternate_lines_matches_as_before() -> None:
+    case = parse_case(truth())
+
+    assert case.expected[0].alternate_lines == ()
+    result = score_case(case, parse_findings([finding(2, "Off-by-one")]))
+    assert result.caught == 0
+
+
+@pytest.mark.parametrize("alternate", ["2", [0], [True], [2, 2], [10], ["2"]])
+def test_invalid_alternate_lines_are_rejected(alternate: object) -> None:
+    with pytest.raises(ValueError, match="alternate_lines"):
+        parse_case(_truth_with_alternate(alternate))

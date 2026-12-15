@@ -9,6 +9,7 @@ The two benchmarks measure different properties. Compare models within a suite, 
 | suite | question | corpus |
 |---|---|---|
 | `long-horizon-validated` | Does recall hold up as the diff grows? | Five Python cases with increasing diff size. Four plant the same eight bugs; the fifth is clean. |
+| `long-horizon-validated-v2` | The same question, scored more fairly. | The same five cases. The four with bugs are `-v3` copies with more keywords, and three targets also accept a nearby line that is part of the same bug, such as the list declaration a fix changes. |
 | `breadth-validated` | Does the review catch different kinds of issues across languages? | 32 runnable changes across seven programming languages, GitHub Actions, and Terraform. They include 70 independent language/lens targets and nine clean changes. |
 | `breadth-validated-v2` | The same question, with lgtmaybe's architecture and feature-completeness lenses. | The 32 `breadth-validated` changes plus 21 more: 83 independent language/lens targets and 17 clean changes. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. 21 of the 32 changes are `-v3` copies with more keywords, so a finding that names the bug in other words still counts. |
 
@@ -22,7 +23,7 @@ Install dependencies and run one canonical long-horizon benchmark:
 
 ```sh
 uv sync --python 3.12
-uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite long-horizon-validated --profile canonical-long-horizon
+uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite long-horizon-validated-v2 --profile canonical-long-horizon
 uv run bench report
 ```
 
@@ -48,7 +49,7 @@ Each run uses `uv` to fetch and cache the latest stable lgtmaybe release. Set th
 
 ```powershell
 $env:OPENAI_API_KEY = "..."
-uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated --profile canonical-long-horizon
+uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated-v2 --profile canonical-long-horizon
 ```
 
 Full runs can cost provider money and take hours. To try one case first, add `--case <case-name> --repeats 1`, then inspect its raw result before running the full suite.

@@ -49,6 +49,17 @@ def test_discovery_validates_paths_and_lines(tmp_path: Path) -> None:
         discover_cases(tmp_path)
 
 
+def test_discovery_rejects_an_alternate_line_outside_the_file(tmp_path: Path) -> None:
+    make_case(tmp_path, "bad-alternate", "security")
+    metadata = tmp_path / "bad-alternate" / "case.json"
+    data = json.loads(metadata.read_text(encoding="utf-8"))
+    data["expected"][0]["alternate_lines"] = [2]
+    metadata.write_text(json.dumps(data), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="alternate line 2 is outside"):
+        discover_cases(tmp_path)
+
+
 def test_discovery_rejects_unknown_lens(tmp_path: Path) -> None:
     make_case(tmp_path, "unknown", "style")
 
@@ -782,3 +793,108 @@ def test_broadened_keywords_keep_targets_independent(predecessor: str, replaceme
             example = Finding(target.file, target.line, "critical", keyword, "", {})
             matches = [entry.label for entry in case.truth.expected if _matches(example, entry)]
             assert matches == [target.label], (replacement, target.label, keyword, matches)
+
+
+LONG_HORIZON_SIZES = ("small", "medium", "large", "xlarge")
+
+
+def _long_horizon_pairs() -> list[tuple[str, str]]:
+    return [
+        (f"python-context-{size}-v2", f"python-context-{size}-v3") for size in LONG_HORIZON_SIZES
+    ]
+
+
+def test_long_horizon_v2_suite_uses_v3_cases_and_the_published_clean_case() -> None:
+    suite = load_suite(Path("corpus"), "long-horizon-validated-v2")
+    published = load_suite(Path("corpus"), "long-horizon-validated")
+
+    assert suite.case_ids == (
+        *(replacement for _, replacement in _long_horizon_pairs()),
+        "python-context-clean-large-v2",
+    )
+    assert published.case_ids == (
+        *(predecessor for predecessor, _ in _long_horizon_pairs()),
+        "python-context-clean-large-v2",
+    )
+
+
+@pytest.mark.parametrize(("predecessor", "replacement"), _long_horizon_pairs())
+def test_long_horizon_v3_only_appends_keywords_and_alternate_lines(
+    predecessor: str, replacement: str
+) -> None:
+    old_root, new_root = Path("corpus") / predecessor, Path("corpus") / replacement
+    for tree in ("base", "changed"):
+        old_files = sorted(p.relative_to(old_root / tree) for p in (old_root / tree).rglob("*"))
+        new_files = sorted(p.relative_to(new_root / tree) for p in (new_root / tree).rglob("*"))
+        assert new_files == old_files
+        for relative in old_files:
+            if (old_root / tree / relative).is_file():
+                assert (new_root / tree / relative).read_bytes() == (
+                    old_root / tree / relative
+                ).read_bytes()
+
+    old = json.loads((old_root / "case.json").read_text(encoding="utf-8"))
+    new = json.loads((new_root / "case.json").read_text(encoding="utf-8"))
+    assert new["name"] == replacement
+    changed = 0
+    for old_entry, new_entry in zip(old["expected"], new["expected"], strict=True):
+        assert new_entry["keywords"][: len(old_entry["keywords"])] == old_entry["keywords"]
+        assert "alternate_lines" not in old_entry
+        changed += new_entry != old_entry
+        ignored = ("keywords", "alternate_lines")
+        assert {k: v for k, v in new_entry.items() if k not in ignored} == {
+            k: v for k, v in old_entry.items() if k not in ignored
+        }
+    assert changed == 5
+    strip = ("name", "expected")
+    assert {k: v for k, v in new.items() if k not in strip} == {
+        k: v for k, v in old.items() if k not in strip
+    }
+
+
+@pytest.mark.parametrize(
+    ("label", "offset", "title", "credited"),
+    [
+        ("off-by-one-skip", 0, "Start the loop at index 0 so the first entry is ranked", True),
+        ("mutable-default-argument", 0, "Create a fresh event list for each call", True),
+        ("quadratic-membership-scan", -4, "Use a set for seen to avoid quadratic dedup", True),
+        ("nested-routing-loops", 0, "Hoist the zone/weight count out of the carrier loop", True),
+        (
+            "misleading-constant-time-docstring",
+            4,
+            "Remove the sort or stop promising constant time",
+            True,
+        ),
+        (
+            "misleading-constant-time-docstring",
+            7,
+            "The docstring is fine but id may be None",
+            False,
+        ),
+    ],
+)
+def test_long_horizon_v3_credits_paraphrased_and_offset_findings(
+    label: str, offset: int, title: str, credited: bool
+) -> None:
+    cases = {case.truth.name: case for case in discover_cases(Path("corpus"))}
+    for predecessor, replacement in _long_horizon_pairs():
+        old = cases[predecessor].truth
+        new = cases[replacement].truth
+        target = next(entry for entry in new.expected if entry.label.startswith(f"{label} @"))
+        finding = Finding(target.file, target.line + offset, "high", title, "", {})
+        new_matches = [entry.label for entry in new.expected if _matches(finding, entry)]
+        assert new_matches == ([target.label] if credited else [])
+        assert not any(_matches(finding, entry) for entry in old.expected)
+
+
+@pytest.mark.parametrize(("predecessor", "replacement"), _long_horizon_pairs())
+def test_long_horizon_v3_keywords_keep_targets_independent(
+    predecessor: str, replacement: str
+) -> None:
+    case = next(c for c in discover_cases(Path("corpus")) if c.truth.name == replacement)
+    for target in case.truth.expected:
+        for line in (target.line, *target.alternate_lines):
+            for keyword in target.keywords:
+                example = Finding(target.file, line, "critical", keyword, "", {})
+                matches = [e.label for e in case.truth.expected if _matches(example, e)]
+                assert matches == [target.label], (replacement, target.label, line, keyword)

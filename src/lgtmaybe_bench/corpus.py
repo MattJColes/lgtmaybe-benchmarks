@@ -192,6 +192,11 @@ def discover_cases(root: Path, *, require_coverage: bool = False) -> list[Corpus
             line_count = len(source.read_text(encoding="utf-8").splitlines())
             if entry.line > line_count:
                 raise ValueError(f"{truth.name}: line {entry.line} is outside {entry.file}")
+            for alternate in entry.alternate_lines:
+                if alternate > line_count:
+                    raise ValueError(
+                        f"{truth.name}: alternate line {alternate} is outside {entry.file}"
+                    )
             if entry.lens == FEATURE_COMPLETENESS:
                 error = _sibling_site_errors(metadata.parent, raw, entry.file)
                 if error:
