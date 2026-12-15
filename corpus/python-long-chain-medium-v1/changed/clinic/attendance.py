@@ -21,6 +21,7 @@ class WeekRow:
 
 
 def closed_visits(visits: Iterable[Visit]) -> list[Visit]:
+    """Visits that reception has marked as attended or missed."""
     return [visit for visit in visits if visit.status in (Status.ATTENDED, Status.MISSED)]
 
 

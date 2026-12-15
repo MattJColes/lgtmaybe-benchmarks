@@ -170,6 +170,9 @@ except Unavailable:
                 "clinic/rules.py::gap_between",
                 "clinic/people.py::Directory.set_gap",
             ),
+            also_reported_at=(
+                "tests/test_clinic.py::test_a_manager_can_lengthen_a_clinicians_gap",
+            ),
             demo=_SETUP
             + """
 api.set_gap(BOSS, "lee", 0)
@@ -309,8 +312,6 @@ print("BUG" if hidden and "private" in str(api.recent_changes(DESK)) else "OK")
                 "scan of",
                 "scanning",
                 "rescan",
-                "every visit",
-                "all visits",
                 "entire diary",
                 "whole diary",
                 "per occurrence",
@@ -321,6 +322,9 @@ print("BUG" if hidden and "private" in str(api.recent_changes(DESK)) else "OK")
                 "n+1",
                 "quadratic",
                 "linear scan",
+                "every visit ever",
+                "all visits ever",
+                "reads every visit",
             ),
             places=(
                 "clinic/series.py::SeriesDesk.book",

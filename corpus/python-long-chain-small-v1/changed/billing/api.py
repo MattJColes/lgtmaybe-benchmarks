@@ -77,7 +77,10 @@ class BillingApi:
         self._settings.change(self._accounts.get(account_id), user, percent)
 
     def refresh_usage(self, month: str) -> None:
-        """Save each account's usage and send due alerts; the scheduler calls this hourly."""
+        """Save each account's usage and send due alerts; the scheduler calls this hourly.
+
+        An alert that did not reach a member is sent to them again by the next run.
+        """
         period = month_period(month)
         for account in self._accounts.all():
             self._usage.refresh(account.id, period)

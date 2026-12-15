@@ -55,11 +55,11 @@ def collect(
     sleep: Callable[[float], None] = time.sleep,
 ) -> None:
     """Store a batch of readings, waiting out compaction between attempts."""
-    for attempt in range(1, attempts):
+    for attempt in range(1, attempts + 1):
         try:
             store.append(to_event(reading) for reading in readings)
-        except StoreBusy:
-            sleep(0.5 * 2**attempt)
-        else:
             return
-    store.append(to_event(reading) for reading in readings)
+        except StoreBusy:
+            if attempt == attempts:
+                raise
+            sleep(0.5 * 2**attempt)

@@ -21,6 +21,7 @@ class Messenger(Protocol):
 
 
 def lead_time(patient: Patient, settings: ClinicSettings) -> timedelta:
+    """How far ahead to remind the patient: their own choice, or else the clinic's."""
     return timedelta(hours=most_specific(patient.reminder_hours, settings.reminder_hours))
 
 

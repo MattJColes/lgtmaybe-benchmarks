@@ -42,7 +42,11 @@ class Deliveries:
         self._clock = clock
 
     def claim(self) -> Claim | None:
-        """Take the delivery that has been due longest, or None if nothing is due."""
+        """Take the delivery that has been due longest, or None if nothing is due.
+
+        Any that ran out of attempts on the way are retired singly. They are rare, as a worker
+        has to stop during the last attempt to leave one.
+        """
         now = self._clock()
         with self._db.write() as conn:
             while (row := _next_due(conn, now)) is not None:

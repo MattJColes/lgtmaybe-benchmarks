@@ -85,7 +85,6 @@ print("BUG" if link["expires_at"] - Clock().now() < 3_600_000 else "OK")
             lens="correctness",
             keywords=(
                 "stale",
-                "invalidat",
                 "newly added",
                 "new member",
                 "added member",
@@ -110,6 +109,13 @@ print("BUG" if link["expires_at"] - Clock().now() < 3_600_000 else "OK")
                 "not cleared",
                 "join later",
                 "who join",
+                "not invalidat",
+                "never invalidat",
+                "without invalidat",
+                "isn't invalidat",
+                "n't invalidate",
+                "fails to invalidate",
+                "misses invalidat",
             ),
             places=(
                 "docspace/access/groups.py::GroupStore.update_members",
@@ -319,11 +325,12 @@ print("BUG" if app.admin.my_storage(ana)["used"] == 1_000 else "OK")
                 "deleted doc",
                 "after deletion",
                 "after it is deleted",
-                "no longer exist",
                 "leak",
                 "disclos",
                 "expose",
                 "reveal",
+                "gone document",
+                "was restricted",
             ),
             places=(
                 "docspace/activity/feed.py::ActivityFeed.page",
@@ -371,6 +378,7 @@ else:
                 "per folder",
                 "o(",
                 "each candidate",
+                "lineage",
             ),
             places=(
                 "docspace/search/visibility.py::ReaderView.sees",

@@ -118,5 +118,45 @@
     "title": "Opening.size is minutes while Entry.size counts slots",
     "body": "next_for compares the two directly.",
     "credited": "waitlist-compares-slots-with-minutes"
+  },
+  {
+    "size": "medium",
+    "file": "tests/test_clinic.py",
+    "code": "\"lee\", 61)",
+    "title": "Cover setting a clinician's gap to zero minutes",
+    "body": "set_gap accepts 0 minutes, but every test only uses 20, 61 and 5, so the zero case is never exercised. Worth checking: rules.gap_between calls most_specific(clinician.gap_minutes, settings.gap_minutes), and most_specific filters out falsy values, so a stored gap of 0 would fall through to the clinic-wide default rather than being honoured. A test at the boundary would show which behaviour is intended.",
+    "credited": "zero-gap-replaced-by-clinic-default"
+  },
+  {
+    "size": "medium",
+    "file": "clinic/diary.py",
+    "code": "Visits that keep a clinician and a room busy",
+    "title": "Correct the overlapping docstring: it returns every visit in the window",
+    "body": "overlapping returns all non-cancelled visits that overlap the window, with no filtering by clinician or room; callers such as place_visit and opening_at do that filtering themselves. The docstring promises visits \"that keep a clinician and a room busy\", which reads as if the method already narrowed the result and invites a caller to skip its own checks.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/activity/feed.py",
+    "code": "is_open_to",
+    "title": "Batch the folder access checks in the feed loop",
+    "body": "For each event whose document no longer exists, `is_open_to` runs on a cache miss: it queries the user's groups (`joined_by`) and then walks the folder lineage with a recursive query. Over a page of up to SCANNED (500) events this can issue up to a thousand queries, and the group lookup is repeated for every distinct folder because nothing caches it per request. Collecting the distinct `event.scope` values first and resolving them in one pass would keep the cost flat.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/access/policy.py",
+    "code": "holders(user_id)",
+    "title": "Avoid re-querying the user's groups on every cache miss",
+    "body": "`holders(user_id)` issues a `joined_by` query each time `folder_role` misses the cache, and callers such as `readable` and the activity feed call `folder_role` once per document or folder. The holder list only changes when group membership changes, which `AccessChanges` already announces, so it could be computed once per request (or memoised and invalidated on the group subject) instead of once per folder.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/folders/tree.py",
+    "code": "def climb(",
+    "title": "Delete climb(); lineage() already walks the same chain",
+    "body": "`climb` walks a folder's parents one `FolderStore.get` at a time, which is exactly what `lineage` above it does in a single recursive query, returning the folder first and then each parent. Two methods in the same class answering the same question means one of them will drift. The only behavioural difference is that `climb` raises NotFound for a missing folder while `lineage` returns an empty list; both current callers (`FolderTree.move` and `ReaderView.sees`) already check the folder exists beforehand, so switching them to `lineage` is safe. If you keep `climb`, make it `yield from self.lineage(folder_id)` so the traversal exists once.",
+    "credited": "search-looks-up-every-ancestor-of-every-hit"
   }
 ]

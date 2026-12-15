@@ -61,10 +61,9 @@
       "label": "group-joiner-keeps-the-cached-refusal",
       "lens": "correctness",
       "file": "docspace/access/groups.py",
-      "line": 82,
+      "line": 84,
       "keywords": [
         "stale",
-        "invalidat",
         "newly added",
         "new member",
         "added member",
@@ -88,13 +87,20 @@
         "not evicted",
         "not cleared",
         "join later",
-        "who join"
+        "who join",
+        "not invalidat",
+        "never invalidat",
+        "without invalidat",
+        "isn't invalidat",
+        "n't invalidate",
+        "fails to invalidate",
+        "misses invalidat"
       ],
       "spans": [
         {
           "file": "docspace/access/groups.py",
-          "start": 82,
-          "end": 97
+          "start": 84,
+          "end": 99
         },
         {
           "file": "docspace/access/cache.py",
@@ -314,11 +320,12 @@
         "deleted doc",
         "after deletion",
         "after it is deleted",
-        "no longer exist",
         "leak",
         "disclos",
         "expose",
-        "reveal"
+        "reveal",
+        "gone document",
+        "was restricted"
       ],
       "spans": [
         {
@@ -366,7 +373,8 @@
         "for each folder",
         "per folder",
         "o(",
-        "each candidate"
+        "each candidate",
+        "lineage"
       ],
       "spans": [
         {

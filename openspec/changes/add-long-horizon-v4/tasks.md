@@ -12,13 +12,13 @@
 
 ## 3. Trial
 
-- [ ] 3.1 Run one model over the whole suite with `bench run --output <directory outside the repository>`
-- [ ] 3.2 Review its findings; fix unplanted defects, missing keywords and findings credited to the wrong bug
+- [x] 3.1 Run one model over the whole suite with `bench run --output <directory outside the repository>`
+- [x] 3.2 Review its findings; fix unplanted defects, missing keywords and findings credited to the wrong bug
 
 ## 4. Reporting and docs
 
 - [x] 4.1 Test and add the v4 leaderboard section, separate from v3, with its cost column
-- [x] 4.2 Document the suite in the README as not yet in use
+- [x] 4.2 Document the suite in the README
 - [x] 4.3 Run pytest, ruff, ruff format and mypy, and confirm `bench report` changes no existing result
 - [x] 4.4 Test and add the pass mark column to the v4 section
-- [ ] 4.5 Point the README run commands at v4
+- [x] 4.5 Point the README run commands at v4

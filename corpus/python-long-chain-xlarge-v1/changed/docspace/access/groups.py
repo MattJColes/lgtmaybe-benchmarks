@@ -19,6 +19,8 @@ class Group:
 
 
 class GroupStore:
+    """Groups of people that items can be shared with. Only its owner manages a group."""
+
     def __init__(self, db: Database, changes: AccessChanges) -> None:
         self._db = db
         self._changes = changes

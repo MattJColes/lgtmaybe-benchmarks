@@ -47,12 +47,12 @@ class GrantStore:
 
     def revoke(self, item_id: str, holder_id: str) -> bool:
         """Stop sharing an item with a holder; False if it was not shared with them."""
-        grant = next((g for g in self.on_item(item_id) if g.holder_id == holder_id), None)
-        if grant is None:
-            return False
-        self._db.run("DELETE FROM grants WHERE item_id = ? AND holder_id = ?", item_id, holder_id)
-        self._changes.announce(grant.holder_id)
-        return True
+        removed = self._db.run(
+            "DELETE FROM grants WHERE item_id = ? AND holder_id = ?", item_id, holder_id
+        )
+        if removed:
+            self._changes.announce(holder_id)
+        return removed > 0
 
     def people(self, grant: Grant) -> list[str]:
         """Everyone a grant reaches today."""

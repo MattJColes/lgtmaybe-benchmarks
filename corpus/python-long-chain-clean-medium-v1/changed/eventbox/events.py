@@ -80,11 +80,13 @@ def check_event_type(type: str) -> None:
 
 
 def encode_data(data: dict[str, Any]) -> str:
-    """Encode with sorted keys, as deep as webhook bodies nest it: equal data, equal text."""
+    """Encode with sorted keys, so equal data always gives equal text."""
     if not isinstance(data, dict):
         raise Invalid("data must be an object")
     try:
-        encoded = json.dumps([data], sort_keys=True, separators=(",", ":"), allow_nan=False)[1:-1]
+        encoded = json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        # Webhook bodies nest the data one level deeper, which must not reach the depth limit.
+        json.dumps([data])
     except (TypeError, ValueError, RecursionError) as error:
         raise Invalid("data must be valid JSON") from error
     if len(encoded) > MAX_DATA_BYTES:

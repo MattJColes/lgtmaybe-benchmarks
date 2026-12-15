@@ -34,6 +34,8 @@ class Notice:
 
 
 class Notifier:
+    """Tells the people watching a document what others did to it, unless they muted that kind."""
+
     def __init__(self, db: Database, clock: Clock) -> None:
         self._db = db
         self._clock = clock
@@ -143,6 +145,8 @@ class PreferenceStore:
 
 
 class Inbox:
+    """A person's latest notices, for documents they may still open."""
+
     def __init__(
         self, db: Database, clock: Clock, documents: DocumentStore, policy: AccessPolicy
     ) -> None:
