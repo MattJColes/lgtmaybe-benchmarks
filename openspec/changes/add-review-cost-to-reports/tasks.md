@@ -19,3 +19,7 @@
 
 - [ ] 4.1 Confirm every published score and rank is unchanged and that `bench report` is byte-identical when run twice
 - [ ] 4.2 Run pytest, ruff, ruff format and mypy
+
+## 5. lgtmaybe docs
+
+- [ ] 5.1 Once this change is merged, open a lgtmaybe pull request adding the estimated costs and best value picks to `docs/how-to/choose-a-review-model.md`, with the price date and a link to the method in this README
