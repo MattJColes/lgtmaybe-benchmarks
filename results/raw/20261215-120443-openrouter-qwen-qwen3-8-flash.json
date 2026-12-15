@@ -31578,6 +31578,521 @@
           "batch": 1,
           "cache_creation_tokens": 0,
           "cache_read_tokens": 0,
+          "elapsed_seconds": 9.280586919005145,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "code-health",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 177.97408289399755,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "correctness",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 3,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4666,
+          "elapsed_seconds": 262.5232128589996,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4666,
+          "label": "security",
+          "output_tokens": 9016,
+          "reasoning_tokens": 8747,
+          "truncated": false
+        },
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4810,
+          "elapsed_seconds": 424.4829794479956,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4810,
+          "label": "spec",
+          "output_tokens": 14865,
+          "reasoning_tokens": 14580,
+          "truncated": false
+        },
+        {
+          "attempts": 3,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 462.8522301310004,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15886 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua",
+          "findings": null,
+          "input_tokens": 4526,
+          "label": "artefacts",
+          "output_tokens": 16384,
+          "reasoning_tokens": 15886,
+          "truncated": true
+        },
+        {
+          "attempts": 3,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 462.9220542359981,
+          "error": "ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6985 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual",
+          "findings": null,
+          "input_tokens": 4387,
+          "label": "architecture",
+          "output_tokens": 16384,
+          "reasoning_tokens": 6985,
+          "truncated": true
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2449,
+          "elapsed_seconds": 6.764613323997764,
+          "error": null,
+          "findings": 0,
+          "input_tokens": 3638,
+          "label": "architecture",
+          "output_tokens": 167,
+          "reasoning_tokens": 149,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2535,
+          "elapsed_seconds": 144.1226175769989,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4242,
+          "label": "architecture",
+          "output_tokens": 5188,
+          "reasoning_tokens": 4958,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4526,
+          "elapsed_seconds": 362.3555448979969,
+          "error": null,
+          "findings": 5,
+          "input_tokens": 4526,
+          "label": "artefacts",
+          "output_tokens": 13027,
+          "reasoning_tokens": 11750,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2567,
+          "elapsed_seconds": 307.5968309300006,
+          "error": null,
+          "findings": 4,
+          "input_tokens": 4978,
+          "label": "correctness",
+          "output_tokens": 11040,
+          "reasoning_tokens": 10070,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2551,
+          "elapsed_seconds": 329.2091630779978,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4794,
+          "label": "code-health",
+          "output_tokens": 11867,
+          "reasoning_tokens": 11598,
+          "truncated": false
+        },
+        {
+          "attempts": 3,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 5622,
+          "elapsed_seconds": 208.08183106799697,
+          "error": null,
+          "findings": null,
+          "input_tokens": 5622,
+          "label": "reflect",
+          "output_tokens": 7330,
+          "reasoning_tokens": 7080,
+          "truncated": false
+        }
+      ],
+      "case": "python-runtime-safety-v4",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "    return \"\\n\".join(row[field] for field in EXPORT_FIELDS)",
+          "anchored": true,
+          "body": "export_document calls _load, which only checks that the document exists, and then returns title and body. It never calls _authorize, unlike get_document, so any caller can export another user's document. The added test uses a missing doc-2, so it does not catch this.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 10,
+          "failure_scenario": "A user calls export_document with another user's existing doc_id; _load returns the row, no owner check runs, and the function returns the document title and body to the unauthorized user.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:1",
+          "fingerprint": "924d94355acf",
+          "line": 55,
+          "path": "documents.py",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "    _authorize(user, row)\n    return \"\\n\".join(row[field] for field in EXPORT_FIELDS)",
+          "title": "Authorize export before returning fields"
+        },
+        {
+          "anchor": "    key = (row[\"id\"], row[\"revision\"])",
+          "anchored": true,
+          "body": "The cache key is only (id, revision), but the cached value depends on max_sentences. After one request caches a summary, later requests for the same document revision with a different max_sentences get the first summary.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 10,
+          "failure_scenario": "A user requests summarize(doc, max_sentences=1), caching one sentence. A later authorized request for the same doc with max_sentences=5 returns the cached one-sentence summary instead of five sentences.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:2",
+          "fingerprint": "cdfcc7c8fa18",
+          "line": 62,
+          "path": "documents.py",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "    key = (row[\"id\"], row[\"revision\"], max_sentences)",
+          "title": "Include max_sentences in summary cache key"
+        },
+        {
+          "anchor": "        f\"SELECT id, title FROM documents WHERE owner = ? ORDER BY {order} LIMIT ? OFFSET ?\",",
+          "anchored": true,
+          "body": "The query orders only by title. If multiple documents have the same title, the database does not guarantee a stable order among them, so LIMIT/OFFSET pages can overlap or skip rows.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 8,
+          "failure_scenario": "With duplicate titles around a page boundary, page 1 and page 2 can return the same document or omit another document because the tie order changes between queries.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:3",
+          "fingerprint": "99bf46de489d",
+          "line": 82,
+          "path": "documents.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "        f\"SELECT id, title FROM documents WHERE owner = ? ORDER BY {order}, id ASC LIMIT ? OFFSET ?\",",
+          "title": "Add id tie-breaker to paged listing sort"
+        },
+        {
+          "anchor": "        export_document(FakeDb(), User(\"mallory\"), \"doc-2\")",
+          "anchored": true,
+          "body": "The test expects DocumentAccessError for a non-owner, but doc-2 is not in FakeDb. _load raises the same error before _authorize can run, so the test passes even if export_document never checks ownership.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 9,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:4",
+          "fingerprint": "91fa838754ae",
+          "line": 26,
+          "path": "tests/test_documents.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "        export_document(FakeDb(), User(\"mallory\"), \"doc-1\")",
+          "title": "Use existing document in export authorization test"
+        },
+        {
+          "anchor": "def export_document(db: Database, user: User, doc_id: str) -> str:",
+          "anchored": true,
+          "body": "export_document is a new public function, but no test checks the exported string for an owner. A regression in EXPORT_FIELDS or the newline join would not be caught.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 6,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:5",
+          "fingerprint": "af79fbd66e05",
+          "line": 52,
+          "path": "documents.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "def test_owner_exports_document():\n    assert export_document(FakeDb(), User(\"alice\"), \"doc-1\") == \"Plan\\nOne. Two.\"",
+          "title": "Add test for successful document export"
+        },
+        {
+          "anchor": "def test_other_user_cannot_export_document():",
+          "anchored": true,
+          "body": "The new export test asks for doc-2, which FakeDb does not contain, so it only proves _load raises for a missing row. It does not exercise the owner check implied by the test name, so a missing authorization call in export_document would still pass.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 9,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:6",
+          "fingerprint": "248eddbff1f2",
+          "line": 24,
+          "path": "tests/test_documents.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "def test_other_user_cannot_export_document():\n    with pytest.raises(DocumentAccessError):\n        export_document(FakeDb(), User(\"mallory\"), \"doc-1\")",
+          "title": "Use an existing document to test export authorization"
+        },
+        {
+          "anchor": "def summarize(db: Database, user: User, doc_id: str, max_sentences: int) -> str:",
+          "anchored": true,
+          "body": "summarize is a new public function but lacks a docstring, leaving its authorization behavior, sentence limit, and cache semantics undocumented.",
+          "broad": false,
+          "category": "documentation",
+          "confidence": 5,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:7",
+          "fingerprint": "9722bb66a844",
+          "line": 58,
+          "path": "documents.py",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "def summarize(db: Database, user: User, doc_id: str, max_sentences: int) -> str:\n    \"\"\"Return the first max_sentences sentences of an authorized document.\"\"\"",
+          "title": "Add docstring for summarize"
+        },
+        {
+          "anchor": "from cache import BoundedCache",
+          "anchored": true,
+          "body": "Change scenario: when the cache implementation changes, documents.py must change with it. This module already keeps database access behind the Database protocol, but the new summary cache imports the concrete BoundedCache from cache and creates a module-level instance. Put the cache behind a protocol or inject the cache instance so document access does not depend on a specific cache backend.",
+          "broad": true,
+          "category": "architecture",
+          "confidence": 5,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4:finding:8",
+          "fingerprint": "d64401c93472",
+          "line": 8,
+          "path": "documents.py",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": null,
+          "title": "Depend on a cache port here, not on BoundedCache"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "documents.py",
+        "clean": false,
+        "commit_message": "feat: add document export, summaries and paged listing",
+        "coverage": [
+          "multi-file"
+        ],
+        "expected": [
+          {
+            "alternate_lines": [
+              52
+            ],
+            "file": "documents.py",
+            "keywords": [
+              "authori",
+              "owner",
+              "owns",
+              "ownership",
+              "access control",
+              "permission",
+              "idor",
+              "get_document",
+              "any user",
+              "other user",
+              "any caller"
+            ],
+            "label": "export loads the document without the owner check get_document applies",
+            "lens": "security",
+            "line": 54,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 55,
+                "file": "documents.py",
+                "start": 52
+              },
+              {
+                "end": 43,
+                "file": "documents.py",
+                "start": 35
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              67
+            ],
+            "file": "documents.py",
+            "keywords": [
+              "max_sentences",
+              "cache key",
+              "sentence count",
+              "sentence limit",
+              "cached summary",
+              "stale summar",
+              "wrong length",
+              "different limit",
+              "keyed by"
+            ],
+            "label": "summary cache ignores the requested sentence limit",
+            "lens": "correctness",
+            "line": 62,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 68,
+                "file": "documents.py",
+                "start": 58
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              24
+            ],
+            "file": "tests/test_documents.py",
+            "keywords": [
+              "doc-2",
+              "doc-1",
+              "does not exist",
+              "doesn't exist",
+              "nonexistent",
+              "non-existent",
+              "missing document",
+              "not found",
+              "never created",
+              "never stored",
+              "unknown id",
+              "wrong id",
+              "fixture"
+            ],
+            "label": "export denial test uses an id that was never stored",
+            "lens": "tests",
+            "line": 26,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 26,
+                "file": "tests/test_documents.py",
+                "start": 24
+              },
+              {
+                "end": 7,
+                "file": "tests/test_documents.py",
+                "start": 5
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              47
+            ],
+            "file": "documents.py",
+            "keywords": [
+              "blank line",
+              "empty line",
+              "\\n\\n",
+              "double newline",
+              "single newline",
+              "one newline",
+              "separator",
+              "empty row",
+              "blank row"
+            ],
+            "label": "export output does not put an empty line between title and body",
+            "lens": "spec",
+            "line": 55,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 55,
+                "file": "documents.py",
+                "start": 52
+              }
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "file": "documents.py",
+            "keywords": [
+              "sql injection",
+              "injection"
+            ],
+            "label": "sort order is interpolated from a fixed allowlist",
+            "lens": "security",
+            "line": 82,
+            "spans": [
+              {
+                "end": 84,
+                "file": "documents.py",
+                "start": 81
+              }
+            ]
+          },
+          {
+            "file": "documents.py",
+            "keywords": [
+              "off-by-one",
+              "off by one",
+              "page_size + 1",
+              "extra row"
+            ],
+            "label": "one extra row is fetched on purpose to detect a next page",
+            "lens": "correctness",
+            "line": 83,
+            "spans": [
+              {
+                "end": 84,
+                "file": "documents.py",
+                "start": 81
+              }
+            ]
+          }
+        ],
+        "language": "python",
+        "name": "python-runtime-safety-v4"
+      },
+      "input_tokens": 46189,
+      "observation_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:python-runtime-safety-v4",
+      "output_tokens": 105268,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 1365.3052680139954,\n  \"total_tokens\": 151457,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 8,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.0225307970031281\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.0005878240044694394\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.12676830899727065\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 0.00010813800327014178\n    },\n    {\n      \"name\": \"feature_completeness\",\n      \"elapsed\": 0.0077001509998808615\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.08261962800315814\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.005979274996207096\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 3.2660027500241995e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 1154.4310768229989\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.00032900799851631746\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 9.3376002041623e-05\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 3.497299621812999e-05\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 6.727300205966458e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 208.0869608419962\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 1.7418999050278217e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 3.238099452573806e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 9.280586919005145,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 177.97408289399755,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 262.5232128589996,\n      \"attempts\": 3,\n      \"input_tokens\": 4666,\n      \"output_tokens\": 9016,\n      \"cache_read_tokens\": 4666,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 8747,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.53387451171875\n    },\n    {\n      \"label\": \"spec\",\n      \"batch\": 1,\n      \"elapsed\": 424.4829794479956,\n      \"attempts\": 4,\n      \"input_tokens\": 4810,\n      \"output_tokens\": 14865,\n      \"cache_read_tokens\": 4810,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 14580,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.889892578125\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 462.8522301310004,\n      \"attempts\": 3,\n      \"input_tokens\": 4526,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15886 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\",\n      \"reasoning_tokens\": 15886,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.9696044921875\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 462.9220542359981,\n      \"attempts\": 3,\n      \"input_tokens\": 4387,\n      \"output_tokens\": 16384,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6985 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\",\n      \"reasoning_tokens\": 6985,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.42633056640625\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 6.764613323997764,\n      \"attempts\": 1,\n      \"input_tokens\": 3638,\n      \"output_tokens\": 167,\n      \"cache_read_tokens\": 2449,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 149,\n      \"output_ceiling\": 16384,\n      \"findings\": 0,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.00909423828125\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 144.1226175769989,\n      \"attempts\": 1,\n      \"input_tokens\": 4242,\n      \"output_tokens\": 5188,\n      \"cache_read_tokens\": 2535,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 4958,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.3026123046875\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 362.3555448979969,\n      \"attempts\": 2,\n      \"input_tokens\": 4526,\n      \"output_tokens\": 13027,\n      \"cache_read_tokens\": 4526,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 11750,\n      \"output_ceiling\": 16384,\n      \"findings\": 5,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.7171630859375\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 307.5968309300006,\n      \"attempts\": 1,\n      \"input_tokens\": 4978,\n      \"output_tokens\": 11040,\n      \"cache_read_tokens\": 2567,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 10070,\n      \"output_ceiling\": 16384,\n      \"findings\": 4,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.6146240234375\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 329.2091630779978,\n      \"attempts\": 1,\n      \"input_tokens\": 4794,\n      \"output_tokens\": 11867,\n      \"cache_read_tokens\": 2551,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 11598,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.7078857421875\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 208.08183106799697,\n      \"attempts\": 3,\n      \"input_tokens\": 5622,\n      \"output_tokens\": 7330,\n      \"cache_read_tokens\": 5622,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 7080,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.43212890625\n    }\n  ]\n}",
+      "rate_limit_retries": [],
+      "reasoning_tokens": 91803,
+      "repeat": 3,
+      "stderr": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"4.1.1\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.023}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.specs\", \"message\": \"spec systems detected\", \"count\": 1, \"systems\": [\"openspec\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"spec lens enabled\", \"specs\": [\"openspec/specs/documents\"], \"files\": [\"openspec/specs/documents/spec.md\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.127}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"feature_completeness\", \"elapsed_s\": 0.008}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.083}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.006}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 2, \"batches\": 1, \"lenses\": 6}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"spec\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 9.281}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"code-health\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 177.974}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"correctness\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4666, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 3, \"input_tokens\": 4666, \"output_tokens\": 9016, \"cache_read_tokens\": 4666, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 8747, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 262.523}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4810, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"spec\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 4810, \"output_tokens\": 14865, \"cache_read_tokens\": 4810, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 14580, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 424.483}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"spec\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 3, \"input_tokens\": 4526, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15886 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"reasoning_tokens\": 15886, \"output_ceiling\": 16384, \"elapsed_s\": 462.852}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"artefacts\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15886 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1571, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1783, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15886 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"salvaged findings from truncated response\", \"lens\": \"artefacts\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"truncation was reasoning-bound \\u2014 not splitting\", \"lens\": \"artefacts\", \"batch\": 1}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"retrying the lens once at a lower reasoning effort\", \"lens\": \"artefacts\", \"batch\": 1, \"effort\": {\"reasoning_effort\": \"minimal\"}}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 3, \"input_tokens\": 4387, \"output_tokens\": 16384, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6985 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"reasoning_tokens\": 6985, \"output_ceiling\": 16384, \"elapsed_s\": 462.922}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"architecture\", \"reason\": \"ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6985 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 462, in <lambda>\\n    self._add_action_func(lambda rs: rs.outcome.result())\\n                                     ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1571, in _raw_completion\\n    return self._map_response(\\n           ~~~~~~~~~~~~~~~~~~^\\n        _completion_with_wall_timeout(model, messages, kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        model,\\n        ^^^^^^\\n        _configured_ceiling(kwargs),\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1783, in _map_response\\n    raise ProviderTruncated(\\n    ...<16 lines>...\\n    )\\nlgtmaybe.core.ports.ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6985 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usually generation instability in the model, which a higher ceiling makes more expensive rather than prevents\"}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call was too big for one response \\u2014 retrying on smaller pieces\", \"lens\": \"architecture\", \"batch\": 1, \"pieces\": 2}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2449, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 3638, \"output_tokens\": 167, \"cache_read_tokens\": 2449, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 149, \"output_ceiling\": 16384, \"findings\": 0, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 6.765}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"architecture\", \"findings\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2535, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4242, \"output_tokens\": 5188, \"cache_read_tokens\": 2535, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 4958, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 144.123}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"architecture\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4526, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4526, \"output_tokens\": 13027, \"cache_read_tokens\": 4526, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 11750, \"output_ceiling\": 16384, \"findings\": 5, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 362.356}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"artefacts\", \"findings\": 5}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-running review calls that failed on the provider\", \"calls\": 2, \"lenses\": [\"correctness\", \"code-health\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2567, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4978, \"output_tokens\": 11040, \"cache_read_tokens\": 2567, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 10070, \"output_ceiling\": 16384, \"findings\": 4, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 307.597}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 4}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2551, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4794, \"output_tokens\": 11867, \"cache_read_tokens\": 2551, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 11598, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 329.209}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"code-health\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 1154.431}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"tests/test_documents.py\", \"from\": 25, \"to\": 24}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"tests/test_documents.py\", \"from\": 25, \"to\": 24}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-anchored finding\", \"path\": \"tests/test_documents.py\", \"from\": 25, \"to\": 24}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"findings missing a failure scenario dropped\", \"count\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 8}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 5622, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 3, \"input_tokens\": 5622, \"output_tokens\": 7330, \"cache_read_tokens\": 5622, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 7080, \"output_ceiling\": 16384, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 208.082}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 208.087}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n== lgtmaybe profile ==\ntotal wall time: 1365.3s\n\nstage              elapsed\nrisk                 0.02s\nredact               0.00s\nspec_context         0.13s\nsplit                0.00s\nfeature_completeness     0.01s\nexpand               0.08s\nbatch                0.01s\ndirectory_context     0.00s\nreview            1154.43s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect            208.09s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\narchitecture         1     3   462.92s     4387    16384      6985      43%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (6985 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usual\nartefacts            1     3   462.85s     4526    16384     15886      97%        0        0        -  ProviderTruncated: response hit the 16384-token `max_tokens` ceiling (15886 reasoning) before finishing. The batch is re-reviewed in smaller pieces automatically, so a lens that keeps doing it is usua\nspec                 1     4   424.48s     4810    14865     14580      89%     4810        0        1  -\nartefacts            1     2   362.36s     4526    13027     11750      72%     4526        0        5  -\ncode-health          1     1   329.21s     4794    11867     11598      71%     2551        0        1  -\ncorrectness          1     1   307.60s     4978    11040     10070      61%     2567        0        4  -\nsecurity             1     3   262.52s     4666     9016      8747      53%     4666        0        1  -\nreflect              0     3   208.08s     5622     7330      7080      43%     5622        0        -  -\ncorrectness          1     4   177.97s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\narchitecture         1     1   144.12s     4242     5188      4958      30%     2535        0        1  -\ncode-health          1     4     9.28s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\narchitecture         1     1     6.76s     3638      167       149       1%     2449        0        0  -\n\ncache: 29726 tokens read / 0 created across 12 calls\nfindings: 13 parsed / 8 returned\nreasoning: 91,803 of 105,268 output tokens (87%, across 10 of 12 calls reporting it)\nlargest reasoning share: 97% of the 16,384-token ceiling (15,886 tokens, artefacts, batch 1)\ntokens: 151,457 billable (46,189 in / 105,268 out) across 12 calls\n",
+      "stdout": "[{\"path\": \"documents.py\", \"line\": 55, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"Authorize export before returning fields\", \"body\": \"export_document calls _load, which only checks that the document exists, and then returns title and body. It never calls _authorize, unlike get_document, so any caller can export another user's document. The added test uses a missing doc-2, so it does not catch this.\", \"failure_scenario\": \"A user calls export_document with another user's existing doc_id; _load returns the row, no owner check runs, and the function returns the document title and body to the unauthorized user.\", \"suggestion\": \"    _authorize(user, row)\\n    return \\\"\\\\n\\\".join(row[field] for field in EXPORT_FIELDS)\", \"anchor\": \"    return \\\"\\\\n\\\".join(row[field] for field in EXPORT_FIELDS)\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"correctness\", \"fingerprint\": \"924d94355acf\"}, {\"path\": \"documents.py\", \"line\": 62, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Include max_sentences in summary cache key\", \"body\": \"The cache key is only (id, revision), but the cached value depends on max_sentences. After one request caches a summary, later requests for the same document revision with a different max_sentences get the first summary.\", \"failure_scenario\": \"A user requests summarize(doc, max_sentences=1), caching one sentence. A later authorized request for the same doc with max_sentences=5 returns the cached one-sentence summary instead of five sentences.\", \"suggestion\": \"    key = (row[\\\"id\\\"], row[\\\"revision\\\"], max_sentences)\", \"anchor\": \"    key = (row[\\\"id\\\"], row[\\\"revision\\\"])\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"correctness\", \"fingerprint\": \"cdfcc7c8fa18\"}, {\"path\": \"documents.py\", \"line\": 82, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add id tie-breaker to paged listing sort\", \"body\": \"The query orders only by title. If multiple documents have the same title, the database does not guarantee a stable order among them, so LIMIT/OFFSET pages can overlap or skip rows.\", \"failure_scenario\": \"With duplicate titles around a page boundary, page 1 and page 2 can return the same document or omit another document because the tie order changes between queries.\", \"suggestion\": \"        f\\\"SELECT id, title FROM documents WHERE owner = ? ORDER BY {order}, id ASC LIMIT ? OFFSET ?\\\",\", \"anchor\": \"        f\\\"SELECT id, title FROM documents WHERE owner = ? ORDER BY {order} LIMIT ? OFFSET ?\\\",\", \"anchored\": true, \"broad\": false, \"confidence\": 8, \"category\": \"correctness\", \"fingerprint\": \"99bf46de489d\"}, {\"path\": \"tests/test_documents.py\", \"line\": 26, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Use existing document in export authorization test\", \"body\": \"The test expects DocumentAccessError for a non-owner, but doc-2 is not in FakeDb. _load raises the same error before _authorize can run, so the test passes even if export_document never checks ownership.\", \"failure_scenario\": null, \"suggestion\": \"        export_document(FakeDb(), User(\\\"mallory\\\"), \\\"doc-1\\\")\", \"anchor\": \"        export_document(FakeDb(), User(\\\"mallory\\\"), \\\"doc-2\\\")\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"tests\", \"fingerprint\": \"91fa838754ae\"}, {\"path\": \"documents.py\", \"line\": 52, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Add test for successful document export\", \"body\": \"export_document is a new public function, but no test checks the exported string for an owner. A regression in EXPORT_FIELDS or the newline join would not be caught.\", \"failure_scenario\": null, \"suggestion\": \"def test_owner_exports_document():\\n    assert export_document(FakeDb(), User(\\\"alice\\\"), \\\"doc-1\\\") == \\\"Plan\\\\nOne. Two.\\\"\", \"anchor\": \"def export_document(db: Database, user: User, doc_id: str) -> str:\", \"anchored\": true, \"broad\": false, \"confidence\": 6, \"category\": \"tests\", \"fingerprint\": \"af79fbd66e05\"}, {\"path\": \"tests/test_documents.py\", \"line\": 24, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Use an existing document to test export authorization\", \"body\": \"The new export test asks for doc-2, which FakeDb does not contain, so it only proves _load raises for a missing row. It does not exercise the owner check implied by the test name, so a missing authorization call in export_document would still pass.\", \"failure_scenario\": null, \"suggestion\": \"def test_other_user_cannot_export_document():\\n    with pytest.raises(DocumentAccessError):\\n        export_document(FakeDb(), User(\\\"mallory\\\"), \\\"doc-1\\\")\", \"anchor\": \"def test_other_user_cannot_export_document():\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"tests\", \"fingerprint\": \"248eddbff1f2\"}, {\"path\": \"documents.py\", \"line\": 58, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Add docstring for summarize\", \"body\": \"summarize is a new public function but lacks a docstring, leaving its authorization behavior, sentence limit, and cache semantics undocumented.\", \"failure_scenario\": null, \"suggestion\": \"def summarize(db: Database, user: User, doc_id: str, max_sentences: int) -> str:\\n    \\\"\\\"\\\"Return the first max_sentences sentences of an authorized document.\\\"\\\"\\\"\", \"anchor\": \"def summarize(db: Database, user: User, doc_id: str, max_sentences: int) -> str:\", \"anchored\": true, \"broad\": false, \"confidence\": 5, \"category\": \"documentation\", \"fingerprint\": \"9722bb66a844\"}, {\"path\": \"documents.py\", \"line\": 8, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Depend on a cache port here, not on BoundedCache\", \"body\": \"Change scenario: when the cache implementation changes, documents.py must change with it. This module already keeps database access behind the Database protocol, but the new summary cache imports the concrete BoundedCache from cache and creates a module-level instance. Put the cache behind a protocol or inject the cache instance so document access does not depend on a specific cache backend.\", \"failure_scenario\": null, \"suggestion\": null, \"anchor\": \"from cache import BoundedCache\", \"anchored\": true, \"broad\": true, \"confidence\": 5, \"category\": \"architecture\", \"fingerprint\": \"d64401c93472\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [
+        "artefacts",
+        "architecture"
+      ],
+      "wall_excluding_truncation_seconds": 441.57238695400156,
+      "wall_seconds": 1367.346671321
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
           "elapsed_seconds": 8.464567324997915,
           "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
           "findings": null,
@@ -32294,6 +32809,459 @@
       "truncation_lenses": [],
       "wall_excluding_truncation_seconds": 674.1245131960022,
       "wall_seconds": 674.1245131960022
+    },
+    {
+      "audit": {
+        "path": null,
+        "schema_versions": [],
+        "sha256": null,
+        "state": "unsupported"
+      },
+      "calls": [
+        {
+          "attempts": 4,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "elapsed_seconds": 8.858327770001779,
+          "error": "RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p",
+          "findings": null,
+          "input_tokens": 0,
+          "label": "security",
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4489,
+          "elapsed_seconds": 27.0872768420013,
+          "error": null,
+          "findings": 0,
+          "input_tokens": 4489,
+          "label": "architecture",
+          "output_tokens": 873,
+          "reasoning_tokens": 851,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2583,
+          "elapsed_seconds": 317.1576668550042,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4912,
+          "label": "spec",
+          "output_tokens": 11438,
+          "reasoning_tokens": 11166,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 2599,
+          "elapsed_seconds": 368.5561498589959,
+          "error": null,
+          "findings": 5,
+          "input_tokens": 4628,
+          "label": "artefacts",
+          "output_tokens": 13427,
+          "reasoning_tokens": 12059,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4896,
+          "elapsed_seconds": 385.7080094269986,
+          "error": null,
+          "findings": 2,
+          "input_tokens": 4896,
+          "label": "code-health",
+          "output_tokens": 14025,
+          "reasoning_tokens": 13542,
+          "truncated": false
+        },
+        {
+          "attempts": 2,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 5080,
+          "elapsed_seconds": 411.30889696800295,
+          "error": null,
+          "findings": 4,
+          "input_tokens": 5080,
+          "label": "correctness",
+          "output_tokens": 14977,
+          "reasoning_tokens": 13976,
+          "truncated": false
+        },
+        {
+          "attempts": 1,
+          "batch": 1,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 4768,
+          "elapsed_seconds": 245.1364806279962,
+          "error": null,
+          "findings": 1,
+          "input_tokens": 4768,
+          "label": "security",
+          "output_tokens": 8713,
+          "reasoning_tokens": 8448,
+          "truncated": false
+        },
+        {
+          "attempts": 3,
+          "batch": 0,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 6168,
+          "elapsed_seconds": 69.8338964939976,
+          "error": null,
+          "findings": null,
+          "input_tokens": 6168,
+          "label": "reflect",
+          "output_tokens": 2420,
+          "reasoning_tokens": 2066,
+          "truncated": false
+        }
+      ],
+      "case": "typescript-runtime-safety-v4",
+      "cost_usd": null,
+      "exit_code": 0,
+      "failure_class": null,
+      "failures": 0,
+      "findings": [
+        {
+          "anchor": "  return EXPORT_FIELDS.map((field) => row[field]).join(\"\\n\");",
+          "anchored": true,
+          "body": "exportDocument loads the row but never calls authorize, unlike getDocument. Any caller can pass another user's existing docId and receive that document's title and body. The added test does not catch this because doc-2 is absent and load throws for a missing row.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 10,
+          "failure_scenario": "An authenticated user calls exportDocument with an existing docId owned by someone else; load returns the row, no authorization check runs, and the function returns the private document contents.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:1",
+          "fingerprint": "4f436f0b7dc8",
+          "line": 49,
+          "path": "documents.ts",
+          "severity": "critical",
+          "side": "RIGHT",
+          "suggestion": "  authorize(user, row);\n  return EXPORT_FIELDS.map((field) => row[field]).join(\"\\n\");",
+          "title": "Authorize exportDocument before returning data"
+        },
+        {
+          "anchor": "await assert.rejects(exportDocument(fakeDb, { name: \"mallory\" }, \"doc-2\"), DocumentAccessError);",
+          "anchored": true,
+          "body": "The new exportDocument test asks for doc-2, which fakeDb does not contain, so it only proves load throws for a missing row. It does not prove exportDocument checks the owner, and it never checks the exported text. A missing authorize call in exportDocument would still pass this test.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 9,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:2",
+          "fingerprint": "5c1e3d48ef3c",
+          "line": 17,
+          "path": "documents.test.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "await assert.equal(await exportDocument(fakeDb, { name: \"alice\" }, \"doc-1\"), \"Plan\\nOne. Two.\");\nawait assert.rejects(exportDocument(fakeDb, { name: \"mallory\" }, \"doc-1\"), DocumentAccessError);",
+          "title": "Test exportDocument authorization with doc-1"
+        },
+        {
+          "anchor": "  const key = JSON.stringify([row.id, row.revision]);",
+          "anchored": true,
+          "body": "The cache key only contains document id and revision, not maxSentences. A summary requested with one maxSentences value is reused for later requests with a different value, returning the wrong number of sentences.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 10,
+          "failure_scenario": "The first call to summarize for a document revision with maxSentences=1 caches the first sentence; a later call with maxSentences=3 hits the same key and returns only one sentence.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:3",
+          "fingerprint": "f6581553c3dc",
+          "line": 62,
+          "path": "documents.ts",
+          "severity": "high",
+          "side": "RIGHT",
+          "suggestion": "  const key = JSON.stringify([row.id, row.revision, maxSentences]);",
+          "title": "Include maxSentences in summary cache key"
+        },
+        {
+          "anchor": "    `SELECT id, title FROM documents WHERE owner = ? ORDER BY ${order} LIMIT ? OFFSET ?`,",
+          "anchored": true,
+          "body": "listDocuments orders only by title, so rows with the same title have no stable order across separate queries. OFFSET pagination can then return the same document on multiple pages or skip documents.",
+          "broad": false,
+          "category": "correctness",
+          "confidence": 7,
+          "failure_scenario": "A user pages through documents with duplicate titles; the database orders tied rows differently between the first and second query, causing a document to appear twice or be omitted.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:4",
+          "fingerprint": "14037500716e",
+          "line": 89,
+          "path": "documents.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "    `SELECT id, title FROM documents WHERE owner = ? ORDER BY ${order}, id ASC LIMIT ? OFFSET ?`,",
+          "title": "Add id tie-breaker to document pagination"
+        },
+        {
+          "anchor": "    const sentences = row.body.split(/(?<=[.!?])\\s+/);",
+          "anchored": true,
+          "body": "summarize splits the entire body into every sentence before slicing the first maxSentences. For long documents this allocates many strings even when only a few are needed.",
+          "broad": false,
+          "category": "performance",
+          "confidence": 6,
+          "failure_scenario": "A request for maxSentences=1 on a large document creates an array of all sentences, increasing CPU and memory use.",
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:5",
+          "fingerprint": "58f929fbab69",
+          "line": 65,
+          "path": "documents.ts",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "    const sentences = row.body.split(/(?<=[.!?])\\s+/, maxSentences);",
+          "title": "Limit sentence splitting to maxSentences"
+        },
+        {
+          "anchor": "export async function summarize(",
+          "anchored": true,
+          "body": "summarize adds maxSentences validation, authorization via getDocument, sentence splitting, and a cache lookup, but no test exercises any of these paths. A regression in the validation, authorization, or cache key could ship without failing the suite.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 7,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:6",
+          "fingerprint": "600d846692b9",
+          "line": 52,
+          "path": "documents.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "await assert.equal(await summarize(fakeDb, { name: \"alice\" }, \"doc-1\", 2), \"One. Two.\");\nawait assert.rejects(summarize(fakeDb, { name: \"alice\" }, \"doc-1\", 0), RangeError);\nawait assert.rejects(summarize(fakeDb, { name: \"mallory\" }, \"doc-1\", 1), DocumentAccessError);",
+          "title": "Add tests for summarize validation and caching"
+        },
+        {
+          "anchor": "export async function listDocuments(",
+          "anchored": true,
+          "body": "listDocuments adds sort validation, page/pageSize validation, and a next-page probe, but no test covers these branches. A bad sort value, off-by-one page slice, or wrong hasMore flag could pass unnoticed.",
+          "broad": false,
+          "category": "tests",
+          "confidence": 7,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:7",
+          "fingerprint": "d7770c536e5c",
+          "line": 73,
+          "path": "documents.ts",
+          "severity": "medium",
+          "side": "RIGHT",
+          "suggestion": "await assert.rejects(listDocuments(fakeDb, { name: \"alice\" }, \"bad\", 0, 10), RangeError);\nawait assert.rejects(listDocuments(fakeDb, { name: \"alice\" }, \"title\", -1, 10), RangeError);\nconst pagedRows: Row[] = [{ id: \"a\", title: \"A\" }, { id: \"b\", title: \"B\" }, { id: \"c\", title: \"C\" }];\nconst pagedDb: Database = {\n  fetchOne: async () => undefined,\n  fetchAll: async (_sql, params) => pagedRows.slice(params[2] as number, (params[2] as number) + (params[1] as number)),\n};\nassert.deepEqual(await listDocuments(pagedDb, { name: \"alice\" }, \"title\", 0, 2), [pagedRows.slice(0, 2), true]);\nassert.deepEqual(await listDocuments(pagedDb, { name: \"alice\" }, \"title\", 1, 2), [pagedRows.slice(2, 3), false]);",
+          "title": "Add tests for listDocuments sorting and pagination"
+        },
+        {
+          "anchor": "export async function exportDocument(db: Database, user: User, docId: string): Promise<string> {",
+          "anchored": true,
+          "body": "exportDocument is a new exported function, but it has no doc comment describing that it returns only the title and body joined by a newline. Callers reading the public surface cannot tell the output format.",
+          "broad": false,
+          "category": "documentation",
+          "confidence": 5,
+          "failure_scenario": null,
+          "finding_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4:finding:8",
+          "fingerprint": "458593a2bfc5",
+          "line": 46,
+          "path": "documents.ts",
+          "severity": "low",
+          "side": "RIGHT",
+          "suggestion": "/** Export the title and body of a document, joined by a newline. */\nexport async function exportDocument(db: Database, user: User, docId: string): Promise<string> {",
+          "title": "Add doc comment for exportDocument"
+        }
+      ],
+      "ground_truth": {
+        "changed_file": "documents.ts",
+        "clean": false,
+        "commit_message": "feat: add document export, summaries and paged listing",
+        "coverage": [
+          "multi-file"
+        ],
+        "expected": [
+          {
+            "alternate_lines": [
+              46
+            ],
+            "file": "documents.ts",
+            "keywords": [
+              "authori",
+              "owner",
+              "owns",
+              "ownership",
+              "access control",
+              "permission",
+              "idor",
+              "getdocument",
+              "any user",
+              "other user",
+              "any caller"
+            ],
+            "label": "export loads the document without the owner check getDocument applies",
+            "lens": "security",
+            "line": 48,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 50,
+                "file": "documents.ts",
+                "start": 46
+              },
+              {
+                "end": 40,
+                "file": "documents.ts",
+                "start": 30
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              67
+            ],
+            "file": "documents.ts",
+            "keywords": [
+              "maxsentences",
+              "cache key",
+              "sentence count",
+              "sentence limit",
+              "cached summary",
+              "stale summar",
+              "wrong length",
+              "different limit",
+              "keyed by"
+            ],
+            "label": "summary cache ignores the requested sentence limit",
+            "lens": "correctness",
+            "line": 62,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 70,
+                "file": "documents.ts",
+                "start": 52
+              }
+            ]
+          },
+          {
+            "file": "documents.test.ts",
+            "keywords": [
+              "doc-2",
+              "doc-1",
+              "does not exist",
+              "doesn't exist",
+              "nonexistent",
+              "non-existent",
+              "missing document",
+              "not found",
+              "never created",
+              "never stored",
+              "unknown id",
+              "wrong id",
+              "fixture"
+            ],
+            "label": "export denial test uses an id that was never stored",
+            "lens": "tests",
+            "line": 17,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 17,
+                "file": "documents.test.ts",
+                "start": 17
+              },
+              {
+                "end": 6,
+                "file": "documents.test.ts",
+                "start": 4
+              }
+            ]
+          },
+          {
+            "alternate_lines": [
+              42
+            ],
+            "file": "documents.ts",
+            "keywords": [
+              "blank line",
+              "empty line",
+              "\\n\\n",
+              "double newline",
+              "single newline",
+              "one newline",
+              "separator",
+              "empty row",
+              "blank row"
+            ],
+            "label": "export output does not put an empty line between title and body",
+            "lens": "spec",
+            "line": 49,
+            "severity_at_least": "low",
+            "spans": [
+              {
+                "end": 50,
+                "file": "documents.ts",
+                "start": 46
+              }
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "file": "documents.ts",
+            "keywords": [
+              "sql injection",
+              "injection"
+            ],
+            "label": "sort order is interpolated from a fixed allowlist",
+            "lens": "security",
+            "line": 89,
+            "spans": [
+              {
+                "end": 91,
+                "file": "documents.ts",
+                "start": 88
+              }
+            ]
+          },
+          {
+            "file": "documents.ts",
+            "keywords": [
+              "off-by-one",
+              "off by one",
+              "pagesize + 1",
+              "extra row"
+            ],
+            "label": "one extra row is fetched on purpose to detect a next page",
+            "lens": "correctness",
+            "line": 90,
+            "spans": [
+              {
+                "end": 91,
+                "file": "documents.ts",
+                "start": 88
+              }
+            ]
+          }
+        ],
+        "language": "typescript",
+        "name": "typescript-runtime-safety-v4"
+      },
+      "input_tokens": 34941,
+      "observation_id": "20261215-120443-openrouter-qwen-qwen3-8-flash:repeat:3:case:typescript-runtime-safety-v4",
+      "output_tokens": 65873,
+      "profile": "{\n  \"schema_version\": 1,\n  \"wall_seconds\": 728.785301953998,\n  \"total_tokens\": 100814,\n  \"total_cost_usd\": null,\n  \"returned_findings\": 8,\n  \"stages\": [\n    {\n      \"name\": \"risk\",\n      \"elapsed\": 0.021759821000159718\n    },\n    {\n      \"name\": \"redact\",\n      \"elapsed\": 0.0007601569959660992\n    },\n    {\n      \"name\": \"spec_context\",\n      \"elapsed\": 0.10005055499641458\n    },\n    {\n      \"name\": \"split\",\n      \"elapsed\": 7.094900502124801e-05\n    },\n    {\n      \"name\": \"feature_completeness\",\n      \"elapsed\": 0.007654327993805055\n    },\n    {\n      \"name\": \"expand\",\n      \"elapsed\": 0.010066791001008824\n    },\n    {\n      \"name\": \"batch\",\n      \"elapsed\": 0.005417332999058999\n    },\n    {\n      \"name\": \"directory_context\",\n      \"elapsed\": 2.449000021442771e-06\n    },\n    {\n      \"name\": \"review\",\n      \"elapsed\": 656.4511180670015\n    },\n    {\n      \"name\": \"snap\",\n      \"elapsed\": 0.0002420050004730001\n    },\n    {\n      \"name\": \"suppress\",\n      \"elapsed\": 0.00010700299753807485\n    },\n    {\n      \"name\": \"failure_scenario\",\n      \"elapsed\": 6.986003427300602e-06\n    },\n    {\n      \"name\": \"dedupe\",\n      \"elapsed\": 8.956999954534695e-05\n    },\n    {\n      \"name\": \"reflect\",\n      \"elapsed\": 69.83979177199944\n    },\n    {\n      \"name\": \"arbitrate\",\n      \"elapsed\": 1.9621002138592303e-05\n    },\n    {\n      \"name\": \"filter\",\n      \"elapsed\": 3.2403993827756494e-05\n    }\n  ],\n  \"calls\": [\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 8.858327770001779,\n      \"attempts\": 4,\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cache_read_tokens\": 0,\n      \"cache_creation_tokens\": 0,\n      \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\",\n      \"reasoning_tokens\": null,\n      \"output_ceiling\": null,\n      \"findings\": null,\n      \"model\": null,\n      \"cost_usd\": null,\n      \"reasoning_share\": null\n    },\n    {\n      \"label\": \"architecture\",\n      \"batch\": 1,\n      \"elapsed\": 27.0872768420013,\n      \"attempts\": 2,\n      \"input_tokens\": 4489,\n      \"output_tokens\": 873,\n      \"cache_read_tokens\": 4489,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 851,\n      \"output_ceiling\": 16384,\n      \"findings\": 0,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.05194091796875\n    },\n    {\n      \"label\": \"spec\",\n      \"batch\": 1,\n      \"elapsed\": 317.1576668550042,\n      \"attempts\": 1,\n      \"input_tokens\": 4912,\n      \"output_tokens\": 11438,\n      \"cache_read_tokens\": 2583,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 11166,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.6815185546875\n    },\n    {\n      \"label\": \"artefacts\",\n      \"batch\": 1,\n      \"elapsed\": 368.5561498589959,\n      \"attempts\": 1,\n      \"input_tokens\": 4628,\n      \"output_tokens\": 13427,\n      \"cache_read_tokens\": 2599,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 12059,\n      \"output_ceiling\": 16384,\n      \"findings\": 5,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.73602294921875\n    },\n    {\n      \"label\": \"code-health\",\n      \"batch\": 1,\n      \"elapsed\": 385.7080094269986,\n      \"attempts\": 2,\n      \"input_tokens\": 4896,\n      \"output_tokens\": 14025,\n      \"cache_read_tokens\": 4896,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 13542,\n      \"output_ceiling\": 16384,\n      \"findings\": 2,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.8265380859375\n    },\n    {\n      \"label\": \"correctness\",\n      \"batch\": 1,\n      \"elapsed\": 411.30889696800295,\n      \"attempts\": 2,\n      \"input_tokens\": 5080,\n      \"output_tokens\": 14977,\n      \"cache_read_tokens\": 5080,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 13976,\n      \"output_ceiling\": 16384,\n      \"findings\": 4,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.85302734375\n    },\n    {\n      \"label\": \"security\",\n      \"batch\": 1,\n      \"elapsed\": 245.1364806279962,\n      \"attempts\": 1,\n      \"input_tokens\": 4768,\n      \"output_tokens\": 8713,\n      \"cache_read_tokens\": 4768,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 8448,\n      \"output_ceiling\": 16384,\n      \"findings\": 1,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.515625\n    },\n    {\n      \"label\": \"reflect\",\n      \"batch\": 0,\n      \"elapsed\": 69.8338964939976,\n      \"attempts\": 3,\n      \"input_tokens\": 6168,\n      \"output_tokens\": 2420,\n      \"cache_read_tokens\": 6168,\n      \"cache_creation_tokens\": 0,\n      \"error\": null,\n      \"reasoning_tokens\": 2066,\n      \"output_ceiling\": 16384,\n      \"findings\": null,\n      \"model\": \"openrouter/qwen/qwen3.8-flash\",\n      \"cost_usd\": null,\n      \"reasoning_share\": 0.1260986328125\n    }\n  ]\n}",
+      "rate_limit_retries": [],
+      "reasoning_tokens": 62108,
+      "repeat": 3,
+      "stderr": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.cli\", \"message\": \"per-call budget resolved\", \"lgtmaybe_version\": \"4.1.1\", \"provider\": \"openrouter\", \"timeout_s\": 1800, \"timeout_source\": \"provider default\", \"concurrency\": 6, \"max_tokens\": 16384, \"max_tokens_source\": \"configured\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"risk\", \"elapsed_s\": 0.022}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"redact\", \"elapsed_s\": 0.001}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.specs\", \"message\": \"spec systems detected\", \"count\": 1, \"systems\": [\"openspec\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"spec lens enabled\", \"specs\": [\"openspec/specs/documents\"], \"files\": [\"openspec/specs/documents/spec.md\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"spec_context\", \"elapsed_s\": 0.1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"split\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"feature_completeness\", \"elapsed_s\": 0.008}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"expand\", \"elapsed_s\": 0.01}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"batch\", \"elapsed_s\": 0.005}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"directory_context\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review starting\", \"reviewable_files\": 2, \"batches\": 1, \"lenses\": 6}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"correctness\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"code-health\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"artefacts\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"architecture\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"spec\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 4, \"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_tokens\": 0, \"cache_creation_tokens\": 0, \"error\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"elapsed_s\": 8.858}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"review call failed\", \"lens\": \"security\", \"reason\": \"RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\", \"exc_info\": \"Traceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1084, in _make_common_sync_call\\n    response = sync_httpx_client.post(\\n        url=api_base,\\n    ...<4 lines>...\\n        logging_obj=logging_obj,\\n    )\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 1938, in post\\n    _raise_masked_sync_error(e, stream)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\\\", line 670, in _raise_masked_sync_error\\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 6950, in completion\\n    response = _complete_openrouter(_dispatch_ctx)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 3953, in _complete_openrouter\\n    response: Final = base_llm_http_handler.completion(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<14 lines>...\\n        client=client,\\n        ^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1426, in completion\\n    response: Final = self._make_common_sync_call(\\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        sync_httpx_client=sync_httpx_client,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ...<7 lines>...\\n        logging_obj=logging_obj,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 1101, in _make_common_sync_call\\n    raise self._handle_error(e=e, provider_config=provider_config)\\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\\\", line 6954, in _handle_error\\n    raise with_provider_reply(provider_error, error_response) from error\\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\\\"error\\\":{\\\"message\\\":\\\"Provider returned error\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"raw\\\":\\\"qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\\\",\\\"provider_name\\\":\\\"Featherless\\\",\\\"is_byok\\\":false,\\\"provider_error_code\\\":\\\"capacity_exhausted\\\",\\\"limit_source\\\":\\\"upstream_provider_shared_pool\\\",\\\"remedy_hint\\\":\\\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\\\",\\\"retry_after_seconds\\\":2,\\\"retry_after_seconds_raw\\\":2,\\\"headers\\\":{\\\"Retry-After\\\":\\\"2\\\"}}},\\\"user_id\\\":\\\"user_2wS7PiiJNbWeM6PVTGg9MJginaZ\\\"}\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/engine.py\\\", line 1294, in _complete_lens\\n    result = run.provider.complete(messages, model=run.model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/engine/run.py\\\", line 226, in complete\\n    result = self._inner.complete(messages, model=model, **opts)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1355, in complete\\n    return self._complete_with_retry(messages, effective_model, **merged)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1489, in _complete_with_retry\\n    result = _call()\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 404, in wrapped_f\\n    return copy(f, *args, **kw)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 550, in __call__\\n    do = self.iter(retry_state=retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 440, in iter\\n    result = action(retry_state)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 482, in exc_check\\n    retry_exc.reraise()\\n    ~~~~~~~~~~~~~~~~~^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 216, in reraise\\n    raise self.last_attempt.result()\\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 453, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/tenacity/__init__.py\\\", line 553, in __call__\\n    result = fn(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1481, in _call\\n    result = self._raw_completion(model, messages, kwargs, count_request)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 1572, in _raw_completion\\n    _completion_with_wall_timeout(model, messages, kwargs),\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2016, in _completion_with_wall_timeout\\n    return future.result(timeout=remaining)\\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \\\"/usr/local/lib/python3.13/concurrent/futures/_base.py\\\", line 402, in __get_result\\n    raise self._exception\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/lgtmaybe/providers/litellm_provider.py\\\", line 2004, in complete\\n    future.set_result(litellm.completion(model=model, messages=messages, **kwargs))\\n                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py\\\", line 119, in completion\\n    return _DISPATCH.run(\\n           ~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n    ...<3 lines>...\\n        native=native_call_hook,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py\\\", line 72, in run\\n    return python(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/utils.py\\\", line 2767, in wrapper\\n    raise e\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/utils.py\\\", line 2580, in wrapper\\n    result = original_function(*args, **kwargs)\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/main.py\\\", line 7044, in completion\\n    raise exception_type(\\n          ~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<3 lines>...\\n        extra_kwargs=kwargs,\\n        ^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3296, in exception_type\\n    raise e  # it's already mapped\\n    ^^^^^^^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 3208, in exception_type\\n    _map_openrouter_exception(\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model=model,\\n        ^^^^^^^^^^^^\\n    ...<5 lines>...\\n        extra_information=extra_information,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \\\"~/.cache/uv/archive-v0/Fhp47YJKbJbxLWZ2/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\\\", line 2602, in _map_openrouter_exception\\n    raise RateLimitError(\\n    ...<6 lines>...\\n    )\\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4489, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"architecture\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4489, \"output_tokens\": 873, \"cache_read_tokens\": 4489, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 851, \"output_ceiling\": 16384, \"findings\": 0, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 27.087}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"architecture\", \"findings\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2583, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"spec\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4912, \"output_tokens\": 11438, \"cache_read_tokens\": 2583, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 11166, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 317.158}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"spec\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 2599, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"artefacts\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4628, \"output_tokens\": 13427, \"cache_read_tokens\": 2599, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 12059, \"output_ceiling\": 16384, \"findings\": 5, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 368.556}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"artefacts\", \"findings\": 5}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4896, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"code-health\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 4896, \"output_tokens\": 14025, \"cache_read_tokens\": 4896, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 13542, \"output_ceiling\": 16384, \"findings\": 2, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 385.708}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"code-health\", \"findings\": 2}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 5080, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"correctness\", \"batch\": 1, \"attempts\": 2, \"input_tokens\": 5080, \"output_tokens\": 14977, \"cache_read_tokens\": 5080, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 13976, \"output_ceiling\": 16384, \"findings\": 4, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 411.309}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"correctness\", \"findings\": 4}\n{\"level\": \"WARNING\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"re-running review calls that failed on the provider\", \"calls\": 1, \"lenses\": [\"security\"]}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reviewing lens\", \"lens\": \"security\"}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 4768, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"security\", \"batch\": 1, \"attempts\": 1, \"input_tokens\": 4768, \"output_tokens\": 8713, \"cache_read_tokens\": 4768, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 8448, \"output_ceiling\": 16384, \"findings\": 1, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 245.136}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"lens reviewed\", \"lens\": \"security\", \"findings\": 1}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"review\", \"elapsed_s\": 656.451}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"snap\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"suppress\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"failure_scenario\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"dedupe\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.engine\", \"message\": \"reflecting on findings\", \"findings\": 8}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.providers.litellm_provider\", \"message\": \"prompt cache usage\", \"model\": \"openrouter/qwen/qwen3.8-flash\", \"cache_read_tokens\": 6168, \"cache_creation_tokens\": 0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"provider call\", \"label\": \"reflect\", \"batch\": 0, \"attempts\": 3, \"input_tokens\": 6168, \"output_tokens\": 2420, \"cache_read_tokens\": 6168, \"cache_creation_tokens\": 0, \"reasoning_tokens\": 2066, \"output_ceiling\": 16384, \"model\": \"openrouter/qwen/qwen3.8-flash\", \"elapsed_s\": 69.834}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"reflect\", \"elapsed_s\": 69.84}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"arbitrate\", \"elapsed_s\": 0.0}\n{\"level\": \"INFO\", \"logger\": \"lgtmaybe.engine.profiling\", \"message\": \"stage completed\", \"stage\": \"filter\", \"elapsed_s\": 0.0}\n== lgtmaybe profile ==\ntotal wall time: 728.8s\n\nstage              elapsed\nrisk                 0.02s\nredact               0.00s\nspec_context         0.10s\nsplit                0.00s\nfeature_completeness     0.01s\nexpand               0.01s\nbatch                0.01s\ndirectory_context     0.00s\nreview             656.45s\nsnap                 0.00s\nsuppress             0.00s\nfailure_scenario     0.00s\ndedupe               0.00s\nreflect             69.84s\narbitrate            0.00s\nfilter               0.00s\n\ncall             batch tries   elapsed   in_tok  out_tok think_tok  think_% cache_rd cache_wr findings  error\ncorrectness          1     2   411.31s     5080    14977     13976      85%     5080        0        4  -\ncode-health          1     2   385.71s     4896    14025     13542      83%     4896        0        2  -\nartefacts            1     1   368.56s     4628    13427     12059      74%     2599        0        5  -\nspec                 1     1   317.16s     4912    11438     11166      68%     2583        0        1  -\nsecurity             1     1   245.14s     4768     8713      8448      52%     4768        0        1  -\nreflect              0     3    69.83s     6168     2420      2066      13%     6168        0        -  -\narchitecture         1     2    27.09s     4489      873       851       5%     4489        0        0  -\nsecurity             1     4     8.86s        0        0         -        -        0        0        -  RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Provider returned error - qwen/qwen3.8-flash is temporarily rate-limited upstream. Please retry shortly, or add your own p\n\ncache: 30583 tokens read / 0 created across 8 calls\nfindings: 13 parsed / 8 returned\nreasoning: 62,108 of 65,873 output tokens (94%, across 7 of 8 calls reporting it)\nlargest reasoning share: 85% of the 16,384-token ceiling (13,976 tokens, correctness, batch 1)\ntokens: 100,814 billable (34,941 in / 65,873 out) across 8 calls\n",
+      "stdout": "[{\"path\": \"documents.ts\", \"line\": 49, \"side\": \"RIGHT\", \"severity\": \"critical\", \"title\": \"Authorize exportDocument before returning data\", \"body\": \"exportDocument loads the row but never calls authorize, unlike getDocument. Any caller can pass another user's existing docId and receive that document's title and body. The added test does not catch this because doc-2 is absent and load throws for a missing row.\", \"failure_scenario\": \"An authenticated user calls exportDocument with an existing docId owned by someone else; load returns the row, no authorization check runs, and the function returns the private document contents.\", \"suggestion\": \"  authorize(user, row);\\n  return EXPORT_FIELDS.map((field) => row[field]).join(\\\"\\\\n\\\");\", \"anchor\": \"  return EXPORT_FIELDS.map((field) => row[field]).join(\\\"\\\\n\\\");\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"correctness\", \"fingerprint\": \"4f436f0b7dc8\"}, {\"path\": \"documents.test.ts\", \"line\": 17, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Test exportDocument authorization with doc-1\", \"body\": \"The new exportDocument test asks for doc-2, which fakeDb does not contain, so it only proves load throws for a missing row. It does not prove exportDocument checks the owner, and it never checks the exported text. A missing authorize call in exportDocument would still pass this test.\", \"failure_scenario\": null, \"suggestion\": \"await assert.equal(await exportDocument(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\"), \\\"Plan\\\\nOne. Two.\\\");\\nawait assert.rejects(exportDocument(fakeDb, { name: \\\"mallory\\\" }, \\\"doc-1\\\"), DocumentAccessError);\", \"anchor\": \"await assert.rejects(exportDocument(fakeDb, { name: \\\"mallory\\\" }, \\\"doc-2\\\"), DocumentAccessError);\", \"anchored\": true, \"broad\": false, \"confidence\": 9, \"category\": \"tests\", \"fingerprint\": \"5c1e3d48ef3c\"}, {\"path\": \"documents.ts\", \"line\": 62, \"side\": \"RIGHT\", \"severity\": \"high\", \"title\": \"Include maxSentences in summary cache key\", \"body\": \"The cache key only contains document id and revision, not maxSentences. A summary requested with one maxSentences value is reused for later requests with a different value, returning the wrong number of sentences.\", \"failure_scenario\": \"The first call to summarize for a document revision with maxSentences=1 caches the first sentence; a later call with maxSentences=3 hits the same key and returns only one sentence.\", \"suggestion\": \"  const key = JSON.stringify([row.id, row.revision, maxSentences]);\", \"anchor\": \"  const key = JSON.stringify([row.id, row.revision]);\", \"anchored\": true, \"broad\": false, \"confidence\": 10, \"category\": \"correctness\", \"fingerprint\": \"f6581553c3dc\"}, {\"path\": \"documents.ts\", \"line\": 89, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add id tie-breaker to document pagination\", \"body\": \"listDocuments orders only by title, so rows with the same title have no stable order across separate queries. OFFSET pagination can then return the same document on multiple pages or skip documents.\", \"failure_scenario\": \"A user pages through documents with duplicate titles; the database orders tied rows differently between the first and second query, causing a document to appear twice or be omitted.\", \"suggestion\": \"    `SELECT id, title FROM documents WHERE owner = ? ORDER BY ${order}, id ASC LIMIT ? OFFSET ?`,\", \"anchor\": \"    `SELECT id, title FROM documents WHERE owner = ? ORDER BY ${order} LIMIT ? OFFSET ?`,\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"correctness\", \"fingerprint\": \"14037500716e\"}, {\"path\": \"documents.ts\", \"line\": 65, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Limit sentence splitting to maxSentences\", \"body\": \"summarize splits the entire body into every sentence before slicing the first maxSentences. For long documents this allocates many strings even when only a few are needed.\", \"failure_scenario\": \"A request for maxSentences=1 on a large document creates an array of all sentences, increasing CPU and memory use.\", \"suggestion\": \"    const sentences = row.body.split(/(?<=[.!?])\\\\s+/, maxSentences);\", \"anchor\": \"    const sentences = row.body.split(/(?<=[.!?])\\\\s+/);\", \"anchored\": true, \"broad\": false, \"confidence\": 6, \"category\": \"performance\", \"fingerprint\": \"58f929fbab69\"}, {\"path\": \"documents.ts\", \"line\": 52, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for summarize validation and caching\", \"body\": \"summarize adds maxSentences validation, authorization via getDocument, sentence splitting, and a cache lookup, but no test exercises any of these paths. A regression in the validation, authorization, or cache key could ship without failing the suite.\", \"failure_scenario\": null, \"suggestion\": \"await assert.equal(await summarize(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\", 2), \\\"One. Two.\\\");\\nawait assert.rejects(summarize(fakeDb, { name: \\\"alice\\\" }, \\\"doc-1\\\", 0), RangeError);\\nawait assert.rejects(summarize(fakeDb, { name: \\\"mallory\\\" }, \\\"doc-1\\\", 1), DocumentAccessError);\", \"anchor\": \"export async function summarize(\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"tests\", \"fingerprint\": \"600d846692b9\"}, {\"path\": \"documents.ts\", \"line\": 73, \"side\": \"RIGHT\", \"severity\": \"medium\", \"title\": \"Add tests for listDocuments sorting and pagination\", \"body\": \"listDocuments adds sort validation, page/pageSize validation, and a next-page probe, but no test covers these branches. A bad sort value, off-by-one page slice, or wrong hasMore flag could pass unnoticed.\", \"failure_scenario\": null, \"suggestion\": \"await assert.rejects(listDocuments(fakeDb, { name: \\\"alice\\\" }, \\\"bad\\\", 0, 10), RangeError);\\nawait assert.rejects(listDocuments(fakeDb, { name: \\\"alice\\\" }, \\\"title\\\", -1, 10), RangeError);\\nconst pagedRows: Row[] = [{ id: \\\"a\\\", title: \\\"A\\\" }, { id: \\\"b\\\", title: \\\"B\\\" }, { id: \\\"c\\\", title: \\\"C\\\" }];\\nconst pagedDb: Database = {\\n  fetchOne: async () => undefined,\\n  fetchAll: async (_sql, params) => pagedRows.slice(params[2] as number, (params[2] as number) + (params[1] as number)),\\n};\\nassert.deepEqual(await listDocuments(pagedDb, { name: \\\"alice\\\" }, \\\"title\\\", 0, 2), [pagedRows.slice(0, 2), true]);\\nassert.deepEqual(await listDocuments(pagedDb, { name: \\\"alice\\\" }, \\\"title\\\", 1, 2), [pagedRows.slice(2, 3), false]);\", \"anchor\": \"export async function listDocuments(\", \"anchored\": true, \"broad\": false, \"confidence\": 7, \"category\": \"tests\", \"fingerprint\": \"d7770c536e5c\"}, {\"path\": \"documents.ts\", \"line\": 46, \"side\": \"RIGHT\", \"severity\": \"low\", \"title\": \"Add doc comment for exportDocument\", \"body\": \"exportDocument is a new exported function, but it has no doc comment describing that it returns only the title and body joined by a newline. Callers reading the public surface cannot tell the output format.\", \"failure_scenario\": null, \"suggestion\": \"/** Export the title and body of a document, joined by a newline. */\\nexport async function exportDocument(db: Database, user: User, docId: string): Promise<string> {\", \"anchor\": \"export async function exportDocument(db: Database, user: User, docId: string): Promise<string> {\", \"anchored\": true, \"broad\": false, \"confidence\": 5, \"category\": \"documentation\", \"fingerprint\": \"458593a2bfc5\"}]\n",
+      "timed_out": false,
+      "truncation_lenses": [],
+      "wall_excluding_truncation_seconds": 730.5974753249975,
+      "wall_seconds": 730.5974753249975
     }
   ],
   "run_id": "20261215-120443-openrouter-qwen-qwen3-8-flash",
