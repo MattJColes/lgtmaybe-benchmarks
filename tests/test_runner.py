@@ -221,7 +221,7 @@ def test_cli_defaults_and_repeatable_cases() -> None:
         ["run", "--provider", "ollama", "--model", "qwen", "--case", "a", "--case", "b"]
     )
 
-    assert args.suite == "breadth-validated-v2"
+    assert args.suite == "breadth-validated-v3"
     assert args.profile == "canonical-breadth"
     assert args.repeats is None
     assert args.preset is None
