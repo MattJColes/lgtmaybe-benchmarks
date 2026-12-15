@@ -6,14 +6,14 @@
 ## 2. Corpus
 
 - [x] 2.1 Write failing tests: case sizes, eight bugs per case, no bug repeated, at least three places per bug, no import cycles, at most 50 changed files, each bug misbehaves when run and each decoy does not
-- [x] 2.2 Write the 1,500, 2,300 and 5,000-line cases and the clean case, then the suite manifest; verify 2.1 passes
+- [x] 2.2 Write the 1,600, 2,500 and 4,800-line cases and the clean case, then the suite manifest; verify 2.1 passes
 - [x] 2.3 Confirm that all places of each bug fall in one batch
 - [x] 2.4 Have a reviewer who did not write the cases audit them for unplanted defects
 
 ## 3. Pilot (paid; needs approval before it starts)
 
-- [ ] 3.1 Run Muse Ember first (about $1) and stop if it reaches 85%; otherwise run all five models once each, with results stored outside `results/raw/`
-- [ ] 3.2 Review findings without model names; fix unplanted defects and missing keywords
+- [ ] 3.1 Run Muse Ember first (about $1) and stop if it reaches 85%; otherwise run all five models once each, with `bench run --output <directory outside the repository> --repeats 1`
+- [ ] 3.2 Review findings without model names; fix unplanted defects, missing keywords and findings credited to the wrong bug
 - [ ] 3.3 Apply the stop rule, and repeat the pilot if the bugs change
 
 ## 4. Reporting and docs

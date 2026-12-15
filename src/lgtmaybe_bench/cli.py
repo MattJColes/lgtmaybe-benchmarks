@@ -50,6 +50,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--api-base")
     run.add_argument("--concurrency", type=int)
     run.add_argument("--timeout", type=int, default=7200)
+    run.add_argument(
+        "--output",
+        type=Path,
+        help="store results under this directory instead, and leave the reports alone (for pilots)",
+    )
     run.add_argument("--lgtmaybe", help=argparse.SUPPRESS)
     subparsers.add_parser("report", help="regenerate Markdown from stored raw results")
     compare = subparsers.add_parser("compare", help="compare paired diagnostic raw runs")

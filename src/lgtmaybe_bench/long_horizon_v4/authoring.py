@@ -19,6 +19,8 @@ class Bug:
     places: tuple[str, ...]
     # Run in the changed tree: prints BUG while the defect is present.
     demo: str
+    # Other places where a correct finding may be reported, though the chain does not need them.
+    also_reported_at: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,9 +42,13 @@ class AuthoredCase:
 
 
 def locate(changed: Path, place: str) -> dict[str, Any]:
-    """Resolve a place to the lines of the function, class or constant it names."""
+    """Resolve a place to the lines of the function, class or constant it names.
+
+    Comments directly above a constant belong to it, because they often state its unit.
+    """
     file, qualified = place.split("::")
-    scope: list[ast.stmt] = ast.parse((changed / file).read_text(encoding="utf-8")).body
+    source = (changed / file).read_text(encoding="utf-8")
+    scope: list[ast.stmt] = ast.parse(source).body
     node: ast.stmt | None = None
     for name in qualified.split("."):
         node = next((item for item in scope if name in _names(item)), None)
@@ -52,6 +58,10 @@ def locate(changed: Path, place: str) -> dict[str, Any]:
     assert node is not None and node.end_lineno is not None
     decorators = getattr(node, "decorator_list", [])
     start = min([node.lineno, *(item.lineno for item in decorators)])
+    if isinstance(node, ast.Assign | ast.AnnAssign):
+        lines = source.splitlines()
+        while start > 1 and lines[start - 2].lstrip().startswith("#"):
+            start -= 1
     return {"file": file, "start": start, "end": node.end_lineno}
 
 
@@ -65,7 +75,7 @@ def _names(node: ast.stmt) -> set[str]:
 def render_case(case: AuthoredCase, changed: Path) -> dict[str, Any]:
     expected = []
     for bug in case.bugs:
-        spans = [locate(changed, place) for place in bug.places]
+        spans = [locate(changed, place) for place in (*bug.places, *bug.also_reported_at)]
         expected.append(
             {
                 "label": bug.label,

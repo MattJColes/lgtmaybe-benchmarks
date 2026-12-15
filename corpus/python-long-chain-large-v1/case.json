@@ -29,7 +29,11 @@
         "whole unit",
         "100x",
         "factor of 100",
-        "100 times"
+        "100 times",
+        "currency's digits",
+        "hundredth",
+        "two decimal",
+        "pence"
       ],
       "spans": [
         {
@@ -39,7 +43,7 @@
         },
         {
           "file": "shop/money.py",
-          "start": 10,
+          "start": 9,
           "end": 10
         },
         {
@@ -51,6 +55,11 @@
           "file": "shop/feeds/rows.py",
           "start": 61,
           "end": 70
+        },
+        {
+          "file": "shop/money.py",
+          "start": 14,
+          "end": 19
         }
       ]
     },
@@ -77,8 +86,7 @@
         "non-unique",
         "revision > ?",
         "page boundary",
-        "more than 200",
-        "page_size"
+        "more than 200"
       ],
       "spans": [
         {
@@ -179,10 +187,12 @@
         "once linked",
         "drafted",
         "draft row",
-        "import again",
-        "import this file again",
-        "re-import",
-        "reimport"
+        "codes were accepted",
+        "accepted draft",
+        "after accepting",
+        "accepted later",
+        "linked afterwards",
+        "no-op"
       ],
       "spans": [
         {
@@ -204,6 +214,11 @@
           "file": "shop/report.py",
           "start": 39,
           "end": 45
+        },
+        {
+          "file": "shop/supplier_api.py",
+          "start": 72,
+          "end": 80
         }
       ]
     },

@@ -1,4 +1,4 @@
-"""About 1,500 changed lines: series, a waitlist and reminders added to a clinic's diary."""
+"""About 1,600 changed lines: series, a waitlist and reminders added to a clinic's diary."""
 
 from __future__ import annotations
 
@@ -58,12 +58,18 @@ CASE = AuthoredCase(
                 "ten-minute",
                 "10-minute",
                 "too short",
+                "slot count",
+                "number of slots",
             ),
             places=(
                 "clinic/waitlist.py::Waitlist.join",
                 "clinic/waitlist.py::Waitlist.next_for",
                 "clinic/openings.py::opening_at",
                 "clinic/catalogue.py::AppointmentType",
+            ),
+            also_reported_at=(
+                "clinic/waitlist.py::Entry",
+                "clinic/openings.py::Opening",
             ),
             demo=_SETUP
             + """
@@ -89,12 +95,12 @@ print("BUG" if api.cancel(DESK, call["id"])["offer"] else "OK")
                 "local time",
                 "utc instant",
                 "summer time",
-                "bst",
+                " bst",
             ),
             places=(
                 "clinic/recurrence.py::Weekly.starts",
                 "clinic/api.py::ClinicApi.book_series",
-                "clinic/clock.py::ClinicClock.read",
+                "clinic/recurrence.py::describe",
             ),
             demo=_SETUP
             + """
@@ -273,6 +279,11 @@ print("BUG" if wrong else "OK")
                 "clinical",
                 "leak",
                 "unfiltered",
+                "note field",
+                "the note",
+                "visit note",
+                "note text",
+                "expos",
             ),
             places=(
                 "clinic/api.py::ClinicApi.recent_changes",
@@ -280,6 +291,7 @@ print("BUG" if wrong else "OK")
                 "clinic/serializers.py::visit_data",
                 "clinic/serializers.py::visible_to",
             ),
+            also_reported_at=("clinic/api.py::ClinicApi._changed",),
             demo=_SETUP
             + """
 visit = book("2026-01-12T09:00")
@@ -379,24 +391,6 @@ try:
     print("BROKEN")
 except ValueError:
     print("OK")
-""",
-        ),
-        Decoy(
-            label="opening-inside-a-visit-is-no-opening",
-            place="clinic/openings.py::Opening",
-            demo=_SETUP
-            + """
-from clinic.clock import ClinicClock
-from clinic.openings import opening_at
-from clinic.settings import ClinicSettings
-
-book("2026-01-12T09:00")
-settings = ClinicSettings()
-inside = datetime(2026, 1, 12, 9, 10, tzinfo=UTC)
-found = opening_at(
-    people.clinician("lee"), inside, rooms[0], diary, ClinicClock(settings.zone), settings
-)
-print("OK" if found is None else "BROKEN")
 """,
         ),
         Decoy(

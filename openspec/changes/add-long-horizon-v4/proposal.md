@@ -9,7 +9,7 @@ The sizes themselves are realistic. LinearB reports a 75th percentile of 408 cha
 
 ## What Changes
 
-- Add `long-horizon-validated-v4`: four defect-bearing Python cases of about 750, 1,500, 2,300 and 5,000 changed lines, and one clean case of about 1,500.
+- Add `long-horizon-validated-v4`: four defect-bearing Python cases of about 750, 1,600, 2,500 and 4,800 changed lines, and one clean case of about 1,600.
 - Plant 32 different bugs, eight per case. Each needs at least three places in the diff read together.
 - Replace template filler with code shaped like real AI-written pull requests: one feature per case, with its tests, refactors and near-duplicate helpers.
 - Add two checks before publication: an audit for unplanted defects, and a list of unmatched findings that sit on a planted bug. Both problems needed a scoring correction in v3.

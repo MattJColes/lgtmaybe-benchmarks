@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Long-horizon v4 suite
-The corpus SHALL provide `long-horizon-validated-v4`: four defect-bearing Python cases of about 750, 1,500, 2,300 and 5,000 changed lines, and one clean case. Each defect-bearing case SHALL plant eight bugs, no bug SHALL appear in more than one case, and each bug SHALL need at least three separate places in the diff read together. Every case SHALL include decoys that look defective but are correct.
+The corpus SHALL provide `long-horizon-validated-v4`: four defect-bearing Python cases of about 750, 1,600, 2,500 and 4,800 changed lines, and one clean case. Each defect-bearing case SHALL plant eight bugs, no bug SHALL appear in more than one case, and each bug SHALL need at least three separate places in the diff read together. Every case SHALL include decoys that look defective but are correct.
 
 #### Scenario: A bug needs its whole chain
 - **WHEN** a reviewer reads any two of a planted bug's places without the others

@@ -1,4 +1,4 @@
-"""About 2,300 changed lines: supplier feeds added to a shop's product catalogue."""
+"""About 2,500 changed lines: supplier feeds added to a shop's product catalogue."""
 
 from __future__ import annotations
 
@@ -82,6 +82,10 @@ CASE = AuthoredCase(
                 "100x",
                 "factor of 100",
                 "100 times",
+                "currency's digits",
+                "hundredth",
+                "two decimal",
+                "pence",
             ),
             places=(
                 "shop/pricing.py::cost_here",
@@ -89,6 +93,7 @@ CASE = AuthoredCase(
                 "shop/rates.py::parse_rates",
                 "shop/feeds/rows.py::read_cost",
             ),
+            also_reported_at=("shop/money.py::to_minor",),
             demo=_SETUP
             + """
 supplier(currency="JPY")
@@ -123,7 +128,6 @@ print("BUG" if "£0.20" in page else "OK" if "£20.00" in page else page)
                 "revision > ?",
                 "page boundary",
                 "more than 200",
-                "page_size",
             ),
             places=(
                 "shop/price_log.py::PriceLog.after",
@@ -210,10 +214,12 @@ print("BUG" if "Sold out" in shop.product_page("CHAIR") else "OK")
                 "once linked",
                 "drafted",
                 "draft row",
-                "import again",
-                "import this file again",
-                "re-import",
-                "reimport",
+                "codes were accepted",
+                "accepted draft",
+                "after accepting",
+                "accepted later",
+                "linked afterwards",
+                "no-op",
             ),
             places=(
                 "shop/importer.py::FeedImporter.run",
@@ -221,6 +227,7 @@ print("BUG" if "Sold out" in shop.product_page("CHAIR") else "OK")
                 "shop/offers.py::OfferStore.save",
                 "shop/report.py::next_steps",
             ),
+            also_reported_at=("shop/supplier_api.py::SupplierOffice.accept_draft",),
             demo=_SETUP
             + """
 supplier()
@@ -428,32 +435,6 @@ for month in (6, 5):
     office.place_order("ana", "acme", "C-1", 1, 100, date(2026, month, 1))
 due = next_due(office._orders.arrivals("acme"))
 print("OK" if due == {"CHAIR": date(2026, 5, 1), "STOOL": date(2026, 5, 1)} else "BROKEN")
-""",
-        ),
-        Decoy(
-            label="cut-short-import-keeps-its-place",
-            place="shop/importer.py::FeedImporter.run",
-            demo=_SETUP
-            + """
-import shop.importer as importer
-
-importer.BATCH_SIZE = 1
-supplier()
-product("CHAIR", "C-1")
-take, batches = office._importer._desk.take, []
-def fail_second(supplier, batch):
-    batches.append(batch[0].number)
-    if len(batches) == 2:
-        raise RuntimeError("power cut")
-    return take(supplier, batch)
-type(office._importer._desk).take = lambda self, *args: fail_second(*args)
-rows = ["C-1,Chair,,10,1,", "C-1,Chair,,10,2,", "C-1,Chair,,10,3,"]
-try:
-    send(*rows)
-except RuntimeError:
-    pass
-send(*rows)
-print("OK" if batches == [1, 2, 2, 3] else "BROKEN")
 """,
         ),
     ),

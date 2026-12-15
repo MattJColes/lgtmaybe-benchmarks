@@ -1,4 +1,4 @@
-"""About 5,000 changed lines: folder sharing, search, history and more for shared documents."""
+"""About 4,800 changed lines: folder sharing, search, history and more for shared documents."""
 
 from __future__ import annotations
 
@@ -62,6 +62,10 @@ CASE = AuthoredCase(
                 "docspace/config.py::parse_span",
                 "docspace/clock.py::Clock",
             ),
+            also_reported_at=(
+                "docspace/api/sharing.py::LinkApi.create",
+                "docspace/config.py::Settings",
+            ),
             demo="""
 from docspace.app import build
 from docspace.clock import Clock
@@ -104,12 +108,15 @@ print("BUG" if link["expires_at"] - Clock().now() < 3_600_000 else "OK")
                 "not dropped",
                 "not evicted",
                 "not cleared",
+                "join later",
+                "who join",
             ),
             places=(
                 "docspace/access/groups.py::GroupStore.update_members",
                 "docspace/access/cache.py::DecisionCache.drop",
                 "docspace/access/policy.py::AccessPolicy.folder_role",
             ),
+            also_reported_at=("docspace/access/cache.py::DecisionCache.remember",),
             demo=_SETUP
             + """
 group = app.groups.create(ana, "Design")["id"]
@@ -131,15 +138,14 @@ except NotFound:
             label="sweep-deletes-restored-current-version",
             lens="correctness",
             keywords=(
-                "current version",
                 "restored",
                 "restoring",
                 "after a restore",
-                "authored_at",
                 "deletes the current",
-                "latest version",
                 "highest number",
                 "live version",
+                "restores",
+                " restore ",
             ),
             places=(
                 "docspace/documents/versions.py::VersionStore.newest_of_each",
@@ -181,12 +187,18 @@ except NotFound:
                 "sorts by version",
                 "sort by version",
                 "events[-1]",
+                "events by version",
+                "ordered by version",
+                "order by version",
+                "by version number",
+                "by the version",
             ),
             places=(
                 "docspace/activity/grouping.py::by_document",
                 "docspace/activity/digest.py::headline",
                 "docspace/activity/recorder.py::Recorder.comment",
             ),
+            also_reported_at=("docspace/activity/digest.py::DigestService.lines",),
             demo=_SETUP
             + """
 document = write()
@@ -250,7 +262,6 @@ except EditConflict:
             label="shared-text-charged-per-version-credited-once",
             lens="correctness",
             keywords=(
-                "quota",
                 "drift",
                 "storage usage",
                 "recorded usage",
@@ -275,6 +286,13 @@ except EditConflict:
                 "charged for every",
                 "charged on every",
                 "dedup",
+                "credit",
+                "per version",
+                "refund",
+                "charges every version",
+                "charges each version",
+                "give back",
+                "gives back",
             ),
             places=(
                 "docspace/documents/versions.py::VersionStore.delete",
@@ -348,6 +366,11 @@ else:
                 "queries per",
                 "round trip",
                 "round-trip",
+                "per-hit",
+                "for each folder",
+                "per folder",
+                "o(",
+                "each candidate",
             ),
             places=(
                 "docspace/search/visibility.py::ReaderView.sees",

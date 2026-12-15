@@ -43,11 +43,23 @@ CASE = AuthoredCase(
         Bug(
             label="storage-units-never-reach-gib",
             lens="correctness",
-            keywords=("gib", "mib", "unit mismatch", "wrong unit", "1024x", "1,024 times"),
+            keywords=(
+                "unit mismatch",
+                "wrong unit",
+                "1024x",
+                "1,024 times",
+                " gib",
+                "gib-day",
+                "`gib",
+                " mib",
+                "mebibyte",
+                "gibibyte",
+                " kib",
+            ),
             places=(
                 "billing/collector.py::RAW_PER_UNIT",
                 "billing/collector.py::Reading",
-                "billing/collector.py::units_of",
+                "billing/plans.py::PLANS",
                 "billing/plans.py::STANDARD_CENTS",
             ),
             demo=_SETUP
@@ -72,6 +84,11 @@ print("BUG" if bill(account(), used) > 9_900 else "OK")
                 "access control",
                 "require_member",
                 "permission",
+                "listed account",
+                "accounts that are listed",
+                "expos",
+                "outsider",
+                "stranger",
             ),
             places=(
                 "billing/api.py::BillingApi.usage",
@@ -128,11 +145,19 @@ print("BUG" if invoicer.create(normal, MARCH).total_cents == 9_901 else "OK")
                 "off-by-one",
                 "off by one",
                 "end date",
+                "inclusive",
+                "31st",
+                "day < end",
+                "last-day",
             ),
             places=(
                 "billing/rollups.py::build_rows",
                 "billing/periods.py::month_period",
                 "billing/events.py::EventStore.between",
+            ),
+            also_reported_at=(
+                "billing/invoices.py::Invoicer.usage_lines",
+                "billing/periods.py::Period",
             ),
             demo=_SETUP
             + """
@@ -143,12 +168,26 @@ print("BUG" if bill(account(), last) == 9_900 else "OK")
         Bug(
             label="unlimited-meter-charged-in-full",
             lens="correctness",
-            keywords=("unlimited", "does not limit", "no limit", "not limited", "unmetered"),
+            keywords=(
+                "unlimited",
+                "does not limit",
+                "no limit",
+                "not limited",
+                "unmetered",
+                "defaults to 0",
+                "default to 0",
+                "them to 0",
+                "limit is none",
+                "allowance is none",
+                "without an allowance",
+                "no allowance",
+            ),
             places=(
                 "billing/rating.py::overage",
                 "billing/rating.py::allowances",
                 "billing/plans.py::Plan.allowance",
             ),
+            also_reported_at=("billing/invoices.py::Invoicer.usage_lines",),
             demo=_SETUP
             + """
 calls = Reading("acme", "web", "api_calls", date(2026, 3, 10), 50_000)
@@ -181,8 +220,9 @@ events = EventStore()
 events.start_compaction(date(2026, 3, 11))
 readings = [Reading("acme", "web", "egress", date(2026, 3, day), 1) for day in (10, 11)]
 collect(readings, events, sleep=lambda seconds: events.finish_compaction(date(2026, 3, 11)))
-stored = events.between("acme", date(2026, 3, 10), date(2026, 3, 11))
-print("BUG" if len(stored) == 2 else "OK")
+stored = events.between("acme", date(2026, 3, 10), date(2026, 3, 12))
+first_day = [event for event in stored if event.day == date(2026, 3, 10)]
+print("BUG" if len(first_day) == 2 else "OK")
 """,
         ),
         Bug(

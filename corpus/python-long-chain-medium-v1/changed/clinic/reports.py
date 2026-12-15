@@ -20,7 +20,8 @@ def clinic_report(
 ) -> dict[str, object]:
     """Headline figures for the weeks, each clinician's share, and the charts below them.
 
-    A visit counts once reception has recorded whether the patient came.
+    A visit counts once reception has recorded whether the patient came. The no-show percentage
+    is out of all the visits counted.
     """
     closed = closed_visits(visits)
     rows = week_rows(closed, monday, weeks, clock)

@@ -25,7 +25,9 @@
         "in minutes",
         "ten-minute",
         "10-minute",
-        "too short"
+        "too short",
+        "slot count",
+        "number of slots"
       ],
       "spans": [
         {
@@ -47,6 +49,16 @@
           "file": "clinic/catalogue.py",
           "start": 13,
           "end": 23
+        },
+        {
+          "file": "clinic/waitlist.py",
+          "start": 18,
+          "end": 28
+        },
+        {
+          "file": "clinic/openings.py",
+          "start": 16,
+          "end": 23
         }
       ]
     },
@@ -66,7 +78,7 @@
         "local time",
         "utc instant",
         "summer time",
-        "bst"
+        " bst"
       ],
       "spans": [
         {
@@ -80,9 +92,9 @@
           "end": 122
         },
         {
-          "file": "clinic/clock.py",
-          "start": 17,
-          "end": 29
+          "file": "clinic/recurrence.py",
+          "start": 31,
+          "end": 34
         }
       ]
     },
@@ -240,7 +252,7 @@
         {
           "file": "clinic/reports.py",
           "start": 18,
-          "end": 35
+          "end": 36
         },
         {
           "file": "clinic/charts.py",
@@ -268,7 +280,12 @@
         "sensitive",
         "clinical",
         "leak",
-        "unfiltered"
+        "unfiltered",
+        "note field",
+        "the note",
+        "visit note",
+        "note text",
+        "expos"
       ],
       "spans": [
         {
@@ -290,6 +307,11 @@
           "file": "clinic/serializers.py",
           "start": 25,
           "end": 29
+        },
+        {
+          "file": "clinic/api.py",
+          "start": 66,
+          "end": 69
         }
       ]
     },

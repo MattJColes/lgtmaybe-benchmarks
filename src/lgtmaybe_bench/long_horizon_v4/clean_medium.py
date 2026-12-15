@@ -1,4 +1,4 @@
-"""About 1,500 changed lines without a bug: webhooks added to an event service."""
+"""About 1,600 changed lines without a bug: webhooks added to an event service."""
 
 from __future__ import annotations
 

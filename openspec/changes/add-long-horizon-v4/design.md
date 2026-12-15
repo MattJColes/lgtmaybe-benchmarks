@@ -16,9 +16,9 @@ A bug whose parts fall in different batches, or in unchanged code more than 20 l
 
 ## Decisions
 
-**Three or more parts per bug.** Each bug needs a chain, such as a value's unit set in one module, passed through a second, and misused in a third. No single function, and no pair of them, shows the defect. Adding more two-part bugs was rejected, because v3 shows strong models find those at every size.
+**Three or more parts per bug.** Each bug needs a chain, such as a value's unit set in one module, passed through a second, and misused in a third. No single function shows the defect, and a pair should leave it open. Two chains in the smallest case are weaker, because their middle link is a one-line wrapper. Adding more two-part bugs was rejected, because v3 shows strong models find those at every size.
 
-**Different bugs in each case.** v3 repeats eight bugs to hold difficulty constant across sizes. v4 gives that up for 32 independent targets. To keep size and difficulty apart, each case gets the same mix of bug kinds and chain lengths.
+**Different bugs in each case.** v3 repeats eight bugs to hold difficulty constant across sizes. v4 gives that up for 32 separate bugs. To keep size and difficulty apart, each case gets the same mix of bug kinds and chain lengths.
 
 **Authored cases, not a template generator.** Each case is one plausible feature written with a coding agent, then edited by hand to plant bugs and decoys. Template filler is easy to dismiss, and it created the v3 import cycles. The cost is that cases are no longer reproducible from a script; the committed files are the source.
 
@@ -28,7 +28,9 @@ A bug whose parts fall in different batches, or in unchanged code more than 20 l
 
 **Blind audits before the pilot.** A reviewer who did not write a case reads its diff without the bug list and reports every defect. Accidental defects are fixed and giveaway wording is removed.
 
-**Checks before publication.** Pilot results are stored outside `results/raw/`, so cases can still be fixed after the pilot. Two checks run on them without model names: findings that point to a real unplanted defect lead to a change in the case, and correct findings the matcher rejected lead to new keywords.
+**Credit locations are separate from the chain.** A correct finding may land on a function the chain does not need, such as a caller. Each bug lists those places apart, so they earn credit without counting as links. No decoy sits where a bug earns credit, and a set of right and wrong example findings is scored in the tests.
+
+**Checks before publication.** Pilot results are stored outside `results/raw/` with `bench run --output`, so cases can still be fixed after the pilot. Two checks run on them without model names: findings that point to a real unplanted defect lead to a change in the case, and correct findings the matcher rejected lead to new keywords.
 
 **A stop rule.** If the best pilot score is 85% or higher, the bugs are made harder and the pilot is repeated. If every pilot model scores below 20%, the bugs are too obscure.
 
@@ -49,6 +51,7 @@ Claude Fable 5.2, the dearest finished v3 run, would cost about $230 for a full 
 
 ## Risks / Trade-offs
 
+- **The suite may still be too easy.** Blind reviewers that could run code found 7 or 8 of the 8 bugs in every defect case. The pilot starts with one cheap, strong model to test this before the rest is paid for.
 - **Authored code may contain accidental bugs.** The audit and the pilot check both look for them, and the planted code is run by tests.
 - **A pilot of one repeat is noisy.** It decides only whether the suite is hard enough, not how models rank.
 - **Tuning on pilot models may favour or penalise them.** Keyword changes are made without model names, and pilot models are run again after the cases are final.

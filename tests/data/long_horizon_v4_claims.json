@@ -1,0 +1,122 @@
+[
+  {
+    "size": "xlarge",
+    "file": "docspace/documents/versions.py",
+    "code": "self._usage.charge",
+    "title": "Blob reference leaks when the quota check fails",
+    "body": "put() bumps refs before charge(); if QuotaExceeded is raised the reference count stays incremented.",
+    "credited": null
+  },
+  {
+    "size": "medium",
+    "file": "clinic/clock.py",
+    "code": "typed.replace(tzinfo=self.zone)",
+    "title": "read() picks the wrong instant for ambiguous times when the clocks go back",
+    "body": "replace(tzinfo=...) ignores fold, so 01:30 on the DST change day maps to the wrong hour.",
+    "credited": null
+  },
+  {
+    "size": "large",
+    "file": "shop/importer.py",
+    "code": "self._checkpoints.save(job",
+    "title": "A crash between batches makes the re-import apply a batch twice",
+    "body": "The checkpoint is saved per batch, so after a failure the same rows are imported again.",
+    "credited": null
+  },
+  {
+    "size": "small",
+    "file": "billing/collector.py",
+    "code": "return -(-reading.raw",
+    "title": "Negated floor division over-bills partial units",
+    "body": "A reading of 1 KiB is rounded up and billed as a whole GiB-day.",
+    "credited": null
+  },
+  {
+    "size": "large",
+    "file": "shop/sync.py",
+    "code": "self._checkpoints.save(job, changes[-1].position)",
+    "title": "A failed checkpoint save re-sends the page",
+    "body": "If saving fails after send(), the same PAGE_SIZE changes go to the channel again.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/documents/retention.py",
+    "code": "old.version.authored_at < now",
+    "title": "Sweep deletes a version the day it is replaced",
+    "body": "Age is taken from authored_at, so a text that stood for two years is removed as soon as someone edits it.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/api/sharing.py",
+    "code": "span = None if lasts is None else parse_span(lasts)",
+    "title": "Convert the link span to milliseconds",
+    "body": "parse_span returns seconds but Clock works in milliseconds, so a 7d link lasts ten minutes.",
+    "credited": "link-lifetime-seconds-added-to-milliseconds"
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/access/cache.py",
+    "code": "self._based_on.setdefault(holder",
+    "title": "Cached refusals are not invalidated for a newly added group member",
+    "body": "Answers are filed under the holders at the time, so announce(group) misses people who join later.",
+    "credited": "group-joiner-keeps-the-cached-refusal"
+  },
+  {
+    "size": "small",
+    "file": "billing/rollups.py",
+    "code": "events.between(account_id, period.start, period.end)",
+    "title": "Usage on the 31st is dropped from the invoice",
+    "body": "Period.end is inclusive but between() uses day < end, so readings dated period.end are never rolled up.",
+    "credited": "final-day-of-month-never-billed"
+  },
+  {
+    "size": "medium",
+    "file": "clinic/api.py",
+    "code": "\"visit\": change.details",
+    "title": "Activity panel returns the note field to reception",
+    "body": "change.details is the full visit data, so staff who are not clinicians can read what the clinician wrote.",
+    "credited": "activity-panel-shows-clinical-notes"
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/search/visibility.py",
+    "code": "self._tree.climb(hit.folder_id)",
+    "title": "Search runs O(hits x depth) folder lookups",
+    "body": "sees() walks the tree with a separate SELECT for each folder of each candidate document.",
+    "credited": "search-looks-up-every-ancestor-of-every-hit"
+  },
+  {
+    "size": "small",
+    "file": "billing/rating.py",
+    "code": "included.get(meter, 0)",
+    "title": "Meters without an allowance are billed from zero",
+    "body": "allowances() drops meters whose limit is None and overage() then defaults them to 0, so Scale accounts pay for every API call.",
+    "credited": "unlimited-meter-charged-in-full"
+  },
+  {
+    "size": "large",
+    "file": "shop/money.py",
+    "code": "coins = amount.scaleb",
+    "title": "Costs are scaled by each currency's digits but converted as if all had two",
+    "body": "to_minor keeps JPY as whole units while cost_here treats every cost as hundredths.",
+    "credited": "yen-cost-converted-as-if-it-had-pence"
+  },
+  {
+    "size": "large",
+    "file": "shop/importer.py",
+    "code": "start = self._checkpoints.get(job)",
+    "title": "The checkpoint makes the advised second import a no-op",
+    "body": "Rows read before are skipped, so rows whose codes were accepted afterwards never get their cost and stock.",
+    "credited": "import-again-skips-newly-linked-rows"
+  },
+  {
+    "size": "medium",
+    "file": "clinic/openings.py",
+    "code": "size: int",
+    "title": "Opening.size is minutes while Entry.size counts slots",
+    "body": "next_for compares the two directly.",
+    "credited": "waitlist-compares-slots-with-minutes"
+  }
+]

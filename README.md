@@ -17,9 +17,9 @@ Each suite has its own leaderboard below.
 
 ### Next: `long-horizon-validated-v4`
 
-`long-horizon-validated-v3` no longer separates the strongest models: two reach 100%, and recall does not fall as its diffs grow. `long-horizon-validated-v4` replaces its cases and is not in use yet. It has four Python cases with planted bugs, of about 750, 1,500, 2,300 and 5,000 changed lines, and a clean one of about 1,500. Each is written as one plausible pull request rather than generated from a template. The 32 planted bugs are all different, and each only shows when at least three places are read together. Every case has decoys that look wrong but are correct.
+`long-horizon-validated-v3` no longer separates the strongest models: two reach 100%, and recall does not fall as its diffs grow. `long-horizon-validated-v4` replaces its cases and is not in use yet. It has four Python cases with planted bugs, of about 750, 1,600, 2,500 and 4,800 changed lines, and a clean one of about 1,600. Each is written as one plausible pull request rather than generated from a template. Each defect case plants eight bugs of the same eight kinds, such as a unit mismatch or a stale cache, but all 32 are separate bugs with their own cause. Each depends on at least three places in the diff. Every case has decoys that look wrong but are correct.
 
-Before any result is published, the suite is piloted on five models, with results kept outside `results/raw/`. It is published only if the best pilot score is below 85%. v4 scores are never ranked with v3 scores.
+Before any result is published, the suite is piloted on five models, with `bench run --output` keeping its results outside `results/raw/` and the reports. It is published only if the best pilot score is below 85%. v4 scores are never ranked with v3 scores.
 
 `uv run python scripts/check_review_batches.py long-horizon-validated-v4` runs the installed `lgtmaybe` against a local stand-in endpoint and confirms that one prompt shows every place of each bug. It costs nothing. After editing a case, run `uv run python scripts/write_long_horizon_v4.py` to update its line numbers.
 

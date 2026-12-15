@@ -17,12 +17,17 @@
       "file": "billing/collector.py",
       "line": 13,
       "keywords": [
-        "gib",
-        "mib",
         "unit mismatch",
         "wrong unit",
         "1024x",
-        "1,024 times"
+        "1,024 times",
+        " gib",
+        "gib-day",
+        "`gib",
+        " mib",
+        "mebibyte",
+        "gibibyte",
+        " kib"
       ],
       "spans": [
         {
@@ -36,13 +41,13 @@
           "end": 28
         },
         {
-          "file": "billing/collector.py",
+          "file": "billing/plans.py",
           "start": 31,
-          "end": 36
+          "end": 56
         },
         {
           "file": "billing/plans.py",
-          "start": 12,
+          "start": 10,
           "end": 12
         }
       ]
@@ -63,7 +68,12 @@
         "any user",
         "access control",
         "require_member",
-        "permission"
+        "permission",
+        "listed account",
+        "accounts that are listed",
+        "expos",
+        "outsider",
+        "stranger"
       ],
       "spans": [
         {
@@ -127,7 +137,11 @@
         "half-open",
         "off-by-one",
         "off by one",
-        "end date"
+        "end date",
+        "inclusive",
+        "31st",
+        "day < end",
+        "last-day"
       ],
       "spans": [
         {
@@ -144,6 +158,16 @@
           "file": "billing/events.py",
           "start": 49,
           "end": 54
+        },
+        {
+          "file": "billing/invoices.py",
+          "start": 56,
+          "end": 63
+        },
+        {
+          "file": "billing/periods.py",
+          "start": 10,
+          "end": 17
         }
       ]
     },
@@ -157,7 +181,14 @@
         "does not limit",
         "no limit",
         "not limited",
-        "unmetered"
+        "unmetered",
+        "defaults to 0",
+        "default to 0",
+        "them to 0",
+        "limit is none",
+        "allowance is none",
+        "without an allowance",
+        "no allowance"
       ],
       "spans": [
         {
@@ -174,6 +205,11 @@
           "file": "billing/plans.py",
           "start": 26,
           "end": 28
+        },
+        {
+          "file": "billing/invoices.py",
+          "start": 56,
+          "end": 63
         }
       ]
     },

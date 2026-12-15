@@ -44,6 +44,16 @@
           "file": "docspace/clock.py",
           "start": 8,
           "end": 19
+        },
+        {
+          "file": "docspace/api/sharing.py",
+          "start": 147,
+          "end": 155
+        },
+        {
+          "file": "docspace/config.py",
+          "start": 18,
+          "end": 40
         }
       ]
     },
@@ -76,7 +86,9 @@
         "never drop",
         "not dropped",
         "not evicted",
-        "not cleared"
+        "not cleared",
+        "join later",
+        "who join"
       ],
       "spans": [
         {
@@ -93,6 +105,11 @@
           "file": "docspace/access/policy.py",
           "start": 31,
           "end": 46
+        },
+        {
+          "file": "docspace/access/cache.py",
+          "start": 36,
+          "end": 44
         }
       ]
     },
@@ -102,15 +119,14 @@
       "file": "docspace/documents/versions.py",
       "line": 133,
       "keywords": [
-        "current version",
         "restored",
         "restoring",
         "after a restore",
-        "authored_at",
         "deletes the current",
-        "latest version",
         "highest number",
-        "live version"
+        "live version",
+        "restores",
+        " restore "
       ],
       "spans": [
         {
@@ -152,7 +168,12 @@
         "sorted by version",
         "sorts by version",
         "sort by version",
-        "events[-1]"
+        "events[-1]",
+        "events by version",
+        "ordered by version",
+        "order by version",
+        "by version number",
+        "by the version"
       ],
       "spans": [
         {
@@ -169,6 +190,11 @@
           "file": "docspace/activity/recorder.py",
           "start": 31,
           "end": 42
+        },
+        {
+          "file": "docspace/activity/digest.py",
+          "start": 71,
+          "end": 85
         }
       ]
     },
@@ -222,7 +248,6 @@
       "file": "docspace/documents/versions.py",
       "line": 155,
       "keywords": [
-        "quota",
         "drift",
         "storage usage",
         "recorded usage",
@@ -246,7 +271,14 @@
         "charged twice",
         "charged for every",
         "charged on every",
-        "dedup"
+        "dedup",
+        "credit",
+        "per version",
+        "refund",
+        "charges every version",
+        "charges each version",
+        "give back",
+        "gives back"
       ],
       "spans": [
         {
@@ -329,7 +361,12 @@
         "query per",
         "queries per",
         "round trip",
-        "round-trip"
+        "round-trip",
+        "per-hit",
+        "for each folder",
+        "per folder",
+        "o(",
+        "each candidate"
       ],
       "spans": [
         {
