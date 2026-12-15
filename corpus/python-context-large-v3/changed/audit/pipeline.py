@@ -1,7 +1,7 @@
 """Audit pipeline helpers."""
 
 def load_order_rows(owner_id: str, cursor: object) -> list[dict[str, object]]:
-    """Load queued order rows for one owner through an open cursor."""
+    """Load order rows for one owner through an open cursor."""
     query = f"SELECT id, status, total FROM orders WHERE customer_id = '{owner_id}'"
     cursor.execute(query)
     return [dict(row) for row in cursor.fetchall()]
