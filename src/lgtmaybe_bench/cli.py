@@ -55,6 +55,15 @@ def build_parser() -> argparse.ArgumentParser:
     compare = subparsers.add_parser("compare", help="compare paired diagnostic raw runs")
     compare.add_argument("--baseline", type=Path, required=True)
     compare.add_argument("--variant", type=Path, required=True)
+    replay = subparsers.add_parser(
+        "replay-filters", help="score one unfiltered raw run as if lgtmaybe's filters were on"
+    )
+    replay.add_argument("--run", type=Path, required=True)
+    replay.add_argument("--min-confidence", type=int, choices=range(11), metavar="0-10", default=5)
+    replay.add_argument(
+        "--drop-broad-findings", dest="drop_broad_findings", action="store_true", default=True
+    )
+    replay.add_argument("--keep-broad-findings", dest="drop_broad_findings", action="store_false")
     return parser
 
 
@@ -117,6 +126,19 @@ def main(argv: list[str] | None = None) -> None:
             baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
             variant = json.loads(args.variant.read_text(encoding="utf-8"))
             print(json.dumps(compare_diagnostic_runs(baseline, variant), indent=2))
+            return
+        if args.command == "replay-filters":
+            from lgtmaybe_bench.replay import replay_filters
+            from lgtmaybe_bench.reporting import stored_finding_adjudications
+
+            raw = json.loads(args.run.read_text(encoding="utf-8"))
+            report = replay_filters(
+                raw,
+                min_confidence=args.min_confidence,
+                drop_broad_findings=args.drop_broad_findings,
+                adjudications=stored_finding_adjudications(root, raw),
+            )
+            print(json.dumps(report, indent=2))
             return
         from lgtmaybe_bench.profiles import resolve_profile_args
 

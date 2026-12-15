@@ -389,9 +389,11 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     executable_parts = [executable] if isinstance(executable, str) else executable
     version = _lgtmaybe_version(executable_parts)
     lens_supported = _review_option_supported(executable_parts, FEATURE_COMPLETENESS_OPTION)
+    # The probe returns "lgtmaybe X.Y.Z"; name the release once in error messages.
+    release = f"lgtmaybe {version.removeprefix('lgtmaybe ')}"
     if not lens_supported and _has_feature_completeness_entry(cases):
         raise ValueError(
-            f"{suite.id} has feature-completeness cases but lgtmaybe {version} does not list "
+            f"{suite.id} has feature-completeness cases but {release} does not list "
             f"{FEATURE_COMPLETENESS_OPTION}; upgrade lgtmaybe, or run the previous suite with "
             "--suite breadth-validated"
         )
@@ -403,7 +405,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     ):
         if not supported and value != unfiltered:
             raise ValueError(
-                f"{profile.id} asks for {option} but lgtmaybe {version} does not list it; "
+                f"{profile.id} asks for {option} but {release} does not list it; "
                 "upgrade lgtmaybe, or drop the filter override"
             )
     config = RunConfig(

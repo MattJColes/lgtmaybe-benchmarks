@@ -546,13 +546,16 @@ def overall_score(recall: float, precision: float) -> float:
     return (1 + PRECISION_WEIGHT) * precision * recall / denominator
 
 
-def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
-    """Classify each finding once and count each planted bug once."""
-    unmatched_expected = set(range(len(case.expected)))
-    caught_by_lens: dict[str, int] = {}
-    forbidden_hits = unexpected = 0
-    adjudicable = len(findings)
+def classify_case_findings(
+    case: CaseTruth, findings: tuple[Finding, ...]
+) -> list[tuple[str, int | None]]:
+    """Each finding's class under :func:`score_case`, with the planted bug it caught.
 
+    The class is ``true_positive``, ``forbidden`` or ``unexpected``. Each planted
+    bug is caught at most once, by the first finding that matches it.
+    """
+    unmatched_expected = set(range(len(case.expected)))
+    classes: list[tuple[str, int | None]] = []
     for finding in findings:
         expected_match = next(
             (
@@ -563,14 +566,31 @@ def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
             None,
         )
         if expected_match is not None:
+            unmatched_expected.remove(expected_match)
+            classes.append(("true_positive", expected_match))
+        elif any(_matches(finding, entry) for entry in case.forbidden):
+            classes.append(("forbidden", None))
+        else:
+            classes.append(("unexpected", None))
+    return classes
+
+
+def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
+    """Classify each finding once and count each planted bug once."""
+    unmatched_expected = set(range(len(case.expected)))
+    caught_by_lens: dict[str, int] = {}
+    forbidden_hits = unexpected = 0
+    adjudicable = len(findings)
+
+    for classification, expected_match in classify_case_findings(case, findings):
+        if expected_match is not None:
             entry = case.expected[expected_match]
             unmatched_expected.remove(expected_match)
             caught_by_lens[entry.lens] = caught_by_lens.get(entry.lens, 0) + 1
-            continue
-        if any(_matches(finding, entry) for entry in case.forbidden):
+        elif classification == "forbidden":
             forbidden_hits += 1
-            continue
-        unexpected += 1
+        else:
+            unexpected += 1
 
     caught = len(case.expected) - len(unmatched_expected)
     planted = len(case.expected)
@@ -597,6 +617,59 @@ def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
             lens: (caught_by_lens.get(lens, 0), total) for lens, total in sorted(totals.items())
         },
     )
+
+
+def classify_suite_findings(
+    case: CaseTruth, findings: tuple[Finding, ...], adjudications: dict[str, str] | None = None
+) -> list[tuple[str, int | None]]:
+    """Each finding's class under :func:`score_suite`, with the planted bug it caught.
+
+    The class is ``true_positive``, ``duplicate``, ``forbidden``, ``unexpected_near``,
+    ``clean_case``, ``adjudicated``, ``invalid`` or ``unadjudicated``; a stored
+    adjudication overrides the matcher. A planted bug is caught at most once.
+    """
+    overrides = adjudications or {}
+    matched_expected: set[int] = set()
+    classes: list[tuple[str, int | None]] = []
+    for finding in findings:
+        matching_expected = [
+            index for index, entry in enumerate(case.expected) if _matches(finding, entry)
+        ]
+        available_match = next(
+            (index for index in matching_expected if index not in matched_expected), None
+        )
+        if case.clean:
+            classification = "clean_case"
+        elif available_match is not None:
+            classification = "true_positive"
+        elif matching_expected:
+            classification = "duplicate"
+        elif any(_matches(finding, entry) for entry in case.forbidden):
+            classification = "forbidden"
+        elif any(_near(finding, entry) for entry in (*case.expected, *case.forbidden)):
+            classification = "unexpected_near"
+        else:
+            classification = "unadjudicated"
+
+        finding_id = finding.raw.get("finding_id")
+        override = overrides.get(finding_id) if isinstance(finding_id, str) else None
+        if override is not None:
+            if override not in ADJUDICATION_CLASSES:
+                raise ValueError(f"invalid adjudication classification: {override}")
+            classification = {
+                "true_positive": "true_positive",
+                "false_positive": "adjudicated",
+                "duplicate": "duplicate",
+                "invalid_case_evidence": "invalid",
+                "unadjudicated": "unadjudicated",
+            }[override]
+
+        caught_match = None
+        if classification == "true_positive" and available_match is not None:
+            matched_expected.add(available_match)
+            caught_match = available_match
+        classes.append((classification, caught_match))
+    return classes
 
 
 def score_suite(
@@ -635,46 +708,14 @@ def score_suite(
                 cell = (case.language, entry.lens)
                 cell_totals[cell] = cell_totals.get(cell, 0) + 1
 
-        matched_expected: set[int] = set()
-        for finding in observation.findings:
-            matching_expected = [
-                index for index, entry in enumerate(case.expected) if _matches(finding, entry)
-            ]
-            available_match = next(
-                (index for index in matching_expected if index not in matched_expected), None
-            )
-            if case.clean:
-                classification = "clean_case"
-            elif available_match is not None:
-                classification = "true_positive"
-            elif matching_expected:
-                classification = "duplicate"
-            elif any(_matches(finding, entry) for entry in case.forbidden):
-                classification = "forbidden"
-            elif any(_near(finding, entry) for entry in (*case.expected, *case.forbidden)):
-                classification = "unexpected_near"
-            else:
-                classification = "unadjudicated"
-
-            finding_id = finding.raw.get("finding_id")
-            override = overrides.get(finding_id) if isinstance(finding_id, str) else None
-            if override is not None:
-                if override not in ADJUDICATION_CLASSES:
-                    raise ValueError(f"invalid adjudication classification: {override}")
-                classification = {
-                    "true_positive": "true_positive",
-                    "false_positive": "adjudicated",
-                    "duplicate": "duplicate",
-                    "invalid_case_evidence": "invalid",
-                    "unadjudicated": "unadjudicated",
-                }[override]
-
+        for classification, caught_match in classify_suite_findings(
+            case, observation.findings, overrides
+        ):
             if classification == "true_positive":
                 true_positives += 1
-                if available_match is not None:
-                    matched_expected.add(available_match)
+                if caught_match is not None:
                     caught += 1
-                    entry = case.expected[available_match]
+                    entry = case.expected[caught_match]
                     if case.language in CORE_LANGUAGES:
                         cell = (case.language, entry.lens)
                         cell_caught[cell] = cell_caught.get(cell, 0) + 1
