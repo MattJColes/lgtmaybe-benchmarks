@@ -48,9 +48,15 @@
       "keywords": [
         "factory",
         "indirection",
-        "direct collection"
+        "direct collection",
+        "directly",
+        "literal",
+        "single-use"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "alternate_lines": [
+        8
+      ]
     }
   ],
   "forbidden": []
