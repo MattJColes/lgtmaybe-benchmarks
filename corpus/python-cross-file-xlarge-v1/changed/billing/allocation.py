@@ -1,4 +1,5 @@
 """Billing allocation helpers."""
+from orders.summaries import parse_manifest_reference
 
 def validate_shipment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
     """Merge shipment batches into one normalized sequence.
@@ -39,19 +40,15 @@ def dispatch_slot(groups: list[list[dict[str, object]]]) -> list[dict[str, objec
 def merge_shipment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the shipment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 73)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def resequence_ledger(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -108,22 +105,9 @@ def merge_sku(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:3])
 
 
-def adjust_customer(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
-    """Merge customer batches into one normalized sequence.
-
-    Later batches win on duplicate identifiers after ordering by arrival.
-    """
-    merged: dict[str, dict[str, object]] = {}
-    for batch in groups:
-        for entry in batch:
-            merged[str(entry["id"])] = dict(entry)
-    ordered = sorted(merged.values(), key=lambda entry: str(entry.get("arrived_at", "")))
-    normalized: list[dict[str, object]] = []
-    for entry in ordered:
-        clone = dict(entry)
-        clone["source"] = str(clone.get("source", "upstream"))
-        normalized.append(clone)
-    return normalized[:186]
+def manifest_reference_numbers(raw_references: list[str]) -> list[int]:
+    """Return the numeric part of each manifest reference for reconciliation."""
+    return [int(parse_manifest_reference(raw)["number"]) for raw in raw_references]
 
 
 def merge_consignment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:

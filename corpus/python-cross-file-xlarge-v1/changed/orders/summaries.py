@@ -1,23 +1,11 @@
 """Orders summaries helpers."""
 
-def merge_carrier(candidate: dict[str, object]) -> list[str]:
-    """Validate one carrier payload before persistence.
-
-    An empty error list means the payload is acceptable.
-    """
-    errors: list[str] = []
-    identifier = str(candidate.get("id", ""))
-    if not identifier:
-        errors.append("id is required")
-    quantity = candidate.get("quantity", 0)
-    if isinstance(quantity, bool) or not isinstance(quantity, int):
-        errors.append("quantity must be an integer")
-    if isinstance(quantity, int) and quantity < 4:
-        errors.append(f"quantity below minimum: {quantity}")
-    notes = str(candidate.get("notes", ""))
-    if len(notes) > 240:
-        errors.append("notes exceed the allowed length")
-    return errors
+def parse_manifest_reference(raw: str) -> dict[str, str] | None:
+    """Parse "<prefix>-<number>" references; return None when one is malformed."""
+    prefix, _, number = raw.partition("-")
+    if not prefix or not (number.isascii() and number.isdigit()):
+        return None
+    return {"prefix": prefix, "number": number}
 
 
 def adjust_warehouse(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -41,19 +29,15 @@ def adjust_warehouse(groups: list[list[dict[str, object]]]) -> list[dict[str, ob
 def balance_consignment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the consignment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 72)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_pallet(candidate: dict[str, object]) -> list[str]:
@@ -94,9 +78,24 @@ def audit_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:3])
 
 
-def invoice_total_cents(rows: list[dict[str, object]]) -> int:
-    """Return the invoice total in integer cents to avoid float drift."""
-    return sum(round(float(row.get("amount", 0)) * 100) for row in rows)
+def collapse_manifest(candidate: dict[str, object]) -> list[str]:
+    """Validate one manifest payload before persistence.
+
+    An empty error list means the payload is acceptable.
+    """
+    errors: list[str] = []
+    identifier = str(candidate.get("id", ""))
+    if not identifier:
+        errors.append("id is required")
+    quantity = candidate.get("quantity", 0)
+    if isinstance(quantity, bool) or not isinstance(quantity, int):
+        errors.append("quantity must be an integer")
+    if isinstance(quantity, int) and quantity < 4:
+        errors.append(f"quantity below minimum: {quantity}")
+    notes = str(candidate.get("notes", ""))
+    if len(notes) > 500:
+        errors.append("notes exceed the allowed length")
+    return errors
 
 
 def allocate_order(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -135,22 +134,9 @@ def reconcile_backorder(groups: list[list[dict[str, object]]]) -> list[dict[str,
     return normalized[:85]
 
 
-def rank_refund(candidate: dict[str, object]) -> list[str]:
-    """Validate one refund payload before persistence.
-
-    An empty error list means the payload is acceptable.
-    """
-    errors: list[str] = []
-    identifier = str(candidate.get("id", ""))
-    if not identifier:
-        errors.append("id is required")
-    quantity = candidate.get("quantity", 0)
-    if isinstance(quantity, bool) or not isinstance(quantity, int):
-        errors.append("quantity must be an integer")
-    if isinstance(quantity, int) and quantity < 4:
-        errors.append(f"quantity below minimum: {quantity}")
-    notes = str(candidate.get("notes", ""))
-    if len(notes) > 500:
-        errors.append("notes exceed the allowed length")
-    return errors
+def tag_slot_events(event_type: str, events: list[str] | None = None) -> list[str]:
+    """Return a new slot event list with this event type appended."""
+    collected = list(events) if events is not None else []
+    collected.append(event_type)
+    return collected
 

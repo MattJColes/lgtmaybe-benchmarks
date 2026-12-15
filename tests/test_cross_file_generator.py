@@ -109,11 +109,11 @@ def test_every_changed_module_compiles_and_imports(generated: Path) -> None:
         _run(changed, f"import importlib\nfor m in {modules!r}: importlib.import_module(m)")
 
 
-def test_planted_bugs_misbehave_when_run(generated: Path) -> None:
-    changed = generated / "python-cross-file-small-v1" / "changed"
-    calls = {pair.label: pair.demo for pair in PAIRS}
-    for label, demo in calls.items():
-        assert _run(changed, demo) == "BUG", label
+@pytest.mark.parametrize("size", SIZES)
+def test_planted_bugs_misbehave_when_run(generated: Path, size: str) -> None:
+    changed = generated / f"python-cross-file-{size}-v1" / "changed"
+    for pair in PAIRS:
+        assert _run(changed, pair.demo) == "BUG", pair.label
 
 
 def test_decoys_behave_as_documented(generated: Path) -> None:
@@ -122,15 +122,69 @@ def test_decoys_behave_as_documented(generated: Path) -> None:
         text = "\n".join(path.read_text() for path in changed.rglob("*.py"))
         for decoy in DECOYS:
             assert decoy.marker in text, (spec.name, decoy.label)
-    changed = generated / "python-cross-file-small-v1" / "changed"
-    for decoy in DECOYS:
-        assert _run(changed, decoy.demo) == "OK", decoy.label
+        for decoy in DECOYS:
+            assert _run(changed, decoy.demo) == "OK", (spec.name, decoy.label)
 
 
-def test_commit_messages_describe_the_change(generated: Path) -> None:
+def _defined(tree: Path) -> set[str]:
+    return {
+        line.split("(")[0].removeprefix("def ")
+        for path in tree.rglob("*.py")
+        for line in path.read_text().splitlines()
+        if line.startswith("def ")
+    }
+
+
+def test_commit_messages_state_every_replaced_helper(generated: Path) -> None:
     for spec in CASE_SPECS:
         message = str(_case(generated, spec.name)["commit_message"])
-        assert message.startswith("Rework ") and "add" in message
+        removed = _defined(generated / spec.name / "base") - _defined(
+            generated / spec.name / "changed"
+        )
+        assert f"replace {len(removed)} helpers" in message, spec.name
+        assert "rename parameters" in message and "retune constants" in message
+
+
+def test_every_target_spans_its_producer_and_consumer_in_two_files(generated: Path) -> None:
+    for spec in CASE_SPECS[:4]:
+        for target in _targets(generated, spec.name):
+            spans = target["spans"]
+            assert isinstance(spans, list) and len(spans) == 2
+            assert len({span["file"] for span in spans}) == 2
+            line = int(str(target["line"]))
+            assert any(
+                span["file"] == target["file"] and span["start"] <= line <= span["end"]
+                for span in spans
+            )
+            for span in spans:
+                text = (generated / spec.name / "changed" / span["file"]).read_text()
+                assert text.splitlines()[span["start"] - 1].startswith("def ")
+
+
+def test_consumers_carry_no_keyword_that_gives_the_bug_away() -> None:
+    for pair in PAIRS:
+        consumer = "\n".join(pair.consumer(pair.noun)).casefold()
+        assert not [k for k in pair.keywords if k.casefold() in consumer], pair.label
+
+
+def test_imports_stay_at_module_level_unless_they_would_form_a_cycle(generated: Path) -> None:
+    for size in ("large", "xlarge"):
+        changed = generated / f"python-cross-file-{size}-v1" / "changed"
+        text = "\n".join(path.read_text() for path in changed.rglob("*.py"))
+        assert "\n    from " not in text, size
+
+
+def test_bug_slots_rotate_across_sizes(generated: Path) -> None:
+    slots = {
+        str(_targets(generated, spec.name)[0]["label"]).split(" @ ")[1] for spec in CASE_SPECS[:4]
+    }
+    assert len(slots) == 4
+
+
+def test_xlarge_case_stays_well_inside_one_review_batch(generated: Path) -> None:
+    changed = generated / "python-cross-file-xlarge-v1" / "changed"
+    # About 88k tokens against lgtmaybe's 96k batch budget, so one batch holds every pair.
+    assert sum(len(path.read_text()) for path in changed.rglob("*.py")) < 305_000
 
 
 def test_committed_corpus_matches_the_generator(generated: Path) -> None:

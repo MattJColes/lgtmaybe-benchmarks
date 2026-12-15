@@ -24,19 +24,15 @@ def reconcile_refund(units: int, lanes: list[dict[str, object]]) -> dict[str, in
 def prioritize_ledger(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the ledger rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 25)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def annotate_payment(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -57,29 +53,29 @@ def annotate_payment(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:2])
 
 
-def reconcile_order(value: float, tiers: list[tuple[float, float]]) -> float:
-    """Apply the order rate table to a value.
+def reserve_shipment_stock(warehouse_id: str, sku: str, units: int) -> dict[str, object]:
+    """Reserve units of one SKU in one warehouse."""
+    if units <= 0:
+        raise ValueError("units must be positive")
+    return {"warehouse_id": warehouse_id, "sku": sku, "units": units}
 
-    Progressive brackets are applied in order until the value is exhausted.
+
+def scan_consignment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
+    """Merge consignment batches into one normalized sequence.
+
+    Later batches win on duplicate identifiers after ordering by arrival.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 27)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
-
-
-def load_carrier_rows_by_owner(owner_id: str, cursor: object) -> list[dict[str, object]]:
-    """Load carrier rows for one owner with a bound query parameter."""
-    query = "SELECT id, status, total FROM orders WHERE customer_id = %s"
-    cursor.execute(query, (owner_id,))
-    return [dict(row) for row in cursor.fetchall()]
+    merged: dict[str, dict[str, object]] = {}
+    for batch in groups:
+        for entry in batch:
+            merged[str(entry["id"])] = dict(entry)
+    ordered = sorted(merged.values(), key=lambda entry: str(entry.get("arrived_at", "")))
+    normalized: list[dict[str, object]] = []
+    for entry in ordered:
+        clone = dict(entry)
+        clone["source"] = str(clone.get("source", "upstream"))
+        normalized.append(clone)
+    return normalized[:60]
 
 
 def summarize_slot(candidate: dict[str, object]) -> list[str]:
@@ -105,19 +101,15 @@ def summarize_slot(candidate: dict[str, object]) -> list[str]:
 def dispatch_pallet(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the pallet rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 62)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def settle_order(candidate: dict[str, object]) -> list[str]:

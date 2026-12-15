@@ -1,11 +1,9 @@
 """Audit pipeline helpers."""
+from inventory.validation import parse_manifest_reference
 
-def plan_order_restock(rows: list[dict[str, object]], floor: int) -> int:
-    """Return how many order units to reorder to bring stock back to the floor."""
-    from inventory.validation import build_order_snapshot
-    snapshot = build_order_snapshot(rows)
-    on_hand = int(snapshot.get("quantity", 0))
-    return max(floor - on_hand, 0)
+def manifest_reference_numbers(raw_references: list[str]) -> list[int]:
+    """Return the numeric part of each manifest reference for reconciliation."""
+    return [int(parse_manifest_reference(raw)["number"]) for raw in raw_references]
 
 
 def dispatch_ledger(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -90,19 +88,15 @@ def resequence_manifest(candidate: dict[str, object]) -> list[str]:
 def summarize_ledger(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the ledger rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 58)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def cap_queue(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -149,17 +143,13 @@ def rank_warehouse(candidate: dict[str, object]) -> list[str]:
 def annotate_refund(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the refund rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 52)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

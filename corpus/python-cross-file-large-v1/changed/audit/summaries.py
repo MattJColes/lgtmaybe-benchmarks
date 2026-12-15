@@ -60,33 +60,25 @@ def adjust_customer(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:3])
 
 
-def quote_tariff_totals(
-    region: str, amounts: dict[str, float], rates: dict[tuple[str, str], float]
-) -> dict[str, float]:
-    """Convert each currency amount for one region into the base currency."""
-    from ledger.pipeline import tariff_exchange_rate
-    return {
-        currency: round(amount * tariff_exchange_rate(region, currency, rates), 2)
-        for currency, amount in amounts.items()
-    }
+def reserve_shipment_stock(warehouse_id: str, sku: str, units: int) -> dict[str, object]:
+    """Reserve units of one SKU in one warehouse."""
+    if units <= 0:
+        raise ValueError("units must be positive")
+    return {"warehouse_id": warehouse_id, "sku": sku, "units": units}
 
 
 def normalize_ledger(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the ledger rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 79)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_payment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -153,17 +145,13 @@ def merge_payment(candidate: dict[str, object]) -> list[str]:
 def normalize_batch(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the batch rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 85)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

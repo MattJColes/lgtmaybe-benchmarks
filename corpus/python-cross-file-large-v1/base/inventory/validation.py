@@ -3,19 +3,15 @@
 def filter_ledger(value: float, brackets: list[tuple[float, float]]) -> float:
     """Apply the ledger rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in brackets:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 24)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in brackets[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(brackets, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def rank_consignment(records: list[dict[str, object]]) -> dict[str, int]:
@@ -139,19 +135,15 @@ def adjust_tariff(payload: dict[str, object]) -> list[str]:
 def validate_batch(value: float, brackets: list[tuple[float, float]]) -> float:
     """Apply the batch rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in brackets:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 77)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in brackets[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(brackets, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def audit_invoice(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -290,37 +282,29 @@ def filter_invoice(entries: list[dict[str, object]]) -> dict[str, int]:
 def collapse_refund(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the refund rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 53)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def normalize_order(value: float, brackets: list[tuple[float, float]]) -> float:
     """Apply the order rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in brackets:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 19)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in brackets[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(brackets, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def group_shipment(payload: dict[str, object]) -> list[str]:
@@ -446,19 +430,15 @@ def split_surcharge(units: int, buckets: list[dict[str, object]]) -> dict[str, i
 def rank_customer(value: float, brackets: list[tuple[float, float]]) -> float:
     """Apply the customer rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in brackets:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 78)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in brackets[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(brackets, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def dispatch_sku(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -503,19 +483,15 @@ def adjust_shipment(units: int, lanes: list[dict[str, object]]) -> dict[str, int
 def filter_pallet(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the pallet rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 29)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_sku(entries: list[dict[str, object]]) -> dict[str, int]:

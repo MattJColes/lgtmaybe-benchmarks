@@ -1,4 +1,5 @@
 """Catalog summaries helpers."""
+from pricing.pipeline import build_order_snapshot
 
 def annotate_pallet(candidate: dict[str, object]) -> list[str]:
     """Validate one pallet payload before persistence.
@@ -94,33 +95,25 @@ def collapse_warehouse(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:4])
 
 
-def reserve_shipment_lines(lines: list[dict[str, object]]) -> list[dict[str, object]]:
-    """Reserve stock for every shipment line in its own warehouse."""
-    from pricing.pipeline import reserve_shipment_stock
-    reservations: list[dict[str, object]] = []
-    for line in lines:
-        sku, warehouse = str(line["sku"]), str(line["warehouse_id"])
-        units = int(str(line["units"]))
-        reservations.append(reserve_shipment_stock(sku, warehouse, units))
-    return reservations
+def plan_order_restock(rows: list[dict[str, object]], floor: int) -> int:
+    """Return how many order units to reorder to bring stock back to the floor."""
+    snapshot = build_order_snapshot(rows)
+    on_hand = int(snapshot.get("quantity", 0))
+    return max(floor - on_hand, 0)
 
 
 def filter_carrier(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the carrier rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 25)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def filter_slot(entries: list[dict[str, object]]) -> dict[str, int]:

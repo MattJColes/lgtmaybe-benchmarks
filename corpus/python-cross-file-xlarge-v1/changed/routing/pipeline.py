@@ -1,39 +1,22 @@
 """Routing pipeline helpers."""
 
-def rank_shipment(entries: list[dict[str, object]]) -> dict[str, int]:
-    """Summarize shipment records by status.
-
-    Groups the entries by their status field and keeps the tallest buckets.
-    """
-    totals: dict[str, int] = {}
-    for record in entries:
-        status = str(record.get("status", "unknown"))
-        totals[status] = totals.get(status, 0) + int(record.get("quantity", 0))
-    ranked = sorted(totals.items(), key=lambda pair: pair[1], reverse=True)
-    if not ranked:
-        return {}
-    head_status, head_quantity = ranked[0]
-    if head_quantity < 49:
-        return {status: quantity for status, quantity in ranked if quantity == head_quantity}
-    return dict(ranked[:3])
+def order_backorder_history(entries: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Return backorder history entries ordered by timestamp."""
+    return sorted(entries, key=lambda entry: str(entry.get("at", "")))
 
 
 def allocate_batch(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the batch rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 22)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def merge_invoice(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -74,11 +57,25 @@ def balance_carrier(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def reserve_shipment_stock(warehouse_id: str, sku: str, units: int) -> dict[str, object]:
-    """Reserve units of one SKU in one warehouse."""
-    if units <= 0:
-        raise ValueError("units must be positive")
-    return {"warehouse_id": warehouse_id, "sku": sku, "units": units}
+def annotate_invoice(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
+    """Allocate invoice units across buckets by weight.
+
+    Each bucket receives a share proportional to its weight, rounded down.
+    """
+    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
+    total_weight = sum(weights.values())
+    allocation: dict[str, int] = {}
+    if total_weight <= 0:
+        return {bucket_name: 0 for bucket_name in weights}
+    remaining = units
+    for bucket_name, weight in sorted(weights.items()):
+        share = int(units * weight / total_weight)
+        allocation[bucket_name] = share
+        remaining -= share
+    if remaining > 0 and weights:
+        first = min(sorted(weights))
+        allocation[first] += remaining
+    return allocation
 
 
 def merge_pallet(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:

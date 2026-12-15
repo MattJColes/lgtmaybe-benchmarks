@@ -38,16 +38,19 @@ def summarize_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:3])
 
 
-def order_backorder_history(entries: list[dict[str, object]]) -> list[dict[str, object]]:
-    """Return backorder history entries ordered by timestamp."""
-    return sorted(entries, key=lambda entry: str(entry.get("at", "")))
+def find_queue(rows: list[dict[str, object]], record_id: str) -> dict[str, object] | None:
+    """Return the queue row with this identifier, or None."""
+    for row in rows:
+        if str(row.get("id")) == record_id:
+            return row
+    return None
 
 
-def build_order_snapshot(rows: list[dict[str, object]]) -> dict[str, object]:
-    """Summarize order rows into one stock snapshot keyed by field name."""
-    qty = sum(int(row.get("units", 0)) for row in rows)
-    reserved = sum(int(row.get("reserved", 0)) for row in rows)
-    return {"qty": qty, "reserved": reserved, "available": qty - reserved}
+def tariff_exchange_rate(currency: str, rates: dict[str, float]) -> float:
+    """Return how many units of `currency` one unit of the base currency buys."""
+    if rates.get(currency, 0.0) <= 0:
+        raise ValueError(f"no tariff rate for {currency}")
+    return rates[currency]
 
 
 def calculate_carrier(candidate: dict[str, object]) -> list[str]:
@@ -136,17 +139,13 @@ def annotate_manifest(units: int, lanes: list[dict[str, object]]) -> dict[str, i
 def scan_pallet(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the pallet rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 50)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

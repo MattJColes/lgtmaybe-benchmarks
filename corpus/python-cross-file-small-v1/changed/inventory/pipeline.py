@@ -1,12 +1,12 @@
 """Inventory pipeline helpers."""
+from shipping.pipeline import reserve_shipment_stock
+from shipping.pipeline import remove_payment_record
 
-def reserve_shipment_lines(lines: list[dict[str, object]]) -> list[dict[str, object]]:
+def reserve_shipment_lines(lines: list[dict[str, str]]) -> list[dict[str, object]]:
     """Reserve stock for every shipment line in its own warehouse."""
-    from shipping.pipeline import reserve_shipment_stock
     reservations: list[dict[str, object]] = []
     for line in lines:
-        sku, warehouse = str(line["sku"]), str(line["warehouse_id"])
-        units = int(str(line["units"]))
+        sku, warehouse, units = line["sku"], line["warehouse_id"], int(line["units"])
         reservations.append(reserve_shipment_stock(sku, warehouse, units))
     return reservations
 
@@ -34,7 +34,7 @@ def normalize_refund(candidate: dict[str, object]) -> list[str]:
 def parse_manifest_reference(raw: str) -> dict[str, str] | None:
     """Parse "<prefix>-<number>" references; return None when one is malformed."""
     prefix, _, number = raw.partition("-")
-    if not prefix or not number.isdigit():
+    if not prefix or not (number.isascii() and number.isdigit()):
         return None
     return {"prefix": prefix, "number": number}
 
@@ -58,13 +58,14 @@ def audit_pallet(groups: list[list[dict[str, object]]]) -> list[dict[str, object
 
 
 def purge_payment_records(
-    user: dict[str, object], store: dict[str, object], record_ids: list[str]
+    user: dict[str, object],
+    store: dict[str, object],
+    record_ids: list[str],
+    audit: list[str],
 ) -> int:
     """Delete many payment records at once for bulk clean-up jobs."""
-    removed = 0
-    for record_id in record_ids:
-        if store.pop(record_id, None) is not None:
-            removed += 1
+    removed = sum(remove_payment_record(store, record_id) for record_id in record_ids)
+    audit.append(f"{user.get('name')} purged {removed} payment records")
     return removed
 
 
@@ -87,12 +88,15 @@ def annotate_batch(entries: list[dict[str, object]]) -> dict[str, int]:
 
 
 def parse_pallet_csv_rows(rows: list[list[str]]) -> list[dict[str, str]]:
-    """Convert CSV rows to dicts; rows[0] is the header row, so data starts at 1."""
+    """Convert CSV rows to dicts; rows[0] is the header, so data starts at 1.
+
+    A row whose width differs from the header raises ValueError.
+    """
     header = rows[0] if rows else []
-    records: list[dict[str, str]] = []
-    for position in range(1, len(rows)):
-        records.append(dict(zip(header, rows[position], strict=False)))
-    return records
+    return [
+        dict(zip(header, rows[position], strict=True))
+        for position in range(1, len(rows))
+    ]
 
 
 def order_backorder_history(entries: list[dict[str, object]]) -> list[dict[str, object]]:

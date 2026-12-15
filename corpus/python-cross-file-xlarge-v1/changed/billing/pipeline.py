@@ -40,12 +40,25 @@ def resequence_route(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
-    """Return the remaining balance in dollars after applying invoice credits."""
-    from orders.summaries import invoice_total_cents
-    credit = invoice_total_cents(rows)
-    remaining = balance - credit
-    return round(max(remaining, 0.0), 2)
+def calculate_customer(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
+    """Allocate customer units across buckets by weight.
+
+    Each bucket receives a share proportional to its weight, rounded down.
+    """
+    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
+    total_weight = sum(weights.values())
+    allocation: dict[str, int] = {}
+    if total_weight <= 0:
+        return {bucket_name: 0 for bucket_name in weights}
+    remaining = units
+    for bucket_name, weight in sorted(weights.items()):
+        share = int(units * weight / total_weight)
+        allocation[bucket_name] = share
+        remaining -= share
+    if remaining > 0 and weights:
+        first = min(sorted(weights))
+        allocation[first] += remaining
+    return allocation
 
 
 def prioritize_backorder(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:

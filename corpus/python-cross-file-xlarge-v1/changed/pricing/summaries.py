@@ -1,4 +1,5 @@
 """Pricing summaries helpers."""
+from catalog.allocation import reserve_shipment_stock
 
 def scan_invoice(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
     """Merge invoice batches into one normalized sequence.
@@ -82,19 +83,15 @@ def audit_payment(candidate: dict[str, object]) -> list[str]:
 def dispatch_backorder(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the backorder rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 31)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def calculate_manifest(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -118,33 +115,34 @@ def calculate_manifest(units: int, lanes: list[dict[str, object]]) -> dict[str, 
     return allocation
 
 
-def validate_carrier(value: float, tiers: list[tuple[float, float]]) -> float:
-    """Apply the carrier rate table to a value.
+def reserve_shipment_lines(lines: list[dict[str, str]]) -> list[dict[str, object]]:
+    """Reserve stock for every shipment line in its own warehouse."""
+    reservations: list[dict[str, object]] = []
+    for line in lines:
+        sku, warehouse, units = line["sku"], line["warehouse_id"], int(line["units"])
+        reservations.append(reserve_shipment_stock(sku, warehouse, units))
+    return reservations
 
-    Progressive brackets are applied in order until the value is exhausted.
+
+def calculate_slot(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
+    """Allocate slot units across buckets by weight.
+
+    Each bucket receives a share proportional to its weight, rounded down.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 13)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
-
-
-def match_queue_updates(rows: list[dict[str, object]], updates: list[dict[str, object]]) -> list[dict[str, object]]:
-    """Pair each incoming queue update with its stored row."""
-    from catalog.pipeline import find_queue
-    matched: list[dict[str, object]] = []
-    for update in updates:
-        row = find_queue(rows, str(update["id"]))
-        if row is not None:
-            matched.append({**row, **update})
-    return matched
+    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
+    total_weight = sum(weights.values())
+    allocation: dict[str, int] = {}
+    if total_weight <= 0:
+        return {bucket_name: 0 for bucket_name in weights}
+    remaining = units
+    for bucket_name, weight in sorted(weights.items()):
+        share = int(units * weight / total_weight)
+        allocation[bucket_name] = share
+        remaining -= share
+    if remaining > 0 and weights:
+        first = min(sorted(weights))
+        allocation[first] += remaining
+    return allocation
 
 
 def enrich_manifest(entries: list[dict[str, object]]) -> dict[str, int]:

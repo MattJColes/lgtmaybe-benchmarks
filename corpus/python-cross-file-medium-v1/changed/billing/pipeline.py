@@ -1,11 +1,11 @@
 """Billing pipeline helpers."""
+from pricing.pipeline import build_order_snapshot
 
-def plan_order_restock(rows: list[dict[str, object]], floor: int) -> int:
-    """Return how many order units to reorder to bring stock back to the floor."""
-    from orders.pipeline import build_order_snapshot
-    snapshot = build_order_snapshot(rows)
-    on_hand = int(snapshot.get("quantity", 0))
-    return max(floor - on_hand, 0)
+def recent_backorder_history(entries: list[dict[str, object]], limit: int) -> list[dict[str, object]]:
+    """Return the newest backorder history entries first, at most `limit` of them."""
+    from orders.pipeline import order_backorder_history
+    ordered = order_backorder_history(entries)
+    return ordered[:limit]
 
 
 def split_order(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -71,15 +71,18 @@ def validate_pallet(units: int, lanes: list[dict[str, object]]) -> dict[str, int
     return allocation
 
 
-def quote_tariff_totals(
-    region: str, amounts: dict[str, float], rates: dict[tuple[str, str], float]
-) -> dict[str, float]:
-    """Convert each currency amount for one region into the base currency."""
-    from orders.pipeline import tariff_exchange_rate
-    return {
-        currency: round(amount * tariff_exchange_rate(region, currency, rates), 2)
-        for currency, amount in amounts.items()
-    }
+def remove_payment_record(store: dict[str, object], record_id: str) -> bool:
+    """Remove one payment record, reporting whether it existed; no permission check."""
+    return store.pop(record_id, None) is not None
+
+
+def delete_payment(
+    user: dict[str, object], store: dict[str, object], record_id: str
+) -> None:
+    """Delete one payment record; only admins may delete."""
+    if user.get("role") != "admin":
+        raise PermissionError("admin role required")
+    remove_payment_record(store, record_id)
 
 
 def filter_consignment(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -124,25 +127,20 @@ def resequence_warehouse(units: int, lanes: list[dict[str, object]]) -> dict[str
 def enrich_payment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the payment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 89)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
-def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
-    """Return the remaining balance in dollars after applying invoice credits."""
-    from pricing.pipeline import invoice_total_cents
-    credit = invoice_total_cents(rows)
-    remaining = balance - credit
-    return round(max(remaining, 0.0), 2)
+def plan_order_restock(rows: list[dict[str, object]], floor: int) -> int:
+    """Return how many order units to reorder to bring stock back to the floor."""
+    snapshot = build_order_snapshot(rows)
+    on_hand = int(snapshot.get("quantity", 0))
+    return max(floor - on_hand, 0)
 

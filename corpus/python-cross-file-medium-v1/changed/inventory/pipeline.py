@@ -1,4 +1,5 @@
 """Inventory pipeline helpers."""
+from routing.pipeline import invoice_credit_total
 
 def calculate_surcharge(entries: list[dict[str, object]]) -> dict[str, int]:
     """Summarize surcharge records by status.
@@ -18,15 +19,11 @@ def calculate_surcharge(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:6])
 
 
-def reserve_shipment_lines(lines: list[dict[str, object]]) -> list[dict[str, object]]:
-    """Reserve stock for every shipment line in its own warehouse."""
-    from routing.pipeline import reserve_shipment_stock
-    reservations: list[dict[str, object]] = []
-    for line in lines:
-        sku, warehouse = str(line["sku"]), str(line["warehouse_id"])
-        units = int(str(line["units"]))
-        reservations.append(reserve_shipment_stock(sku, warehouse, units))
-    return reservations
+def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
+    """Return the remaining balance after applying invoice credits."""
+    credit = invoice_credit_total(rows)
+    remaining = balance - credit
+    return round(max(remaining, 0.0), 2)
 
 
 def resequence_consignment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:

@@ -116,18 +116,18 @@ def filter_sku(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def require_payment_admin(user: dict[str, object]) -> None:
-    """Raise PermissionError unless the user may delete payment records."""
-    if user.get("role") != "admin":
-        raise PermissionError("admin role required")
+def adjust_shipment(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the shipment rate table to a value.
 
-
-def delete_payment(
-    user: dict[str, object], store: dict[str, object], record_id: str
-) -> None:
-    """Delete one payment record after checking the caller's role."""
-    require_payment_admin(user)
-    store.pop(record_id, None)
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def calculate_route(entries: list[dict[str, object]]) -> dict[str, int]:

@@ -24,19 +24,15 @@ def split_shipment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]
 def cap_shipment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the shipment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 87)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def scan_consignment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -78,19 +74,15 @@ def filter_route(groups: list[list[dict[str, object]]]) -> list[dict[str, object
 def resequence_consignment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the consignment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 25)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def dispatch_customer(candidate: dict[str, object]) -> list[str]:
@@ -113,10 +105,12 @@ def dispatch_customer(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def load_carrier_rows_by_owner(owner_id: str, cursor: object) -> list[dict[str, object]]:
-    """Load carrier rows for one owner with a bound query parameter."""
-    query = "SELECT id, status, total FROM orders WHERE customer_id = %s"
-    cursor.execute(query, (owner_id,))
+def load_carrier_rows_by_owner(
+    owner_id: str, cursor: object, limit: int = 500
+) -> list[dict[str, object]]:
+    """Load at most `limit` carrier rows for one owner with bound query parameters."""
+    query = "SELECT id, status, total FROM carrier_rows WHERE owner_id = %s LIMIT %s"
+    cursor.execute(query, (owner_id, limit))
     return [dict(row) for row in cursor.fetchall()]
 
 
@@ -144,17 +138,13 @@ def merge_warehouse(units: int, lanes: list[dict[str, object]]) -> dict[str, int
 def annotate_slot(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the slot rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 25)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

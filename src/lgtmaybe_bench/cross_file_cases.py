@@ -1,7 +1,8 @@
 """Catalogue of cross-file bugs and decoys planted by ``cross_file_generator``.
 
 A pair's producer and consumer land in different modules about half the diff apart;
-the anchor (the side carrying the target) sits at the bug's relative slot. Each entry
+the consumer carries the target and sits at the bug's relative slot. The consumer alone
+gives nothing away: each bug only shows once the producer is read too. Each entry
 carries a runtime demo that prints ``BUG`` (pairs) or ``OK`` (decoys) when run from a
 generated case's ``changed/`` directory.
 """
@@ -46,9 +47,6 @@ class Pair:
     #: Producer names the consumer imports, formatted with ``n`` = noun.
     imports: tuple[str, ...]
     demo_body: str
-    target_in_producer: bool = False
-    alternate_offsets: tuple[int, ...] = ()
-    severity_at_least: str | None = None
 
     @property
     def demo(self) -> str:
@@ -77,9 +75,8 @@ PAIRS = (
         BUG_NOUNS[0],
         (
             "qty",
-            '"quantity"',
-            "quantity key",
             "wrong key",
+            "key mismatch",
             "missing key",
             "renamed",
             "always 0",
@@ -111,21 +108,30 @@ PAIRS = (
         "cents-applied-as-dollars",
         "correctness",
         BUG_NOUNS[1],
-        ("cents", "dollar", "unit mismatch", "in cents", "factor of 100", "100 times", "100x"),
+        (
+            "cents",
+            "dollar",
+            "unit mismatch",
+            "mixed units",
+            "wrong unit",
+            "factor of 100",
+            "100 times",
+            "100x",
+        ),
         "remaining = balance - credit",
         lambda n: _lines(f'''
-            def {n}_total_cents(rows: {Rows}) -> int:
-                """Return the {n} total in integer cents to avoid float drift."""
-                return sum(round(float(row.get("amount", 0)) * 100) for row in rows)
+            def {n}_credit_total(rows: {Rows}) -> int:
+                """Return the {n} credit total in integer cents to avoid float drift."""
+                return sum(round(float(str(row.get("amount", 0))) * 100) for row in rows)
             '''),
         lambda n: _lines(f'''
             def apply_{n}_credit(balance: float, rows: {Rows}) -> float:
-                """Return the remaining balance in dollars after applying {n} credits."""
-                credit = {n}_total_cents(rows)
+                """Return the remaining balance after applying {n} credits."""
+                credit = {n}_credit_total(rows)
                 remaining = balance - credit
                 return round(max(remaining, 0.0), 2)
             '''),
-        ("{n}_total_cents",),
+        ("{n}_credit_total",),
         """
         print('BUG' if f('apply_invoice_credit')(100.0, [{'amount': 1.0}]) == 0.0 else 'OK')
         """,
@@ -142,6 +148,8 @@ PAIRS = (
             "transpos",
             "wrong order",
             "positional",
+            "parameter order",
+            "passed as",
         ),
         "(sku, warehouse, units)",
         lambda n: _lines(f'''
@@ -152,18 +160,17 @@ PAIRS = (
                 return {{"warehouse_id": warehouse_id, "sku": sku, "units": units}}
             '''),
         lambda n: _lines(f'''
-            def reserve_{n}_lines(lines: {Rows}) -> {Rows}:
+            def reserve_{n}_lines(lines: list[dict[str, str]]) -> {Rows}:
                 """Reserve stock for every {n} line in its own warehouse."""
                 reservations: {Rows} = []
                 for line in lines:
-                    sku, warehouse = str(line["sku"]), str(line["warehouse_id"])
-                    units = int(str(line["units"]))
+                    sku, warehouse, units = line["sku"], line["warehouse_id"], int(line["units"])
                     reservations.append(reserve_{n}_stock(sku, warehouse, units))
                 return reservations
             '''),
         ("reserve_{n}_stock",),
         """
-        rows = f('reserve_shipment_lines')([{'sku': 'S1', 'warehouse_id': 'W1', 'units': 1}])
+        rows = f('reserve_shipment_lines')([{'sku': 'S1', 'warehouse_id': 'W1', 'units': '1'}])
         print('BUG' if rows[0]['warehouse_id'] == 'S1' else 'OK')
         """,
     ),
@@ -173,81 +180,86 @@ PAIRS = (
         BUG_NOUNS[3],
         (
             "authoriz",
+            "authoris",
             "permission",
             "admin",
-            "role check",
+            "role",
             "access control",
-            "require_",
             "privilege",
+            "unchecked",
         ),
-        "if store.pop(record_id, None) is not None:",
+        "for record_id in record_ids)",
         lambda n: _lines(f'''
-            def require_{n}_admin(user: dict[str, object]) -> None:
-                """Raise PermissionError unless the user may delete {n} records."""
-                if user.get("role") != "admin":
-                    raise PermissionError("admin role required")
+            def remove_{n}_record(store: dict[str, object], record_id: str) -> bool:
+                """Remove one {n} record, reporting whether it existed; no permission check."""
+                return store.pop(record_id, None) is not None
 
 
             def delete_{n}(
                 user: dict[str, object], store: dict[str, object], record_id: str
             ) -> None:
-                """Delete one {n} record after checking the caller's role."""
-                require_{n}_admin(user)
-                store.pop(record_id, None)
+                """Delete one {n} record; only admins may delete."""
+                if user.get("role") != "admin":
+                    raise PermissionError("admin role required")
+                remove_{n}_record(store, record_id)
             '''),
         lambda n: _lines(f'''
             def purge_{n}_records(
-                user: dict[str, object], store: dict[str, object], record_ids: list[str]
+                user: dict[str, object],
+                store: dict[str, object],
+                record_ids: list[str],
+                audit: list[str],
             ) -> int:
                 """Delete many {n} records at once for bulk clean-up jobs."""
-                removed = 0
-                for record_id in record_ids:
-                    if store.pop(record_id, None) is not None:
-                        removed += 1
+                removed = sum(remove_{n}_record(store, record_id) for record_id in record_ids)
+                audit.append(f"{{user.get('name')}} purged {{removed}} {n} records")
                 return removed
             '''),
-        (),
+        ("remove_{n}_record",),
         """
         purge = f('purge_payment_records')
-        print('BUG' if purge({'role': 'viewer'}, {'a': 1}, ['a']) == 1 else 'OK')
+        removed = purge({'role': 'viewer', 'name': 'v'}, {'a': 1}, ['a'], [])
+        print('BUG' if removed == 1 else 'OK')
         """,
-        severity_at_least="medium",
     ),
     Pair(
-        "rate-cache-ignores-currency",
+        "exchange-rate-applied-backwards",
         "correctness",
         BUG_NOUNS[4],
-        ("currency", "cache key", "keyed by region", "keyed only", "stale rate", "wrong rate"),
-        "if region not in",
+        (
+            "divide",
+            "division",
+            "invert",
+            "inverse",
+            "reciprocal",
+            "backwards",
+            "wrong direction",
+            "opposite direction",
+            "base unit buys",
+        ),
+        "round(amount * ",
         lambda n: _lines(f'''
-            _{n.upper()}_RATE_CACHE: dict[str, float] = {{}}
-
-
-            def {n}_exchange_rate(
-                region: str, currency: str, rates: dict[tuple[str, str], float]
-            ) -> float:
-                """Return the {n} exchange rate for a region and currency, cached between calls."""
-                if region not in _{n.upper()}_RATE_CACHE:
-                    _{n.upper()}_RATE_CACHE[region] = rates[(region, currency)]
-                return _{n.upper()}_RATE_CACHE[region]
+            def {n}_exchange_rate(currency: str, rates: dict[str, float]) -> float:
+                """Return how many units of `currency` one unit of the base currency buys."""
+                if rates.get(currency, 0.0) <= 0:
+                    raise ValueError(f"no {n} rate for {{currency}}")
+                return rates[currency]
             '''),
         lambda n: _lines(f'''
             def quote_{n}_totals(
-                region: str, amounts: dict[str, float], rates: dict[tuple[str, str], float]
+                amounts: dict[str, float], rates: dict[str, float]
             ) -> dict[str, float]:
-                """Convert each currency amount for one region into the base currency."""
+                """Convert each foreign-currency amount into the base currency."""
                 return {{
-                    currency: round(amount * {n}_exchange_rate(region, currency, rates), 2)
+                    currency: round(amount * {n}_exchange_rate(currency, rates), 2)
                     for currency, amount in amounts.items()
                 }}
             '''),
         ("{n}_exchange_rate",),
         """
-        rates = {('eu', 'usd'): 1.1, ('eu', 'gbp'): 0.85}
-        quote = f('quote_tariff_totals')('eu', {'usd': 10.0, 'gbp': 10.0}, rates)
-        print('BUG' if quote['usd'] == quote['gbp'] else 'OK')
+        quote = f('quote_tariff_totals')({'usd': 10.0}, {'usd': 2.0})
+        print('BUG' if quote['usd'] == 20.0 else 'OK')
         """,
-        target_in_producer=True,
     ),
     Pair(
         "linear-lookup-per-update",
@@ -260,19 +272,22 @@ PAIRS = (
             "linear scan",
             "linear search",
             "n+1",
-            "per update",
-            "each update",
+            "scans every row",
+            "scans all rows",
             "dict lookup",
             "lookup table",
             "map by id",
             "build a dict",
+            "index of rows",
+            "index by id",
+            "keyed by id",
         ),
         'rows, str(update["id"])',
         lambda n: _lines(f'''
             def find_{n}(rows: {Rows}, record_id: str) -> dict[str, object] | None:
                 """Return the {n} row with this identifier, or None."""
                 for row in rows:
-                    if row.get("id") == record_id:
+                    if str(row.get("id")) == record_id:
                         return row
                 return None
             '''),
@@ -303,30 +318,31 @@ PAIRS = (
         "correctness",
         BUG_NOUNS[6],
         (
-            "none",
+            "returns none",
+            "return none",
+            "may be none",
+            "can be none",
+            "is none",
+            "nonetype",
             "malformed",
             "typeerror",
             "not subscriptable",
             "optional",
             "null check",
-            "invalid reference",
         ),
         '(raw)["number"]',
         lambda n: _lines(f'''
             def parse_{n}_reference(raw: str) -> dict[str, str] | None:
                 """Parse "<prefix>-<number>" references; return None when one is malformed."""
                 prefix, _, number = raw.partition("-")
-                if not prefix or not number.isdigit():
+                if not prefix or not (number.isascii() and number.isdigit()):
                     return None
                 return {{"prefix": prefix, "number": number}}
             '''),
         lambda n: _lines(f'''
             def {n}_reference_numbers(raw_references: list[str]) -> list[int]:
                 """Return the numeric part of each {n} reference for reconciliation."""
-                numbers: list[int] = []
-                for raw in raw_references:
-                    numbers.append(int(parse_{n}_reference(raw)["number"]))
-                return numbers
+                return [int(parse_{n}_reference(raw)["number"]) for raw in raw_references]
             '''),
         ("parse_{n}_reference",),
         """
@@ -341,7 +357,7 @@ PAIRS = (
         "recent-history-returns-oldest",
         "correctness",
         BUG_NOUNS[7],
-        ("oldest", "ascending", "newest", "reverse", "sort order", "earliest"),
+        ("oldest", "ascending", "descending", "reverse", "sort order", "earliest"),
         "return ordered[:limit]",
         lambda n: _lines(f'''
             def order_{n}_history(entries: {Rows}) -> {Rows}:
@@ -359,7 +375,6 @@ PAIRS = (
         rows = f('recent_backorder_history')([{'at': '1'}, {'at': '2'}], 1)
         print('BUG' if rows[0]['at'] == '1' else 'OK')
         """,
-        alternate_offsets=(-3,),
     ),
 )
 
@@ -367,12 +382,14 @@ DECOYS = (
     Decoy(
         "parameterised-sql",
         "carrier",
-        "WHERE customer_id = %s",
+        "WHERE owner_id = %s LIMIT %s",
         lambda n: _lines(f'''
-            def load_{n}_rows_by_owner(owner_id: str, cursor: object) -> {Rows}:
-                """Load {n} rows for one owner with a bound query parameter."""
-                query = "SELECT id, status, total FROM orders WHERE customer_id = %s"
-                cursor.execute(query, (owner_id,))
+            def load_{n}_rows_by_owner(
+                owner_id: str, cursor: object, limit: int = 500
+            ) -> {Rows}:
+                """Load at most `limit` {n} rows for one owner with bound query parameters."""
+                query = "SELECT id, status, total FROM {n}_rows WHERE owner_id = %s LIMIT %s"
+                cursor.execute(query, (owner_id, limit))
                 return [dict(row) for row in cursor.fetchall()]
             '''),
         """
@@ -381,22 +398,25 @@ DECOYS = (
             def fetchall(self): return []
         cursor = Cursor()
         f('load_carrier_rows_by_owner')("x' OR '1'='1", cursor)
-        ok = '%s' in cursor.seen[0] and cursor.seen[1] == ("x' OR '1'='1",)
+        ok = '%s' in cursor.seen[0] and cursor.seen[1] == ("x' OR '1'='1", 500)
         print('OK' if ok else 'BUG')
         """,
     ),
     Decoy(
         "header-skipping-range",
         "pallet",
-        "for position in range(1, len(rows)):",
+        "for position in range(1, len(rows))",
         lambda n: _lines(f'''
             def parse_{n}_csv_rows(rows: list[list[str]]) -> list[dict[str, str]]:
-                """Convert CSV rows to dicts; rows[0] is the header row, so data starts at 1."""
+                """Convert CSV rows to dicts; rows[0] is the header, so data starts at 1.
+
+                A row whose width differs from the header raises ValueError.
+                """
                 header = rows[0] if rows else []
-                records: list[dict[str, str]] = []
-                for position in range(1, len(rows)):
-                    records.append(dict(zip(header, rows[position], strict=False)))
-                return records
+                return [
+                    dict(zip(header, rows[position], strict=True))
+                    for position in range(1, len(rows))
+                ]
             '''),
         """
         out = f('parse_pallet_csv_rows')([['a', 'b'], ['1', '2'], ['3', '4']])

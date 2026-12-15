@@ -1,46 +1,38 @@
 """Billing pipeline helpers."""
+from orders.pipeline import build_order_snapshot
+from orders.pipeline import invoice_credit_total
 
 def plan_order_restock(rows: list[dict[str, object]], floor: int) -> int:
     """Return how many order units to reorder to bring stock back to the floor."""
-    from orders.pipeline import build_order_snapshot
     snapshot = build_order_snapshot(rows)
     on_hand = int(snapshot.get("quantity", 0))
     return max(floor - on_hand, 0)
 
 
-def quote_tariff_totals(
-    region: str, amounts: dict[str, float], rates: dict[tuple[str, str], float]
-) -> dict[str, float]:
-    """Convert each currency amount for one region into the base currency."""
-    from orders.pipeline import tariff_exchange_rate
-    return {
-        currency: round(amount * tariff_exchange_rate(region, currency, rates), 2)
-        for currency, amount in amounts.items()
-    }
+def tariff_exchange_rate(currency: str, rates: dict[str, float]) -> float:
+    """Return how many units of `currency` one unit of the base currency buys."""
+    if rates.get(currency, 0.0) <= 0:
+        raise ValueError(f"no tariff rate for {currency}")
+    return rates[currency]
 
 
 def annotate_refund(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the refund rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 68)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
-    """Return the remaining balance in dollars after applying invoice credits."""
-    from orders.pipeline import invoice_total_cents
-    credit = invoice_total_cents(rows)
+    """Return the remaining balance after applying invoice credits."""
+    credit = invoice_credit_total(rows)
     remaining = balance - credit
     return round(max(remaining, 0.0), 2)
 
@@ -48,32 +40,30 @@ def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float
 def group_slot(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the slot rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 80)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
-def load_carrier_rows_by_owner(owner_id: str, cursor: object) -> list[dict[str, object]]:
-    """Load carrier rows for one owner with a bound query parameter."""
-    query = "SELECT id, status, total FROM orders WHERE customer_id = %s"
-    cursor.execute(query, (owner_id,))
+def load_carrier_rows_by_owner(
+    owner_id: str, cursor: object, limit: int = 500
+) -> list[dict[str, object]]:
+    """Load at most `limit` carrier rows for one owner with bound query parameters."""
+    query = "SELECT id, status, total FROM carrier_rows WHERE owner_id = %s LIMIT %s"
+    cursor.execute(query, (owner_id, limit))
     return [dict(row) for row in cursor.fetchall()]
 
 
 def find_queue(rows: list[dict[str, object]], record_id: str) -> dict[str, object] | None:
     """Return the queue row with this identifier, or None."""
     for row in rows:
-        if row.get("id") == record_id:
+        if str(row.get("id")) == record_id:
             return row
     return None
 

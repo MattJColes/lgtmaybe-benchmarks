@@ -1,12 +1,14 @@
 """Routing summaries helpers."""
+from inventory.pipeline import tariff_exchange_rate
 
-def manifest_reference_numbers(raw_references: list[str]) -> list[int]:
-    """Return the numeric part of each manifest reference for reconciliation."""
-    from inventory.pipeline import parse_manifest_reference
-    numbers: list[int] = []
-    for raw in raw_references:
-        numbers.append(int(parse_manifest_reference(raw)["number"]))
-    return numbers
+def quote_tariff_totals(
+    amounts: dict[str, float], rates: dict[str, float]
+) -> dict[str, float]:
+    """Convert each foreign-currency amount into the base currency."""
+    return {
+        currency: round(amount * tariff_exchange_rate(currency, rates), 2)
+        for currency, amount in amounts.items()
+    }
 
 
 def normalize_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -30,19 +32,15 @@ def normalize_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
 def settle_tariff(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the tariff rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 14)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def collapse_batch(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -69,19 +67,15 @@ def collapse_batch(units: int, lanes: list[dict[str, object]]) -> dict[str, int]
 def validate_tariff(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the tariff rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 25)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def audit_batch(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -128,19 +122,15 @@ def cap_warehouse(candidate: dict[str, object]) -> list[str]:
 def split_tariff(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the tariff rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 58)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def rank_ledger(candidate: dict[str, object]) -> list[str]:

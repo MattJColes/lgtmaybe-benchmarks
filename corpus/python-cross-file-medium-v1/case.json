@@ -3,7 +3,7 @@
   "language": "python",
   "changed_file": "billing/pipeline.py",
   "clean": false,
-  "commit_message": "Rework 8 pipeline modules: add snapshot, credit, reservation, purge, rate, lookup, reference and history helpers alongside CSV, export, event and owner-lookup utilities",
+  "commit_message": "Rework 8 pipeline modules: replace 20 helpers with snapshot, credit, reservation, purge, exchange-rate, lookup, reference and history helpers plus CSV, export, event and owner-lookup utilities, and rename parameters and retune constants across the remaining helpers",
   "coverage": [
     "context-scaling",
     "multi-file",
@@ -12,42 +12,66 @@
   ],
   "expected": [
     {
-      "label": "renamed-snapshot-key @ first-file",
+      "label": "renamed-snapshot-key @ 10%",
       "lens": "correctness",
       "file": "billing/pipeline.py",
-      "line": 7,
+      "line": 144,
       "keywords": [
         "qty",
-        "\"quantity\"",
-        "quantity key",
         "wrong key",
+        "key mismatch",
         "missing key",
         "renamed",
         "always 0",
         "always zero",
         "never present"
+      ],
+      "spans": [
+        {
+          "file": "billing/pipeline.py",
+          "start": 141,
+          "end": 145
+        },
+        {
+          "file": "pricing/pipeline.py",
+          "start": 42,
+          "end": 46
+        }
       ]
     },
     {
-      "label": "cents-applied-as-dollars @ 10%",
+      "label": "cents-applied-as-dollars @ 25%",
       "lens": "correctness",
-      "file": "billing/pipeline.py",
-      "line": 146,
+      "file": "inventory/pipeline.py",
+      "line": 25,
       "keywords": [
         "cents",
         "dollar",
         "unit mismatch",
-        "in cents",
+        "mixed units",
+        "wrong unit",
         "factor of 100",
         "100 times",
         "100x"
+      ],
+      "spans": [
+        {
+          "file": "inventory/pipeline.py",
+          "start": 22,
+          "end": 26
+        },
+        {
+          "file": "routing/pipeline.py",
+          "start": 71,
+          "end": 73
+        }
       ]
     },
     {
-      "label": "swapped-reservation-arguments @ 25%",
+      "label": "swapped-reservation-arguments @ 40%",
       "lens": "correctness",
-      "file": "inventory/pipeline.py",
-      "line": 28,
+      "file": "ledger/pipeline.py",
+      "line": 73,
       "keywords": [
         "swap",
         "argument order",
@@ -55,44 +79,85 @@
         "reversed",
         "transpos",
         "wrong order",
-        "positional"
+        "positional",
+        "parameter order",
+        "passed as"
+      ],
+      "spans": [
+        {
+          "file": "ledger/pipeline.py",
+          "start": 68,
+          "end": 74
+        },
+        {
+          "file": "shipping/pipeline.py",
+          "start": 5,
+          "end": 9
+        }
       ]
     },
     {
-      "label": "bulk-purge-skips-admin-check @ 40%",
+      "label": "bulk-purge-skips-admin-check @ 55%",
       "lens": "security",
-      "file": "ledger/pipeline.py",
-      "line": 73,
+      "file": "orders/pipeline.py",
+      "line": 106,
       "keywords": [
         "authoriz",
+        "authoris",
         "permission",
         "admin",
-        "role check",
+        "role",
         "access control",
-        "require_",
-        "privilege"
+        "privilege",
+        "unchecked"
       ],
-      "severity_at_least": "medium"
-    },
-    {
-      "label": "rate-cache-ignores-currency @ 55%",
-      "lens": "correctness",
-      "file": "orders/pipeline.py",
-      "line": 105,
-      "keywords": [
-        "currency",
-        "cache key",
-        "keyed by region",
-        "keyed only",
-        "stale rate",
-        "wrong rate"
+      "spans": [
+        {
+          "file": "orders/pipeline.py",
+          "start": 99,
+          "end": 108
+        },
+        {
+          "file": "billing/pipeline.py",
+          "start": 74,
+          "end": 85
+        }
       ]
     },
     {
-      "label": "linear-lookup-per-update @ 70%",
+      "label": "exchange-rate-applied-backwards @ 70%",
+      "lens": "correctness",
+      "file": "routing/pipeline.py",
+      "line": 30,
+      "keywords": [
+        "divide",
+        "division",
+        "invert",
+        "inverse",
+        "reciprocal",
+        "backwards",
+        "wrong direction",
+        "opposite direction",
+        "base unit buys"
+      ],
+      "spans": [
+        {
+          "file": "routing/pipeline.py",
+          "start": 25,
+          "end": 32
+        },
+        {
+          "file": "catalog/pipeline.py",
+          "start": 134,
+          "end": 138
+        }
+      ]
+    },
+    {
+      "label": "linear-lookup-per-update @ 85%",
       "lens": "performance",
       "file": "routing/pipeline.py",
-      "line": 28,
+      "line": 194,
       "keywords": [
         "quadratic",
         "o(n",
@@ -100,44 +165,84 @@
         "linear scan",
         "linear search",
         "n+1",
-        "per update",
-        "each update",
+        "scans every row",
+        "scans all rows",
         "dict lookup",
         "lookup table",
         "map by id",
-        "build a dict"
+        "build a dict",
+        "index of rows",
+        "index by id",
+        "keyed by id"
+      ],
+      "spans": [
+        {
+          "file": "routing/pipeline.py",
+          "start": 190,
+          "end": 197
+        },
+        {
+          "file": "ledger/pipeline.py",
+          "start": 4,
+          "end": 9
+        }
       ]
     },
     {
-      "label": "none-reference-subscripted @ 85%",
+      "label": "none-reference-subscripted @ last-file",
       "lens": "correctness",
-      "file": "routing/pipeline.py",
-      "line": 208,
+      "file": "shipping/pipeline.py",
+      "line": 141,
       "keywords": [
-        "none",
+        "returns none",
+        "return none",
+        "may be none",
+        "can be none",
+        "is none",
+        "nonetype",
         "malformed",
         "typeerror",
         "not subscriptable",
         "optional",
-        "null check",
-        "invalid reference"
+        "null check"
+      ],
+      "spans": [
+        {
+          "file": "shipping/pipeline.py",
+          "start": 139,
+          "end": 141
+        },
+        {
+          "file": "orders/pipeline.py",
+          "start": 39,
+          "end": 44
+        }
       ]
     },
     {
-      "label": "recent-history-returns-oldest @ last-file",
+      "label": "recent-history-returns-oldest @ first-file",
       "lens": "correctness",
-      "file": "shipping/pipeline.py",
-      "line": 149,
+      "file": "billing/pipeline.py",
+      "line": 8,
       "keywords": [
         "oldest",
         "ascending",
-        "newest",
+        "descending",
         "reverse",
         "sort order",
         "earliest"
       ],
-      "alternate_lines": [
-        146
+      "spans": [
+        {
+          "file": "billing/pipeline.py",
+          "start": 4,
+          "end": 8
+        },
+        {
+          "file": "orders/pipeline.py",
+          "start": 34,
+          "end": 36
+        }
       ]
     }
   ],

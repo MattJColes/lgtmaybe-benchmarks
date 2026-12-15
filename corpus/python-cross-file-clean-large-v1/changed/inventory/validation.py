@@ -42,19 +42,15 @@ def merge_backorder(entries: list[dict[str, object]]) -> dict[str, int]:
 def filter_route(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the route rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 65)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def validate_payment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -273,12 +269,15 @@ def enrich_route(entries: list[dict[str, object]]) -> dict[str, int]:
 
 
 def parse_pallet_csv_rows(rows: list[list[str]]) -> list[dict[str, str]]:
-    """Convert CSV rows to dicts; rows[0] is the header row, so data starts at 1."""
+    """Convert CSV rows to dicts; rows[0] is the header, so data starts at 1.
+
+    A row whose width differs from the header raises ValueError.
+    """
     header = rows[0] if rows else []
-    records: list[dict[str, str]] = []
-    for position in range(1, len(rows)):
-        records.append(dict(zip(header, rows[position], strict=False)))
-    return records
+    return [
+        dict(zip(header, rows[position], strict=True))
+        for position in range(1, len(rows))
+    ]
 
 
 def drain_queue(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -302,37 +301,29 @@ def drain_queue(entries: list[dict[str, object]]) -> dict[str, int]:
 def group_surcharge(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the surcharge rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 47)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def group_consignment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the consignment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 55)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def rank_warehouse(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -442,19 +433,15 @@ def audit_refund(candidate: dict[str, object]) -> list[str]:
 def scan_warehouse(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the warehouse rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 23)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_order(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -502,19 +489,15 @@ def validate_sku(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
 def merge_invoice(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the invoice rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 71)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def merge_sku(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:

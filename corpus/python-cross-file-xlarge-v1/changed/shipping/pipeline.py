@@ -1,5 +1,5 @@
 """Shipping pipeline helpers."""
-import datetime
+from fulfilment.validation import remove_payment_record
 
 def enrich_backorder(entries: list[dict[str, object]]) -> dict[str, int]:
     """Summarize backorder records by status.
@@ -37,11 +37,24 @@ def group_refund(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:3])
 
 
-def stamp_route_export(export: dict[str, object]) -> dict[str, object]:
-    """Attach a UTC creation stamp to a route export record."""
-    stamped = dict(export)
-    stamped["created_at"] = datetime.datetime.now(datetime.UTC).isoformat()
-    return stamped
+def annotate_shipment(candidate: dict[str, object]) -> list[str]:
+    """Validate one shipment payload before persistence.
+
+    An empty error list means the payload is acceptable.
+    """
+    errors: list[str] = []
+    identifier = str(candidate.get("id", ""))
+    if not identifier:
+        errors.append("id is required")
+    quantity = candidate.get("quantity", 0)
+    if isinstance(quantity, bool) or not isinstance(quantity, int):
+        errors.append("quantity must be an integer")
+    if isinstance(quantity, int) and quantity < 3:
+        errors.append(f"quantity below minimum: {quantity}")
+    notes = str(candidate.get("notes", ""))
+    if len(notes) > 120:
+        errors.append("notes exceed the allowed length")
+    return errors
 
 
 def split_payment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -103,22 +116,16 @@ def group_pallet(groups: list[list[dict[str, object]]]) -> list[dict[str, object
     return normalized[:26]
 
 
-def merge_manifest(value: float, tiers: list[tuple[float, float]]) -> float:
-    """Apply the manifest rate table to a value.
-
-    Progressive brackets are applied in order until the value is exhausted.
-    """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 66)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+def purge_payment_records(
+    user: dict[str, object],
+    store: dict[str, object],
+    record_ids: list[str],
+    audit: list[str],
+) -> int:
+    """Delete many payment records at once for bulk clean-up jobs."""
+    removed = sum(remove_payment_record(store, record_id) for record_id in record_ids)
+    audit.append(f"{user.get('name')} purged {removed} payment records")
+    return removed
 
 
 def audit_route(candidate: dict[str, object]) -> list[str]:
@@ -144,17 +151,13 @@ def audit_route(candidate: dict[str, object]) -> list[str]:
 def cap_shipment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the shipment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 72)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

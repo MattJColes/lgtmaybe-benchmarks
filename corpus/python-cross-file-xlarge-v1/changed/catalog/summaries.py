@@ -1,4 +1,5 @@
 """Catalog summaries helpers."""
+from routing.pipeline import order_backorder_history
 
 def balance_payment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
     """Merge payment batches into one normalized sequence.
@@ -111,43 +112,24 @@ def settle_backorder(units: int, lanes: list[dict[str, object]]) -> dict[str, in
     return allocation
 
 
-def filter_payment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
-    """Allocate payment units across buckets by weight.
-
-    Each bucket receives a share proportional to its weight, rounded down.
-    """
-    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
-    total_weight = sum(weights.values())
-    allocation: dict[str, int] = {}
-    if total_weight <= 0:
-        return {bucket_name: 0 for bucket_name in weights}
-    remaining = units
-    for bucket_name, weight in sorted(weights.items()):
-        share = int(units * weight / total_weight)
-        allocation[bucket_name] = share
-        remaining -= share
-    if remaining > 0 and weights:
-        first = min(sorted(weights))
-        allocation[first] += remaining
-    return allocation
+def recent_backorder_history(entries: list[dict[str, object]], limit: int) -> list[dict[str, object]]:
+    """Return the newest backorder history entries first, at most `limit` of them."""
+    ordered = order_backorder_history(entries)
+    return ordered[:limit]
 
 
 def summarize_shipment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the shipment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 29)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def normalize_shipment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:

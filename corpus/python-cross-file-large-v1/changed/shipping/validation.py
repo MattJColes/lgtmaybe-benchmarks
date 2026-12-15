@@ -1,4 +1,5 @@
 """Shipping validation helpers."""
+from inventory.validation import find_queue
 
 def group_carrier(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
     """Allocate carrier units across buckets by weight.
@@ -24,19 +25,15 @@ def group_carrier(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
 def scan_sku(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the sku rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 82)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def validate_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -60,37 +57,29 @@ def validate_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
 def allocate_batch(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the batch rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 19)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def collapse_surcharge(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the surcharge rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 53)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def rank_order(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -114,19 +103,15 @@ def rank_order(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]
 def audit_customer(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the customer rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 30)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def cap_backorder(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -150,9 +135,12 @@ def cap_backorder(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
     return allocation
 
 
-def recent_backorder_history(entries: list[dict[str, object]], limit: int) -> list[dict[str, object]]:
-    """Return the newest backorder history entries first, at most `limit` of them."""
-    from inventory.validation import order_backorder_history
-    ordered = order_backorder_history(entries)
-    return ordered[:limit]
+def match_queue_updates(rows: list[dict[str, object]], updates: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Pair each incoming queue update with its stored row."""
+    matched: list[dict[str, object]] = []
+    for update in updates:
+        row = find_queue(rows, str(update["id"]))
+        if row is not None:
+            matched.append({**row, **update})
+    return matched
 

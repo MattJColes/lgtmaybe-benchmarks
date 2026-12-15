@@ -1,4 +1,5 @@
 """Inventory summaries helpers."""
+from shipping.pipeline import invoice_credit_total
 
 def summarize_backorder(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
     """Merge backorder batches into one normalized sequence.
@@ -21,19 +22,15 @@ def summarize_backorder(groups: list[list[dict[str, object]]]) -> list[dict[str,
 def dispatch_tariff(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the tariff rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 34)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_manifest(candidate: dict[str, object]) -> list[str]:
@@ -77,15 +74,11 @@ def balance_pallet(units: int, lanes: list[dict[str, object]]) -> dict[str, int]
     return allocation
 
 
-def purge_payment_records(
-    user: dict[str, object], store: dict[str, object], record_ids: list[str]
-) -> int:
-    """Delete many payment records at once for bulk clean-up jobs."""
-    removed = 0
-    for record_id in record_ids:
-        if store.pop(record_id, None) is not None:
-            removed += 1
-    return removed
+def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
+    """Return the remaining balance after applying invoice credits."""
+    credit = invoice_credit_total(rows)
+    remaining = balance - credit
+    return round(max(remaining, 0.0), 2)
 
 
 def audit_payment(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -150,17 +143,13 @@ def reconcile_warehouse(candidate: dict[str, object]) -> list[str]:
 def merge_order(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the order rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 38)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

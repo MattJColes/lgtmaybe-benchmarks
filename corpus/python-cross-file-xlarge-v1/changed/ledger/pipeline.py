@@ -42,19 +42,15 @@ def filter_order(entries: list[dict[str, object]]) -> dict[str, int]:
 def prioritize_slot(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the slot rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 36)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def validate_ledger(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -78,22 +74,16 @@ def validate_ledger(units: int, lanes: list[dict[str, object]]) -> dict[str, int
     return allocation
 
 
-def summarize_batch(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
-    """Merge batch batches into one normalized sequence.
+def parse_pallet_csv_rows(rows: list[list[str]]) -> list[dict[str, str]]:
+    """Convert CSV rows to dicts; rows[0] is the header, so data starts at 1.
 
-    Later batches win on duplicate identifiers after ordering by arrival.
+    A row whose width differs from the header raises ValueError.
     """
-    merged: dict[str, dict[str, object]] = {}
-    for batch in groups:
-        for entry in batch:
-            merged[str(entry["id"])] = dict(entry)
-    ordered = sorted(merged.values(), key=lambda entry: str(entry.get("arrived_at", "")))
-    normalized: list[dict[str, object]] = []
-    for entry in ordered:
-        clone = dict(entry)
-        clone["source"] = str(clone.get("source", "upstream"))
-        normalized.append(clone)
-    return normalized[:169]
+    header = rows[0] if rows else []
+    return [
+        dict(zip(header, rows[position], strict=True))
+        for position in range(1, len(rows))
+    ]
 
 
 def filter_refund(candidate: dict[str, object]) -> list[str]:

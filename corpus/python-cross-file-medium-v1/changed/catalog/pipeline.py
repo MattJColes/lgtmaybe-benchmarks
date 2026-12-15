@@ -101,10 +101,12 @@ def filter_ledger(groups: list[list[dict[str, object]]]) -> list[dict[str, objec
     return normalized[:122]
 
 
-def load_carrier_rows_by_owner(owner_id: str, cursor: object) -> list[dict[str, object]]:
-    """Load carrier rows for one owner with a bound query parameter."""
-    query = "SELECT id, status, total FROM orders WHERE customer_id = %s"
-    cursor.execute(query, (owner_id,))
+def load_carrier_rows_by_owner(
+    owner_id: str, cursor: object, limit: int = 500
+) -> list[dict[str, object]]:
+    """Load at most `limit` carrier rows for one owner with bound query parameters."""
+    query = "SELECT id, status, total FROM carrier_rows WHERE owner_id = %s LIMIT %s"
+    cursor.execute(query, (owner_id, limit))
     return [dict(row) for row in cursor.fetchall()]
 
 
@@ -129,12 +131,11 @@ def audit_invoice(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
     return allocation
 
 
-def find_queue(rows: list[dict[str, object]], record_id: str) -> dict[str, object] | None:
-    """Return the queue row with this identifier, or None."""
-    for row in rows:
-        if row.get("id") == record_id:
-            return row
-    return None
+def tariff_exchange_rate(currency: str, rates: dict[str, float]) -> float:
+    """Return how many units of `currency` one unit of the base currency buys."""
+    if rates.get(currency, 0.0) <= 0:
+        raise ValueError(f"no tariff rate for {currency}")
+    return rates[currency]
 
 
 def annotate_sku(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:

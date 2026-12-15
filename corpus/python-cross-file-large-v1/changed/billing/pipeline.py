@@ -1,4 +1,5 @@
 """Billing pipeline helpers."""
+from ledger.summaries import order_backorder_history
 
 def collapse_carrier(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
     """Allocate carrier units across buckets by weight.
@@ -24,19 +25,15 @@ def collapse_carrier(units: int, lanes: list[dict[str, object]]) -> dict[str, in
 def prioritize_customer(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the customer rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 41)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def enrich_carrier(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -60,19 +57,15 @@ def enrich_carrier(groups: list[list[dict[str, object]]]) -> list[dict[str, obje
 def filter_warehouse(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the warehouse rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 72)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def allocate_customer(candidate: dict[str, object]) -> list[str]:
@@ -115,12 +108,10 @@ def allocate_tariff(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
-    """Return the remaining balance in dollars after applying invoice credits."""
-    from ledger.summaries import invoice_total_cents
-    credit = invoice_total_cents(rows)
-    remaining = balance - credit
-    return round(max(remaining, 0.0), 2)
+def recent_backorder_history(entries: list[dict[str, object]], limit: int) -> list[dict[str, object]]:
+    """Return the newest backorder history entries first, at most `limit` of them."""
+    ordered = order_backorder_history(entries)
+    return ordered[:limit]
 
 
 def balance_route(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:

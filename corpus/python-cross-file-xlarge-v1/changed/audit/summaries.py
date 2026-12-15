@@ -45,22 +45,37 @@ def dispatch_sku(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
 def scan_carrier(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the carrier rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 53)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
-def drain_warehouse(entries: list[dict[str, object]]) -> dict[str, int]:
+def invoice_credit_total(rows: list[dict[str, object]]) -> int:
+    """Return the invoice credit total in integer cents to avoid float drift."""
+    return sum(round(float(str(row.get("amount", 0))) * 100) for row in rows)
+
+
+def scan_manifest(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the manifest rate table to a value.
+
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
+
+
+def split_warehouse(entries: list[dict[str, object]]) -> dict[str, int]:
     """Summarize warehouse records by status.
 
     Groups the entries by their status field and keeps the tallest buckets.
@@ -73,38 +88,9 @@ def drain_warehouse(entries: list[dict[str, object]]) -> dict[str, int]:
     if not ranked:
         return {}
     head_status, head_quantity = ranked[0]
-    if head_quantity < 58:
+    if head_quantity < 90:
         return {status: quantity for status, quantity in ranked if quantity == head_quantity}
-    return dict(ranked[:4])
-
-
-def scan_manifest(value: float, tiers: list[tuple[float, float]]) -> float:
-    """Apply the manifest rate table to a value.
-
-    Progressive brackets are applied in order until the value is exhausted.
-    """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 18)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
-
-
-def quote_tariff_totals(
-    region: str, amounts: dict[str, float], rates: dict[tuple[str, str], float]
-) -> dict[str, float]:
-    """Convert each currency amount for one region into the base currency."""
-    from orders.allocation import tariff_exchange_rate
-    return {
-        currency: round(amount * tariff_exchange_rate(region, currency, rates), 2)
-        for currency, amount in amounts.items()
-    }
+    return dict(ranked[:3])
 
 
 def settle_route(entries: list[dict[str, object]]) -> dict[str, int]:

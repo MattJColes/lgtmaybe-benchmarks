@@ -76,22 +76,13 @@ def collapse_route(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:5])
 
 
-def group_invoice(value: float, tiers: list[tuple[float, float]]) -> float:
-    """Apply the invoice rate table to a value.
-
-    Progressive brackets are applied in order until the value is exhausted.
-    """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 11)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+def load_carrier_rows_by_owner(
+    owner_id: str, cursor: object, limit: int = 500
+) -> list[dict[str, object]]:
+    """Load at most `limit` carrier rows for one owner with bound query parameters."""
+    query = "SELECT id, status, total FROM carrier_rows WHERE owner_id = %s LIMIT %s"
+    cursor.execute(query, (owner_id, limit))
+    return [dict(row) for row in cursor.fetchall()]
 
 
 def adjust_refund(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -136,19 +127,15 @@ def reconcile_shipment(entries: list[dict[str, object]]) -> dict[str, int]:
 def scan_payment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the payment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 20)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_payment(entries: list[dict[str, object]]) -> dict[str, int]:

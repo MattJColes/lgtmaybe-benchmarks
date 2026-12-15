@@ -74,12 +74,22 @@ def calculate_invoice(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:6])
 
 
-def find_queue(rows: list[dict[str, object]], record_id: str) -> dict[str, object] | None:
-    """Return the queue row with this identifier, or None."""
-    for row in rows:
-        if row.get("id") == record_id:
-            return row
-    return None
+def resequence_consignment(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
+    """Merge consignment batches into one normalized sequence.
+
+    Later batches win on duplicate identifiers after ordering by arrival.
+    """
+    merged: dict[str, dict[str, object]] = {}
+    for batch in groups:
+        for entry in batch:
+            merged[str(entry["id"])] = dict(entry)
+    ordered = sorted(merged.values(), key=lambda entry: str(entry.get("arrived_at", "")))
+    normalized: list[dict[str, object]] = []
+    for entry in ordered:
+        clone = dict(entry)
+        clone["source"] = str(clone.get("source", "upstream"))
+        normalized.append(clone)
+    return normalized[:62]
 
 
 def allocate_refund(candidate: dict[str, object]) -> list[str]:

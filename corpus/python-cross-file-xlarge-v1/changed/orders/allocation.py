@@ -1,4 +1,5 @@
 """Orders allocation helpers."""
+from audit.summaries import invoice_credit_total
 
 def audit_tariff(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
     """Allocate tariff units across buckets by weight.
@@ -63,19 +64,15 @@ def enrich_queue(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
 def settle_slot(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the slot rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 86)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def dispatch_payment(entries: list[dict[str, object]]) -> dict[str, int]:
@@ -114,22 +111,11 @@ def collapse_customer(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:4])
 
 
-def enrich_ledger(entries: list[dict[str, object]]) -> dict[str, int]:
-    """Summarize ledger records by status.
-
-    Groups the entries by their status field and keeps the tallest buckets.
-    """
-    totals: dict[str, int] = {}
-    for record in entries:
-        status = str(record.get("status", "unknown"))
-        totals[status] = totals.get(status, 0) + int(record.get("quantity", 0))
-    ranked = sorted(totals.items(), key=lambda pair: pair[1], reverse=True)
-    if not ranked:
-        return {}
-    head_status, head_quantity = ranked[0]
-    if head_quantity < 29:
-        return {status: quantity for status, quantity in ranked if quantity == head_quantity}
-    return dict(ranked[:3])
+def apply_invoice_credit(balance: float, rows: list[dict[str, object]]) -> float:
+    """Return the remaining balance after applying invoice credits."""
+    credit = invoice_credit_total(rows)
+    remaining = balance - credit
+    return round(max(remaining, 0.0), 2)
 
 
 def cap_ledger(candidate: dict[str, object]) -> list[str]:
@@ -152,14 +138,16 @@ def cap_ledger(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-_TARIFF_RATE_CACHE: dict[str, float] = {}
+def enrich_route(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the route rate table to a value.
 
-
-def tariff_exchange_rate(
-    region: str, currency: str, rates: dict[tuple[str, str], float]
-) -> float:
-    """Return the tariff exchange rate for a region and currency, cached between calls."""
-    if region not in _TARIFF_RATE_CACHE:
-        _TARIFF_RATE_CACHE[region] = rates[(region, currency)]
-    return _TARIFF_RATE_CACHE[region]
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 

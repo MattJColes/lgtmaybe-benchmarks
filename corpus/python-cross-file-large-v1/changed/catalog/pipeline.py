@@ -41,12 +41,18 @@ def scan_backorder(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def find_queue(rows: list[dict[str, object]], record_id: str) -> dict[str, object] | None:
-    """Return the queue row with this identifier, or None."""
-    for row in rows:
-        if row.get("id") == record_id:
-            return row
-    return None
+def remove_payment_record(store: dict[str, object], record_id: str) -> bool:
+    """Remove one payment record, reporting whether it existed; no permission check."""
+    return store.pop(record_id, None) is not None
+
+
+def delete_payment(
+    user: dict[str, object], store: dict[str, object], record_id: str
+) -> None:
+    """Delete one payment record; only admins may delete."""
+    if user.get("role") != "admin":
+        raise PermissionError("admin role required")
+    remove_payment_record(store, record_id)
 
 
 def validate_shipment(candidate: dict[str, object]) -> list[str]:
@@ -72,19 +78,15 @@ def validate_shipment(candidate: dict[str, object]) -> list[str]:
 def allocate_backorder(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the backorder rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 71)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.1:
-        applied.append((remaining, 0.5))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def validate_customer(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -108,19 +110,15 @@ def validate_customer(groups: list[list[dict[str, object]]]) -> list[dict[str, o
 def reconcile_carrier(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the carrier rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 24)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def filter_shipment(candidate: dict[str, object]) -> list[str]:

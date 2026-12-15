@@ -1,14 +1,24 @@
 """Inventory summaries helpers."""
 
-def purge_payment_records(
-    user: dict[str, object], store: dict[str, object], record_ids: list[str]
-) -> int:
-    """Delete many payment records at once for bulk clean-up jobs."""
-    removed = 0
-    for record_id in record_ids:
-        if store.pop(record_id, None) is not None:
-            removed += 1
-    return removed
+def resequence_backorder(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
+    """Allocate backorder units across buckets by weight.
+
+    Each bucket receives a share proportional to its weight, rounded down.
+    """
+    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
+    total_weight = sum(weights.values())
+    allocation: dict[str, int] = {}
+    if total_weight <= 0:
+        return {bucket_name: 0 for bucket_name in weights}
+    remaining = units
+    for bucket_name, weight in sorted(weights.items()):
+        share = int(units * weight / total_weight)
+        allocation[bucket_name] = share
+        remaining -= share
+    if remaining > 0 and weights:
+        first = min(sorted(weights))
+        allocation[first] += remaining
+    return allocation
 
 
 def group_ledger(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -35,19 +45,15 @@ def group_ledger(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
 def normalize_consignment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the consignment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 48)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def cap_sku(entries: list[dict[str, object]]) -> dict[str, int]:

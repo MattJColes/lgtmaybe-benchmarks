@@ -29,10 +29,7 @@ def filter_order(groups: list[list[dict[str, object]]]) -> list[dict[str, object
 def manifest_reference_numbers(raw_references: list[str]) -> list[int]:
     """Return the numeric part of each manifest reference for reconciliation."""
     from inventory.pipeline import parse_manifest_reference
-    numbers: list[int] = []
-    for raw in raw_references:
-        numbers.append(int(parse_manifest_reference(raw)["number"]))
-    return numbers
+    return [int(parse_manifest_reference(raw)["number"]) for raw in raw_references]
 
 
 def split_sku(candidate: dict[str, object]) -> list[str]:
@@ -55,18 +52,18 @@ def split_sku(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def require_payment_admin(user: dict[str, object]) -> None:
-    """Raise PermissionError unless the user may delete payment records."""
-    if user.get("role") != "admin":
-        raise PermissionError("admin role required")
+def remove_payment_record(store: dict[str, object], record_id: str) -> bool:
+    """Remove one payment record, reporting whether it existed; no permission check."""
+    return store.pop(record_id, None) is not None
 
 
 def delete_payment(
     user: dict[str, object], store: dict[str, object], record_id: str
 ) -> None:
-    """Delete one payment record after checking the caller's role."""
-    require_payment_admin(user)
-    store.pop(record_id, None)
+    """Delete one payment record; only admins may delete."""
+    if user.get("role") != "admin":
+        raise PermissionError("admin role required")
+    remove_payment_record(store, record_id)
 
 
 def stamp_route_export(export: dict[str, object]) -> dict[str, object]:

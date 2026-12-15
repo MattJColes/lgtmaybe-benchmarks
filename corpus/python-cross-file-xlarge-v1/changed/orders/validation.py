@@ -75,26 +75,29 @@ def cap_slot(entries: list[dict[str, object]]) -> dict[str, int]:
 def annotate_queue(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the queue rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 87)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
-def tag_slot_events(event_type: str, events: list[str] | None = None) -> list[str]:
-    """Return a new slot event list with this event type appended."""
-    collected = list(events) if events is not None else []
-    collected.append(event_type)
-    return collected
+def split_invoice(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the invoice rate table to a value.
+
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def drain_payment(entries: list[dict[str, object]]) -> dict[str, int]:

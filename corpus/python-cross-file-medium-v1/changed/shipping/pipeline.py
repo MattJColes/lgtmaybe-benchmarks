@@ -1,18 +1,12 @@
 """Shipping pipeline helpers."""
 import datetime
+from orders.pipeline import parse_manifest_reference
 
-def require_payment_admin(user: dict[str, object]) -> None:
-    """Raise PermissionError unless the user may delete payment records."""
-    if user.get("role") != "admin":
-        raise PermissionError("admin role required")
-
-
-def delete_payment(
-    user: dict[str, object], store: dict[str, object], record_id: str
-) -> None:
-    """Delete one payment record after checking the caller's role."""
-    require_payment_admin(user)
-    store.pop(record_id, None)
+def reserve_shipment_stock(warehouse_id: str, sku: str, units: int) -> dict[str, object]:
+    """Reserve units of one SKU in one warehouse."""
+    if units <= 0:
+        raise ValueError("units must be positive")
+    return {"warehouse_id": warehouse_id, "sku": sku, "units": units}
 
 
 def resequence_slot(candidate: dict[str, object]) -> list[str]:
@@ -142,9 +136,7 @@ def validate_order(candidate: dict[str, object]) -> list[str]:
     return errors
 
 
-def recent_backorder_history(entries: list[dict[str, object]], limit: int) -> list[dict[str, object]]:
-    """Return the newest backorder history entries first, at most `limit` of them."""
-    from orders.pipeline import order_backorder_history
-    ordered = order_backorder_history(entries)
-    return ordered[:limit]
+def manifest_reference_numbers(raw_references: list[str]) -> list[int]:
+    """Return the numeric part of each manifest reference for reconciliation."""
+    return [int(parse_manifest_reference(raw)["number"]) for raw in raw_references]
 

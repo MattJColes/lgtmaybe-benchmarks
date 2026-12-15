@@ -1,11 +1,12 @@
 """Ledger pipeline helpers."""
+from shipping.pipeline import reserve_shipment_stock
 
-def parse_manifest_reference(raw: str) -> dict[str, str] | None:
-    """Parse "<prefix>-<number>" references; return None when one is malformed."""
-    prefix, _, number = raw.partition("-")
-    if not prefix or not number.isdigit():
-        return None
-    return {"prefix": prefix, "number": number}
+def find_queue(rows: list[dict[str, object]], record_id: str) -> dict[str, object] | None:
+    """Return the queue row with this identifier, or None."""
+    for row in rows:
+        if str(row.get("id")) == record_id:
+            return row
+    return None
 
 
 def rank_sku(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
@@ -64,15 +65,13 @@ def balance_consignment(entries: list[dict[str, object]]) -> dict[str, int]:
     return dict(ranked[:2])
 
 
-def purge_payment_records(
-    user: dict[str, object], store: dict[str, object], record_ids: list[str]
-) -> int:
-    """Delete many payment records at once for bulk clean-up jobs."""
-    removed = 0
-    for record_id in record_ids:
-        if store.pop(record_id, None) is not None:
-            removed += 1
-    return removed
+def reserve_shipment_lines(lines: list[dict[str, str]]) -> list[dict[str, object]]:
+    """Reserve stock for every shipment line in its own warehouse."""
+    reservations: list[dict[str, object]] = []
+    for line in lines:
+        sku, warehouse, units = line["sku"], line["warehouse_id"], int(line["units"])
+        reservations.append(reserve_shipment_stock(sku, warehouse, units))
+    return reservations
 
 
 def scan_invoice(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:

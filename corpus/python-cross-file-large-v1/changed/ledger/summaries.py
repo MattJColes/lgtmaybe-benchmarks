@@ -44,19 +44,15 @@ def scan_batch(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
 def collapse_ledger(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the ledger rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 90)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.4))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def summarize_surcharge(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
@@ -80,27 +76,23 @@ def summarize_surcharge(units: int, lanes: list[dict[str, object]]) -> dict[str,
     return allocation
 
 
-def invoice_total_cents(rows: list[dict[str, object]]) -> int:
-    """Return the invoice total in integer cents to avoid float drift."""
-    return sum(round(float(row.get("amount", 0)) * 100) for row in rows)
+def order_backorder_history(entries: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Return backorder history entries ordered by timestamp."""
+    return sorted(entries, key=lambda entry: str(entry.get("at", "")))
 
 
 def dispatch_consignment(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the consignment rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 72)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.05:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
 def merge_ledger(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:

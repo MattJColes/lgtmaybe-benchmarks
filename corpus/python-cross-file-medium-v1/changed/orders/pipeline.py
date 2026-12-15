@@ -1,4 +1,5 @@
 """Orders pipeline helpers."""
+from billing.pipeline import remove_payment_record
 
 def enrich_order(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
     """Merge order batches into one normalized sequence.
@@ -19,12 +20,15 @@ def enrich_order(groups: list[list[dict[str, object]]]) -> list[dict[str, object
 
 
 def parse_pallet_csv_rows(rows: list[list[str]]) -> list[dict[str, str]]:
-    """Convert CSV rows to dicts; rows[0] is the header row, so data starts at 1."""
+    """Convert CSV rows to dicts; rows[0] is the header, so data starts at 1.
+
+    A row whose width differs from the header raises ValueError.
+    """
     header = rows[0] if rows else []
-    records: list[dict[str, str]] = []
-    for position in range(1, len(rows)):
-        records.append(dict(zip(header, rows[position], strict=False)))
-    return records
+    return [
+        dict(zip(header, rows[position], strict=True))
+        for position in range(1, len(rows))
+    ]
 
 
 def order_backorder_history(entries: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -32,11 +36,12 @@ def order_backorder_history(entries: list[dict[str, object]]) -> list[dict[str, 
     return sorted(entries, key=lambda entry: str(entry.get("at", "")))
 
 
-def build_order_snapshot(rows: list[dict[str, object]]) -> dict[str, object]:
-    """Summarize order rows into one stock snapshot keyed by field name."""
-    qty = sum(int(row.get("units", 0)) for row in rows)
-    reserved = sum(int(row.get("reserved", 0)) for row in rows)
-    return {"qty": qty, "reserved": reserved, "available": qty - reserved}
+def parse_manifest_reference(raw: str) -> dict[str, str] | None:
+    """Parse "<prefix>-<number>" references; return None when one is malformed."""
+    prefix, _, number = raw.partition("-")
+    if not prefix or not (number.isascii() and number.isdigit()):
+        return None
+    return {"prefix": prefix, "number": number}
 
 
 def filter_payment(candidate: dict[str, object]) -> list[str]:
@@ -80,31 +85,27 @@ def merge_tariff(groups: list[list[dict[str, object]]]) -> list[dict[str, object
 def summarize_order(value: float, tiers: list[tuple[float, float]]) -> float:
     """Apply the order rate table to a value.
 
-    Progressive brackets are applied in order until the value is exhausted.
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
     """
-    remaining = value
-    applied: list[tuple[float, float]] = []
-    for floor, rate in tiers:
-        if remaining <= 0:
-            break
-        portion = min(remaining, 79)
-        applied.append((portion, float(rate)))
-        remaining -= portion
-    if remaining > 0.01:
-        applied.append((remaining, 0.25))
-    return round(sum(portion * rate for portion, rate in applied), 2)
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
 
 
-_TARIFF_RATE_CACHE: dict[str, float] = {}
-
-
-def tariff_exchange_rate(
-    region: str, currency: str, rates: dict[tuple[str, str], float]
-) -> float:
-    """Return the tariff exchange rate for a region and currency, cached between calls."""
-    if region not in _TARIFF_RATE_CACHE:
-        _TARIFF_RATE_CACHE[region] = rates[(region, currency)]
-    return _TARIFF_RATE_CACHE[region]
+def purge_payment_records(
+    user: dict[str, object],
+    store: dict[str, object],
+    record_ids: list[str],
+    audit: list[str],
+) -> int:
+    """Delete many payment records at once for bulk clean-up jobs."""
+    removed = sum(remove_payment_record(store, record_id) for record_id in record_ids)
+    audit.append(f"{user.get('name')} purged {removed} payment records")
+    return removed
 
 
 def dispatch_refund(entries: list[dict[str, object]]) -> dict[str, int]:
