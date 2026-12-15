@@ -1,10 +1,3 @@
-class CatalogueItem {
-  final String sku;
-  final int unitCents;
-
-  const CatalogueItem(this.sku, this.unitCents);
-}
-
 class OrderLine {
   final String sku;
   final int quantity;
@@ -17,7 +10,6 @@ class OrderLine {
 class QuoteLine {
   final String sku;
   final int totalCents;
-  final String band;
 
-  const QuoteLine(this.sku, this.totalCents, this.band);
+  const QuoteLine(this.sku, this.totalCents);
 }

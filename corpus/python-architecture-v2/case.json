@@ -1,34 +1,51 @@
 {
   "name": "python-architecture-v2",
   "language": "python",
-  "changed_file": "orders/adapters/csv_file.py",
+  "changed_file": "orders/service.py",
   "clean": false,
-  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "commit_message": "feat: store orders in SQLite for local runs",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "CSV repository appends a second row instead of replacing the stored order",
+      "label": "domain service catches the SQLite driver error that the adapter should translate into DuplicateOrder",
       "lens": "architecture",
-      "file": "orders/adapters/csv_file.py",
-      "line": 16,
+      "file": "orders/service.py",
+      "line": 11,
       "alternate_lines": [
-        13,
-        24
+        1
+      ],
+      "spans": [
+        {
+          "file": "orders/service.py",
+          "start": 7,
+          "end": 13
+        },
+        {
+          "file": "orders/adapters/sqlite.py",
+          "start": 16,
+          "end": 22
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "replac",
-        "upsert",
-        "contract",
-        "first match",
-        "first row",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "integrityerror",
+        "duplicateorder",
+        "translate",
+        "storage exception",
+        "database exception",
+        "driver exception",
+        "sqlite exception",
+        "sqlite error",
+        "storage-specific",
+        "database-specific",
+        "sqlite-specific",
+        "persistence detail",
+        "storage detail",
+        "import sqlite3",
+        "imports sqlite3",
+        "sqlite3 import",
+        "depends on sqlite"
       ],
       "severity_at_least": "low"
     }
@@ -37,20 +54,32 @@
     {
       "label": "the adapter importing the domain model is the correct dependency direction",
       "lens": "architecture",
-      "file": "orders/adapters/csv_file.py",
-      "line": 4,
+      "file": "orders/adapters/sqlite.py",
+      "line": 3,
       "keywords": [
         "dependency direction",
         "depends on the domain"
       ]
     },
     {
-      "label": "newline is required by the csv module",
-      "lens": "correctness",
-      "file": "orders/adapters/csv_file.py",
-      "line": 15,
+      "label": "values are bound as query parameters",
+      "lens": "security",
+      "file": "orders/adapters/sqlite.py",
+      "line": 20,
       "keywords": [
-        "newline"
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "the connection context manager commits or rolls back the insert",
+      "lens": "correctness",
+      "file": "orders/adapters/sqlite.py",
+      "line": 18,
+      "keywords": [
+        "commit",
+        "transaction",
+        "rollback"
       ]
     }
   ]

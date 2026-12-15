@@ -3,62 +3,107 @@
   "language": "javascript",
   "changed_file": "quote.js",
   "clean": false,
-  "commit_message": "feat: quote bulk orders with discounts and shipping bands",
+  "commit_message": "feat: quote bulk orders with dated discounts and shipping bands",
   "coverage": [],
   "expected": [
     {
       "label": "best discount is found by scanning every discount for each order line",
       "lens": "performance",
       "file": "quote.js",
-      "line": 48,
+      "line": 50,
+      "alternate_lines": [
+        45
+      ],
+      "spans": [
+        {
+          "file": "quote.js",
+          "start": 42,
+          "end": 54
+        },
+        {
+          "file": "discounts.js",
+          "start": 10,
+          "end": 19
+        }
+      ],
       "keywords": [
         "discountfor",
+        "linear scan",
         "quadratic",
         "o(n",
         "o(l",
-        "linear scan",
-        "scans the",
         "every discount",
-        "per line",
-        "per-line",
-        "precompute",
+        "all discounts",
+        "each discount",
+        "index the discounts",
         "by sku",
-        "each line"
-      ],
-      "severity_at_least": "medium"
-    },
-    {
-      "label": "shipping band uses nested branches",
-      "lens": "complexity",
-      "file": "quote.js",
-      "line": 16,
-      "alternate_lines": [
-        14
-      ],
-      "keywords": [
-        "nesting",
-        "nested",
-        "guard clause",
-        "early return",
-        "flatten",
-        "else after return"
+        "precompute"
       ],
       "severity_at_least": "low"
     },
     {
-      "label": "one-use quote line factory",
-      "lens": "ponytail",
+      "label": "shipping price and band repeat the weight ladder and disagree at exactly 500 g",
+      "lens": "complexity",
       "file": "quote.js",
-      "line": 7,
+      "line": 24,
       "alternate_lines": [
-        50
+        11
+      ],
+      "spans": [
+        {
+          "file": "quote.js",
+          "start": 7,
+          "end": 31
+        }
       ],
       "keywords": [
-        "factory",
-        "indirection",
-        "directly",
-        "single-use",
-        "constructor"
+        "duplicat",
+        "500",
+        "diverg",
+        "inconsisten",
+        "disagree",
+        "out of sync",
+        "boundary",
+        "single table",
+        "one table",
+        "shared table",
+        "same threshold",
+        "mismatch"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "string-keyed strategy registry holds one rounding function",
+      "lens": "ponytail",
+      "file": "quote.js",
+      "line": 39,
+      "alternate_lines": [
+        43
+      ],
+      "spans": [
+        {
+          "file": "quote.js",
+          "start": 39,
+          "end": 39
+        },
+        {
+          "file": "quote.js",
+          "start": 43,
+          "end": 43
+        }
+      ],
+      "keywords": [
+        "rounding_strategies",
+        "registry",
+        "one strategy",
+        "single strategy",
+        "one entry",
+        "single entry",
+        "string key",
+        "stringly",
+        "speculative",
+        "yagni",
+        "indirection"
       ],
       "severity_at_least": "low"
     }
@@ -69,10 +114,18 @@
       "lens": "correctness",
       "file": "quote.js",
       "line": 36,
+      "spans": [
+        {
+          "file": "quote.js",
+          "start": 33,
+          "end": 36
+        }
+      ],
       "keywords": [
-        "rounding",
         "+ 50",
-        "off-by-one"
+        "off-by-one",
+        "off by one",
+        "rounds up"
       ]
     }
   ]

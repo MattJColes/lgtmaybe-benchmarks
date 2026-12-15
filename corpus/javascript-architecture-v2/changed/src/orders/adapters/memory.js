@@ -1,7 +1,12 @@
+import { DuplicateOrder } from "../model.js";
+
 export class InMemoryOrderRepository {
   #orders = new Map();
 
-  save(order) {
+  add(order) {
+    if (this.#orders.has(order.orderId)) {
+      throw new DuplicateOrder(order.orderId);
+    }
     this.#orders.set(order.orderId, order);
   }
 

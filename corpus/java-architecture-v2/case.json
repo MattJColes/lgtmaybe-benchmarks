@@ -1,33 +1,54 @@
 {
   "name": "java-architecture-v2",
   "language": "java",
-  "changed_file": "src/main/java/orders/adapters/CsvOrderRepository.java",
+  "changed_file": "src/main/java/orders/OrderService.java",
   "clean": false,
-  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "commit_message": "feat: store orders through JDBC for local runs",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "CSV repository appends a second row instead of replacing the stored order",
+      "label": "domain service unwraps the JDBC driver error that the adapter should translate into DuplicateOrder",
       "lens": "architecture",
-      "file": "src/main/java/orders/adapters/CsvOrderRepository.java",
-      "line": 33,
+      "file": "src/main/java/orders/OrderService.java",
+      "line": 17,
       "alternate_lines": [
-        27,
-        50
+        3
+      ],
+      "spans": [
+        {
+          "file": "src/main/java/orders/OrderService.java",
+          "start": 12,
+          "end": 23
+        },
+        {
+          "file": "src/main/java/orders/adapters/JdbcOrderRepository.java",
+          "start": 19,
+          "end": 30
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "upsert",
-        "contract",
-        "first match",
-        "first row",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "sqlintegrityconstraintviolation",
+        "integrity",
+        "duplicateorder",
+        "translate",
+        "storage exception",
+        "database exception",
+        "driver exception",
+        "jdbc exception",
+        "sql exception",
+        "sqlexception",
+        "storage-specific",
+        "database-specific",
+        "jdbc-specific",
+        "persistence detail",
+        "storage detail",
+        "import java.sql",
+        "imports java.sql",
+        "java.sql import",
+        "depends on java.sql",
+        "illegalstateexception"
       ],
       "severity_at_least": "low"
     }
@@ -36,22 +57,33 @@
     {
       "label": "the adapter importing the domain model is the correct dependency direction",
       "lens": "architecture",
-      "file": "src/main/java/orders/adapters/CsvOrderRepository.java",
-      "line": 15,
+      "file": "src/main/java/orders/adapters/JdbcOrderRepository.java",
+      "line": 8,
       "keywords": [
         "dependency direction",
         "depends on the domain"
       ]
     },
     {
-      "label": "URL-encoded fields keep commas and line breaks inside a row",
-      "lens": "correctness",
-      "file": "src/main/java/orders/adapters/CsvOrderRepository.java",
-      "line": 30,
+      "label": "values are bound as statement parameters",
+      "lens": "security",
+      "file": "src/main/java/orders/adapters/JdbcOrderRepository.java",
+      "line": 22,
       "keywords": [
-        "urlencode",
-        "url-encod",
-        "url encod"
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "try-with-resources closes the prepared statement",
+      "lens": "correctness",
+      "file": "src/main/java/orders/adapters/JdbcOrderRepository.java",
+      "line": 21,
+      "keywords": [
+        "resource leak",
+        "not closed",
+        "never closed",
+        "close the statement"
       ]
     }
   ]

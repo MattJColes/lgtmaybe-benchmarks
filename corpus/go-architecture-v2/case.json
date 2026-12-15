@@ -1,34 +1,47 @@
 {
   "name": "go-architecture-v2",
   "language": "go",
-  "changed_file": "internal/adapters/csvfile/repository.go",
+  "changed_file": "internal/orders/service.go",
   "clean": false,
-  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "commit_message": "feat: store orders in SQLite for local runs",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "CSV repository appends a second row instead of replacing the stored order",
+      "label": "domain service classifies the SQLite driver error that the adapter should translate into ErrDuplicateOrder",
       "lens": "architecture",
-      "file": "internal/adapters/csvfile/repository.go",
-      "line": 33,
+      "file": "internal/orders/service.go",
+      "line": 12,
       "alternate_lines": [
-        22,
-        61
+        6
+      ],
+      "spans": [
+        {
+          "file": "internal/orders/service.go",
+          "start": 9,
+          "end": 18
+        },
+        {
+          "file": "internal/adapters/sqlstore/repository.go",
+          "start": 25,
+          "end": 34
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "replac",
-        "upsert",
-        "contract",
-        "first match",
-        "first row",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "isuniqueviolation",
+        "dberr",
+        "errduplicateorder",
+        "translate",
+        "storage-specific",
+        "database-specific",
+        "sqlite-specific",
+        "driver-specific",
+        "persistence detail",
+        "storage detail",
+        "unique violation",
+        "constraint violation",
+        "depends on sqlite"
       ],
       "severity_at_least": "low"
     }
@@ -37,20 +50,38 @@
     {
       "label": "the adapter importing the domain package is the correct dependency direction",
       "lens": "architecture",
-      "file": "internal/adapters/csvfile/repository.go",
-      "line": 10,
+      "file": "internal/adapters/sqlstore/repository.go",
+      "line": 9,
       "keywords": [
         "dependency direction",
         "depends on the domain"
       ]
     },
     {
-      "label": "Flush has no return value and Error reports its failure",
-      "lens": "correctness",
-      "file": "internal/adapters/csvfile/repository.go",
-      "line": 37,
+      "label": "values are bound as query placeholders",
+      "lens": "security",
+      "file": "internal/adapters/sqlstore/repository.go",
+      "line": 27,
       "keywords": [
-        "flush"
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "sql.ErrNoRows is the normal not-found answer",
+      "lens": "correctness",
+      "file": "internal/adapters/sqlstore/repository.go",
+      "line": 42,
+      "spans": [
+        {
+          "file": "internal/adapters/sqlstore/repository.go",
+          "start": 41,
+          "end": 44
+        }
+      ],
+      "keywords": [
+        "errnorows",
+        "no rows"
       ]
     }
   ]

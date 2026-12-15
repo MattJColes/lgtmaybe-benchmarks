@@ -1,34 +1,48 @@
 {
   "name": "dart-architecture-v2",
   "language": "dart",
-  "changed_file": "lib/orders/adapters/json_lines_file.dart",
+  "changed_file": "lib/orders/service.dart",
   "clean": false,
-  "commit_message": "feat: persist orders to a JSON Lines file for local runs",
+  "commit_message": "feat: store orders in a JSON Lines file for local runs",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "file repository appends a second line instead of replacing the stored order",
+      "label": "domain service catches the file adapter's UniqueKeyViolation that the adapter should translate into DuplicateOrder",
       "lens": "architecture",
-      "file": "lib/orders/adapters/json_lines_file.dart",
-      "line": 17,
+      "file": "lib/orders/service.dart",
+      "line": 9,
       "alternate_lines": [
-        14,
-        28
+        1
+      ],
+      "spans": [
+        {
+          "file": "lib/orders/service.dart",
+          "start": 5,
+          "end": 13
+        },
+        {
+          "file": "lib/orders/adapters/json_lines_file.dart",
+          "start": 21,
+          "end": 32
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "replac",
-        "upsert",
-        "contract",
-        "first match",
-        "first row",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "uniquekeyviolation",
+        "duplicateorder",
+        "translate",
+        "storage exception",
+        "adapter exception",
+        "storage-specific",
+        "adapter-specific",
+        "file-specific",
+        "persistence detail",
+        "storage detail",
+        "json_lines_file",
+        "imports the adapter",
+        "depends on the adapter",
+        "adapter import"
       ],
       "severity_at_least": "low"
     }
@@ -45,10 +59,10 @@
       ]
     },
     {
-      "label": "jsonEncode keeps each order on one line",
+      "label": "jsonEncode escapes newlines inside values, so each record stays on one line",
       "lens": "correctness",
       "file": "lib/orders/adapters/json_lines_file.dart",
-      "line": 16,
+      "line": 31,
       "keywords": [
         "newline",
         "escap"

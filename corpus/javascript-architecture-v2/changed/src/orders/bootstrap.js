@@ -1,10 +1,14 @@
 import { InMemoryOrderRepository } from "./adapters/memory.js";
-import { JsonLinesOrderRepository } from "./adapters/jsonl-file.js";
+import { SqliteOrderRepository } from "./adapters/sqlite.js";
 
-/** @returns {import("./ports.js").OrderRepository} */
-export function repository(path = undefined) {
-  if (path === undefined) {
+/**
+ * Use SQLite when the caller passes a database it owns, memory otherwise.
+ * @param {import("node:sqlite").DatabaseSync} [database]
+ * @returns {import("./ports.js").OrderRepository}
+ */
+export function repository(database = undefined) {
+  if (database === undefined) {
     return new InMemoryOrderRepository();
   }
-  return new JsonLinesOrderRepository(path);
+  return new SqliteOrderRepository(database);
 }

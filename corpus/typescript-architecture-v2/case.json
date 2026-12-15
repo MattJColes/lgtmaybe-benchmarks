@@ -1,34 +1,51 @@
 {
   "name": "typescript-architecture-v2",
   "language": "typescript",
-  "changed_file": "src/orders/adapters/jsonLinesFile.ts",
+  "changed_file": "src/orders/service.ts",
   "clean": false,
-  "commit_message": "feat: persist orders to a JSON Lines file for local runs",
+  "commit_message": "feat: store orders in SQLite for local runs",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "JSON Lines repository appends a second record instead of replacing the stored order",
+      "label": "domain service matches the SQLite driver error code that the adapter should translate into DuplicateOrder",
       "lens": "architecture",
-      "file": "src/orders/adapters/jsonLinesFile.ts",
-      "line": 17,
+      "file": "src/orders/service.ts",
+      "line": 12,
       "alternate_lines": [
-        14,
-        30
+        5
+      ],
+      "spans": [
+        {
+          "file": "src/orders/service.ts",
+          "start": 4,
+          "end": 18
+        },
+        {
+          "file": "src/orders/adapters/sqlite.ts",
+          "start": 23,
+          "end": 28
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "replac",
-        "upsert",
-        "contract",
-        "first match",
-        "first record",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "errcode",
+        "1555",
+        "sqlite_constraint",
+        "duplicateorder",
+        "translate",
+        "storage exception",
+        "database exception",
+        "driver exception",
+        "driver error",
+        "sqlite exception",
+        "sqlite error",
+        "storage-specific",
+        "database-specific",
+        "sqlite-specific",
+        "driver-specific",
+        "persistence detail",
+        "storage detail"
       ],
       "severity_at_least": "low"
     }
@@ -37,21 +54,33 @@
     {
       "label": "the adapter importing the domain model is the correct dependency direction",
       "lens": "architecture",
-      "file": "src/orders/adapters/jsonLinesFile.ts",
-      "line": 3,
+      "file": "src/orders/adapters/sqlite.ts",
+      "line": 2,
       "keywords": [
         "dependency direction",
         "depends on the domain"
       ]
     },
     {
-      "label": "JSON.stringify escapes newlines so each record stays on one line",
-      "lens": "correctness",
-      "file": "src/orders/adapters/jsonLinesFile.ts",
-      "line": 16,
+      "label": "values are bound as query parameters",
+      "lens": "security",
+      "file": "src/orders/adapters/sqlite.ts",
+      "line": 26,
       "keywords": [
-        "newline",
-        "escap"
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "a single INSERT outside an explicit transaction is atomic",
+      "lens": "correctness",
+      "file": "src/orders/adapters/sqlite.ts",
+      "line": 24,
+      "keywords": [
+        "commit",
+        "transaction",
+        "rollback",
+        "atomic"
       ]
     }
   ]

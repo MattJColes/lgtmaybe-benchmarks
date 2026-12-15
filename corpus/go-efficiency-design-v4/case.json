@@ -3,63 +3,107 @@
   "language": "go",
   "changed_file": "quote.go",
   "clean": false,
-  "commit_message": "feat: quote bulk orders with discounts and shipping bands",
+  "commit_message": "feat: quote bulk orders with dated discounts and shipping bands",
   "coverage": [],
   "expected": [
     {
       "label": "best discount is found by scanning every discount for each order line",
       "lens": "performance",
       "file": "quote.go",
-      "line": 68,
+      "line": 80,
+      "alternate_lines": [
+        75
+      ],
+      "spans": [
+        {
+          "file": "quote.go",
+          "start": 69,
+          "end": 84
+        },
+        {
+          "file": "discounts.go",
+          "start": 23,
+          "end": 33
+        }
+      ],
       "keywords": [
         "discountfor",
+        "linear scan",
         "quadratic",
         "o(n",
         "o(l",
-        "linear scan",
-        "scans the",
         "every discount",
-        "per line",
-        "per-line",
-        "precompute",
+        "all discounts",
+        "each discount",
+        "index the discounts",
         "by sku",
-        "each line"
-      ],
-      "severity_at_least": "medium"
-    },
-    {
-      "label": "shipping band uses nested branches",
-      "lens": "complexity",
-      "file": "quote.go",
-      "line": 32,
-      "alternate_lines": [
-        30
-      ],
-      "keywords": [
-        "nesting",
-        "nested",
-        "guard clause",
-        "early return",
-        "flatten",
-        "else after return"
+        "precompute"
       ],
       "severity_at_least": "low"
     },
     {
-      "label": "one-use quote line factory",
-      "lens": "ponytail",
+      "label": "shipping price and band repeat the weight ladder and disagree at exactly 500 g",
+      "lens": "complexity",
       "file": "quote.go",
-      "line": 23,
+      "line": 45,
       "alternate_lines": [
-        61,
-        70
+        26
+      ],
+      "spans": [
+        {
+          "file": "quote.go",
+          "start": 22,
+          "end": 58
+        }
       ],
       "keywords": [
-        "factory",
-        "indirection",
-        "directly",
-        "single-use",
-        "constructor"
+        "duplicat",
+        "500",
+        "diverg",
+        "inconsisten",
+        "disagree",
+        "out of sync",
+        "boundary",
+        "single table",
+        "one table",
+        "shared table",
+        "same threshold",
+        "mismatch"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "string-keyed strategy registry holds one rounding function",
+      "lens": "ponytail",
+      "file": "quote.go",
+      "line": 66,
+      "alternate_lines": [
+        70
+      ],
+      "spans": [
+        {
+          "file": "quote.go",
+          "start": 66,
+          "end": 66
+        },
+        {
+          "file": "quote.go",
+          "start": 70,
+          "end": 73
+        }
+      ],
+      "keywords": [
+        "roundingstrategies",
+        "registry",
+        "one strategy",
+        "single strategy",
+        "one entry",
+        "single entry",
+        "string key",
+        "stringly",
+        "speculative",
+        "yagni",
+        "indirection"
       ],
       "severity_at_least": "low"
     }
@@ -69,11 +113,19 @@
       "label": "adding 50 before dividing by 100 is the documented half-up rounding",
       "lens": "correctness",
       "file": "quote.go",
-      "line": 52,
+      "line": 63,
+      "spans": [
+        {
+          "file": "quote.go",
+          "start": 60,
+          "end": 64
+        }
+      ],
       "keywords": [
-        "rounding",
         "+ 50",
-        "off-by-one"
+        "off-by-one",
+        "off by one",
+        "rounds up"
       ]
     }
   ]

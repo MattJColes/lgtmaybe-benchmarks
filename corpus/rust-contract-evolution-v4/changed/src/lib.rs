@@ -58,7 +58,12 @@ pub struct ProfileClient<T: Transport> {
 }
 
 impl<T: Transport> ProfileClient<T> {
-    pub fn new(transport: T, sleep: fn(Duration), policy: Option<RetryPolicy>) -> Self {
+    pub fn new(transport: T, sleep: fn(Duration)) -> Self {
+        Self::with_policy(transport, sleep, None)
+    }
+
+    /// Uses `RetryPolicy::default()` when `policy` is `None`.
+    pub fn with_policy(transport: T, sleep: fn(Duration), policy: Option<RetryPolicy>) -> Self {
         Self {
             transport,
             sleep,

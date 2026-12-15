@@ -26,11 +26,6 @@ class RetryPolicy {
       [for (var retry = 0; retry < maxRetries; retry++) baseDelay * (1 << retry)];
 }
 
-DateTime utcNow() => DateTime.now().toUtc();
-
-@Deprecated('use utcNow')
-DateTime legacyNow() => DateTime.now();
-
 Map<String, String> _profileFrom(Map<String, String>? body) {
   if (body == null) {
     return {};
@@ -58,20 +53,19 @@ class ProfileClient {
         _sleep(delay);
       }
       final (status, body) = _transport.request('GET', path);
-      if (status == 404) {
+      if (_isNotFound(status)) {
         return null;
       }
       if (status < 500) {
-        _recordSuccess();
+        lastSuccessAt = DateTime.now().toUtc();
         return body;
       }
     }
     throw TransportError(path);
   }
 
-  void _recordSuccess() {
-    lastSuccessAt = legacyNow().toUtc();
-  }
+  static bool _isNotFound(int status) =>
+      status == io.HttpStatus.NOT_FOUND;
 
   /// Returns the profile's id and name.
   ///
@@ -81,7 +75,7 @@ class ProfileClient {
 
   void deleteProfile(String userId) {
     final (status, _) = _transport.request('DELETE', '/users/$userId');
-    if (status == 404) {
+    if (_isNotFound(status)) {
       throw ProfileNotFound(userId);
     }
   }

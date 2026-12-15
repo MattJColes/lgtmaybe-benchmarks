@@ -5,7 +5,10 @@ class InMemoryOrderRepository implements OrderRepository {
   final Map<String, Order> _orders = {};
 
   @override
-  void save(Order order) {
+  void add(Order order) {
+    if (_orders.containsKey(order.orderId)) {
+      throw DuplicateOrder(order.orderId);
+    }
     _orders[order.orderId] = order;
   }
 

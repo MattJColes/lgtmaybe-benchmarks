@@ -4,8 +4,8 @@ from orders.model import Order
 
 
 class OrderRepository(Protocol):
-    def save(self, order: Order) -> None:
-        """Store `order`, replacing any stored order with the same order_id."""
+    def add(self, order: Order) -> None:
+        """Store a new order; raise DuplicateOrder if its order_id is already stored."""
         ...
 
     def get(self, order_id: str) -> Order | None:

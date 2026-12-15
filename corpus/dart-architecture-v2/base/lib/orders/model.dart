@@ -4,6 +4,11 @@ class Order {
   final String status;
 
   const Order(this.orderId, this.customerId, this.status);
+}
 
-  Order withStatus(String status) => Order(orderId, customerId, status);
+/// An order with this id is already stored.
+class DuplicateOrder implements Exception {
+  final String orderId;
+
+  const DuplicateOrder(this.orderId);
 }

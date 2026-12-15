@@ -105,8 +105,8 @@ func ListDocuments(db Database, user User, sort string, page, pageSize int) ([]m
 	if !ok {
 		return nil, false, fmt.Errorf("unknown sort: %q", sort)
 	}
-	if page < 0 || pageSize < 1 {
-		return nil, false, errors.New("page must be >= 0 and pageSize >= 1")
+	if page < 0 || pageSize < 1 || pageSize > 100 {
+		return nil, false, errors.New("page must be >= 0 and pageSize between 1 and 100")
 	}
 	// Fetch one row beyond the page: its presence says whether a next page exists.
 	rows, err := db.FetchAll(

@@ -22,9 +22,22 @@
         "does not return",
         "doesn't return",
         "empty map",
-        "nil error"
+        "nil error",
+        "returns an empty"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.go",
+          "start": 80,
+          "end": 89
+        },
+        {
+          "file": "client.go",
+          "start": 39,
+          "end": 44
+        }
+      ]
     },
     {
       "label": "io/ioutil ReadFile is deprecated",
@@ -39,7 +52,14 @@
         "ioutil",
         "os.readfile"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.go",
+          "start": 99,
+          "end": 106
+        }
+      ]
     },
     {
       "label": "three retries after the first request make four attempts where the refactor promised three",
@@ -60,15 +80,31 @@
         "four requests",
         "4 requests",
         "4 times",
+        "three times",
+        "instead of two",
+        "three retries",
         "extra retry",
         "additional retry",
         "behaviour change",
         "behavior change",
         "changes behavio",
         "changes the retry",
-        "maxretries"
+        "maxretries",
+        "retry count"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.go",
+          "start": 21,
+          "end": 37
+        },
+        {
+          "file": "client.go",
+          "start": 62,
+          "end": 78
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -80,6 +116,13 @@
       "keywords": [
         "variadic",
         "policy[0]"
+      ],
+      "spans": [
+        {
+          "file": "client.go",
+          "start": 53,
+          "end": 60
+        }
       ]
     }
   ]

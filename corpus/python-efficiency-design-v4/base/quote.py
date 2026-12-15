@@ -2,12 +2,6 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class CatalogueItem:
-    sku: str
-    unit_cents: int
-
-
-@dataclass(frozen=True)
 class OrderLine:
     sku: str
     quantity: int
@@ -19,4 +13,3 @@ class OrderLine:
 class QuoteLine:
     sku: str
     total_cents: int
-    band: str

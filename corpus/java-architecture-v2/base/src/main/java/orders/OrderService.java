@@ -9,15 +9,7 @@ public final class OrderService {
 
     public Order placeOrder(String orderId, String customerId) {
         Order order = new Order(orderId, customerId, "pending");
-        repository.save(order);
+        repository.add(order);
         return order;
-    }
-
-    public Order confirmOrder(String orderId) {
-        Order confirmed = repository.get(orderId)
-                .orElseThrow(() -> new IllegalArgumentException("unknown order " + orderId))
-                .withStatus("confirmed");
-        repository.save(confirmed);
-        return confirmed;
     }
 }

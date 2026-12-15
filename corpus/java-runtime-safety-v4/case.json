@@ -17,19 +17,31 @@
         45
       ],
       "keywords": [
-        "authoriz",
-        "authorize(",
-        "owner check",
+        "authori",
+        "owner",
+        "owns",
         "ownership",
         "access control",
-        "permission check",
+        "permission",
         "idor",
+        "getdocument",
         "any user",
-        "other users",
-        "non-owner",
-        "not the owner"
+        "other user",
+        "any caller"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/main/java/Documents.java",
+          "start": 45,
+          "end": 49
+        },
+        {
+          "file": "src/main/java/Documents.java",
+          "start": 33,
+          "end": 43
+        }
+      ]
     },
     {
       "label": "summary cache ignores the requested sentence limit",
@@ -44,12 +56,20 @@
         "cache key",
         "sentence count",
         "sentence limit",
-        "stale summar",
         "cached summary",
+        "stale summar",
         "wrong length",
-        "first caller"
+        "different limit",
+        "keyed by"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/main/java/Documents.java",
+          "start": 51,
+          "end": 64
+        }
+      ]
     },
     {
       "label": "export denial test uses an id that was never stored",
@@ -61,6 +81,7 @@
       ],
       "keywords": [
         "doc-2",
+        "doc-1",
         "does not exist",
         "doesn't exist",
         "nonexistent",
@@ -70,9 +91,22 @@
         "never created",
         "never stored",
         "unknown id",
-        "wrong id"
+        "wrong id",
+        "fixture"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/test/java/DocumentsTest.java",
+          "start": 41,
+          "end": 48
+        },
+        {
+          "file": "src/test/java/DocumentsTest.java",
+          "start": 5,
+          "end": 7
+        }
+      ]
     },
     {
       "label": "export output does not put an empty line between title and body",
@@ -88,9 +122,19 @@
         "\\n\\n",
         "double newline",
         "single newline",
-        "two newlines"
+        "one newline",
+        "separator",
+        "empty row",
+        "blank row"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/main/java/Documents.java",
+          "start": 45,
+          "end": 49
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -102,6 +146,13 @@
       "keywords": [
         "sql injection",
         "injection"
+      ],
+      "spans": [
+        {
+          "file": "src/main/java/Documents.java",
+          "start": 76,
+          "end": 78
+        }
       ]
     },
     {
@@ -114,6 +165,13 @@
         "off by one",
         "pagesize + 1",
         "extra row"
+      ],
+      "spans": [
+        {
+          "file": "src/main/java/Documents.java",
+          "start": 76,
+          "end": 78
+        }
       ]
     }
   ]

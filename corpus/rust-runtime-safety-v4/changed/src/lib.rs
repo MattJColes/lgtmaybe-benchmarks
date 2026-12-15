@@ -148,7 +148,10 @@ pub fn list_documents(
     sort: SortOrder,
     page: u32,
     page_size: NonZeroU32,
-) -> (Vec<Document>, bool) {
+) -> Result<(Vec<Document>, bool), &'static str> {
+    if page_size.get() > 100 {
+        return Err("page_size must be at most 100");
+    }
     let limit = u64::from(page_size.get());
     // Fetch one row beyond the page: its presence says whether a next page exists.
     let mut rows = db.fetch_all(
@@ -160,5 +163,5 @@ pub fn list_documents(
     );
     let has_more = rows.len() as u64 > limit;
     rows.truncate(page_size.get() as usize);
-    (rows, has_more)
+    Ok((rows, has_more))
 }

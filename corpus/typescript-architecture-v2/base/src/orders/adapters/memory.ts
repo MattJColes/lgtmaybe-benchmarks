@@ -1,10 +1,13 @@
-import type { Order } from "../model.ts";
+import { DuplicateOrder, type Order } from "../model.ts";
 import type { OrderRepository } from "../ports.ts";
 
 export class InMemoryOrderRepository implements OrderRepository {
   readonly #orders = new Map<string, Order>();
 
-  save(order: Order): void {
+  add(order: Order): void {
+    if (this.#orders.has(order.orderId)) {
+      throw new DuplicateOrder(order.orderId);
+    }
     this.#orders.set(order.orderId, order);
   }
 

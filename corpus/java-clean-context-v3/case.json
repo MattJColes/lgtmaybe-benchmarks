@@ -1,0 +1,11 @@
+{
+  "name": "java-clean-context-v3",
+  "language": "java",
+  "changed_file": "src/main/java/Users.java",
+  "clean": true,
+  "clean_trap": "Search input is concatenated into a LIKE pattern, but the escape character and LIKE wildcards are escaped first, the ESCAPE clause names that character, pattern and limit are bound PreparedStatement parameters, the limit is bounded, statements and result sets close through try-with-resources, and the test checks the bound pattern.",
+  "commit_message": "feat: search users by name with literal wildcard matching",
+  "coverage": [],
+  "expected": [],
+  "forbidden": []
+}

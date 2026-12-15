@@ -1,8 +1,3 @@
-export interface CatalogueItem {
-  readonly sku: string;
-  readonly unitCents: number;
-}
-
 export interface OrderLine {
   readonly sku: string;
   readonly quantity: number;
@@ -13,5 +8,4 @@ export interface OrderLine {
 export interface QuoteLine {
   readonly sku: string;
   readonly totalCents: number;
-  readonly band: string;
 }

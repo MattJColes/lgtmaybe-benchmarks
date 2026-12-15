@@ -1,19 +1,18 @@
-import { order } from "./model.js";
+import { DuplicateOrder, order } from "./model.js";
+
+// node:sqlite reports a PRIMARY KEY conflict with this extended result code.
+const SQLITE_CONSTRAINT_PRIMARYKEY = 1555;
 
 /** @param {import("./ports.js").OrderRepository} repository */
 export function placeOrder(repository, orderId, customerId) {
   const placed = order(orderId, customerId, "pending");
-  repository.save(placed);
-  return placed;
-}
-
-/** @param {import("./ports.js").OrderRepository} repository */
-export function confirmOrder(repository, orderId) {
-  const stored = repository.get(orderId);
-  if (stored === undefined) {
-    throw new RangeError(`unknown order: ${orderId}`);
+  try {
+    repository.add(placed);
+  } catch (error) {
+    if (error.code === "ERR_SQLITE_ERROR" && error.errcode === SQLITE_CONSTRAINT_PRIMARYKEY) {
+      throw new DuplicateOrder(orderId, { cause: error });
+    }
+    throw error;
   }
-  const confirmed = order(stored.orderId, stored.customerId, "confirmed");
-  repository.save(confirmed);
-  return confirmed;
+  return placed;
 }
