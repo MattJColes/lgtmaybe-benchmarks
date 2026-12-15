@@ -1,0 +1,16 @@
+{
+  "name": "python-long-chain-clean-medium-v1",
+  "language": "python",
+  "changed_file": "eventbox/__init__.py",
+  "clean": true,
+  "commit_message": "Send events to webhooks: subscriptions, signed requests, retries with backoff, a dead-letter list with replay, and a delivery report",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [],
+  "forbidden": [],
+  "clean_trap": "Units, cache invalidation, access checks, address checks and inclusive dates look wrong where they are used but are handled correctly in another file."
+}

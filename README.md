@@ -8,12 +8,23 @@ The two benchmarks measure different properties. Compare models within a suite, 
 
 | suite | question | corpus |
 |---|---|---|
-| `long-horizon-validated-v3` | Does recall hold up as the diff grows? | Five Python cases of 4 to 43 modules whose diffs change about 540 to 2,270 lines. Four plant the same eight bugs; the fifth is clean. Each bug only shows when two functions are read together, a producer and a consumer in different modules about half the diff apart, so the distance grows with the diff. Which bug sits where rotates with size. Each case also adds four decoys that look wrong but are correct. A finding anywhere in either function counts, and a repeat finding on a caught bug is neutral. |
+| `long-horizon-validated-v4` | Can a model handle a large, realistic pull request? | Five Python pull requests of about 750 to 4,800 changed lines, with their own tests. Four plant eight bugs each; the fifth is clean. [Details below](#the-large-pull-request-suite). No results published yet. |
+| `long-horizon-validated-v3` | Does recall hold up as the diff grows? | Replaced by v4 for new runs; its results stay below. Five Python cases of 4 to 43 modules whose diffs change about 540 to 2,270 lines. Four plant the same eight bugs; the fifth is clean. Each bug only shows when two functions are read together, a producer and a consumer in different modules about half the diff apart, so the distance grows with the diff. Which bug sits where rotates with size. Each case also adds four decoys that look wrong but are correct. A finding anywhere in either function counts, and a repeat finding on a caught bug is neutral. |
 | `breadth-validated-v3` | Does the review catch different kinds of issues across languages? | 53 runnable changes across seven programming languages, GitHub Actions, and Terraform: 83 independent language/lens targets and 17 clean changes. Each language's security, correctness, tests, performance, documentation, intent and architecture targets need reasoning across functions or files: an export that skips its sibling's owner check, a cache key missing a parameter, a lookup hidden behind a helper in another file, a retry count that changes behaviour. Every new case also carries decoys, code that looks wrong but is correct, so flagging it costs precision. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. |
 
 The README and `RESULTS.md` report only runs made with lgtmaybe 4.0 or later. lgtmaybe 4.0 restored the architecture lens to the `fast` preset and added the feature-completeness lens, so earlier scores measure a different review. Older runs and suites stay in `results/raw/` and the dashboard.
 
 Each suite has its own leaderboard below.
+
+### The large pull request suite
+
+On `long-horizon-validated-v3`, recall does not fall as diffs grow, and the strongest models find every bug. Ranking those models more finely would say little, so `long-horizon-validated-v4` asks a simpler question: can a model handle a large, realistic pull request? A model passes when it finds at least 6 of the 8 planted bugs at every size. Among models that pass, compare false positives and cost.
+
+The suite has four Python cases with planted bugs, of about 750, 1,600, 2,500 and 4,800 changed lines, and a clean one of about 1,600. Each is written as one plausible pull request, with its own tests, rather than generated from a template. Each bug depends on at least three places in the diff. The four cases plant the same eight kinds of bug, such as a unit mismatch or a stale cache, but all 32 are separate bugs with their own cause. Every case has decoys that look wrong but are correct.
+
+v4 scores are never ranked with v3 scores. Before any result was published, the findings of a full trial run were reviewed to check the cases and scoring. `bench run --output DIR` keeps such a run outside `results/raw/` and the reports.
+
+`uv run python scripts/check_review_batches.py long-horizon-validated-v4` runs the installed `lgtmaybe` against a local stand-in endpoint and confirms that one prompt shows every place of each bug. It costs nothing. After editing a case, run `uv run python scripts/write_long_horizon_v4.py` to update its line numbers.
 
 ## Running the benchmark
 
@@ -21,7 +32,7 @@ Install dependencies and run one canonical long-horizon benchmark:
 
 ```sh
 uv sync --python 3.12
-uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite long-horizon-validated-v3 --profile canonical-long-horizon
+uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite long-horizon-validated-v4 --profile canonical-long-horizon
 uv run bench report
 ```
 
@@ -43,7 +54,7 @@ Each run uses `uv` to fetch and cache the latest stable lgtmaybe release. Set th
 
 ```powershell
 $env:OPENAI_API_KEY = "..."
-uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated-v3 --profile canonical-long-horizon
+uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated-v4 --profile canonical-long-horizon
 ```
 
 Full runs can cost provider money and take hours. To try one case first, add `--case <case-name> --repeats 1`, then inspect its raw result before running the full suite.
@@ -125,7 +136,7 @@ Compatible lgtmaybe versions also write immutable gzip audit traces under `resul
 
 1. Each case has a clean Git revision and a changed revision. The runner asks lgtmaybe to review their diff.
 2. A finding catches a planted bug when it is near the bug, an expected keyword appears in the title or body, and it meets any minimum severity. Near means in the same file and within three lines of the bug or of an alternate line listed for it, or anywhere inside a function span listed for it, which may be in another file. Each bug can be caught once.
-3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3` and `breadth-validated-v3`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `long-horizon-validated-v3` also leaves out findings that name an import cycle its generator created by accident. `precision = true positives / (true positives + false positives)`.
+3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3`, `long-horizon-validated-v4` and `breadth-validated-v3`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `long-horizon-validated-v3` also leaves out findings that name an import cycle its generator created by accident. `precision = true positives / (true positives + false positives)`.
 4. Both suites use F0.5: `score = 1.25 × precision × recall / (0.25 × precision + recall)`, or 0% when the denominator is zero. It weights precision twice as heavily as recall. Long horizon uses recall over planted bugs; breadth uses balanced recall across language and lens combinations. Where call data is available, the score is also scaled by completeness: the share of review lenses that returned parseable findings. lgtmaybe retries a truncated call at lower effort or splits its batch, so a lens counts as complete when any of its calls returned findings. Call completeness, the share of individual calls that returned findings, is reported separately with truncations and time and does not affect the score.
 5. Each repeat is scored separately. Tables show the median across repeats.
 

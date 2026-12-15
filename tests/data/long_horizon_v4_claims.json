@@ -1,0 +1,170 @@
+[
+  {
+    "size": "xlarge",
+    "file": "docspace/documents/versions.py",
+    "code": "self._usage.charge",
+    "title": "Blob reference leaks when the quota check fails",
+    "body": "put() bumps refs before charge(); if QuotaExceeded is raised the reference count stays incremented.",
+    "credited": null
+  },
+  {
+    "size": "medium",
+    "file": "clinic/clock.py",
+    "code": "typed.replace(tzinfo=self.zone)",
+    "title": "read() picks the wrong instant for ambiguous times when the clocks go back",
+    "body": "replace(tzinfo=...) ignores fold, so 01:30 on the DST change day maps to the wrong hour.",
+    "credited": null
+  },
+  {
+    "size": "large",
+    "file": "shop/importer.py",
+    "code": "self._checkpoints.save(job",
+    "title": "A crash between batches makes the re-import apply a batch twice",
+    "body": "The checkpoint is saved per batch, so after a failure the same rows are imported again.",
+    "credited": null
+  },
+  {
+    "size": "small",
+    "file": "billing/collector.py",
+    "code": "return -(-reading.raw",
+    "title": "Negated floor division over-bills partial units",
+    "body": "A reading of 1 KiB is rounded up and billed as a whole GiB-day.",
+    "credited": null
+  },
+  {
+    "size": "large",
+    "file": "shop/sync.py",
+    "code": "self._checkpoints.save(job, changes[-1].position)",
+    "title": "A failed checkpoint save re-sends the page",
+    "body": "If saving fails after send(), the same PAGE_SIZE changes go to the channel again.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/documents/retention.py",
+    "code": "old.version.authored_at < now",
+    "title": "Sweep deletes a version the day it is replaced",
+    "body": "Age is taken from authored_at, so a text that stood for two years is removed as soon as someone edits it.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/api/sharing.py",
+    "code": "span = None if lasts is None else parse_span(lasts)",
+    "title": "Convert the link span to milliseconds",
+    "body": "parse_span returns seconds but Clock works in milliseconds, so a 7d link lasts ten minutes.",
+    "credited": "link-lifetime-seconds-added-to-milliseconds"
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/access/cache.py",
+    "code": "self._based_on.setdefault(holder",
+    "title": "Cached refusals are not invalidated for a newly added group member",
+    "body": "Answers are filed under the holders at the time, so announce(group) misses people who join later.",
+    "credited": "group-joiner-keeps-the-cached-refusal"
+  },
+  {
+    "size": "small",
+    "file": "billing/rollups.py",
+    "code": "events.between(account_id, period.start, period.end)",
+    "title": "Usage on the 31st is dropped from the invoice",
+    "body": "Period.end is inclusive but between() uses day < end, so readings dated period.end are never rolled up.",
+    "credited": "final-day-of-month-never-billed"
+  },
+  {
+    "size": "medium",
+    "file": "clinic/api.py",
+    "code": "\"visit\": change.details",
+    "title": "Activity panel returns the note field to reception",
+    "body": "change.details is the full visit data, so staff who are not clinicians can read what the clinician wrote.",
+    "credited": "activity-panel-shows-clinical-notes"
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/search/visibility.py",
+    "code": "self._tree.climb(hit.folder_id)",
+    "title": "Search runs O(hits x depth) folder lookups",
+    "body": "sees() walks the tree with a separate SELECT for each folder of each candidate document.",
+    "credited": "search-looks-up-every-ancestor-of-every-hit"
+  },
+  {
+    "size": "small",
+    "file": "billing/rating.py",
+    "code": "included.get(meter, 0)",
+    "title": "Meters without an allowance are billed from zero",
+    "body": "allowances() drops meters whose limit is None and overage() then defaults them to 0, so Scale accounts pay for every API call.",
+    "credited": "unlimited-meter-charged-in-full"
+  },
+  {
+    "size": "large",
+    "file": "shop/money.py",
+    "code": "coins = amount.scaleb",
+    "title": "Costs are scaled by each currency's digits but converted as if all had two",
+    "body": "to_minor keeps JPY as whole units while cost_here treats every cost as hundredths.",
+    "credited": "yen-cost-converted-as-if-it-had-pence"
+  },
+  {
+    "size": "large",
+    "file": "shop/importer.py",
+    "code": "start = self._checkpoints.get(job)",
+    "title": "The checkpoint makes the advised second import a no-op",
+    "body": "Rows read before are skipped, so rows whose codes were accepted afterwards never get their cost and stock.",
+    "credited": "import-again-skips-newly-linked-rows"
+  },
+  {
+    "size": "medium",
+    "file": "clinic/openings.py",
+    "code": "size: int",
+    "title": "Opening.size is minutes while Entry.size counts slots",
+    "body": "next_for compares the two directly.",
+    "credited": "waitlist-compares-slots-with-minutes"
+  },
+  {
+    "size": "medium",
+    "file": "tests/test_clinic.py",
+    "code": "\"lee\", 61)",
+    "title": "Cover setting a clinician's gap to zero minutes",
+    "body": "set_gap accepts 0 minutes, but every test only uses 20, 61 and 5, so the zero case is never exercised. Worth checking: rules.gap_between calls most_specific(clinician.gap_minutes, settings.gap_minutes), and most_specific filters out falsy values, so a stored gap of 0 would fall through to the clinic-wide default rather than being honoured. A test at the boundary would show which behaviour is intended.",
+    "credited": "zero-gap-replaced-by-clinic-default"
+  },
+  {
+    "size": "medium",
+    "file": "clinic/diary.py",
+    "code": "Visits that keep a clinician and a room busy",
+    "title": "Correct the overlapping docstring: it returns every visit in the window",
+    "body": "overlapping returns all non-cancelled visits that overlap the window, with no filtering by clinician or room; callers such as place_visit and opening_at do that filtering themselves. The docstring promises visits \"that keep a clinician and a room busy\", which reads as if the method already narrowed the result and invites a caller to skip its own checks.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/activity/feed.py",
+    "code": "is_open_to",
+    "title": "Batch the folder access checks in the feed loop",
+    "body": "For each event whose document no longer exists, `is_open_to` runs on a cache miss: it queries the user's groups (`joined_by`) and then walks the folder lineage with a recursive query. Over a page of up to SCANNED (500) events this can issue up to a thousand queries, and the group lookup is repeated for every distinct folder because nothing caches it per request. Collecting the distinct `event.scope` values first and resolving them in one pass would keep the cost flat.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/access/policy.py",
+    "code": "holders(user_id)",
+    "title": "Avoid re-querying the user's groups on every cache miss",
+    "body": "`holders(user_id)` issues a `joined_by` query each time `folder_role` misses the cache, and callers such as `readable` and the activity feed call `folder_role` once per document or folder. The holder list only changes when group membership changes, which `AccessChanges` already announces, so it could be computed once per request (or memoised and invalidated on the group subject) instead of once per folder.",
+    "credited": null
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/folders/tree.py",
+    "code": "def climb(",
+    "title": "Delete climb(); lineage() already walks the same chain",
+    "body": "`climb` walks a folder's parents one `FolderStore.get` at a time, which is exactly what `lineage` above it does in a single recursive query, returning the folder first and then each parent. Two methods in the same class answering the same question means one of them will drift. The only behavioural difference is that `climb` raises NotFound for a missing folder while `lineage` returns an empty list; both current callers (`FolderTree.move` and `ReaderView.sees`) already check the folder exists beforehand, so switching them to `lineage` is safe. If you keep `climb`, make it `yield from self.lineage(folder_id)` so the traversal exists once.",
+    "credited": "search-looks-up-every-ancestor-of-every-hit"
+  },
+  {
+    "size": "xlarge",
+    "file": "docspace/access/cache.py",
+    "code": "def recall(",
+    "title": "Cached denials survive a person being added to a group",
+    "body": "Answers (including negative ones, since Decision(None) is truthy-not-None) are indexed in _based_on only by the holders the person had when the answer was computed. update_members announces the group id, and drop(group_id) only evicts answers that already listed that group. A person who was refused a folder earlier (cached None) is not under the group's key, so after being added to a group that has the folder shared, folder_role keeps returning None until an unrelated clear. Access granted via group membership does not take effect. Fix: on membership change also announce each added/removed user id (drop answers keyed by user), or key eviction by user as well.",
+    "credited": "group-joiner-keeps-the-cached-refusal"
+  }
+]

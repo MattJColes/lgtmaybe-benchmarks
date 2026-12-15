@@ -1,0 +1,409 @@
+{
+  "name": "python-long-chain-xlarge-v1",
+  "language": "python",
+  "changed_file": "docspace/access/links.py",
+  "clean": false,
+  "commit_message": "Share folders with people and groups, and add full-text search, version history with retention rules and legal holds, storage limits, drafts, comments, links, an activity feed, an inbox and digests",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [
+    {
+      "label": "link-lifetime-seconds-added-to-milliseconds",
+      "lens": "correctness",
+      "file": "docspace/access/links.py",
+      "line": 46,
+      "keywords": [
+        "millisecond",
+        "seconds",
+        "unit mismatch",
+        "mixed unit",
+        "mixes unit",
+        "wrong unit",
+        "1000x",
+        "1,000 times",
+        "1000 times",
+        "10 minutes",
+        "ten minutes"
+      ],
+      "spans": [
+        {
+          "file": "docspace/access/links.py",
+          "start": 46,
+          "end": 60
+        },
+        {
+          "file": "docspace/config.py",
+          "start": 10,
+          "end": 15
+        },
+        {
+          "file": "docspace/clock.py",
+          "start": 8,
+          "end": 19
+        },
+        {
+          "file": "docspace/api/sharing.py",
+          "start": 147,
+          "end": 155
+        },
+        {
+          "file": "docspace/config.py",
+          "start": 18,
+          "end": 40
+        }
+      ]
+    },
+    {
+      "label": "group-joiner-keeps-the-cached-refusal",
+      "lens": "correctness",
+      "file": "docspace/access/groups.py",
+      "line": 84,
+      "keywords": [
+        "stale",
+        "newly added",
+        "new member",
+        "added member",
+        "added user",
+        "added people",
+        "added person",
+        "joins",
+        "joiner",
+        "still denied",
+        "still refused",
+        "locked out",
+        "remains denied",
+        "cached denial",
+        "cached none",
+        "cached refusal",
+        "negative answer",
+        "negative cache",
+        "negative result",
+        "never drop",
+        "not dropped",
+        "not evicted",
+        "not cleared",
+        "join later",
+        "who join",
+        "not invalidat",
+        "never invalidat",
+        "without invalidat",
+        "isn't invalidat",
+        "n't invalidate",
+        "fails to invalidate",
+        "misses invalidat"
+      ],
+      "spans": [
+        {
+          "file": "docspace/access/groups.py",
+          "start": 84,
+          "end": 99
+        },
+        {
+          "file": "docspace/access/cache.py",
+          "start": 46,
+          "end": 51
+        },
+        {
+          "file": "docspace/access/policy.py",
+          "start": 31,
+          "end": 46
+        },
+        {
+          "file": "docspace/access/cache.py",
+          "start": 33,
+          "end": 34
+        },
+        {
+          "file": "docspace/access/cache.py",
+          "start": 36,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "label": "sweep-deletes-restored-current-version",
+      "lens": "correctness",
+      "file": "docspace/documents/versions.py",
+      "line": 133,
+      "keywords": [
+        "restored",
+        "restoring",
+        "after a restore",
+        "deletes the current",
+        "highest number",
+        "live version",
+        "restores",
+        " restore "
+      ],
+      "spans": [
+        {
+          "file": "docspace/documents/versions.py",
+          "start": 133,
+          "end": 142
+        },
+        {
+          "file": "docspace/documents/history.py",
+          "start": 46,
+          "end": 56
+        },
+        {
+          "file": "docspace/documents/retention.py",
+          "start": 92,
+          "end": 113
+        }
+      ]
+    },
+    {
+      "label": "digest-names-highest-version-not-latest-event",
+      "lens": "correctness",
+      "file": "docspace/activity/grouping.py",
+      "line": 12,
+      "keywords": [
+        "chronolog",
+        "time order",
+        "by time",
+        "not the latest",
+        "not the most recent",
+        "not the last",
+        "not necessarily the latest",
+        "not necessarily the most recent",
+        "most recent event",
+        "latest event",
+        "last event",
+        "older version",
+        "earlier version",
+        "sorted by version",
+        "sorts by version",
+        "sort by version",
+        "events[-1]",
+        "events by version",
+        "ordered by version",
+        "order by version",
+        "by version number",
+        "by the version"
+      ],
+      "spans": [
+        {
+          "file": "docspace/activity/grouping.py",
+          "start": 12,
+          "end": 19
+        },
+        {
+          "file": "docspace/activity/digest.py",
+          "start": 41,
+          "end": 49
+        },
+        {
+          "file": "docspace/activity/recorder.py",
+          "start": 31,
+          "end": 42
+        },
+        {
+          "file": "docspace/activity/digest.py",
+          "start": 71,
+          "end": 85
+        }
+      ]
+    },
+    {
+      "label": "autosave-hides-the-edit-conflict",
+      "lens": "correctness",
+      "file": "docspace/documents/drafts.py",
+      "line": 27,
+      "keywords": [
+        "lost update",
+        "overwrit",
+        "conflict check",
+        "conflict detection",
+        "conflict is never",
+        "without a conflict",
+        "no conflict",
+        "bypass",
+        "defeat",
+        "clobber",
+        "silently replac",
+        "base version",
+        "saved_at",
+        "optimistic",
+        "someone else",
+        "somebody else",
+        "concurrent edit",
+        "concurrent change",
+        "intervening"
+      ],
+      "spans": [
+        {
+          "file": "docspace/documents/drafts.py",
+          "start": 27,
+          "end": 42
+        },
+        {
+          "file": "docspace/api/documents.py",
+          "start": 112,
+          "end": 120
+        },
+        {
+          "file": "docspace/documents/versions.py",
+          "start": 107,
+          "end": 114
+        }
+      ]
+    },
+    {
+      "label": "shared-text-charged-per-version-credited-once",
+      "lens": "correctness",
+      "file": "docspace/documents/versions.py",
+      "line": 155,
+      "keywords": [
+        "drift",
+        "storage usage",
+        "recorded usage",
+        "usage total",
+        "usage counter",
+        "usage grows",
+        "usage never",
+        "usage stays",
+        "inflat",
+        "overcount",
+        "over-count",
+        "undercredit",
+        "under-credit",
+        "never credited",
+        "never refunded",
+        "credited only",
+        "credits only",
+        "asymmetr",
+        "overcharg",
+        "over-charg",
+        "charged twice",
+        "charged for every",
+        "charged on every",
+        "dedup",
+        "credit",
+        "per version",
+        "refund",
+        "charges every version",
+        "charges each version",
+        "give back",
+        "gives back"
+      ],
+      "spans": [
+        {
+          "file": "docspace/documents/versions.py",
+          "start": 155,
+          "end": 163
+        },
+        {
+          "file": "docspace/documents/versions.py",
+          "start": 54,
+          "end": 71
+        },
+        {
+          "file": "docspace/storage/blobs.py",
+          "start": 23,
+          "end": 34
+        },
+        {
+          "file": "docspace/storage/blobs.py",
+          "start": 42,
+          "end": 52
+        }
+      ]
+    },
+    {
+      "label": "feed-reveals-restricted-titles-after-deletion",
+      "lens": "security",
+      "file": "docspace/activity/feed.py",
+      "line": 28,
+      "keywords": [
+        "restricted",
+        "deleted document",
+        "deleted doc",
+        "after deletion",
+        "after it is deleted",
+        "leak",
+        "disclos",
+        "expose",
+        "reveal",
+        "gone document",
+        "was restricted"
+      ],
+      "spans": [
+        {
+          "file": "docspace/activity/feed.py",
+          "start": 28,
+          "end": 50
+        },
+        {
+          "file": "docspace/activity/recorder.py",
+          "start": 17,
+          "end": 29
+        },
+        {
+          "file": "docspace/access/policy.py",
+          "start": 60,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "label": "search-looks-up-every-ancestor-of-every-hit",
+      "lens": "performance",
+      "file": "docspace/search/visibility.py",
+      "line": 20,
+      "keywords": [
+        "n+1",
+        "per hit",
+        "per result",
+        "each hit",
+        "every hit",
+        "for every result",
+        "for each result",
+        "per level",
+        "each level",
+        "every level",
+        "per ancestor",
+        "each ancestor",
+        "every ancestor",
+        "one query per",
+        "query per",
+        "queries per",
+        "round trip",
+        "round-trip",
+        "per-hit",
+        "for each folder",
+        "per folder",
+        "o(",
+        "each candidate",
+        "lineage"
+      ],
+      "spans": [
+        {
+          "file": "docspace/search/visibility.py",
+          "start": 20,
+          "end": 25
+        },
+        {
+          "file": "docspace/search/service.py",
+          "start": 51,
+          "end": 68
+        },
+        {
+          "file": "docspace/folders/tree.py",
+          "start": 34,
+          "end": 40
+        },
+        {
+          "file": "docspace/folders/store.py",
+          "start": 49,
+          "end": 53
+        }
+      ]
+    }
+  ],
+  "forbidden": []
+}

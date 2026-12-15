@@ -354,13 +354,17 @@ LONG_HORIZON_SUITE_ID = "long-horizon"
 VALIDATED_LONG_HORIZON_SUITE_ID = "long-horizon-validated"
 BROADENED_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v2"
 CROSS_FILE_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v3"
+LONG_CHAIN_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v4"
 CURRENT_LONG_HORIZON_SUITE_IDS = frozenset(
     {
         VALIDATED_LONG_HORIZON_SUITE_ID,
         BROADENED_LONG_HORIZON_SUITE_ID,
         CROSS_FILE_LONG_HORIZON_SUITE_ID,
+        LONG_CHAIN_LONG_HORIZON_SUITE_ID,
     }
 )
+#: The share of a case's planted bugs a model must find, at every size, to pass v4.
+LARGE_PR_PASS_RECALL = 0.75
 NO_VALIDATED_LONG_HORIZON = (
     "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
 )
@@ -374,7 +378,9 @@ CURRENT_BREADTH_SUITE_IDS = frozenset(
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
-STRICT_SCORING_SUITE_IDS = frozenset({"long-horizon-validated-v3", "breadth-validated-v3"})
+STRICT_SCORING_SUITE_IDS = frozenset(
+    {CROSS_FILE_LONG_HORIZON_SUITE_ID, LONG_CHAIN_LONG_HORIZON_SUITE_ID, HARDER_BREADTH_SUITE_ID}
+)
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
 #: immutable, so reporting resolves the stored value instead of rewriting it.
@@ -624,6 +630,12 @@ def _context_case_metrics(raw: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def _handles_large_prs(raw: dict[str, Any]) -> bool:
+    """Whether the run's median recall reaches the pass mark in every case with bugs."""
+    recalls = [row["recall"] for row in _context_case_metrics(raw) if row["recall"] is not None]
+    return bool(recalls) and min(recalls) >= LARGE_PR_PASS_RECALL
+
+
 def _render_context_scaling(
     raw_runs: list[dict[str, Any]], suite_id: str = LONG_HORIZON_SUITE_ID
 ) -> str | None:
@@ -644,6 +656,7 @@ def _render_context_scaling(
         scored = _score_run(raw)
         metrics = aggregate_repeats(scored.repeats)
         summaries.append((raw, scored, metrics))
+    has_pass_mark = suite_id == LONG_CHAIN_LONG_HORIZON_SUITE_ID
     summary_rows: list[str] = []
     ranked = sorted(
         summaries,
@@ -666,6 +679,7 @@ def _render_context_scaling(
                     str(config.get("model", "")),
                     str(raw["lgtmaybe_version"]),
                     _score_label(metrics.score, len(scored.repeats)),
+                    *(["yes" if _handles_large_prs(raw) else "no"] if has_pass_mark else []),
                     cost_label,
                     _completeness_label(metrics.completeness),
                     _median(metrics.recall, percent=True),
@@ -677,20 +691,31 @@ def _render_context_scaling(
             + " |"
         )
     summary_header = (
-        "| date | provider | model | lgtmaybe | score | est. cost / 1k lines | "
+        "| date | provider | model | lgtmaybe | score | "
+        + ("handles large PRs | " if has_pass_mark else "")
+        + "est. cost / 1k lines | "
         "completeness | recall | precision | true positives | false positives |\n"
-        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|\n"
+        "|---|---|---|---|---:|"
+        + ("---|" if has_pass_mark else "")
+        + "---:|---:|---:|---:|---:|---:|\n"
     )
     heading = {
         VALIDATED_LONG_HORIZON_SUITE_ID: "Validated long horizon",
         BROADENED_LONG_HORIZON_SUITE_ID: "Validated long horizon with broadened targets",
         CROSS_FILE_LONG_HORIZON_SUITE_ID: "Validated long horizon with cross-file bugs",
+        LONG_CHAIN_LONG_HORIZON_SUITE_ID: "Validated long horizon with longer bug chains",
     }.get(suite_id, "Historical long horizon")
     caveat = (
         "Scores are not comparable with breadth."
         if suite_id in CURRENT_LONG_HORIZON_SUITE_IDS
         else "Scores are not comparable with breadth. Historical cases include unplanted "
         "threshold changes; their ranking is archival."
+    )
+    pass_mark = (
+        " A model handles large PRs when it finds at least 6 of the 8 planted bugs at every diff "
+        "size. Among those that do, compare false positives and cost."
+        if has_pass_mark
+        else ""
     )
     correction = (
         "Historical scores were recalculated from unchanged raw evidence. "
@@ -706,7 +731,7 @@ def _render_context_scaling(
         "Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, "
         "the score is F0.5 multiplied by `completeness`, the share of review lenses that returned "
         f"parseable findings after lgtmaybe's retries. {correction}"
-        f"{caveat}\n\n"
+        f"{caveat}{pass_mark}\n\n"
         "### Model summary\n\n"
         + summary_header
         + "\n".join(summary_rows)
@@ -1058,9 +1083,10 @@ def render_results(
     validated_context = _render_context_scaling(raw_runs, VALIDATED_LONG_HORIZON_SUITE_ID)
     broadened_context = _render_context_scaling(raw_runs, BROADENED_LONG_HORIZON_SUITE_ID)
     cross_file = _render_context_scaling(raw_runs, CROSS_FILE_LONG_HORIZON_SUITE_ID)
+    long_chain = _render_context_scaling(raw_runs, LONG_CHAIN_LONG_HORIZON_SUITE_ID)
     legacy = (broadened_context, validated_context or NO_VALIDATED_LONG_HORIZON)
-    newer = (cross_file, *legacy) if broadened_context else (cross_file, validated_context)
-    context = "\n".join(part for part in newer if part) or None
+    older = legacy if broadened_context else (validated_context,)
+    context = "\n".join(part for part in (long_chain, cross_file, *older) if part) or None
     historical_context = _render_context_scaling(raw_runs)
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)

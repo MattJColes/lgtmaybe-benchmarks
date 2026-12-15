@@ -462,7 +462,11 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
         }
 
     slug = re.sub(r"[^a-z0-9]+", "-", f"{args.provider}-{args.model}".casefold()).strip("-")
-    path = reserve_raw_result_path(root / "results" / "raw", timestamp, slug)
+    output: Path | None = getattr(args, "output", None)
+    raw_directory = output or root / "results" / "raw"
+    if output is not None and output.resolve().is_relative_to((root / "results" / "raw").resolve()):
+        raise ValueError("--output must be outside results/raw, which holds published results")
+    path = reserve_raw_result_path(raw_directory, timestamp, slug)
     run_id = path.stem
     for repeat in range(1, profile.repeats + 1):
         for case in cases:
@@ -500,7 +504,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                     **_jsonable_observation(
                         observation,
                         observation_id,
-                        store_audit(root, observation_id, observation.audit),
+                        store_audit(output or root, observation_id, observation.audit),
                     ),
                 }
             )
@@ -521,5 +525,6 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                 )
             write_raw_result(path, record(RAW_IN_PROGRESS))
     write_raw_result(path, record(RAW_COMPLETE))
-    regenerate_reports(root)
+    if output is None:
+        regenerate_reports(root)
     return path

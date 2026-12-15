@@ -1490,7 +1490,11 @@ def _with_duplicate_catch(run: dict[str, Any]) -> dict[str, Any]:
 
 @pytest.mark.parametrize(
     ("suite", "precision"),
-    [("long-horizon-validated-v2", 0.5), ("long-horizon-validated-v3", 1.0)],
+    [
+        ("long-horizon-validated-v2", 0.5),
+        ("long-horizon-validated-v3", 1.0),
+        ("long-horizon-validated-v4", 1.0),
+    ],
 )
 def test_only_newer_suites_leave_duplicates_out_of_precision(suite: str, precision: float) -> None:
     run = _with_duplicate_catch(
@@ -1519,6 +1523,59 @@ def test_cross_file_long_horizon_runs_lead_the_long_horizon_sections() -> None:
     assert "| cross-file |" in v3_section and "| broadened |" not in v3_section
     assert "| cross-file |" not in rest
     assert "`long-horizon-validated-v3`" in v3_section
+
+
+def test_long_chain_runs_are_ranked_apart_from_cross_file_runs() -> None:
+    runs = [
+        context_raw("2026-12-17T00:00:00Z", model, suite=suite, profile="canonical-long-horizon")
+        for model, suite in (
+            ("two-part", "long-horizon-validated-v3"),
+            ("long-chain", "long-horizon-validated-v4"),
+        )
+    ]
+
+    rendered = render_results(runs)
+
+    v4_section, v3_heading, v3_section = rendered.partition(
+        "## Validated long horizon with cross-file bugs — top 10"
+    )
+    assert v3_heading
+    assert "## Validated long horizon with longer bug chains — top 10" in v4_section
+    assert "| long-chain |" in v4_section and "| two-part |" not in v4_section
+    assert "| two-part |" in v3_section and "| long-chain |" not in v3_section
+    assert "est. cost / 1k lines" in v4_section
+
+
+@pytest.mark.parametrize(("caught_at_largest", "passes"), [(6, "yes"), (5, "no")])
+def test_long_chain_runs_pass_only_by_finding_enough_bugs_at_every_size(
+    caught_at_largest: int, passes: str
+) -> None:
+    run = context_raw(
+        "2026-12-17T00:00:00Z",
+        "reviewer",
+        suite="long-horizon-validated-v4",
+        profile="canonical-long-horizon",
+    )
+    template = next(o for o in run["observations"] if o["ground_truth"]["expected"])
+    entry, found = template["ground_truth"]["expected"][0], template["findings"][0]
+    places = [10 * number for number in range(1, 9)]
+    run["observations"] = [
+        {
+            **template,
+            "case": name,
+            "ground_truth": {
+                **template["ground_truth"],
+                "name": name,
+                "expected": [{**entry, "label": str(line), "line": line} for line in places],
+            },
+            "findings": [{**found, "line": line} for line in places[:caught]],
+        }
+        for name, caught in (("small", 8), ("largest", caught_at_largest))
+    ]
+
+    row = next(line for line in render_results([run]).splitlines() if "| reviewer |" in line)
+
+    assert row.split(" | ")[5] == passes
 
 
 @pytest.mark.parametrize(
