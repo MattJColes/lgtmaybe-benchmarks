@@ -49,6 +49,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--case", action="append")
     run.add_argument("--api-base")
     run.add_argument("--concurrency", type=int)
+    run.add_argument(
+        "--case-jobs", type=int, default=1, help="observations to review at the same time"
+    )
     run.add_argument("--timeout", type=int, default=7200)
     run.add_argument("--lgtmaybe", help=argparse.SUPPRESS)
     subparsers.add_parser("report", help="regenerate Markdown from stored raw results")
@@ -147,6 +150,7 @@ def main(argv: list[str] | None = None) -> None:
         _positive(parser, "--timeout", args.timeout)
         if args.concurrency is not None:
             _positive(parser, "--concurrency", args.concurrency)
+        _positive(parser, "--case-jobs", args.case_jobs)
         try:
             executable = resolve_lgtmaybe_command(args.lgtmaybe)
         except ValueError as exc:

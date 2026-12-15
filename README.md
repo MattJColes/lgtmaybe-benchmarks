@@ -46,7 +46,7 @@ $env:OPENAI_API_KEY = "..."
 uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated-v3 --profile canonical-long-horizon
 ```
 
-Full runs can cost provider money and take hours. To try one case first, add `--case <case-name> --repeats 1`, then inspect its raw result before running the full suite.
+Full runs can cost provider money and take hours. A slow model can review several cases at once with `--case-jobs N` (default 1); it changes only scheduling, so the run stays canonical, and the raw result still lists observations in order. Each job runs its own lgtmaybe, so a provider sees up to N times lgtmaybe's own concurrency. To try one case first, add `--case <case-name> --repeats 1`, then inspect its raw result before running the full suite.
 
 The `diagnostic-full-v1`, `diagnostic-4k-v1`, and `diagnostic-large-diff-v1` profiles are for investigation. A setting override that changes a named profile is recorded as `diagnostic-custom-v1`. Diagnostic runs do not enter the leaderboards.
 

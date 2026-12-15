@@ -1709,3 +1709,87 @@ def test_a_filter_the_release_cannot_apply_fails_before_any_review(
     assert not (tmp_path / "results" / "raw").exists() or not list(
         (tmp_path / "results" / "raw").iterdir()
     )
+
+
+# A review that logs when it starts and ends, so overlap between observations is observable.
+# The SQL-injection case sleeps longest, so later cases finish before it does.
+TIMED_REVIEW = (
+    "    import time\n"
+    "    slow = pathlib.Path('app.py').exists() and not pathlib.Path('page.py').exists()\n"
+    "    with log.open('a', encoding='utf-8') as stream:\n"
+    "        stream.write('start\\n')\n"
+    "    time.sleep(0.8 if slow else 0.2)\n"
+    "    with log.open('a', encoding='utf-8') as stream:\n"
+    "        stream.write('end\\n')\n"
+    "    print(json.dumps([]))\n"
+    f"    print({PROFILE!r})\n"
+)
+
+PARALLEL_CASES = ["sql-injection-basic", "off-by-one-page", "deep-nesting"]
+
+
+def _most_overlapping(tmp_path: Path) -> int:
+    running = most = 0
+    for line in (tmp_path / "invocations.log").read_text(encoding="utf-8").split():
+        if line == "start":
+            running += 1
+            most = max(most, running)
+        elif line == "end":
+            running -= 1
+    return most
+
+
+def test_case_jobs_review_observations_concurrently_in_schedule_order(tmp_path: Path) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, TIMED_REVIEW)
+    args = _bench_args(case=PARALLEL_CASES, case_jobs=3)
+
+    raw_path = execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    assert _most_overlapping(tmp_path) > 1
+    assert raw["status"] == "complete"
+    assert raw["configuration"]["case_jobs"] == 3
+    assert [observation["case"] for observation in raw["observations"]] == PARALLEL_CASES
+
+
+def test_runs_without_case_jobs_stay_sequential(tmp_path: Path) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, TIMED_REVIEW)
+    args = _bench_args(case=PARALLEL_CASES)
+
+    raw_path = execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    assert _most_overlapping(tmp_path) == 1
+    assert raw["configuration"]["case_jobs"] == 1
+    assert [observation["case"] for observation in raw["observations"]] == PARALLEL_CASES
+
+
+def test_parallel_canonical_run_stops_at_its_first_failed_observation(tmp_path: Path) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, ALWAYS_FAILS)
+    args = _full_corpus_args("long-horizon", "canonical-long-horizon")
+    args.case_jobs = 2
+
+    with pytest.raises(ValueError, match="canonical run stopped"):
+        execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+    raw_files = list((tmp_path / "results" / "raw").glob("*.json"))
+    raw = json.loads(raw_files[0].read_text(encoding="utf-8"))
+    assert _reviews(tmp_path) <= 2
+    assert raw["status"] == "ineligible"
+    assert raw["configuration"]["profile"] == "canonical-long-horizon"
+    assert len(raw["observations"]) == 1
+    assert raw["termination"]["observation_id"] == raw["observations"][0]["observation_id"]
+
+
+def test_case_jobs_must_be_positive(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
+    with pytest.raises(SystemExit):
+        main(["run", "--provider", "ollama", "--model", "fake", "--case-jobs", "0"])
+
+    assert "--case-jobs must be at least 1" in capsys.readouterr().err

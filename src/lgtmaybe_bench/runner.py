@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import time
 from collections.abc import Sequence
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -432,6 +433,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     profile_json_supported = _profile_json_supported(executable_parts)
     timestamp = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
     observations: list[dict[str, Any]] = []
+    case_jobs = int(getattr(args, "case_jobs", 1) or 1)
     full_corpus = args.case is None and len(cases) == len(suite.cases)
     fail_fast = profile.id in FAIL_FAST_PROFILE_IDS and full_corpus
 
@@ -457,6 +459,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                 "repeats": profile.repeats,
                 "cases": [c.truth.name for c in cases],
                 "full_corpus": full_corpus,
+                "case_jobs": case_jobs,
             },
             "observations": observations,
         }
@@ -464,36 +467,58 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     slug = re.sub(r"[^a-z0-9]+", "-", f"{args.provider}-{args.model}".casefold()).strip("-")
     path = reserve_raw_result_path(root / "results" / "raw", timestamp, slug)
     run_id = path.stem
-    for repeat in range(1, profile.repeats + 1):
-        for case in cases:
+    schedule = [(repeat, case) for repeat in range(1, profile.repeats + 1) for case in cases]
+    completed: dict[int, dict[str, Any]] = {}
+
+    def review(case: CorpusCase) -> Observation:
+        observed_version = _lgtmaybe_version(executable_parts)
+        for delay in VERSION_PROBE_RETRY_DELAYS:
+            if observed_version != "unknown" or version == "unknown":
+                break
+            time.sleep(delay)
             observed_version = _lgtmaybe_version(executable_parts)
-            for delay in VERSION_PROBE_RETRY_DELAYS:
-                if observed_version != "unknown" or version == "unknown":
-                    break
-                time.sleep(delay)
-                observed_version = _lgtmaybe_version(executable_parts)
-            if observed_version != version:
-                raise ValueError(
-                    "lgtmaybe version changed during run: "
-                    f"expected {version}, got {observed_version}"
-                )
-            with tempfile.TemporaryDirectory(prefix="lgtmaybe-bench-") as temporary:
-                temporary_path = Path(temporary)
-                repo = build_case_repo(case.path, temporary_path / "repo")
-                audit_path = temporary_path / "audit.jsonl" if audit_supported else None
-                profile_json_path = (
-                    temporary_path / "profile.json" if profile_json_supported else None
-                )
-                observation = run_review(
-                    repo,
-                    config,
-                    executable_parts,
-                    audit_path=audit_path,
-                    profile_json_path=profile_json_path,
-                )
-            observation_id = f"{run_id}:repeat:{repeat}:case:{case.truth.name}"
-            observations.append(
-                {
+        if observed_version != version:
+            raise ValueError(
+                f"lgtmaybe version changed during run: expected {version}, got {observed_version}"
+            )
+        with tempfile.TemporaryDirectory(prefix="lgtmaybe-bench-") as temporary:
+            temporary_path = Path(temporary)
+            repo = build_case_repo(case.path, temporary_path / "repo")
+            audit_path = temporary_path / "audit.jsonl" if audit_supported else None
+            profile_json_path = temporary_path / "profile.json" if profile_json_supported else None
+            return run_review(
+                repo,
+                config,
+                executable_parts,
+                audit_path=audit_path,
+                profile_json_path=profile_json_path,
+            )
+
+    def checkpoint(status: str, termination: dict[str, Any] | None = None) -> None:
+        # Observations are written in schedule order, whatever order they finished in.
+        observations[:] = [completed[index] for index in sorted(completed)]
+        write_raw_result(path, record(status, termination))
+
+    # Only this thread stores audits and writes the raw file; workers just review.
+    with ThreadPoolExecutor(max_workers=case_jobs) as pool:
+        pending: dict[Future[Observation], int] = {}
+        upcoming = iter(enumerate(schedule))
+
+        def submit_next() -> None:
+            for index, (_, case) in upcoming:
+                pending[pool.submit(review, case)] = index
+                return
+
+        for _ in range(case_jobs):
+            submit_next()
+        while pending:
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in sorted(done, key=pending.__getitem__):
+                index = pending.pop(future)
+                repeat, case = schedule[index]
+                observation = future.result()
+                observation_id = f"{run_id}:repeat:{repeat}:case:{case.truth.name}"
+                completed[index] = {
                     "repeat": repeat,
                     "case": case.truth.name,
                     "ground_truth": case.raw,
@@ -503,23 +528,25 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                         store_audit(root, observation_id, observation.audit),
                     ),
                 }
-            )
-            if fail_fast and observation.failures:
-                termination = {
-                    "case": case.truth.name,
-                    "classification": observation.failure_class,
-                    "exit_code": observation.exit_code,
-                    "observation_id": observation_id,
-                    "repeat": repeat,
-                    "timed_out": observation.timed_out,
-                }
-                write_raw_result(path, record(RAW_INELIGIBLE, termination))
-                raise ValueError(
-                    "canonical run stopped: "
-                    f"{observation.failure_class} in repeat {repeat} case {case.truth.name} "
-                    f"(exit {observation.exit_code}); recorded {RAW_INELIGIBLE} in {path.name}"
-                )
-            write_raw_result(path, record(RAW_IN_PROGRESS))
+                if fail_fast and observation.failures:
+                    termination = {
+                        "case": case.truth.name,
+                        "classification": observation.failure_class,
+                        "exit_code": observation.exit_code,
+                        "observation_id": observation_id,
+                        "repeat": repeat,
+                        "timed_out": observation.timed_out,
+                    }
+                    # Reviews still running are not recorded: the run is already unscorable.
+                    checkpoint(RAW_INELIGIBLE, termination)
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    raise ValueError(
+                        "canonical run stopped: "
+                        f"{observation.failure_class} in repeat {repeat} case {case.truth.name} "
+                        f"(exit {observation.exit_code}); recorded {RAW_INELIGIBLE} in {path.name}"
+                    )
+                checkpoint(RAW_IN_PROGRESS)
+                submit_next()
     write_raw_result(path, record(RAW_COMPLETE))
     regenerate_reports(root)
     return path
