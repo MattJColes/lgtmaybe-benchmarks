@@ -11,6 +11,7 @@ from typing import Any
 
 from lgtmaybe_bench.adjudication import load_adjudications
 from lgtmaybe_bench.cli import resolved_concurrency
+from lgtmaybe_bench.corrections import suite_case
 from lgtmaybe_bench.costs import (
     best_value,
     changed_lines,
@@ -111,10 +112,9 @@ def _combine(scores: list[CaseScore], completeness: float | None = None) -> Case
 
 
 def _score_observation(raw: dict[str, Any], obs: dict[str, Any]) -> CaseScore:
-    case, findings = parse_case(obs["ground_truth"]), parse_findings(obs["findings"])
-    return score_case(
-        case, findings, count_duplicates=_stored_suite(raw) not in STRICT_SCORING_SUITE_IDS
-    )
+    suite = _stored_suite(raw)
+    case, findings = suite_case(suite, obs["ground_truth"]), parse_findings(obs["findings"])
+    return score_case(case, findings, count_duplicates=suite not in STRICT_SCORING_SUITE_IDS)
 
 
 def _score_run(raw: dict[str, Any]) -> ScoredRun:
