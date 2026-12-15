@@ -1588,7 +1588,8 @@ def test_feature_completeness_cases_need_a_release_with_the_lens(
         execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
 
     message = str(failure.value)
-    assert "lgtmaybe 4.0.0+fake" in message
+    assert "lgtmaybe 4.0.0+fake does not list" in message
+    assert "lgtmaybe lgtmaybe" not in message
     assert "--feature-completeness" in message
     assert "--suite breadth-validated" in message
     assert _reviews(tmp_path) == 0
@@ -1700,7 +1701,8 @@ def test_a_filter_the_release_cannot_apply_fails_before_any_review(
         execute_benchmark(tmp_path, _bench_args(**override), [sys.executable, str(fake)])
 
     message = str(failure.value)
-    assert "lgtmaybe fake-1.0" in message
+    assert "lgtmaybe 4.0.0+fake does not list" in message
+    assert "lgtmaybe lgtmaybe" not in message
     assert option in message
     assert _reviews(tmp_path) == 0
     assert not (tmp_path / "results" / "raw").exists() or not list(
