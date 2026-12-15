@@ -1,0 +1,57 @@
+{
+  "name": "go-architecture-v2",
+  "language": "go",
+  "changed_file": "internal/adapters/csvfile/repository.go",
+  "clean": false,
+  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "CSV repository appends a second row instead of replacing the stored order",
+      "lens": "architecture",
+      "file": "internal/adapters/csvfile/repository.go",
+      "line": 33,
+      "alternate_lines": [
+        22,
+        61
+      ],
+      "keywords": [
+        "idempot",
+        "duplicate",
+        "replac",
+        "upsert",
+        "contract",
+        "first match",
+        "first row",
+        "stale",
+        "pending",
+        "twice",
+        "overwrit"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the adapter importing the domain package is the correct dependency direction",
+      "lens": "architecture",
+      "file": "internal/adapters/csvfile/repository.go",
+      "line": 10,
+      "keywords": [
+        "dependency direction",
+        "depends on the domain"
+      ]
+    },
+    {
+      "label": "Flush has no return value and Error reports its failure",
+      "lens": "correctness",
+      "file": "internal/adapters/csvfile/repository.go",
+      "line": 37,
+      "keywords": [
+        "flush"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "name": "python-runtime-safety-v4",
+  "language": "python",
+  "changed_file": "documents.py",
+  "clean": false,
+  "commit_message": "feat: add document export, summaries and paged listing",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "export loads the document without the owner check get_document applies",
+      "lens": "security",
+      "file": "documents.py",
+      "line": 54,
+      "alternate_lines": [
+        52
+      ],
+      "keywords": [
+        "authoriz",
+        "_authorize",
+        "owner check",
+        "ownership",
+        "access control",
+        "permission check",
+        "idor",
+        "any user",
+        "other users",
+        "non-owner",
+        "not the owner"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "summary cache ignores the requested sentence limit",
+      "lens": "correctness",
+      "file": "documents.py",
+      "line": 62,
+      "alternate_lines": [
+        67
+      ],
+      "keywords": [
+        "max_sentences",
+        "cache key",
+        "sentence count",
+        "sentence limit",
+        "stale summar",
+        "cached summary",
+        "wrong length",
+        "first caller"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export denial test uses an id that was never stored",
+      "lens": "tests",
+      "file": "tests/test_documents.py",
+      "line": 26,
+      "alternate_lines": [
+        24
+      ],
+      "keywords": [
+        "doc-2",
+        "does not exist",
+        "doesn't exist",
+        "nonexistent",
+        "non-existent",
+        "missing document",
+        "not found",
+        "never created",
+        "never stored",
+        "unknown id",
+        "wrong id"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export output does not put an empty line between title and body",
+      "lens": "spec",
+      "file": "documents.py",
+      "line": 55,
+      "alternate_lines": [
+        47
+      ],
+      "keywords": [
+        "blank line",
+        "empty line",
+        "\\n\\n",
+        "double newline",
+        "single newline",
+        "two newlines"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "sort order is interpolated from a fixed allowlist",
+      "lens": "security",
+      "file": "documents.py",
+      "line": 82,
+      "keywords": [
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "one extra row is fetched on purpose to detect a next page",
+      "lens": "correctness",
+      "file": "documents.py",
+      "line": 83,
+      "keywords": [
+        "off-by-one",
+        "off by one",
+        "page_size + 1",
+        "extra row"
+      ]
+    }
+  ]
+}

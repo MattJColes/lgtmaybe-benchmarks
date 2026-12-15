@@ -129,19 +129,22 @@ class BreadthShape:
         return self.clean_overrides.get(language, self.clean_per_language)
 
 
+# lgtmaybe cannot parse Dart, so it can never show a Dart sibling site: Dart's
+# feature-completeness case is clean instead.
+_ALL_LENS_SHAPE = BreadthShape(
+    53,
+    7,
+    2,
+    frozenset(LENSES),
+    clean_overrides={"dart": 3},
+    exempt_cells=frozenset({("dart", "feature-completeness")}),
+)
 BREADTH_SHAPES = {
     "breadth": BreadthShape(32, 4, 1, TEN_LENSES),
     "breadth-validated": BreadthShape(32, 4, 1, TEN_LENSES),
-    # lgtmaybe cannot parse Dart, so it can never show a Dart sibling site: Dart's
-    # feature-completeness case is clean instead.
-    "breadth-validated-v2": BreadthShape(
-        53,
-        7,
-        2,
-        frozenset(LENSES),
-        clean_overrides={"dart": 3},
-        exempt_cells=frozenset({("dart", "feature-completeness")}),
-    ),
+    "breadth-validated-v2": _ALL_LENS_SHAPE,
+    # v3 hardens the saturated lenses' cases and keeps v2's matrix.
+    "breadth-validated-v3": _ALL_LENS_SHAPE,
 }
 
 

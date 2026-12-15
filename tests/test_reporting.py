@@ -1459,3 +1459,23 @@ def test_markdown_reports_show_only_lgtmaybe_4_runs(tmp_path: Path) -> None:
     assert "new-model" in readme and "new-model" in results
     assert "old-model" not in readme and "old-model" not in results
     assert "old-model" in dashboard_data and "new-model" in dashboard_data
+
+
+def test_harder_breadth_runs_lead_the_breadth_sections() -> None:
+    architecture = v2_raw("2026-08-18T00:00:00Z", "architecture")
+    architecture["configuration"]["suite"] = "breadth-validated-v2"
+    harder = v2_raw("2026-08-19T00:00:00Z", "harder")
+    harder["configuration"]["suite"] = "breadth-validated-v3"
+
+    rendered = render_results([architecture, harder])
+    runs = {run["model"]: run for run in build_dashboard_data([architecture, harder])["runs"]}
+
+    v3_section = rendered.index("## Validated breadth with harder targets and decoys — top 10")
+    v2_section = rendered.index(
+        "## Validated breadth with architecture and feature completeness — top 10"
+    )
+    assert v3_section < rendered.index("| harder |") < v2_section
+    assert v2_section < rendered.index("| architecture |")
+    assert "`breadth-validated-v3`" in rendered
+    assert runs["harder"]["canonical"] is True
+    assert runs["harder"]["metrics"]["score_kind"] == "balanced_f1"

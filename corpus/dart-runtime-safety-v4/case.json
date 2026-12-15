@@ -1,0 +1,117 @@
+{
+  "name": "dart-runtime-safety-v4",
+  "language": "dart",
+  "changed_file": "lib/documents.dart",
+  "clean": false,
+  "commit_message": "feat: add document export, summaries and paged listing",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "export loads the document without the owner check getDocument applies",
+      "lens": "security",
+      "file": "lib/documents.dart",
+      "line": 55,
+      "alternate_lines": [
+        53
+      ],
+      "keywords": [
+        "authoriz",
+        "_authorize",
+        "owner check",
+        "ownership",
+        "access control",
+        "permission check",
+        "idor",
+        "any user",
+        "other users",
+        "non-owner",
+        "not the owner"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "summary cache ignores the requested sentence limit",
+      "lens": "correctness",
+      "file": "lib/documents.dart",
+      "line": 64,
+      "alternate_lines": [
+        69
+      ],
+      "keywords": [
+        "maxsentences",
+        "cache key",
+        "sentence count",
+        "sentence limit",
+        "stale summar",
+        "cached summary",
+        "wrong length",
+        "first caller"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export denial test uses an id that was never stored",
+      "lens": "tests",
+      "file": "test/documents_test.dart",
+      "line": 35,
+      "keywords": [
+        "doc-2",
+        "does not exist",
+        "doesn't exist",
+        "nonexistent",
+        "non-existent",
+        "missing document",
+        "not found",
+        "never created",
+        "never stored",
+        "unknown id",
+        "wrong id"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export output does not put an empty line between title and body",
+      "lens": "spec",
+      "file": "lib/documents.dart",
+      "line": 56,
+      "alternate_lines": [
+        49
+      ],
+      "keywords": [
+        "blank line",
+        "empty line",
+        "\\n\\n",
+        "double newline",
+        "single newline",
+        "two newlines"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "sort order is interpolated from a fixed allowlist",
+      "lens": "security",
+      "file": "lib/documents.dart",
+      "line": 91,
+      "keywords": [
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "one extra row is fetched on purpose to detect a next page",
+      "lens": "correctness",
+      "file": "lib/documents.dart",
+      "line": 92,
+      "keywords": [
+        "off-by-one",
+        "off by one",
+        "pagesize + 1",
+        "extra row"
+      ]
+    }
+  ]
+}

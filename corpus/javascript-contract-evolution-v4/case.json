@@ -1,0 +1,84 @@
+{
+  "name": "javascript-contract-evolution-v4",
+  "language": "javascript",
+  "changed_file": "client.js",
+  "clean": false,
+  "commit_message": "refactor: extract RetryPolicy without changing retry behaviour",
+  "coverage": [],
+  "expected": [
+    {
+      "label": "fetchProfile promises an error it never raises for a missing user",
+      "lens": "documentation",
+      "file": "client.js",
+      "line": 58,
+      "keywords": [
+        "profilenotfound",
+        "jsdoc",
+        "docstring",
+        "never reject",
+        "does not reject",
+        "doesn't reject",
+        "never throw",
+        "does not throw",
+        "empty object",
+        "{}"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "substr is a legacy string method",
+      "lens": "deprecation",
+      "file": "client.js",
+      "line": 52,
+      "keywords": [
+        "deprecated",
+        "substr",
+        "legacy",
+        "slice("
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "three retries after the first request make four attempts where the refactor promised three",
+      "lens": "intent",
+      "file": "client.js",
+      "line": 8,
+      "alternate_lines": [
+        35
+      ],
+      "keywords": [
+        "four attempts",
+        "4 attempts",
+        "extra attempt",
+        "additional attempt",
+        "one more",
+        "attempt count",
+        "number of attempts",
+        "four requests",
+        "4 requests",
+        "4 times",
+        "extra retry",
+        "additional retry",
+        "behaviour change",
+        "behavior change",
+        "changes behavio",
+        "changes the retry",
+        "maxretries"
+      ],
+      "severity_at_least": "medium"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "policy defaults to undefined and is built per client",
+      "lens": "correctness",
+      "file": "client.js",
+      "line": 29,
+      "keywords": [
+        "shared default",
+        "default argument",
+        "default parameter"
+      ]
+    }
+  ]
+}

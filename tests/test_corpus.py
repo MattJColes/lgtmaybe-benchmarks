@@ -954,3 +954,69 @@ def test_token_exposure_on_the_trigger_line_is_credited() -> None:
     target = _target("github-actions-security-v3", "pull_request_target")
     finding = Finding(target.file, 2, "high", "Keep the release token out of PR code", "", {})
     assert _matches(finding, target)
+
+
+HARDENED_FAMILIES = (
+    ("runtime-safety-v3", "runtime-safety-v4"),
+    ("efficiency-design-v3", "efficiency-design-v4"),
+    ("contract-evolution-v3", "contract-evolution-v4"),
+    ("architecture-v1", "architecture-v2"),
+)
+SATURATED_LENSES = frozenset(
+    {"security", "architecture", "correctness", "performance", "tests", "documentation", "intent"}
+)
+
+
+def _hardened_pairs() -> dict[str, str]:
+    return {
+        f"{language}-{old}": f"{language}-{new}"
+        for language in CORE_LANGUAGES_ORDER
+        for old, new in HARDENED_FAMILIES
+    }
+
+
+def test_breadth_v3_keeps_the_v2_matrix_shape() -> None:
+    from lgtmaybe_bench.corpus import BREADTH_SHAPES
+
+    assert BREADTH_SHAPES["breadth-validated-v3"] == BREADTH_SHAPES["breadth-validated-v2"]
+    coverage = validate_breadth_matrix(replace(_v2_matrix_suite(), id="breadth-validated-v3"))
+    assert coverage.language_lens_cells == 83
+
+
+def test_breadth_v3_replaces_only_cases_with_saturated_lens_targets() -> None:
+    v2 = load_suite(Path("corpus"), "breadth-validated-v2")
+    suite = load_suite(Path("corpus"), "breadth-validated-v3")
+    replaced = _hardened_pairs()
+
+    assert suite.case_ids == tuple(replaced.get(name, name) for name in v2.case_ids)
+    for case in suite.cases:
+        lenses = {entry.lens for entry in case.truth.expected}
+        if case.truth.language in CORE_LANGUAGES_ORDER and lenses & SATURATED_LENSES:
+            assert case.truth.name in replaced.values(), case.truth.name
+
+
+def test_breadth_v3_validates_with_independent_targets_and_decoys() -> None:
+    suite = load_suite(Path("corpus"), "breadth-validated-v3")
+    coverage = validate_breadth_matrix(suite)
+
+    assert coverage.language_lens_cells == 83
+    assert coverage.clean_language_cases == 15
+    assert sum(case.truth.clean for case in suite.cases) == 17
+    for case in suite.cases:
+        if case.truth.name not in _hardened_pairs().values():
+            continue
+        assert case.truth.forbidden, f"{case.truth.name} has no decoy"
+        for target in case.truth.expected:
+            for line in (target.line, *target.alternate_lines):
+                for keyword in target.keywords:
+                    for body in ("", target.label):
+                        example = Finding(target.file, line, "critical", keyword, body, {})
+                        matches = [e.label for e in case.truth.expected if _matches(example, e)]
+                        assert matches == [target.label], (case.truth.name, line, keyword)
+        for decoy in case.truth.forbidden:
+            for keyword in decoy.keywords:
+                example = Finding(decoy.file, decoy.line, "critical", keyword, decoy.label, {})
+                assert not any(_matches(example, e) for e in case.truth.expected), (
+                    case.truth.name,
+                    decoy.label,
+                )

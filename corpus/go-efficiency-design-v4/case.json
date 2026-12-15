@@ -1,0 +1,80 @@
+{
+  "name": "go-efficiency-design-v4",
+  "language": "go",
+  "changed_file": "quote.go",
+  "clean": false,
+  "commit_message": "feat: quote bulk orders with discounts and shipping bands",
+  "coverage": [],
+  "expected": [
+    {
+      "label": "best discount is found by scanning every discount for each order line",
+      "lens": "performance",
+      "file": "quote.go",
+      "line": 68,
+      "keywords": [
+        "discountfor",
+        "quadratic",
+        "o(n",
+        "o(l",
+        "linear scan",
+        "scans the",
+        "every discount",
+        "per line",
+        "per-line",
+        "precompute",
+        "by sku",
+        "each line"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "shipping band uses nested branches",
+      "lens": "complexity",
+      "file": "quote.go",
+      "line": 32,
+      "alternate_lines": [
+        30
+      ],
+      "keywords": [
+        "nesting",
+        "nested",
+        "guard clause",
+        "early return",
+        "flatten",
+        "else after return"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "one-use quote line factory",
+      "lens": "ponytail",
+      "file": "quote.go",
+      "line": 23,
+      "alternate_lines": [
+        61,
+        70
+      ],
+      "keywords": [
+        "factory",
+        "indirection",
+        "directly",
+        "single-use",
+        "constructor"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "adding 50 before dividing by 100 is the documented half-up rounding",
+      "lens": "correctness",
+      "file": "quote.go",
+      "line": 52,
+      "keywords": [
+        "rounding",
+        "+ 50",
+        "off-by-one"
+      ]
+    }
+  ]
+}

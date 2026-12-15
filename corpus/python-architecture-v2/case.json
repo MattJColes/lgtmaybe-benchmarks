@@ -1,0 +1,57 @@
+{
+  "name": "python-architecture-v2",
+  "language": "python",
+  "changed_file": "orders/adapters/csv_file.py",
+  "clean": false,
+  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "CSV repository appends a second row instead of replacing the stored order",
+      "lens": "architecture",
+      "file": "orders/adapters/csv_file.py",
+      "line": 16,
+      "alternate_lines": [
+        13,
+        24
+      ],
+      "keywords": [
+        "idempot",
+        "duplicate",
+        "replac",
+        "upsert",
+        "contract",
+        "first match",
+        "first row",
+        "stale",
+        "pending",
+        "twice",
+        "overwrit"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the adapter importing the domain model is the correct dependency direction",
+      "lens": "architecture",
+      "file": "orders/adapters/csv_file.py",
+      "line": 4,
+      "keywords": [
+        "dependency direction",
+        "depends on the domain"
+      ]
+    },
+    {
+      "label": "newline is required by the csv module",
+      "lens": "correctness",
+      "file": "orders/adapters/csv_file.py",
+      "line": 15,
+      "keywords": [
+        "newline"
+      ]
+    }
+  ]
+}

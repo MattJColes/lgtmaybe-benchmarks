@@ -22,7 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
     run = subparsers.add_parser("run", help="run lgtmaybe against the benchmark corpus")
     run.add_argument("--provider", required=True)
     run.add_argument("--model", required=True)
-    run.add_argument("--suite", default="breadth-validated-v2")
+    run.add_argument("--suite", default="breadth-validated-v3")
     run.add_argument("--profile", default="canonical-breadth")
     run.add_argument("--reasoning-effort")
     run.add_argument("--max-tokens", type=int)

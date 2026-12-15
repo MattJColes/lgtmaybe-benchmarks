@@ -9,7 +9,7 @@ The two benchmarks measure different properties. Compare models within a suite, 
 | suite | question | corpus |
 |---|---|---|
 | `long-horizon-validated-v2` | Does recall hold up as the diff grows? | Five Python cases with increasing diff size. Four plant the same eight bugs; the fifth is clean. Targets accept common phrasings and, for three bugs, a nearby line that is part of the same bug, such as the list declaration a fix changes. |
-| `breadth-validated-v2` | Does the review catch different kinds of issues across languages? | 53 runnable changes across seven programming languages, GitHub Actions, and Terraform: 83 independent language/lens targets and 17 clean changes, including architecture and feature-completeness targets. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. Targets accept common phrasings, so a finding that names the bug in other words still counts. |
+| `breadth-validated-v3` | Does the review catch different kinds of issues across languages? | 53 runnable changes across seven programming languages, GitHub Actions, and Terraform: 83 independent language/lens targets and 17 clean changes. Each language's security, correctness, tests, performance, documentation, intent and architecture targets need reasoning across functions or files: an export that skips its sibling's owner check, a cache key missing a parameter, a lookup hidden behind a helper in another file, a retry count that changes behaviour. Every new case also carries decoys, code that looks wrong but is correct, so flagging it costs precision. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. |
 
 The README and `RESULTS.md` report only runs made with lgtmaybe 4.0 or later. lgtmaybe 4.0 restored the architecture lens to the `fast` preset and added the feature-completeness lens, so earlier scores measure a different review. Older runs and suites stay in `results/raw/` and the dashboard.
 
@@ -27,13 +27,13 @@ uv run bench report
 
 `canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The leaderboard ranks each run by its median score. A new run uses the latest stable lgtmaybe release.
 
-To run the breadth suite (`breadth-validated-v2` is the default for `bench run`):
+To run the breadth suite (`breadth-validated-v3` is the default for `bench run`):
 
 ```sh
-uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite breadth-validated-v2 --profile canonical-breadth
+uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite breadth-validated-v3 --profile canonical-breadth
 ```
 
-`breadth-validated-v2` needs lgtmaybe 4.0 or later for the feature-completeness lens. On an older release the run stops before any model call, so no cell is scored as missed.
+`breadth-validated-v3` needs lgtmaybe 4.0 or later for the feature-completeness lens. On an older release the run stops before any model call, so no cell is scored as missed.
 
 A feature-completeness case adds a member to a set, such as an enum value, and leaves one unchanged file that lists the other members without it. That file is the target. Each case also has a trap: a listing whose default branch is already right for the new member.
 

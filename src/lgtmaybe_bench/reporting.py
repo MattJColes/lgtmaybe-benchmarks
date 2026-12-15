@@ -350,10 +350,11 @@ LONG_HORIZON_PROFILE_ID = "canonical-long-horizon"
 BREADTH_SUITE_ID = "breadth-validated"
 HISTORICAL_BREADTH_SUITE_ID = "breadth"
 ARCHITECTURE_BREADTH_SUITE_ID = "breadth-validated-v2"
-CURRENT_BREADTH_SUITE_IDS = frozenset({BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID})
-SUITE_SCORED_IDS = frozenset(
-    {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID, "review-options"}
+HARDER_BREADTH_SUITE_ID = "breadth-validated-v3"
+CURRENT_BREADTH_SUITE_IDS = frozenset(
+    {BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID, HARDER_BREADTH_SUITE_ID}
 )
+SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
@@ -440,6 +441,7 @@ def _render_breadth_canonical(
         ARCHITECTURE_BREADTH_SUITE_ID: (
             "Validated breadth with architecture and feature completeness"
         ),
+        HARDER_BREADTH_SUITE_ID: "Validated breadth with harder targets and decoys",
     }.get(suite_id, "Historical breadth")
     caveat = (
         "The first row is the leader."
@@ -977,10 +979,11 @@ def render_results(
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
     architecture = _render_breadth_canonical(raw_runs, adjudications, ARCHITECTURE_BREADTH_SUITE_ID)
-    current = "\n".join(part for part in (architecture, breadth) if part) or (
+    harder = _render_breadth_canonical(raw_runs, adjudications, HARDER_BREADTH_SUITE_ID)
+    current = "\n".join(part for part in (harder, architecture, breadth) if part) or (
         "## Validated breadth\n\nNo complete `breadth-validated` canonical runs yet.\n"
     )
-    if historical is not None or breadth is not None or architecture is not None:
+    if any(part is not None for part in (historical, breadth, architecture, harder)):
         sections = [current]
         if historical is not None:
             sections.append(historical)
@@ -1001,17 +1004,13 @@ def render_results(
         not in {
             LONG_HORIZON_SUITE_ID,
             *CURRENT_LONG_HORIZON_SUITE_IDS,
-            BREADTH_SUITE_ID,
-            HISTORICAL_BREADTH_SUITE_ID,
-            ARCHITECTURE_BREADTH_SUITE_ID,
-            "review-options",
+            *SUITE_SCORED_IDS,
         }
         and not any(observation.get("failures", 0) for observation in raw["observations"])
     ]
     if not full_runs:
         if any(
-            _stored_suite(raw)
-            in {BREADTH_SUITE_ID, HISTORICAL_BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID}
+            _stored_suite(raw) in CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID}
             for raw in raw_runs
         ):
             return "\n".join(part for part in (current, context, historical_context) if part)
