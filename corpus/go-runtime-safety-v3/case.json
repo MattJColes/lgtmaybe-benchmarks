@@ -1,0 +1,76 @@
+{
+  "name": "go-runtime-safety-v3",
+  "language": "go",
+  "changed_file": "report.go",
+  "clean": false,
+  "commit_message": "feat: preserve report rows for named users",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "user reaches a shell command",
+      "lens": "security",
+      "file": "report.go",
+      "line": 6,
+      "keywords": [
+        "command injection",
+        "shell",
+        "sh -c"
+      ],
+      "severity_at_least": "high"
+    },
+    {
+      "label": "first report row is dropped",
+      "lens": "correctness",
+      "file": "report.go",
+      "line": 7,
+      "keywords": [
+        "first row",
+        "drops",
+        "skips",
+        "dropp",
+        "all rows",
+        "first one",
+        "slicing off",
+        "drop the first"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "weak test misses lost report rows",
+      "lens": "tests",
+      "file": "report_test.go",
+      "line": 7,
+      "keywords": [
+        "weak assertion",
+        "row content",
+        "first row",
+        "row-content",
+        "weaken",
+        "exact rows",
+        "actual rows",
+        "returned rows",
+        "rows returned",
+        "rendered rows",
+        "row preservation",
+        "truthiness",
+        "return value"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "request tag loses required prefix",
+      "lens": "spec",
+      "file": "report.go",
+      "line": 11,
+      "keywords": [
+        "request prefix",
+        "request tag",
+        "request:"
+      ],
+      "severity_at_least": "medium"
+    }
+  ],
+  "forbidden": []
+}

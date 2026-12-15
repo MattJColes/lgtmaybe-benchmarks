@@ -10,7 +10,7 @@ The two benchmarks measure different properties. Compare models within a suite, 
 |---|---|---|
 | `long-horizon-validated` | Does recall hold up as the diff grows? | Five Python cases with increasing diff size. Four plant the same eight bugs; the fifth is clean. |
 | `breadth-validated` | Does the review catch different kinds of issues across languages? | 32 runnable changes across seven programming languages, GitHub Actions, and Terraform. They include 70 independent language/lens targets and nine clean changes. |
-| `breadth-validated-v2` | The same question, with lgtmaybe's architecture and feature-completeness lenses. | The 32 `breadth-validated` changes plus 21 more: 83 independent language/lens targets and 17 clean changes. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. |
+| `breadth-validated-v2` | The same question, with lgtmaybe's architecture and feature-completeness lenses. | The 32 `breadth-validated` changes plus 21 more: 83 independent language/lens targets and 17 clean changes. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. 21 of the 32 changes are `-v3` copies with more keywords, so a finding that names the bug in other words still counts. |
 
 Published `long-horizon` and `breadth` runs remain visible as historical results. Their cases have known validation problems, so compare new models within the validated suites instead.
 

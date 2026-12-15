@@ -469,7 +469,9 @@ def test_validated_breadth_v2_adds_architecture_targets_and_design_traps() -> No
     suite = load_suite(Path("corpus"), "breadth-validated-v2")
     coverage = validate_breadth_matrix(suite)
 
-    assert suite.case_ids[: len(published.case_ids)] == published.case_ids
+    replaced = dict(_broadened_pairs())
+    expected_prefix = tuple(replaced.get(name, name) for name in published.case_ids)
+    assert suite.case_ids[: len(published.case_ids)] == expected_prefix
     assert coverage.language_lens_cells == 83
     assert coverage.clean_language_cases == 15
     assert sum(case.truth.clean for case in suite.cases) == 17
@@ -673,3 +675,110 @@ def test_sibling_spellings(name: str, text: str, named: bool) -> None:
     from lgtmaybe_bench.corpus import names_member
 
     assert names_member(text, name) is named
+
+
+CORE_LANGUAGES_ORDER = ("python", "typescript", "javascript", "rust", "dart", "java", "go")
+BROADENED_FAMILIES = ("runtime-safety", "efficiency-design", "contract-evolution")
+
+
+def _broadened_pairs() -> list[tuple[str, str]]:
+    return [
+        (f"{language}-{family}-v2", f"{language}-{family}-v3")
+        for language in CORE_LANGUAGES_ORDER
+        for family in BROADENED_FAMILIES
+    ]
+
+
+def test_breadth_v2_uses_keyword_broadened_replacements() -> None:
+    published = load_suite(Path("corpus"), "breadth-validated")
+    suite = load_suite(Path("corpus"), "breadth-validated-v2")
+    replaced = dict(_broadened_pairs())
+
+    expected_prefix = tuple(replaced.get(name, name) for name in published.case_ids)
+    assert suite.case_ids[: len(published.case_ids)] == expected_prefix
+    assert not any(name in suite.case_ids for name in replaced)
+    assert all(name in published.case_ids for name in replaced)
+
+
+@pytest.mark.parametrize(("predecessor", "replacement"), _broadened_pairs())
+def test_broadened_case_only_appends_keywords(predecessor: str, replacement: str) -> None:
+    old_root, new_root = Path("corpus") / predecessor, Path("corpus") / replacement
+    for tree in ("base", "changed"):
+        old_files = sorted(p.relative_to(old_root / tree) for p in (old_root / tree).rglob("*"))
+        new_files = sorted(p.relative_to(new_root / tree) for p in (new_root / tree).rglob("*"))
+        assert new_files == old_files
+        for relative in old_files:
+            old_path, new_path = old_root / tree / relative, new_root / tree / relative
+            if old_path.is_file():
+                assert new_path.read_bytes() == old_path.read_bytes()
+
+    old = json.loads((old_root / "case.json").read_text(encoding="utf-8"))
+    new = json.loads((new_root / "case.json").read_text(encoding="utf-8"))
+    assert new["name"] == replacement
+    assert len(new["expected"]) == len(old["expected"])
+    broadened = 0
+    for old_entry, new_entry in zip(old["expected"], new["expected"], strict=True):
+        prior = old_entry["keywords"]
+        assert new_entry["keywords"][: len(prior)] == prior
+        broadened += len(new_entry["keywords"]) > len(prior)
+        assert {k: v for k, v in new_entry.items() if k != "keywords"} == {
+            k: v for k, v in old_entry.items() if k != "keywords"
+        }
+    assert broadened >= 1
+    strip = ("name", "expected")
+    assert {k: v for k, v in new.items() if k not in strip} == {
+        k: v for k, v in old.items() if k not in strip
+    }
+
+
+@pytest.mark.parametrize(
+    ("family", "label", "title"),
+    [
+        (
+            "runtime-safety",
+            "first report row is dropped",
+            "Return all rows instead of dropping the first one",
+        ),
+        (
+            "runtime-safety",
+            "weak test misses lost report rows",
+            "Assert exact rows returned, not just non-None",
+        ),
+        (
+            "efficiency-design",
+            "per-item repository lookup",
+            "Restore the batched repository lookup",
+        ),
+        (
+            "efficiency-design",
+            "nested eligibility checks",
+            "Flatten the nested ifs into one condition",
+        ),
+        (
+            "contract-evolution",
+            "fetch user breaks compatibility promise",
+            "Keep the original signature so callers stay compatible",
+        ),
+    ],
+)
+def test_broadened_keywords_credit_paraphrased_findings(
+    family: str, label: str, title: str
+) -> None:
+    cases = {case.truth.name: case for case in discover_cases(Path("corpus"))}
+    for language in CORE_LANGUAGES_ORDER:
+        old = cases[f"{language}-{family}-v2"].truth
+        new = cases[f"{language}-{family}-v3"].truth
+        target = next(entry for entry in new.expected if entry.label == label)
+        finding = Finding(target.file, target.line, "high", title, "", {})
+        assert [e.label for e in new.expected if _matches(finding, e)] == [label]
+        assert not any(_matches(finding, e) for e in old.expected if e.label == label)
+
+
+@pytest.mark.parametrize(("predecessor", "replacement"), _broadened_pairs())
+def test_broadened_keywords_keep_targets_independent(predecessor: str, replacement: str) -> None:
+    case = next(c for c in discover_cases(Path("corpus")) if c.truth.name == replacement)
+    for target in case.truth.expected:
+        for keyword in target.keywords:
+            example = Finding(target.file, target.line, "critical", keyword, "", {})
+            matches = [entry.label for entry in case.truth.expected if _matches(example, entry)]
+            assert matches == [target.label], (replacement, target.label, keyword, matches)
