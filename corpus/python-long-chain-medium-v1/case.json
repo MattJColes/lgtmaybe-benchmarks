@@ -1,0 +1,340 @@
+{
+  "name": "python-long-chain-medium-v1",
+  "language": "python",
+  "changed_file": "clinic/waitlist.py",
+  "clean": false,
+  "commit_message": "Add recurring bookings, a waitlist for cancelled visits and text reminders, with room allocation, clinical notes, an activity panel and an attendance report",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [
+    {
+      "label": "waitlist-compares-slots-with-minutes",
+      "lens": "correctness",
+      "file": "clinic/waitlist.py",
+      "line": 49,
+      "keywords": [
+        "slots",
+        "unit mismatch",
+        "wrong unit",
+        "different unit",
+        "mismatched unit",
+        "in minutes",
+        "ten-minute",
+        "10-minute",
+        "too short"
+      ],
+      "spans": [
+        {
+          "file": "clinic/waitlist.py",
+          "start": 49,
+          "end": 58
+        },
+        {
+          "file": "clinic/waitlist.py",
+          "start": 70,
+          "end": 82
+        },
+        {
+          "file": "clinic/openings.py",
+          "start": 26,
+          "end": 44
+        },
+        {
+          "file": "clinic/catalogue.py",
+          "start": 13,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "label": "series-drifts-when-clocks-change",
+      "lens": "correctness",
+      "file": "clinic/recurrence.py",
+      "line": 26,
+      "keywords": [
+        "dst",
+        "daylight",
+        "clocks change",
+        "clock change",
+        "clocks go",
+        "wall clock",
+        "wall-clock",
+        "local time",
+        "utc instant",
+        "summer time",
+        "bst"
+      ],
+      "spans": [
+        {
+          "file": "clinic/recurrence.py",
+          "start": 26,
+          "end": 28
+        },
+        {
+          "file": "clinic/api.py",
+          "start": 98,
+          "end": 122
+        },
+        {
+          "file": "clinic/clock.py",
+          "start": 17,
+          "end": 29
+        }
+      ]
+    },
+    {
+      "label": "open-times-shared-despite-access-needs",
+      "lens": "correctness",
+      "file": "clinic/availability.py",
+      "line": 36,
+      "keywords": [
+        "cache key",
+        "same key",
+        "key only",
+        "keyed on",
+        "keyed by",
+        "kind_id",
+        "features",
+        "step-free",
+        "access need",
+        "key omits",
+        "key ignores",
+        "key does not include",
+        "another patient",
+        "other patient",
+        "different patient"
+      ],
+      "spans": [
+        {
+          "file": "clinic/availability.py",
+          "start": 36,
+          "end": 44
+        },
+        {
+          "file": "clinic/catalogue.py",
+          "start": 46,
+          "end": 47
+        },
+        {
+          "file": "clinic/rooms.py",
+          "start": 19,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "label": "zero-gap-replaced-by-clinic-default",
+      "lens": "correctness",
+      "file": "clinic/settings.py",
+      "line": 20,
+      "keywords": [
+        "zero",
+        "falsy",
+        "truthy",
+        "truthiness",
+        "filter(none",
+        "gap of 0",
+        "gap_minutes=0",
+        "gap_minutes = 0",
+        "0-minute",
+        "0 minutes",
+        "back-to-back",
+        "back to back",
+        "is not none"
+      ],
+      "spans": [
+        {
+          "file": "clinic/settings.py",
+          "start": 20,
+          "end": 22
+        },
+        {
+          "file": "clinic/rules.py",
+          "start": 23,
+          "end": 25
+        },
+        {
+          "file": "clinic/people.py",
+          "start": 64,
+          "end": 69
+        }
+      ]
+    },
+    {
+      "label": "refused-offer-loses-waitlist-place",
+      "lens": "correctness",
+      "file": "clinic/offers.py",
+      "line": 58,
+      "keywords": [
+        " lose",
+        " lost",
+        " losing",
+        "their place",
+        "waitlist place",
+        "place in the queue",
+        "entry is gone",
+        "removes the entry",
+        "entry is removed",
+        "before booking",
+        "before the booking",
+        "before book",
+        "booking fails",
+        "book fails",
+        "booking raises",
+        "book raises",
+        "before desk.book",
+        "restore",
+        "put back",
+        "rollback",
+        "roll back",
+        "dropped from",
+        "removed from the waitlist",
+        "removed from the queue",
+        "permanently",
+        "atomic"
+      ],
+      "spans": [
+        {
+          "file": "clinic/offers.py",
+          "start": 58,
+          "end": 66
+        },
+        {
+          "file": "clinic/waitlist.py",
+          "start": 90,
+          "end": 93
+        },
+        {
+          "file": "clinic/desk.py",
+          "start": 54,
+          "end": 62
+        }
+      ]
+    },
+    {
+      "label": "clinic-no-show-rate-averages-weekly-rates",
+      "lens": "correctness",
+      "file": "clinic/reports.py",
+      "line": 18,
+      "keywords": [
+        "average of",
+        "averages of",
+        "mean of",
+        "averages the week",
+        "averaging",
+        "averaged",
+        "unweighted",
+        "weighted",
+        "weighting",
+        "equal weight",
+        "simpson",
+        "weekly rate",
+        "weekly share",
+        "weekly percentage"
+      ],
+      "spans": [
+        {
+          "file": "clinic/reports.py",
+          "start": 18,
+          "end": 35
+        },
+        {
+          "file": "clinic/charts.py",
+          "start": 16,
+          "end": 19
+        },
+        {
+          "file": "clinic/attendance.py",
+          "start": 31,
+          "end": 43
+        }
+      ]
+    },
+    {
+      "label": "activity-panel-shows-clinical-notes",
+      "lens": "security",
+      "file": "clinic/api.py",
+      "line": 144,
+      "keywords": [
+        "notes",
+        "clinician's note",
+        "visible_to",
+        "confidential",
+        "redact",
+        "sensitive",
+        "clinical",
+        "leak",
+        "unfiltered"
+      ],
+      "spans": [
+        {
+          "file": "clinic/api.py",
+          "start": 144,
+          "end": 154
+        },
+        {
+          "file": "clinic/changelog.py",
+          "start": 32,
+          "end": 35
+        },
+        {
+          "file": "clinic/serializers.py",
+          "start": 11,
+          "end": 22
+        },
+        {
+          "file": "clinic/serializers.py",
+          "start": 25,
+          "end": 29
+        }
+      ]
+    },
+    {
+      "label": "series-scans-whole-diary-per-visit",
+      "lens": "performance",
+      "file": "clinic/series.py",
+      "line": 23,
+      "keywords": [
+        "full scan",
+        "scans",
+        "scan of",
+        "scanning",
+        "rescan",
+        "every visit",
+        "all visits",
+        "entire diary",
+        "whole diary",
+        "per occurrence",
+        "each occurrence",
+        "every occurrence",
+        "for each start",
+        "o(n",
+        "n+1",
+        "quadratic",
+        "linear scan"
+      ],
+      "spans": [
+        {
+          "file": "clinic/series.py",
+          "start": 23,
+          "end": 39
+        },
+        {
+          "file": "clinic/desk.py",
+          "start": 38,
+          "end": 52
+        },
+        {
+          "file": "clinic/diary.py",
+          "start": 65,
+          "end": 71
+        }
+      ]
+    }
+  ],
+  "forbidden": []
+}
