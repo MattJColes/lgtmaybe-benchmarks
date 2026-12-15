@@ -1,0 +1,145 @@
+{
+  "name": "python-cross-file-small-v1",
+  "language": "python",
+  "changed_file": "billing/pipeline.py",
+  "clean": false,
+  "commit_message": "Rework 4 pipeline modules: add snapshot, credit, reservation, purge, rate, lookup, reference and history helpers alongside CSV, export, event and owner-lookup utilities",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [
+    {
+      "label": "renamed-snapshot-key @ first-file",
+      "lens": "correctness",
+      "file": "billing/pipeline.py",
+      "line": 7,
+      "keywords": [
+        "qty",
+        "\"quantity\"",
+        "quantity key",
+        "wrong key",
+        "missing key",
+        "renamed",
+        "always 0",
+        "always zero",
+        "never present"
+      ]
+    },
+    {
+      "label": "cents-applied-as-dollars @ 10%",
+      "lens": "correctness",
+      "file": "billing/pipeline.py",
+      "line": 44,
+      "keywords": [
+        "cents",
+        "dollar",
+        "unit mismatch",
+        "in cents",
+        "factor of 100",
+        "100 times",
+        "100x"
+      ]
+    },
+    {
+      "label": "swapped-reservation-arguments @ 25%",
+      "lens": "correctness",
+      "file": "inventory/pipeline.py",
+      "line": 10,
+      "keywords": [
+        "swap",
+        "argument order",
+        "order of the arguments",
+        "reversed",
+        "transpos",
+        "wrong order",
+        "positional"
+      ]
+    },
+    {
+      "label": "bulk-purge-skips-admin-check @ 40%",
+      "lens": "security",
+      "file": "inventory/pipeline.py",
+      "line": 66,
+      "keywords": [
+        "authoriz",
+        "permission",
+        "admin",
+        "role check",
+        "access control",
+        "require_",
+        "privilege"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "rate-cache-ignores-currency @ 55%",
+      "lens": "correctness",
+      "file": "orders/pipeline.py",
+      "line": 17,
+      "keywords": [
+        "currency",
+        "cache key",
+        "keyed by region",
+        "keyed only",
+        "stale rate",
+        "wrong rate"
+      ]
+    },
+    {
+      "label": "linear-lookup-per-update @ 70%",
+      "lens": "performance",
+      "file": "orders/pipeline.py",
+      "line": 77,
+      "keywords": [
+        "quadratic",
+        "o(n",
+        "o(m",
+        "linear scan",
+        "linear search",
+        "n+1",
+        "per update",
+        "each update",
+        "dict lookup",
+        "lookup table",
+        "map by id",
+        "build a dict"
+      ]
+    },
+    {
+      "label": "none-reference-subscripted @ 85%",
+      "lens": "correctness",
+      "file": "shipping/pipeline.py",
+      "line": 34,
+      "keywords": [
+        "none",
+        "malformed",
+        "typeerror",
+        "not subscriptable",
+        "optional",
+        "null check",
+        "invalid reference"
+      ]
+    },
+    {
+      "label": "recent-history-returns-oldest @ last-file",
+      "lens": "correctness",
+      "file": "shipping/pipeline.py",
+      "line": 103,
+      "keywords": [
+        "oldest",
+        "ascending",
+        "newest",
+        "reverse",
+        "sort order",
+        "earliest"
+      ],
+      "alternate_lines": [
+        100
+      ]
+    }
+  ],
+  "forbidden": []
+}

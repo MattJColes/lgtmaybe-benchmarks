@@ -345,8 +345,16 @@ def _settings(config: dict[str, Any]) -> str:
 LONG_HORIZON_SUITE_ID = "long-horizon"
 VALIDATED_LONG_HORIZON_SUITE_ID = "long-horizon-validated"
 BROADENED_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v2"
+CROSS_FILE_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v3"
 CURRENT_LONG_HORIZON_SUITE_IDS = frozenset(
-    {VALIDATED_LONG_HORIZON_SUITE_ID, BROADENED_LONG_HORIZON_SUITE_ID}
+    {
+        VALIDATED_LONG_HORIZON_SUITE_ID,
+        BROADENED_LONG_HORIZON_SUITE_ID,
+        CROSS_FILE_LONG_HORIZON_SUITE_ID,
+    }
+)
+NO_VALIDATED_LONG_HORIZON = (
+    "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
 )
 LONG_HORIZON_PROFILE_ID = "canonical-long-horizon"
 BREADTH_SUITE_ID = "breadth-validated"
@@ -603,6 +611,7 @@ def _render_context_scaling(
     heading = {
         VALIDATED_LONG_HORIZON_SUITE_ID: "Validated long horizon",
         BROADENED_LONG_HORIZON_SUITE_ID: "Validated long horizon with broadened targets",
+        CROSS_FILE_LONG_HORIZON_SUITE_ID: "Validated long horizon with cross-file bugs",
     }.get(suite_id, "Historical long horizon")
     caveat = (
         "Scores are not comparable with breadth."
@@ -965,16 +974,10 @@ def render_results(
     complete = [raw for raw in raw_runs if raw.get("status", COMPLETE) == COMPLETE]
     validated_context = _render_context_scaling(raw_runs, VALIDATED_LONG_HORIZON_SUITE_ID)
     broadened_context = _render_context_scaling(raw_runs, BROADENED_LONG_HORIZON_SUITE_ID)
-    context = (
-        validated_context
-        if broadened_context is None
-        else broadened_context
-        + "\n"
-        + (
-            validated_context
-            or "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
-        )
-    )
+    cross_file = _render_context_scaling(raw_runs, CROSS_FILE_LONG_HORIZON_SUITE_ID)
+    legacy = (broadened_context, validated_context or NO_VALIDATED_LONG_HORIZON)
+    newer = (cross_file, *legacy) if broadened_context else (cross_file, validated_context)
+    context = "\n".join(part for part in newer if part) or None
     historical_context = _render_context_scaling(raw_runs)
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
@@ -987,10 +990,7 @@ def render_results(
         sections = [current]
         if historical is not None:
             sections.append(historical)
-        sections.append(
-            context
-            or "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
-        )
+        sections.append(context or NO_VALIDATED_LONG_HORIZON)
         if historical_context is not None:
             sections.append(historical_context)
         return "\n".join(sections)
@@ -1019,10 +1019,7 @@ def render_results(
         return "\n".join(
             part
             for part in (
-                context
-                or (
-                    "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
-                ),
+                context or NO_VALIDATED_LONG_HORIZON,
                 historical_context,
             )
             if part is not None

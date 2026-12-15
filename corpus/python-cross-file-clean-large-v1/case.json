@@ -1,0 +1,16 @@
+{
+  "name": "python-cross-file-clean-large-v1",
+  "language": "python",
+  "changed_file": "audit/pipeline.py",
+  "clean": true,
+  "commit_message": "Rework 24 pipeline modules: retune constants and add CSV, export, event and owner-lookup utilities",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [],
+  "forbidden": [],
+  "clean_trap": "New helpers that look defective but are correct: parameterised SQL, a header-skipping range, a None default and a timezone-aware timestamp."
+}
