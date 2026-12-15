@@ -55,9 +55,13 @@
         "rendered rows",
         "row preservation",
         "truthiness",
-        "return value"
+        "return value",
+        "assertion",
+        "assert the",
+        "preserves both rows",
+        "preserves every row"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low"
     },
     {
       "label": "request tag loses required prefix",

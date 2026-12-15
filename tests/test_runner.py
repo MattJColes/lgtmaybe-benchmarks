@@ -1700,7 +1700,7 @@ def test_a_filter_the_release_cannot_apply_fails_before_any_review(
         execute_benchmark(tmp_path, _bench_args(**override), [sys.executable, str(fake)])
 
     message = str(failure.value)
-    assert "lgtmaybe fake-1.0" in message
+    assert "lgtmaybe 4.0.0+fake" in message
     assert option in message
     assert _reviews(tmp_path) == 0
     assert not (tmp_path / "results" / "raw").exists() or not list(

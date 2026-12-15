@@ -18,7 +18,7 @@ from lgtmaybe_bench.corpus import (
     select_cases,
     validate_breadth_matrix,
 )
-from lgtmaybe_bench.scoring import CaseTruth, CatalogEntry, Finding, _matches
+from lgtmaybe_bench.scoring import SEVERITY_ORDER, CaseTruth, CatalogEntry, Finding, _matches
 
 
 def make_case(root: Path, name: str, lens: str, *, file: str = "app.py", line: int = 1) -> None:
@@ -697,7 +697,7 @@ def _broadened_pairs() -> list[tuple[str, str]]:
         (f"{language}-{family}-v2", f"{language}-{family}-v3")
         for language in CORE_LANGUAGES_ORDER
         for family in BROADENED_FAMILIES
-    ]
+    ] + [("github-actions-security-v2", "github-actions-security-v3")]
 
 
 def test_breadth_v2_uses_keyword_broadened_replacements() -> None:
@@ -712,7 +712,7 @@ def test_breadth_v2_uses_keyword_broadened_replacements() -> None:
 
 
 @pytest.mark.parametrize(("predecessor", "replacement"), _broadened_pairs())
-def test_broadened_case_only_appends_keywords(predecessor: str, replacement: str) -> None:
+def test_broadened_case_only_widens_its_targets(predecessor: str, replacement: str) -> None:
     old_root, new_root = Path("corpus") / predecessor, Path("corpus") / replacement
     for tree in ("base", "changed"):
         old_files = sorted(p.relative_to(old_root / tree) for p in (old_root / tree).rglob("*"))
@@ -728,12 +728,16 @@ def test_broadened_case_only_appends_keywords(predecessor: str, replacement: str
     assert new["name"] == replacement
     assert len(new["expected"]) == len(old["expected"])
     broadened = 0
+    widened = ("keywords", "alternate_lines", "severity_at_least")
     for old_entry, new_entry in zip(old["expected"], new["expected"], strict=True):
         prior = old_entry["keywords"]
         assert new_entry["keywords"][: len(prior)] == prior
-        broadened += len(new_entry["keywords"]) > len(prior)
-        assert {k: v for k, v in new_entry.items() if k != "keywords"} == {
-            k: v for k, v in old_entry.items() if k != "keywords"
+        assert "alternate_lines" not in old_entry
+        old_floor = SEVERITY_ORDER[old_entry.get("severity_at_least") or "info"]
+        assert SEVERITY_ORDER[new_entry.get("severity_at_least") or "info"] <= old_floor
+        broadened += new_entry != old_entry
+        assert {k: v for k, v in new_entry.items() if k not in widened} == {
+            k: v for k, v in old_entry.items() if k not in widened
         }
     assert broadened >= 1
     strip = ("name", "expected")
@@ -759,6 +763,11 @@ def test_broadened_case_only_appends_keywords(predecessor: str, replacement: str
             "efficiency-design",
             "per-item repository lookup",
             "Restore the batched repository lookup",
+        ),
+        (
+            "runtime-safety",
+            "weak test misses lost report rows",
+            "Restore a content assertion instead of only checking rows is non-empty",
         ),
         (
             "efficiency-design",
@@ -859,6 +868,7 @@ def test_long_horizon_v3_only_appends_keywords_and_alternate_lines(
         ("mutable-default-argument", 0, "Create a fresh event list for each call", True),
         ("quadratic-membership-scan", -4, "Use a set for seen to avoid quadratic dedup", True),
         ("nested-routing-loops", 0, "Hoist the zone/weight count out of the carrier loop", True),
+        ("nested-routing-loops", 0, "Compute the viable route count once for all carriers", True),
         (
             "misleading-constant-time-docstring",
             4,
@@ -898,3 +908,29 @@ def test_long_horizon_v3_keywords_keep_targets_independent(
                 example = Finding(target.file, line, "critical", keyword, "", {})
                 matches = [e.label for e in case.truth.expected if _matches(example, e)]
                 assert matches == [target.label], (replacement, target.label, line, keyword)
+
+
+def _target(case_name: str, label: str) -> CatalogEntry:
+    case = next(c for c in discover_cases(Path("corpus")) if c.truth.name == case_name)
+    return next(entry for entry in case.truth.expected if entry.label.startswith(label))
+
+
+@pytest.mark.parametrize("language", CORE_LANGUAGES_ORDER)
+def test_low_severity_weakened_test_finding_is_credited(language: str) -> None:
+    target = _target(f"{language}-runtime-safety-v3", "weak test misses lost report rows")
+    finding = Finding(target.file, target.line, "low", "Assert the returned rows", "", {})
+    assert _matches(finding, target)
+
+
+@pytest.mark.parametrize("language", CORE_LANGUAGES_ORDER)
+def test_factory_finding_on_its_use_site_is_credited(language: str) -> None:
+    target = _target(f"{language}-efficiency-design-v3", "one-use collection factory")
+    (use_line,) = target.alternate_lines
+    finding = Finding(target.file, use_line, "low", "Initialize the result list directly", "", {})
+    assert _matches(finding, target)
+
+
+def test_token_exposure_on_the_trigger_line_is_credited() -> None:
+    target = _target("github-actions-security-v3", "pull_request_target")
+    finding = Finding(target.file, 2, "high", "Keep the release token out of PR code", "", {})
+    assert _matches(finding, target)
