@@ -354,11 +354,13 @@ LONG_HORIZON_SUITE_ID = "long-horizon"
 VALIDATED_LONG_HORIZON_SUITE_ID = "long-horizon-validated"
 BROADENED_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v2"
 CROSS_FILE_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v3"
+LONG_CHAIN_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v4"
 CURRENT_LONG_HORIZON_SUITE_IDS = frozenset(
     {
         VALIDATED_LONG_HORIZON_SUITE_ID,
         BROADENED_LONG_HORIZON_SUITE_ID,
         CROSS_FILE_LONG_HORIZON_SUITE_ID,
+        LONG_CHAIN_LONG_HORIZON_SUITE_ID,
     }
 )
 NO_VALIDATED_LONG_HORIZON = (
@@ -374,7 +376,9 @@ CURRENT_BREADTH_SUITE_IDS = frozenset(
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
-STRICT_SCORING_SUITE_IDS = frozenset({"long-horizon-validated-v3", "breadth-validated-v3"})
+STRICT_SCORING_SUITE_IDS = frozenset(
+    {CROSS_FILE_LONG_HORIZON_SUITE_ID, LONG_CHAIN_LONG_HORIZON_SUITE_ID, HARDER_BREADTH_SUITE_ID}
+)
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
 #: immutable, so reporting resolves the stored value instead of rewriting it.
@@ -685,6 +689,7 @@ def _render_context_scaling(
         VALIDATED_LONG_HORIZON_SUITE_ID: "Validated long horizon",
         BROADENED_LONG_HORIZON_SUITE_ID: "Validated long horizon with broadened targets",
         CROSS_FILE_LONG_HORIZON_SUITE_ID: "Validated long horizon with cross-file bugs",
+        LONG_CHAIN_LONG_HORIZON_SUITE_ID: "Validated long horizon with longer bug chains",
     }.get(suite_id, "Historical long horizon")
     caveat = (
         "Scores are not comparable with breadth."
@@ -1058,9 +1063,10 @@ def render_results(
     validated_context = _render_context_scaling(raw_runs, VALIDATED_LONG_HORIZON_SUITE_ID)
     broadened_context = _render_context_scaling(raw_runs, BROADENED_LONG_HORIZON_SUITE_ID)
     cross_file = _render_context_scaling(raw_runs, CROSS_FILE_LONG_HORIZON_SUITE_ID)
+    long_chain = _render_context_scaling(raw_runs, LONG_CHAIN_LONG_HORIZON_SUITE_ID)
     legacy = (broadened_context, validated_context or NO_VALIDATED_LONG_HORIZON)
-    newer = (cross_file, *legacy) if broadened_context else (cross_file, validated_context)
-    context = "\n".join(part for part in newer if part) or None
+    older = legacy if broadened_context else (validated_context,)
+    context = "\n".join(part for part in (long_chain, cross_file, *older) if part) or None
     historical_context = _render_context_scaling(raw_runs)
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)

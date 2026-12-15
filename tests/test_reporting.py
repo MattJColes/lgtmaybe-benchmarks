@@ -1490,7 +1490,11 @@ def _with_duplicate_catch(run: dict[str, Any]) -> dict[str, Any]:
 
 @pytest.mark.parametrize(
     ("suite", "precision"),
-    [("long-horizon-validated-v2", 0.5), ("long-horizon-validated-v3", 1.0)],
+    [
+        ("long-horizon-validated-v2", 0.5),
+        ("long-horizon-validated-v3", 1.0),
+        ("long-horizon-validated-v4", 1.0),
+    ],
 )
 def test_only_newer_suites_leave_duplicates_out_of_precision(suite: str, precision: float) -> None:
     run = _with_duplicate_catch(
@@ -1519,6 +1523,27 @@ def test_cross_file_long_horizon_runs_lead_the_long_horizon_sections() -> None:
     assert "| cross-file |" in v3_section and "| broadened |" not in v3_section
     assert "| cross-file |" not in rest
     assert "`long-horizon-validated-v3`" in v3_section
+
+
+def test_long_chain_runs_are_ranked_apart_from_cross_file_runs() -> None:
+    runs = [
+        context_raw("2026-12-17T00:00:00Z", model, suite=suite, profile="canonical-long-horizon")
+        for model, suite in (
+            ("two-part", "long-horizon-validated-v3"),
+            ("long-chain", "long-horizon-validated-v4"),
+        )
+    ]
+
+    rendered = render_results(runs)
+
+    v4_section, v3_heading, v3_section = rendered.partition(
+        "## Validated long horizon with cross-file bugs — top 10"
+    )
+    assert v3_heading
+    assert "## Validated long horizon with longer bug chains — top 10" in v4_section
+    assert "| long-chain |" in v4_section and "| two-part |" not in v4_section
+    assert "| two-part |" in v3_section and "| long-chain |" not in v3_section
+    assert "est. cost / 1k lines" in v4_section
 
 
 @pytest.mark.parametrize(
