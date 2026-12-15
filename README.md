@@ -76,13 +76,13 @@ Complete `breadth-validated-v3` runs using `canonical-breadth`, ranked by median
 | 2026-12-15 | openrouter | google/gemini-4-neon | lgtmaybe 4.1.0 | 81.2% | $0.20 (best value) | 100.0% | 96.4% | 78.1% | 23 | 76.5% | 100.0% | no | — |
 | 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.0 | 78.7% | $0.11 (best value) | 100.0% | 72.3% | 80.5% | 15 | 70.6% | 100.0% | no | — |
 | 2026-12-15 | openrouter | anthropic/claude-opus-4.8 | lgtmaybe 4.1.0 | 78.4% | $0.27 | 100.0% | 75.9% | 78.3% | 18 | 82.4% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.1 | 77.0% | $0.11 | 100.0% | 78.3% | 76.4% | 21 | 70.6% | 100.0% | no | — |
 | 2026-12-15 | openrouter | anthropic/claude-fable-5.2 | lgtmaybe 4.1.0 | 76.8% | $0.46 | 99.6% | 85.5% | 75.2% | 25 | 88.2% | 100.0% | no | — |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.0 | 76.5% | $0.21 | 100.0% | 83.1% | 74.3% | 25 | 52.9% | 100.0% | no | — |
 | 2026-12-15 | openrouter | anthropic/claude-sonnet-4.6 | lgtmaybe 4.1.0 | 75.2% | $0.13 | 100.0% | 71.1% | 76.2% | 19 | 41.2% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.1 | 74.8% | $0.21 | 100.0% | 94.0% | 71.6% | 31 | 52.9% | 100.0% | no | — |
 | 2026-12-15 | openrouter | anthropic/claude-opus-4.6 | lgtmaybe 4.1.0 | 74.1% | $0.20 | 100.0% | 66.3% | 77.0% | 17 | 76.5% | 100.0% | no | — |
-| 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.0 | 69.1% | $0.042 (best value) | 100.0% | 69.9% | 69.0% | 27 | 76.5% | 100.0% | no | — |
-| 2026-12-15 | openrouter | google/gemini-4-carbon | lgtmaybe 4.1.0 | 69.0% | $0.19 | 100.0% | 91.6% | 65.0% | 42 | 52.9% | 100.0% | no | — |
-| 2026-12-15 | openrouter | anthropic/claude-sonnet-5 | lgtmaybe 4.1.0 | 68.8% | $0.11 | 100.0% | 47.0% | 79.6% | 10 | 64.7% | 100.0% | no | — |
+| 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.1 | 72.8% | $0.042 (best value) | 100.0% | 77.1% | 71.7% | 26 | 70.6% | 100.0% | no | — |
 
 Costs are estimates from OpenRouter list prices recorded on 2026-12-15. `best value` marks a run that no other run here beats on both score and cost.
 

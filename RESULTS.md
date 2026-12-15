@@ -8,6 +8,14 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | est. cost | priced as | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-15 | openrouter | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 62.0% | $0.0040 / small PR | deepseek/deepseek-v4.1-flash-1214 | 100.0% | 97.2% | 89.2% | 57.5% | 76.0 | 57.0 | 41.2% | 100.0% | no | [raw](results/raw/20261215-082414-openrouter-deepseek-deepseek-v4-1-flash-1214.json) | — | — |
+| 2026-12-15 | openrouter | z-ai/glm-5.4 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 72.8% | $0.042 / small PR | z-ai/glm-5.4 | 100.0% | 99.6% | 77.1% | 71.7% | 66.0 | 26.0 | 70.6% | 100.0% | no | [raw](results/raw/20261215-082413-openrouter-z-ai-glm-5-4.json) | — | — |
+| 2026-12-15 | openrouter | openai/gpt-6-luna | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 62.7% | $0.0036 / small PR | openai/gpt-6-luna | 100.0% | 100.0% | 56.6% | 64.5% | 49.0 | 28.0 | 70.6% | 100.0% | no | [raw](results/raw/20261215-082410-openrouter-openai-gpt-6-luna.json) | — | — |
+| 2026-12-15 | openrouter | openai/gpt-6.2-sol | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 45.3% | $0.069 / small PR | openai/gpt-6.2-sol | 100.0% | 100.0% | 79.5% | 40.8% | 68.0 | 99.0 | 23.5% | 100.0% | no | [raw](results/raw/20261215-082408-openrouter-openai-gpt-6-2-sol.json) | — | — |
+| 2026-12-15 | openrouter | anthropic/claude-haiku-5.5 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 67.2% | $0.0064 / small PR | anthropic/claude-haiku-5.5 | 100.0% | 100.0% | 71.1% | 66.3% | 61.0 | 33.0 | 52.9% | 100.0% | no | [raw](results/raw/20261215-082404-openrouter-anthropic-claude-haiku-5-5.json) | — | — |
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 77.0% | $0.11 / small PR | anthropic/claude-sonnet-5.5 | 100.0% | 100.0% | 78.3% | 76.4% | 67.0 | 21.0 | 70.6% | 100.0% | no | [raw](results/raw/20261215-082402-openrouter-anthropic-claude-sonnet-5-5.json) | — | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 74.8% | $0.21 / small PR | anthropic/claude-opus-5.5 | 100.0% | 100.0% | 94.0% | 71.6% | 80.0 | 31.0 | 52.9% | 100.0% | no | [raw](results/raw/20261215-082400-openrouter-anthropic-claude-opus-5-5.json) | — | — |
+| 2026-12-15 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 65.5% | $0.0024 / small PR | qwen/qwen4-35b-a3b | 100.0% | 99.6% | 86.7% | 61.7% | 74.0 | 46.0 | 41.2% | 100.0% | no | [raw](results/raw/20261215-082358-openai-compatible-ukisai-swift-qwen4-35b-a3b.json) | — | api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8 |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.0 | complete | 64.5% | $0.29 / small PR | anthropic/claude-opus-5 | 100.0% | 100.0% | 88.0% | 60.7% | 75.0 | 48.0 | 52.9% | 100.0% | no | [raw](results/raw/20261215-071050-openrouter-anthropic-claude-opus-5.json) | — | — |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5 | long-horizon-validated-v3 | canonical-long-horizon | lgtmaybe 4.1.0 | complete | 77.5% | $4.74 / 1k lines | anthropic/claude-opus-5 | 100.0% | 98.1% | 96.9% | 73.8% | 31.0 | 11.0 | — | — | no | [raw](results/raw/20261215-071048-openrouter-anthropic-claude-opus-5.json) | — | — |
 | 2026-12-15 | openrouter | anthropic/claude-sonnet-5 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.0 | complete | 68.8% | $0.11 / small PR | anthropic/claude-sonnet-5 | 100.0% | 100.0% | 47.0% | 79.6% | 41.0 | 10.0 | 64.7% | 100.0% | no | [raw](results/raw/20261215-071027-openrouter-anthropic-claude-sonnet-5.json) | — | — |
@@ -247,6 +255,62 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 90.9% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 83.3% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 91.7% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 91.7% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 91.7% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 83.3% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 63.6% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 66.7% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 83.3% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 75.0% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 83.3% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 75.0% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 83.3% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 54.5% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 50.0% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 58.3% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 58.3% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 75.0% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 50.0% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 66.7% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 81.8% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 66.7% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 75.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 83.3% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 75.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 83.3% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 83.3% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 81.8% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 66.7% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 58.3% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 83.3% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 75.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 75.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 66.7% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 72.7% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 66.7% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 83.3% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 83.3% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 83.3% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 66.7% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 66.7% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 83.3% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 91.7% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 91.7% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 91.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 81.8% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 83.3% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 83.3% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 83.3% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 75.0% |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | dart | 90.9% |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | go | 83.3% |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | java | 91.7% |
@@ -462,6 +526,102 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 85.7% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 83.3% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 28.6% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 100.0% |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 85.7% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 71.4% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 71.4% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 14.3% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 83.3% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 85.7% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 28.6% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 85.7% |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 71.4% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 42.9% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 71.4% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 71.4% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 57.1% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 28.6% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 66.7% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 85.7% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 57.1% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 0.0% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 85.7% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 71.4% |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 42.9% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 85.7% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 0.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 71.4% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 0.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 100.0% |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 85.7% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 85.7% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 71.4% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 57.1% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 71.4% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 50.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 42.9% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 14.3% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 100.0% |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 57.1% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 85.7% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 100.0% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 71.4% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 83.3% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 28.6% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 100.0% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 14.3% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 100.0% |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 57.1% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 85.7% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 83.3% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 71.4% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 100.0% |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 71.4% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 66.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 42.9% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 85.7% |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 85.7% |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | architecture | 100.0% |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | complexity | 100.0% |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | correctness | 100.0% |
@@ -923,6 +1083,54 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 21.0 |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 1.0 |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 14.0 |
+| deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 17.0 |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 5.0 |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 0.0 |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 10.0 |
+| z-ai/glm-5.4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 10.0 |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 7.0 |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 0.0 |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 5.0 |
+| openai/gpt-6-luna | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 17.0 |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 24.0 |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 3.0 |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 27.0 |
+| openai/gpt-6.2-sol | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 41.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 11.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 1.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 10.0 |
+| anthropic/claude-haiku-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 12.0 |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 7.0 |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 0.0 |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 7.0 |
+| anthropic/claude-sonnet-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 7.0 |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 9.0 |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 0.0 |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 12.0 |
+| anthropic/claude-opus-5.5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 9.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 19.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 2.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 8.0 |
+| ukisai/Swift-Qwen4-35B-A3B | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 17.0 |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | adjudicated | 0.0 |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | clean_case | 11.0 |
 | anthropic/claude-opus-5 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | duplicate | 0.0 |
