@@ -16,6 +16,7 @@ from typing import Any
 import pytest
 
 from lgtmaybe_bench import runner
+from lgtmaybe_bench.adjudication import append_adjudication
 from lgtmaybe_bench.audit import read_audit_trace
 from lgtmaybe_bench.cli import build_parser, main, resolve_lgtmaybe_command, resolved_concurrency
 from lgtmaybe_bench.profiles import (
@@ -34,7 +35,7 @@ from lgtmaybe_bench.runner import (
     run_review,
     save_raw_result,
 )
-from lgtmaybe_bench.scoring import append_adjudication, parse_case
+from lgtmaybe_bench.scoring import parse_case
 
 PROFILE = """== lgtmaybe profile ==
 total wall time: 9.0s

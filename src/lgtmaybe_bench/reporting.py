@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
+from lgtmaybe_bench.adjudication import load_adjudications
 from lgtmaybe_bench.cli import resolved_concurrency
 from lgtmaybe_bench.profiles import get_profile
 from lgtmaybe_bench.report_versions import reported_version
@@ -25,7 +26,6 @@ from lgtmaybe_bench.scoring import (
     call_completeness,
     effort_label,
     lens_completeness,
-    load_adjudications,
     overall_score,
     parse_case,
     parse_findings,
@@ -102,6 +102,13 @@ def _combine(scores: list[CaseScore], completeness: float | None = None) -> Case
     )
 
 
+def _score_observation(raw: dict[str, Any], obs: dict[str, Any]) -> CaseScore:
+    case, findings = parse_case(obs["ground_truth"]), parse_findings(obs["findings"])
+    return score_case(
+        case, findings, count_duplicates=_stored_suite(raw) not in DUPLICATE_NEUTRAL_SUITE_IDS
+    )
+
+
 def _score_run(raw: dict[str, Any]) -> ScoredRun:
     grouped: dict[int, list[dict[str, Any]]] = {}
     for observation in raw["observations"]:
@@ -111,10 +118,7 @@ def _score_run(raw: dict[str, Any]) -> ScoredRun:
     clean = True
     max_tokens = raw["configuration"].get("max_tokens")
     for repeat_observations in grouped.values():
-        scores = [
-            score_case(parse_case(obs["ground_truth"]), parse_findings(obs["findings"]))
-            for obs in repeat_observations
-        ]
+        scores = [_score_observation(raw, obs) for obs in repeat_observations]
         completeness = lens_completeness(repeat_observations)
         combined = _combine(scores, completeness)
         clean = clean and combined.clean
@@ -178,14 +182,12 @@ def _score_suite_run(
     for repeat_observations in grouped.values():
         score = score_suite(
             [
-                SuiteObservation(
-                    parse_case(observation["ground_truth"]),
-                    parse_findings(observation["findings"]),
-                )
-                for observation in repeat_observations
+                SuiteObservation(parse_case(obs["ground_truth"]), parse_findings(obs["findings"]))
+                for obs in repeat_observations
             ],
             adjudications,
             lens_completeness(repeat_observations),
+            count_duplicates=_stored_suite(raw) not in DUPLICATE_NEUTRAL_SUITE_IDS,
         )
         truncation_lenses: list[str] = []
         wall_excluding_truncation = 0.0
@@ -356,6 +358,7 @@ CURRENT_BREADTH_SUITE_IDS = frozenset(
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
+DUPLICATE_NEUTRAL_SUITE_IDS = frozenset({"long-horizon-validated-v3", "breadth-validated-v3"})
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
 #: immutable, so reporting resolves the stored value instead of rewriting it.
@@ -517,10 +520,7 @@ def _context_case_metrics(raw: dict[str, Any]) -> list[dict[str, Any]]:
         repeats = observations_by_case[case]
         planted = len(parse_case(repeats[0]["ground_truth"]).expected)
         if planted:
-            scores = [
-                score_case(parse_case(obs["ground_truth"]), parse_findings(obs["findings"]))
-                for obs in repeats
-            ]
+            scores = [_score_observation(raw, obs) for obs in repeats]
             recall: float | None = median(score.recall for score in scores)
             precision = median(score.precision for score in scores)
         else:
