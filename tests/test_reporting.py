@@ -1518,3 +1518,17 @@ def test_cross_file_long_horizon_runs_lead_the_long_horizon_sections() -> None:
     assert "| cross-file |" in v3_section and "| broadened |" not in v3_section
     assert "| cross-file |" not in rest
     assert "`long-horizon-validated-v3`" in v3_section
+
+
+@pytest.mark.parametrize(
+    ("suite", "precision"), [("breadth-validated-v2", 1.0), ("breadth-validated-v3", 0.5)]
+)
+def test_only_newer_breadth_suites_count_distant_findings(suite: str, precision: float) -> None:
+    run = v2_raw("2026-12-16T00:00:00Z", "far")
+    run["configuration"]["suite"] = suite
+    findings = run["observations"][0]["findings"]
+    findings.append({**findings[0], "finding_id": "far-away", "line": 90, "title": "Naming nit"})
+
+    metrics = build_dashboard_data([run])["runs"][0]["metrics"]
+
+    assert metrics["precision"] == pytest.approx(precision)

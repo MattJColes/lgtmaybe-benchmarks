@@ -521,13 +521,18 @@ def score_case(
 
 
 def classify_suite_findings(
-    case: CaseTruth, findings: tuple[Finding, ...], adjudications: dict[str, str] | None = None
+    case: CaseTruth,
+    findings: tuple[Finding, ...],
+    adjudications: dict[str, str] | None = None,
+    *,
+    closed_world: bool = False,
 ) -> list[tuple[str, int | None]]:
     """Each finding's class under :func:`score_suite`, with the planted bug it caught.
 
     The class is ``true_positive``, ``duplicate``, ``forbidden``, ``unexpected_near``,
     ``clean_case``, ``adjudicated``, ``invalid`` or ``unadjudicated``; a stored
-    adjudication overrides the matcher. A planted bug is caught at most once.
+    adjudication overrides the matcher. A planted bug is caught at most once. With
+    ``closed_world``, a finding far from every entry is ``unexpected_far`` instead.
     """
     overrides = adjudications or {}
     matched_expected: set[int] = set()
@@ -550,7 +555,7 @@ def classify_suite_findings(
         elif any(_near(finding, entry) for entry in (*case.expected, *case.forbidden)):
             classification = "unexpected_near"
         else:
-            classification = "unadjudicated"
+            classification = "unexpected_far" if closed_world else "unadjudicated"
 
         finding_id = finding.raw.get("finding_id")
         override = overrides.get(finding_id) if isinstance(finding_id, str) else None
@@ -573,19 +578,27 @@ def classify_suite_findings(
     return classes
 
 
+def _mean_by(values: dict[tuple[str, str], float], part: int) -> dict[str, float]:
+    groups: dict[str, list[float]] = {}
+    for cell, value in values.items():
+        groups.setdefault(cell[part], []).append(value)
+    return {key: sum(group) / len(group) for key, group in sorted(groups.items())}
+
+
 def score_suite(
     observations: list[SuiteObservation],
     adjudications: dict[str, str] | None = None,
     completeness: float | None = None,
     *,
-    count_duplicates: bool = True,
+    strict: bool = False,
 ) -> SuiteScore:
     """Score one repeat with balanced core recall and explicit finding classifications.
 
     ``completeness`` scales the result by the share of lenses that returned
     parseable findings (see :func:`lens_completeness`). It is applied here rather
     than by the caller so one place decides what the score is. ``None`` means the
-    run does not report its calls, and leaves the score unscaled.
+    run does not report its calls, and leaves the score unscaled. ``strict`` leaves
+    duplicates out of precision and counts findings far from every entry as false positives.
     """
     overrides = adjudications or {}
     cell_totals: dict[tuple[str, str], int] = {}
@@ -597,6 +610,7 @@ def score_suite(
         "unexpected_near": 0,
         "duplicate": 0,
         "adjudicated": 0,
+        **({"unexpected_far": 0} if strict else {}),
     }
     clean_cases = clean_passes = 0
 
@@ -612,7 +626,7 @@ def score_suite(
                 cell_totals[cell] = cell_totals.get(cell, 0) + 1
 
         for classification, caught_match in classify_suite_findings(
-            case, observation.findings, overrides
+            case, observation.findings, overrides, closed_world=strict
         ):
             if classification == "true_positive":
                 true_positives += 1
@@ -626,30 +640,15 @@ def score_suite(
                 unadjudicated += 1
             elif classification == "duplicate":
                 duplicates += 1
-                false_classes["duplicate"] += int(count_duplicates)
+                false_classes["duplicate"] += int(not strict)
             elif classification != "invalid":
                 false_classes[classification] += 1
 
-    per_cell_values = {
+    cell_recall = {
         cell: cell_caught.get(cell, 0) / total for cell, total in sorted(cell_totals.items())
     }
-    per_language = {
-        language: sum(
-            value
-            for (cell_language, _), value in per_cell_values.items()
-            if cell_language == language
-        )
-        / sum(1 for cell_language, _ in per_cell_values if cell_language == language)
-        for language in sorted({language for language, _ in per_cell_values})
-    }
-    per_lens = {
-        lens: sum(value for (_, cell_lens), value in per_cell_values.items() if cell_lens == lens)
-        / sum(1 for _, cell_lens in per_cell_values if cell_lens == lens)
-        for lens in sorted({lens for _, lens in per_cell_values})
-    }
-    balanced_recall = (
-        sum(per_cell_values.values()) / len(per_cell_values) if per_cell_values else 1.0
-    )
+    per_language, per_lens = _mean_by(cell_recall, 0), _mean_by(cell_recall, 1)
+    balanced_recall = sum(cell_recall.values()) / len(cell_recall) if cell_recall else 1.0
     false_positives = sum(false_classes.values())
     precision_denominator = true_positives + false_positives
     precision = 1.0 if precision_denominator == 0 else true_positives / precision_denominator
@@ -660,7 +659,7 @@ def score_suite(
     if completeness is not None:
         balanced_f1 *= completeness
     return SuiteScore(
-        language_lens_cells=len(per_cell_values),
+        language_lens_cells=len(cell_recall),
         caught=caught,
         planted=planted,
         balanced_recall=balanced_recall,
@@ -677,9 +676,7 @@ def score_suite(
         provisional=unadjudicated > 0,
         per_language=per_language,
         per_lens=per_lens,
-        per_cell={
-            f"{language}/{lens}": value for (language, lens), value in per_cell_values.items()
-        },
+        per_cell={f"{language}/{lens}": value for (language, lens), value in cell_recall.items()},
     )
 
 

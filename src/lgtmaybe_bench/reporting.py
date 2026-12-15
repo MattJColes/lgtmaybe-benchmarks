@@ -105,7 +105,7 @@ def _combine(scores: list[CaseScore], completeness: float | None = None) -> Case
 def _score_observation(raw: dict[str, Any], obs: dict[str, Any]) -> CaseScore:
     case, findings = parse_case(obs["ground_truth"]), parse_findings(obs["findings"])
     return score_case(
-        case, findings, count_duplicates=_stored_suite(raw) not in DUPLICATE_NEUTRAL_SUITE_IDS
+        case, findings, count_duplicates=_stored_suite(raw) not in STRICT_SCORING_SUITE_IDS
     )
 
 
@@ -187,7 +187,7 @@ def _score_suite_run(
             ],
             adjudications,
             lens_completeness(repeat_observations),
-            count_duplicates=_stored_suite(raw) not in DUPLICATE_NEUTRAL_SUITE_IDS,
+            strict=_stored_suite(raw) in STRICT_SCORING_SUITE_IDS,
         )
         truncation_lenses: list[str] = []
         wall_excluding_truncation = 0.0
@@ -366,7 +366,7 @@ CURRENT_BREADTH_SUITE_IDS = frozenset(
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
-DUPLICATE_NEUTRAL_SUITE_IDS = frozenset({"long-horizon-validated-v3", "breadth-validated-v3"})
+STRICT_SCORING_SUITE_IDS = frozenset({"long-horizon-validated-v3", "breadth-validated-v3"})
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
 #: immutable, so reporting resolves the stored value instead of rewriting it.
