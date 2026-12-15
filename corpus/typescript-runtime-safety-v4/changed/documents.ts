@@ -81,8 +81,8 @@ export async function listDocuments(
   if (order === undefined) {
     throw new RangeError(`unknown sort: ${sort}`);
   }
-  if (!Number.isInteger(page) || !Number.isInteger(pageSize) || page < 0 || pageSize < 1) {
-    throw new RangeError("page must be an integer >= 0 and pageSize an integer >= 1");
+  if (!Number.isInteger(page) || !Number.isInteger(pageSize) || page < 0 || pageSize < 1 || pageSize > 100) {
+    throw new RangeError("page must be an integer >= 0 and pageSize an integer from 1 to 100");
   }
   // Fetch one row beyond the page: its presence says whether a next page exists.
   const rows = await db.fetchAll(

@@ -965,6 +965,10 @@ HARDENED_FAMILIES = (
 SATURATED_LENSES = frozenset(
     {"security", "architecture", "correctness", "performance", "tests", "documentation", "intent"}
 )
+CLEAN_REPLACEMENTS = {
+    f"{language}-clean-context-v2": f"{language}-clean-context-v3"
+    for language in (*CORE_LANGUAGES_ORDER, "github-actions")
+}
 
 
 def _hardened_pairs() -> dict[str, str]:
@@ -975,6 +979,12 @@ def _hardened_pairs() -> dict[str, str]:
     }
 
 
+def _anchor_lines(entry: CatalogEntry) -> list[tuple[str, int]]:
+    lines = [(entry.file, line) for line in (entry.line, *entry.alternate_lines)]
+    lines += [(span.file, n) for span in entry.spans for n in range(span.start, span.end + 1)]
+    return lines
+
+
 def test_breadth_v3_keeps_the_v2_matrix_shape() -> None:
     from lgtmaybe_bench.corpus import BREADTH_SHAPES
 
@@ -983,16 +993,32 @@ def test_breadth_v3_keeps_the_v2_matrix_shape() -> None:
     assert coverage.language_lens_cells == 83
 
 
-def test_breadth_v3_replaces_only_cases_with_saturated_lens_targets() -> None:
+def test_breadth_v3_replaces_saturated_lens_cases_and_unclean_clean_cases() -> None:
     v2 = load_suite(Path("corpus"), "breadth-validated-v2")
     suite = load_suite(Path("corpus"), "breadth-validated-v3")
-    replaced = _hardened_pairs()
+    replaced = {**_hardened_pairs(), **CLEAN_REPLACEMENTS}
 
     assert suite.case_ids == tuple(replaced.get(name, name) for name in v2.case_ids)
     for case in suite.cases:
         lenses = {entry.lens for entry in case.truth.expected}
         if case.truth.language in CORE_LANGUAGES_ORDER and lenses & SATURATED_LENSES:
             assert case.truth.name in replaced.values(), case.truth.name
+
+
+@pytest.mark.parametrize("name", sorted(CLEAN_REPLACEMENTS.values()))
+def test_breadth_v3_clean_replacements_are_reviewable_changes(name: str) -> None:
+    case = next(c for c in discover_cases(Path("corpus")) if c.truth.name == name)
+    changed = case.path / "changed"
+    added = 0
+    for path in changed.rglob("*"):
+        if path.is_file():
+            base = case.path / "base" / path.relative_to(changed)
+            old = base.read_text(encoding="utf-8").splitlines() if base.is_file() else []
+            added += len(path.read_text(encoding="utf-8").splitlines()) - len(old)
+
+    assert case.truth.clean and case.truth.clean_trap
+    assert case.raw["commit_message"].strip()
+    assert 20 <= added <= 60, added
 
 
 def test_breadth_v3_validates_with_independent_targets_and_decoys() -> None:
@@ -1007,16 +1033,19 @@ def test_breadth_v3_validates_with_independent_targets_and_decoys() -> None:
             continue
         assert case.truth.forbidden, f"{case.truth.name} has no decoy"
         for target in case.truth.expected:
-            for line in (target.line, *target.alternate_lines):
+            assert target.spans, (case.truth.name, target.label)
+            for file, line in _anchor_lines(target):
+                assert (case.path / "changed" / file).is_file(), (case.truth.name, file)
                 for keyword in target.keywords:
                     for body in ("", target.label):
-                        example = Finding(target.file, line, "critical", keyword, body, {})
+                        example = Finding(file, line, "critical", keyword, body, {})
                         matches = [e.label for e in case.truth.expected if _matches(example, e)]
-                        assert matches == [target.label], (case.truth.name, line, keyword)
+                        assert matches == [target.label], (case.truth.name, file, line, keyword)
         for decoy in case.truth.forbidden:
-            for keyword in decoy.keywords:
-                example = Finding(decoy.file, decoy.line, "critical", keyword, decoy.label, {})
-                assert not any(_matches(example, e) for e in case.truth.expected), (
-                    case.truth.name,
-                    decoy.label,
-                )
+            for file, line in _anchor_lines(decoy):
+                for keyword in decoy.keywords:
+                    example = Finding(file, line, "critical", keyword, decoy.label, {})
+                    assert not any(_matches(example, e) for e in case.truth.expected), (
+                        case.truth.name,
+                        decoy.label,
+                    )

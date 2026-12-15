@@ -1,0 +1,11 @@
+{
+  "name": "rust-clean-context-v3",
+  "language": "rust",
+  "changed_file": "src/lib.rs",
+  "clean": true,
+  "clean_trap": "Search input is formatted into a LIKE pattern, but the escape character and LIKE wildcards are escaped first, the ESCAPE clause names that character, the pattern and limit are bound parameters, and the limit is bounded; the tests check the bound pattern and the limit range.",
+  "commit_message": "feat: search users by name with literal wildcard matching",
+  "coverage": [],
+  "expected": [],
+  "forbidden": []
+}

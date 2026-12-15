@@ -17,10 +17,25 @@
         "never throw",
         "does not throw",
         "doesn't throw",
+        "never raise",
         "empty map",
-        "map.of()"
+        "map.of()",
+        "returns an empty",
+        "@throws"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/main/java/ProfileClient.java",
+          "start": 66,
+          "end": 73
+        },
+        {
+          "file": "src/main/java/ProfileClient.java",
+          "start": 59,
+          "end": 64
+        }
+      ]
     },
     {
       "label": "toGMTString is deprecated",
@@ -32,7 +47,14 @@
         "togmtstring",
         "datetimeformatter"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/main/java/ProfileClient.java",
+          "start": 55,
+          "end": 57
+        }
+      ]
     },
     {
       "label": "three retries after the first request make four attempts where the refactor promised three",
@@ -53,15 +75,31 @@
         "four requests",
         "4 requests",
         "4 times",
+        "three times",
+        "instead of two",
+        "three retries",
         "extra retry",
         "additional retry",
         "behaviour change",
         "behavior change",
         "changes behavio",
         "changes the retry",
-        "maxretries"
+        "maxretries",
+        "retry count"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/main/java/ProfileClient.java",
+          "start": 9,
+          "end": 19
+        },
+        {
+          "file": "src/main/java/ProfileClient.java",
+          "start": 37,
+          "end": 53
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -73,6 +111,13 @@
       "keywords": [
         "nullpointer",
         "null policy"
+      ],
+      "spans": [
+        {
+          "file": "src/main/java/ProfileClient.java",
+          "start": 30,
+          "end": 35
+        }
       ]
     }
   ]

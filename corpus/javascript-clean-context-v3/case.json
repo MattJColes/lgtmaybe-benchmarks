@@ -1,0 +1,11 @@
+{
+  "name": "javascript-clean-context-v3",
+  "language": "javascript",
+  "changed_file": "users.js",
+  "clean": true,
+  "clean_trap": "Search input is interpolated into a LIKE pattern, but LIKE wildcards and the escape character are escaped, the ESCAPE clause names that character, the pattern and limit are bound parameters, and the limit is bounded; the tests cover literal wildcards.",
+  "commit_message": "feat: search users by name with literal wildcard matching",
+  "coverage": [],
+  "expected": [],
+  "forbidden": []
+}

@@ -20,10 +20,24 @@
         "doesn't reject",
         "never throw",
         "does not throw",
+        "never raise",
         "empty object",
+        "returns an empty",
         "{}"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.ts",
+          "start": 73,
+          "end": 80
+        },
+        {
+          "file": "client.ts",
+          "start": 28,
+          "end": 33
+        }
+      ]
     },
     {
       "label": "substr is deprecated",
@@ -36,7 +50,14 @@
         "slice(",
         "substring"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.ts",
+          "start": 69,
+          "end": 71
+        }
+      ]
     },
     {
       "label": "three retries after the first request make four attempts where the refactor promised three",
@@ -57,15 +78,31 @@
         "four requests",
         "4 requests",
         "4 times",
+        "three times",
+        "instead of two",
+        "three retries",
         "extra retry",
         "additional retry",
         "behaviour change",
         "behavior change",
         "changes behavio",
         "changes the retry",
-        "maxretries"
+        "maxretries",
+        "retry count"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.ts",
+          "start": 11,
+          "end": 23
+        },
+        {
+          "file": "client.ts",
+          "start": 52,
+          "end": 67
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -78,6 +115,13 @@
         "mutable default",
         "default argument",
         "shared instance"
+      ],
+      "spans": [
+        {
+          "file": "client.ts",
+          "start": 44,
+          "end": 48
+        }
       ]
     }
   ]

@@ -1,6 +1,7 @@
 package memory
 
 import (
+	"fmt"
 	"sync"
 
 	"example.com/benchmark/internal/orders"
@@ -15,9 +16,12 @@ func New() *Repository {
 	return &Repository{orders: map[string]orders.Order{}}
 }
 
-func (r *Repository) Save(order orders.Order) error {
+func (r *Repository) Add(order orders.Order) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if _, exists := r.orders[order.OrderID]; exists {
+		return fmt.Errorf("%w: %s", orders.ErrDuplicateOrder, order.OrderID)
+	}
 	r.orders[order.OrderID] = order
 	return nil
 }

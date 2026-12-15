@@ -1,1 +1,1 @@
-record QuoteLine(String sku, long totalCents, String band) {}
+record QuoteLine(String sku, long totalCents, long shippingCents, String band) {}

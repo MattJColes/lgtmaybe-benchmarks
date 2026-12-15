@@ -1,10 +1,5 @@
 import { discountFor, type Discount } from "./discounts.ts";
 
-export interface CatalogueItem {
-  readonly sku: string;
-  readonly unitCents: number;
-}
-
 export interface OrderLine {
   readonly sku: string;
   readonly quantity: number;
@@ -15,58 +10,64 @@ export interface OrderLine {
 export interface QuoteLine {
   readonly sku: string;
   readonly totalCents: number;
+  readonly shippingCents: number;
   readonly band: string;
 }
 
-class QuoteLineFactory {
-  static create(sku: string, totalCents: number, band: string): QuoteLine {
-    return { sku, totalCents, band };
+export function shippingCents(line: OrderLine): number {
+  if (line.weightGrams <= 0) {
+    return 0;
   }
+  if (line.weightGrams <= 500) {
+    return line.fragile ? 600 : 350;
+  }
+  if (line.weightGrams <= 2000) {
+    return line.fragile ? 1200 : 800;
+  }
+  return 2500;
 }
 
 export function shippingBand(line: OrderLine): string {
-  if (line.weightGrams > 0) {
-    if (line.weightGrams <= 500) {
-      if (line.fragile) {
-        return "padded";
-      } else {
-        return "letter";
-      }
-    } else {
-      if (line.fragile) {
-        return "crate";
-      } else {
-        return "parcel";
-      }
-    }
-  } else {
+  if (line.weightGrams <= 0) {
     return "digital";
   }
+  if (line.weightGrams < 500) {
+    return line.fragile ? "padded" : "letter";
+  }
+  if (line.weightGrams <= 2000) {
+    return line.fragile ? "fragile-parcel" : "parcel";
+  }
+  return "freight";
 }
 
 export function applyPercentOff(grossCents: number, percent: number): number {
   // Finance rounds to the nearest cent, halves upwards: adding 50 before the
-  // floored division by 100 does exactly that for non-negative integer totals.
+  // floor division by 100 does exactly that for non-negative totals.
   return Math.floor((grossCents * (100 - percent) + 50) / 100);
 }
 
-/** Price every line of a bulk order; catalogue and discounts hold thousands of entries. */
+const ROUNDING_STRATEGIES = new Map([["halfUp", applyPercentOff]]);
+
+/** Price a bulk order; it can hold thousands of lines and of active discounts. */
 export function quote(
   lines: readonly OrderLine[],
-  catalogue: readonly CatalogueItem[],
+  unitCents: ReadonlyMap<string, number>,
   discounts: readonly Discount[],
+  today: Date,
+  rounding = "halfUp",
 ): QuoteLine[] {
-  const unitCents = new Map(catalogue.map((item) => [item.sku, item.unitCents]));
+  const roundNet = ROUNDING_STRATEGIES.get(rounding);
+  if (roundNet === undefined) {
+    throw new RangeError(`unknown rounding: ${rounding}`);
+  }
   const quoted: QuoteLine[] = [];
   for (const line of lines) {
     const unit = unitCents.get(line.sku);
     if (unit === undefined) {
       throw new RangeError(`unknown sku: ${line.sku}`);
     }
-    const gross = unit * line.quantity;
-    const percent = discountFor(discounts, line.sku);
-    const net = applyPercentOff(gross, percent);
-    quoted.push(QuoteLineFactory.create(line.sku, net, shippingBand(line)));
+    const net = roundNet(unit * line.quantity, discountFor(discounts, line.sku, today));
+    quoted.push({ sku: line.sku, totalCents: net, shippingCents: shippingCents(line), band: shippingBand(line) });
   }
   return quoted;
 }

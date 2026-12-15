@@ -1,17 +1,18 @@
 package orders;
 
-import java.nio.file.Path;
-import orders.adapters.CsvOrderRepository;
+import java.sql.Connection;
 import orders.adapters.InMemoryOrderRepository;
+import orders.adapters.JdbcOrderRepository;
 
 public final class Bootstrap {
     private Bootstrap() {}
 
-    /** Returns an in-memory repository when {@code path} is null, otherwise a CSV one. */
-    public static OrderRepository repository(Path path) {
-        if (path == null) {
-            return new InMemoryOrderRepository();
-        }
-        return new CsvOrderRepository(path);
+    public static OrderRepository repository() {
+        return new InMemoryOrderRepository();
+    }
+
+    /** Uses the database behind a connection the caller owns and closes. */
+    public static OrderRepository repository(Connection connection) {
+        return new JdbcOrderRepository(connection);
     }
 }

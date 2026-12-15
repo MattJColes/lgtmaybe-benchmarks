@@ -1,15 +1,17 @@
 package bootstrap
 
 import (
-	"example.com/benchmark/internal/adapters/csvfile"
+	"database/sql"
+
 	"example.com/benchmark/internal/adapters/memory"
+	"example.com/benchmark/internal/adapters/sqlstore"
 	"example.com/benchmark/internal/orders"
 )
 
-// Repository stores orders in memory, or in the CSV file at path when one is given.
-func Repository(path string) orders.OrderRepository {
-	if path == "" {
-		return memory.New()
+// Repository uses SQLite when the caller passes a database it owns, memory otherwise.
+func Repository(db *sql.DB) (orders.OrderRepository, error) {
+	if db == nil {
+		return memory.New(), nil
 	}
-	return csvfile.New(path)
+	return sqlstore.New(db)
 }

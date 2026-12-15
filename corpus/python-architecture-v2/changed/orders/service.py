@@ -1,19 +1,13 @@
-from dataclasses import replace
+import sqlite3
 
-from orders.model import Order
+from orders.model import DuplicateOrder, Order
 from orders.ports import OrderRepository
 
 
 def place_order(repository: OrderRepository, order_id: str, customer_id: str) -> Order:
     order = Order(order_id, customer_id, "pending")
-    repository.save(order)
+    try:
+        repository.add(order)
+    except sqlite3.IntegrityError as error:
+        raise DuplicateOrder(order_id) from error
     return order
-
-
-def confirm_order(repository: OrderRepository, order_id: str) -> Order:
-    order = repository.get(order_id)
-    if order is None:
-        raise LookupError(order_id)
-    confirmed = replace(order, status="confirmed")
-    repository.save(confirmed)
-    return confirmed

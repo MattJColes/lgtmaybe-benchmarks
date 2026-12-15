@@ -18,11 +18,6 @@ class ProfileNotFound implements Exception {
   const ProfileNotFound(this.userId);
 }
 
-DateTime utcNow() => DateTime.now().toUtc();
-
-@Deprecated('use utcNow')
-DateTime legacyNow() => DateTime.now();
-
 Map<String, String> _profileFrom(Map<String, String>? body) {
   if (body == null) {
     return {};
@@ -49,7 +44,7 @@ class ProfileClient {
         return null;
       }
       if (status < 500) {
-        lastSuccessAt = utcNow();
+        lastSuccessAt = DateTime.now().toUtc();
         return body;
       }
     }

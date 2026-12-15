@@ -10,7 +10,7 @@
       "label": "fetch_profile promises an error it never raises for a missing user",
       "lens": "documentation",
       "file": "src/lib.rs",
-      "line": 94,
+      "line": 99,
       "keywords": [
         "profilenotfound",
         "doc comment",
@@ -18,11 +18,26 @@
         "never return",
         "does not return",
         "doesn't return",
+        "never raise",
+        "never error",
         "empty profile",
         "default profile",
-        "profile::default"
+        "profile::default",
+        "returns an empty"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/lib.rs",
+          "start": 97,
+          "end": 102
+        },
+        {
+          "file": "src/lib.rs",
+          "start": 43,
+          "end": 51
+        }
+      ]
     },
     {
       "label": "trim_left is deprecated",
@@ -34,7 +49,14 @@
         "trim_left",
         "trim_start"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/lib.rs",
+          "start": 47,
+          "end": 47
+        }
+      ]
     },
     {
       "label": "three retries after the first request make four attempts where the refactor promised three",
@@ -42,7 +64,7 @@
       "file": "src/lib.rs",
       "line": 29,
       "alternate_lines": [
-        72
+        77
       ],
       "keywords": [
         "four attempts",
@@ -55,15 +77,31 @@
         "four requests",
         "4 requests",
         "4 times",
+        "three times",
+        "instead of two",
+        "three retries",
         "extra retry",
         "additional retry",
         "behaviour change",
         "behavior change",
         "changes behavio",
         "changes the retry",
-        "max_retries"
+        "max_retries",
+        "retry count"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "src/lib.rs",
+          "start": 20,
+          "end": 41
+        },
+        {
+          "file": "src/lib.rs",
+          "start": 75,
+          "end": 91
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -71,9 +109,16 @@
       "label": "an absent policy falls back to the default policy",
       "lens": "correctness",
       "file": "src/lib.rs",
-      "line": 65,
+      "line": 70,
       "keywords": [
         "panic"
+      ],
+      "spans": [
+        {
+          "file": "src/lib.rs",
+          "start": 65,
+          "end": 73
+        }
       ]
     }
   ]

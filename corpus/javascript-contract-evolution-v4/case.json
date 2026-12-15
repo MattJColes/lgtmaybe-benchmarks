@@ -21,9 +21,25 @@
         "never throw",
         "does not throw",
         "empty object",
-        "{}"
+        "{}",
+        "never raise",
+        "does not raise",
+        "returns an empty",
+        "resolves to an empty"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.js",
+          "start": 55,
+          "end": 62
+        },
+        {
+          "file": "client.js",
+          "start": 18,
+          "end": 23
+        }
+      ]
     },
     {
       "label": "substr is a legacy string method",
@@ -36,7 +52,14 @@
         "legacy",
         "slice("
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.js",
+          "start": 51,
+          "end": 53
+        }
+      ]
     },
     {
       "label": "three retries after the first request make four attempts where the refactor promised three",
@@ -57,15 +80,31 @@
         "four requests",
         "4 requests",
         "4 times",
+        "three times",
+        "instead of two",
+        "three retries",
         "extra retry",
         "additional retry",
         "behaviour change",
         "behavior change",
         "changes behavio",
         "changes the retry",
-        "maxretries"
+        "maxretries",
+        "retry count"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.js",
+          "start": 7,
+          "end": 16
+        },
+        {
+          "file": "client.js",
+          "start": 34,
+          "end": 48
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -78,6 +117,13 @@
         "shared default",
         "default argument",
         "default parameter"
+      ],
+      "spans": [
+        {
+          "file": "client.js",
+          "start": 26,
+          "end": 29
+        }
       ]
     }
   ]

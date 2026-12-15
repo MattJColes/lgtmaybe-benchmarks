@@ -5,7 +5,7 @@ type Discount struct {
 	Percent int
 }
 
-// DiscountFor returns the best percentage discount currently offered for sku, or 0.
+// DiscountFor returns the best percentage discount offered for sku, or 0.
 func DiscountFor(discounts []Discount, sku string) int {
 	best := 0
 	for _, discount := range discounts {

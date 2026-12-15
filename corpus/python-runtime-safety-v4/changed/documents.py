@@ -75,8 +75,8 @@ def list_documents(
     order = SORT_ORDERS.get(sort)
     if order is None:
         raise ValueError(f"unknown sort: {sort}")
-    if page < 0 or page_size < 1:
-        raise ValueError("page must be >= 0 and page_size >= 1")
+    if page < 0 or not 1 <= page_size <= 100:
+        raise ValueError("page must be >= 0 and page_size between 1 and 100")
     # Fetch one row beyond the page: its presence says whether a next page exists.
     rows = db.fetch_all(
         f"SELECT id, title FROM documents WHERE owner = ? ORDER BY {order} LIMIT ? OFFSET ?",

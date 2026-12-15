@@ -1,12 +1,12 @@
-use std::path::PathBuf;
-
-use crate::adapters::file::FileOrderRepository;
+use crate::adapters::kv::KvOrderRepository;
 use crate::adapters::memory::InMemoryOrderRepository;
+use crate::kv::Table;
 use crate::ports::OrderRepository;
 
-pub fn repository(path: Option<PathBuf>) -> Box<dyn OrderRepository> {
-    match path {
-        Some(path) => Box::new(FileOrderRepository::new(path)),
+/// Uses the key-value table when the caller passes one, memory otherwise.
+pub fn repository(table: Option<Table<(String, String)>>) -> Box<dyn OrderRepository> {
+    match table {
+        Some(table) => Box::new(KvOrderRepository::new(table)),
         None => Box::new(InMemoryOrderRepository::default()),
     }
 }

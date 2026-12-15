@@ -1,34 +1,57 @@
 {
   "name": "javascript-architecture-v2",
   "language": "javascript",
-  "changed_file": "src/orders/adapters/jsonl-file.js",
+  "changed_file": "src/orders/service.js",
   "clean": false,
-  "commit_message": "feat: persist orders to a JSON Lines file for local runs",
+  "commit_message": "feat: store orders in SQLite for local runs",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "file repository appends a second record instead of replacing the stored order",
+      "label": "domain service inspects the SQLite driver error that the adapter should translate into DuplicateOrder",
       "lens": "architecture",
-      "file": "src/orders/adapters/jsonl-file.js",
-      "line": 15,
+      "file": "src/orders/service.js",
+      "line": 12,
       "alternate_lines": [
-        12,
-        28
+        4
+      ],
+      "spans": [
+        {
+          "file": "src/orders/service.js",
+          "start": 7,
+          "end": 18
+        },
+        {
+          "file": "src/orders/service.js",
+          "start": 3,
+          "end": 4
+        },
+        {
+          "file": "src/orders/adapters/sqlite.js",
+          "start": 22,
+          "end": 25
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "replac",
-        "upsert",
-        "contract",
-        "first match",
-        "first record",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "err_sqlite_error",
+        "errcode",
+        "1555",
+        "sqlite_constraint",
+        "duplicateorder",
+        "translate",
+        "storage exception",
+        "database exception",
+        "driver exception",
+        "driver error",
+        "sqlite exception",
+        "sqlite error",
+        "storage-specific",
+        "database-specific",
+        "sqlite-specific",
+        "driver-specific",
+        "persistence detail",
+        "storage detail"
       ],
       "severity_at_least": "low"
     }
@@ -37,21 +60,32 @@
     {
       "label": "the adapter importing the domain model is the correct dependency direction",
       "lens": "architecture",
-      "file": "src/orders/adapters/jsonl-file.js",
-      "line": 2,
+      "file": "src/orders/adapters/sqlite.js",
+      "line": 1,
       "keywords": [
         "dependency direction",
         "depends on the domain"
       ]
     },
     {
-      "label": "JSON.stringify escapes newlines so one record stays on one line",
-      "lens": "correctness",
-      "file": "src/orders/adapters/jsonl-file.js",
-      "line": 13,
+      "label": "values are bound as query parameters",
+      "lens": "security",
+      "file": "src/orders/adapters/sqlite.js",
+      "line": 15,
       "keywords": [
-        "newline",
-        "escap"
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "a single INSERT is atomic and autocommits, so no explicit transaction is needed",
+      "lens": "correctness",
+      "file": "src/orders/adapters/sqlite.js",
+      "line": 24,
+      "keywords": [
+        "commit",
+        "transaction",
+        "rollback"
       ]
     }
   ]

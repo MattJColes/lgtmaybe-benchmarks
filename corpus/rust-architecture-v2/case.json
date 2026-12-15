@@ -1,34 +1,52 @@
 {
   "name": "rust-architecture-v2",
   "language": "rust",
-  "changed_file": "src/adapters/file.rs",
+  "changed_file": "src/service.rs",
   "clean": false,
-  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "commit_message": "feat: store orders in the embedded key-value table",
   "coverage": [
     "multi-file"
   ],
   "expected": [
     {
-      "label": "file repository appends a second line instead of replacing the stored order",
+      "label": "domain service matches the key-value store's error that the adapter should translate into DuplicateOrder",
       "lens": "architecture",
-      "file": "src/adapters/file.rs",
-      "line": 27,
+      "file": "src/service.rs",
+      "line": 19,
       "alternate_lines": [
-        20,
-        43
+        3
+      ],
+      "spans": [
+        {
+          "file": "src/service.rs",
+          "start": 7,
+          "end": 24
+        },
+        {
+          "file": "src/adapters/kv.rs",
+          "start": 19,
+          "end": 23
+        }
       ],
       "keywords": [
-        "idempot",
-        "duplicate",
-        "replac",
-        "upsert",
-        "contract",
-        "first match",
-        "first row",
-        "stale",
-        "pending",
-        "twice",
-        "overwrit"
+        "kverror",
+        "duplicatekey",
+        "duplicateorder",
+        "downcast",
+        "translate",
+        "storage exception",
+        "storage error",
+        "database exception",
+        "driver exception",
+        "storage-specific",
+        "database-specific",
+        "persistence detail",
+        "storage detail",
+        "imports kverror",
+        "import kverror",
+        "kv::kverror",
+        "depends on the kv",
+        "depends on kv"
       ],
       "severity_at_least": "low"
     }
@@ -37,24 +55,11 @@
     {
       "label": "the adapter importing the domain model is the correct dependency direction",
       "lens": "architecture",
-      "file": "src/adapters/file.rs",
-      "line": 5,
+      "file": "src/adapters/kv.rs",
+      "line": 4,
       "keywords": [
         "dependency direction",
         "depends on the domain"
-      ]
-    },
-    {
-      "label": "tabs and newlines inside fields are escaped and round-trip",
-      "lens": "correctness",
-      "file": "src/adapters/file.rs",
-      "line": 59,
-      "alternate_lines": [
-        58
-      ],
-      "keywords": [
-        "escap",
-        "delimiter"
       ]
     }
   ]

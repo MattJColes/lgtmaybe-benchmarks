@@ -1,12 +1,5 @@
 import 'discounts.dart';
 
-class CatalogueItem {
-  final String sku;
-  final int unitCents;
-
-  const CatalogueItem(this.sku, this.unitCents);
-}
-
 class OrderLine {
   final String sku;
   final int quantity;
@@ -19,56 +12,52 @@ class OrderLine {
 class QuoteLine {
   final String sku;
   final int totalCents;
+  final int shippingCents;
   final String band;
 
-  const QuoteLine(this.sku, this.totalCents, this.band);
+  const QuoteLine(this.sku, this.totalCents, this.shippingCents, this.band);
 }
 
-class QuoteLineFactory {
-  static QuoteLine create(String sku, int totalCents, String band) {
-    return QuoteLine(sku, totalCents, band);
-  }
+int shippingCents(OrderLine line) {
+  if (line.weightGrams <= 0) return 0;
+  if (line.weightGrams <= 500) return line.fragile ? 600 : 350;
+  if (line.weightGrams <= 2000) return line.fragile ? 1200 : 800;
+  return 2500;
 }
 
 String shippingBand(OrderLine line) {
-  if (line.weightGrams > 0) {
-    if (line.weightGrams <= 500) {
-      if (line.fragile) {
-        return 'padded';
-      } else {
-        return 'letter';
-      }
-    } else {
-      if (line.fragile) {
-        return 'crate';
-      } else {
-        return 'parcel';
-      }
-    }
-  } else {
-    return 'digital';
-  }
+  if (line.weightGrams <= 0) return 'digital';
+  if (line.weightGrams < 500) return line.fragile ? 'padded' : 'letter';
+  if (line.weightGrams <= 2000) return line.fragile ? 'fragile-parcel' : 'parcel';
+  return 'freight';
 }
 
 int applyPercentOff(int grossCents, int percent) {
   // Finance rounds to the nearest cent, halves upwards: adding 50 before the
-  // truncating division by 100 does exactly that for non-negative totals.
+  // integer division by 100 does exactly that for non-negative totals.
   return (grossCents * (100 - percent) + 50) ~/ 100;
 }
 
-/// Prices every line of a bulk order; catalogue and discounts hold thousands of entries.
+const roundingStrategies = <String, int Function(int, int)>{'half_up': applyPercentOff};
+
+/// Prices a bulk order; it can hold thousands of lines and of active discounts.
 List<QuoteLine> quote(
   List<OrderLine> lines,
-  List<CatalogueItem> catalogue,
+  Map<String, int> unitCents,
   List<Discount> discounts,
-) {
-  final unitCents = {for (final item in catalogue) item.sku: item.unitCents};
+  DateTime today, {
+  String rounding = 'half_up',
+}) {
+  final roundNet = roundingStrategies[rounding]!;
   final quoted = <QuoteLine>[];
   for (final line in lines) {
-    final gross = unitCents[line.sku]! * line.quantity;
-    final percent = discountFor(discounts, line.sku);
-    final net = applyPercentOff(gross, percent);
-    quoted.add(QuoteLineFactory.create(line.sku, net, shippingBand(line)));
+    final unit = unitCents[line.sku];
+    if (unit == null) {
+      throw ArgumentError.value(line.sku, 'sku', 'unknown sku');
+    }
+    final gross = unit * line.quantity;
+    final net = roundNet(gross, discountFor(discounts, line.sku, today));
+    quoted.add(QuoteLine(line.sku, net, shippingCents(line), shippingBand(line)));
   }
   return quoted;
 }

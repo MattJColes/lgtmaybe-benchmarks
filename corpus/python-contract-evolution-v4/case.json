@@ -17,10 +17,24 @@
         "never raise",
         "does not raise",
         "doesn't raise",
+        "never throw",
         "empty dict",
-        "{}"
+        "{}",
+        "returns an empty"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.py",
+          "start": 63,
+          "end": 68
+        },
+        {
+          "file": "client.py",
+          "start": 29,
+          "end": 32
+        }
+      ]
     },
     {
       "label": "utcnow is deprecated",
@@ -32,7 +46,14 @@
         "utcnow",
         "datetime.now(utc)"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.py",
+          "start": 60,
+          "end": 61
+        }
+      ]
     },
     {
       "label": "three retries after the first request make four attempts where the refactor promised three",
@@ -53,15 +74,31 @@
         "four requests",
         "4 requests",
         "4 times",
+        "three times",
+        "instead of two",
+        "three retries",
         "extra retry",
         "additional retry",
         "behaviour change",
         "behavior change",
         "changes behavio",
         "changes the retry",
-        "max_retries"
+        "max_retries",
+        "retry count"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "client.py",
+          "start": 20,
+          "end": 26
+        },
+        {
+          "file": "client.py",
+          "start": 47,
+          "end": 58
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -73,6 +110,13 @@
       "keywords": [
         "mutable default",
         "default argument"
+      ],
+      "spans": [
+        {
+          "file": "client.py",
+          "start": 40,
+          "end": 44
+        }
       ]
     }
   ]

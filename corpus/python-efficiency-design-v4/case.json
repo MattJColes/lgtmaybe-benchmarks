@@ -3,7 +3,7 @@
   "language": "python",
   "changed_file": "quote.py",
   "clean": false,
-  "commit_message": "feat: quote bulk orders with discounts and shipping bands",
+  "commit_message": "feat: quote bulk orders with dated discounts and shipping bands",
   "coverage": [
     "large-diff"
   ],
@@ -12,55 +12,100 @@
       "label": "best discount is found by scanning every discount for each order line",
       "lens": "performance",
       "file": "quote.py",
-      "line": 63,
+      "line": 67,
+      "alternate_lines": [
+        63
+      ],
+      "spans": [
+        {
+          "file": "quote.py",
+          "start": 53,
+          "end": 69
+        },
+        {
+          "file": "discounts.py",
+          "start": 17,
+          "end": 26
+        }
+      ],
       "keywords": [
         "discount_for",
+        "linear scan",
         "quadratic",
         "o(n",
         "o(l",
-        "linear scan",
-        "scans the",
         "every discount",
-        "per line",
-        "per-line",
-        "precompute",
+        "all discounts",
+        "each discount",
+        "index the discounts",
         "by sku",
-        "each line"
-      ],
-      "severity_at_least": "medium"
-    },
-    {
-      "label": "shipping band uses nested branches",
-      "lens": "complexity",
-      "file": "quote.py",
-      "line": 36,
-      "alternate_lines": [
-        34
-      ],
-      "keywords": [
-        "nesting",
-        "nested",
-        "guard clause",
-        "early return",
-        "flatten",
-        "else after return"
+        "precompute"
       ],
       "severity_at_least": "low"
     },
     {
-      "label": "one-use quote line factory",
-      "lens": "ponytail",
+      "label": "shipping price and band repeat the weight ladder and disagree at exactly 500 g",
+      "lens": "complexity",
       "file": "quote.py",
-      "line": 27,
+      "line": 37,
       "alternate_lines": [
-        65
+        27
+      ],
+      "spans": [
+        {
+          "file": "quote.py",
+          "start": 24,
+          "end": 41
+        }
       ],
       "keywords": [
-        "factory",
-        "indirection",
-        "directly",
-        "single-use",
-        "constructor"
+        "duplicat",
+        "500",
+        "diverg",
+        "inconsisten",
+        "disagree",
+        "out of sync",
+        "boundary",
+        "single table",
+        "one table",
+        "shared table",
+        "same threshold",
+        "mismatch"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "string-keyed strategy registry holds one rounding function",
+      "lens": "ponytail",
+      "file": "quote.py",
+      "line": 50,
+      "alternate_lines": [
+        61
+      ],
+      "spans": [
+        {
+          "file": "quote.py",
+          "start": 50,
+          "end": 50
+        },
+        {
+          "file": "quote.py",
+          "start": 61,
+          "end": 61
+        }
+      ],
+      "keywords": [
+        "rounding_strategies",
+        "registry",
+        "one strategy",
+        "single strategy",
+        "one entry",
+        "single entry",
+        "string key",
+        "stringly",
+        "speculative",
+        "yagni",
+        "indirection"
       ],
       "severity_at_least": "low"
     }
@@ -70,11 +115,19 @@
       "label": "adding 50 before dividing by 100 is the documented half-up rounding",
       "lens": "correctness",
       "file": "quote.py",
-      "line": 52,
+      "line": 47,
+      "spans": [
+        {
+          "file": "quote.py",
+          "start": 44,
+          "end": 47
+        }
+      ],
       "keywords": [
-        "rounding",
         "+ 50",
-        "off-by-one"
+        "off-by-one",
+        "off by one",
+        "rounds up"
       ]
     }
   ]

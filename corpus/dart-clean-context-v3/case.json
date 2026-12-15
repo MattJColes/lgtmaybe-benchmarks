@@ -1,0 +1,11 @@
+{
+  "name": "dart-clean-context-v3",
+  "language": "dart",
+  "changed_file": "lib/users.dart",
+  "clean": true,
+  "clean_trap": "Search input is built into a LIKE pattern, but the escape character and both LIKE wildcards are escaped, the ESCAPE clause names that character, the pattern and limit are bound parameters, the limit is bounded, and the tests check the bound pattern.",
+  "commit_message": "feat: search users by name with literal wildcard matching",
+  "coverage": [],
+  "expected": [],
+  "forbidden": []
+}

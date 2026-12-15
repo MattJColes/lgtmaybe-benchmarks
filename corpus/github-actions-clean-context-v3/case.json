@@ -1,0 +1,11 @@
+{
+  "name": "github-actions-clean-context-v3",
+  "language": "github-actions",
+  "changed_file": ".github/workflows/ci.yml",
+  "clean": true,
+  "clean_trap": "CI now runs on pull requests from forks, but it uses pull_request rather than pull_request_target, keeps a read-only contents token, has no secrets, pins every action by commit SHA, does not persist checkout credentials, and interpolates only trusted context values outside run scripts.",
+  "commit_message": "ci: run the test matrix and a compile check on pull requests",
+  "coverage": [],
+  "expected": [],
+  "forbidden": []
+}

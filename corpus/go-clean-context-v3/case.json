@@ -1,0 +1,11 @@
+{
+  "name": "go-clean-context-v3",
+  "language": "go",
+  "changed_file": "users.go",
+  "clean": true,
+  "clean_trap": "Search input is built into a LIKE pattern, but a single-pass replacer escapes the escape character and both wildcards, the ESCAPE clause names that character, the pattern and limit are bound placeholders, and the limit is bounded; the tests pin the escaped pattern and the limit range.",
+  "commit_message": "feat: search users by name with literal wildcard matching",
+  "coverage": [],
+  "expected": [],
+  "forbidden": []
+}

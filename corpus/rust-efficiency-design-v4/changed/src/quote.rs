@@ -1,11 +1,6 @@
 use std::collections::HashMap;
 
-use crate::discounts::{discount_for, Discount};
-
-pub struct CatalogueItem {
-    pub sku: String,
-    pub unit_cents: u64,
-}
+use crate::discounts::{discount_for, Discount, EpochDay};
 
 pub struct OrderLine {
     pub sku: String,
@@ -18,69 +13,76 @@ pub struct OrderLine {
 pub struct QuoteLine {
     pub sku: String,
     pub total_cents: u64,
+    pub shipping_cents: u64,
     pub band: &'static str,
 }
 
 #[derive(Debug, PartialEq, Eq)]
-pub struct UnknownSku(pub String);
+pub enum QuoteError {
+    UnknownSku(String),
+    UnknownRounding(String),
+}
 
-pub struct QuoteLineFactory;
-
-impl QuoteLineFactory {
-    pub fn create(sku: &str, total_cents: u64, band: &'static str) -> QuoteLine {
-        QuoteLine {
-            sku: sku.to_owned(),
-            total_cents,
-            band,
-        }
+pub fn shipping_cents(line: &OrderLine) -> u64 {
+    if line.weight_grams == 0 {
+        return 0;
     }
+    if line.weight_grams <= 500 {
+        return if line.fragile { 600 } else { 350 };
+    }
+    if line.weight_grams <= 2000 {
+        return if line.fragile { 1200 } else { 800 };
+    }
+    2500
 }
 
 pub fn shipping_band(line: &OrderLine) -> &'static str {
-    if line.weight_grams > 0 {
-        if line.weight_grams <= 500 {
-            if line.fragile {
-                "padded"
-            } else {
-                "letter"
-            }
-        } else {
-            if line.fragile {
-                "crate"
-            } else {
-                "parcel"
-            }
-        }
-    } else {
-        "digital"
+    if line.weight_grams == 0 {
+        return "digital";
     }
+    if line.weight_grams < 500 {
+        return if line.fragile { "padded" } else { "letter" };
+    }
+    if line.weight_grams <= 2000 {
+        return if line.fragile { "fragile-parcel" } else { "parcel" };
+    }
+    "freight"
 }
 
-pub fn apply_percent_off(gross_cents: u64, percent: u8) -> u64 {
-    // Finance rounds to the nearest cent, halves upwards: adding 50 before the
-    // integer division by 100 does exactly that.
-    (gross_cents * (100 - u64::from(percent.min(100))) + 50) / 100
+// Finance rounds to the nearest cent, halves upwards: adding 50 before the
+// integer division by 100 does exactly that. `percent` is at most 100.
+fn apply_percent_off(gross_cents: u64, percent: u8) -> u64 {
+    (gross_cents * u64::from(100 - percent) + 50) / 100
 }
 
-/// Prices every line of a bulk order; catalogue and discounts hold thousands of entries.
+const ROUNDING_STRATEGIES: &[(&str, fn(u64, u8) -> u64)] = &[("half_up", apply_percent_off)];
+
+/// Prices a bulk order; it can hold thousands of lines and of active discounts.
 pub fn quote(
     lines: &[OrderLine],
-    catalogue: &[CatalogueItem],
+    unit_cents: &HashMap<String, u64>,
     discounts: &[Discount],
-) -> Result<Vec<QuoteLine>, UnknownSku> {
-    let unit_cents: HashMap<&str, u64> = catalogue
+    today: EpochDay,
+    rounding: &str,
+) -> Result<Vec<QuoteLine>, QuoteError> {
+    let round_net = ROUNDING_STRATEGIES
         .iter()
-        .map(|item| (item.sku.as_str(), item.unit_cents))
-        .collect();
+        .find(|(name, _)| *name == rounding)
+        .map(|(_, strategy)| *strategy)
+        .ok_or_else(|| QuoteError::UnknownRounding(rounding.to_owned()))?;
     let mut quoted = Vec::with_capacity(lines.len());
     for line in lines {
         let unit = unit_cents
-            .get(line.sku.as_str())
-            .ok_or_else(|| UnknownSku(line.sku.clone()))?;
+            .get(&line.sku)
+            .ok_or_else(|| QuoteError::UnknownSku(line.sku.clone()))?;
         let gross = unit * line.quantity;
-        let percent = discount_for(discounts, &line.sku);
-        let net = apply_percent_off(gross, percent);
-        quoted.push(QuoteLineFactory::create(&line.sku, net, shipping_band(line)));
+        let net = round_net(gross, discount_for(discounts, &line.sku, today));
+        quoted.push(QuoteLine {
+            sku: line.sku.clone(),
+            total_cents: net,
+            shipping_cents: shipping_cents(line),
+            band: shipping_band(line),
+        });
     }
     Ok(quoted)
 }

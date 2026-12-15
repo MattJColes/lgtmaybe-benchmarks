@@ -83,8 +83,8 @@ String summarize(Database db, User user, String docId, int maxSentences) {
   if (order == null) {
     throw ArgumentError.value(sort, 'sort', 'unknown sort');
   }
-  if (page < 0 || pageSize < 1) {
-    throw ArgumentError('page must be >= 0 and pageSize >= 1');
+  if (page < 0 || pageSize < 1 || pageSize > 100) {
+    throw ArgumentError('page must be >= 0 and pageSize between 1 and 100');
   }
   // Fetch one row beyond the page: its presence says whether a next page exists.
   final rows = db.fetchAll(

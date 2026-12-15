@@ -17,18 +17,31 @@
         61
       ],
       "keywords": [
-        "authoriz",
-        "owner check",
+        "authori",
+        "owner",
+        "owns",
         "ownership",
         "access control",
-        "permission check",
+        "permission",
         "idor",
+        "getdocument",
         "any user",
-        "other users",
-        "non-owner",
-        "not the owner"
+        "other user",
+        "any caller"
       ],
-      "severity_at_least": "medium"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "documents.go",
+          "start": 61,
+          "end": 72
+        },
+        {
+          "file": "documents.go",
+          "start": 36,
+          "end": 52
+        }
+      ]
     },
     {
       "label": "summary cache ignores the requested sentence limit",
@@ -43,12 +56,20 @@
         "cache key",
         "sentence count",
         "sentence limit",
-        "stale summar",
         "cached summary",
+        "stale summar",
         "wrong length",
-        "first caller"
+        "different limit",
+        "keyed by"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "documents.go",
+          "start": 84,
+          "end": 100
+        }
+      ]
     },
     {
       "label": "export denial test uses an id that was never stored",
@@ -60,6 +81,7 @@
       ],
       "keywords": [
         "doc-2",
+        "doc-1",
         "does not exist",
         "doesn't exist",
         "nonexistent",
@@ -69,9 +91,22 @@
         "never created",
         "never stored",
         "unknown id",
-        "wrong id"
+        "wrong id",
+        "fixture"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "documents_test.go",
+          "start": 35,
+          "end": 39
+        },
+        {
+          "file": "documents_test.go",
+          "start": 8,
+          "end": 10
+        }
+      ]
     },
     {
       "label": "export output does not put an empty line between title and body",
@@ -87,9 +122,19 @@
         "\\n\\n",
         "double newline",
         "single newline",
-        "two newlines"
+        "one newline",
+        "separator",
+        "empty row",
+        "blank row"
       ],
-      "severity_at_least": "low"
+      "severity_at_least": "low",
+      "spans": [
+        {
+          "file": "documents.go",
+          "start": 61,
+          "end": 72
+        }
+      ]
     }
   ],
   "forbidden": [
@@ -101,6 +146,13 @@
       "keywords": [
         "sql injection",
         "injection"
+      ],
+      "spans": [
+        {
+          "file": "documents.go",
+          "start": 111,
+          "end": 115
+        }
       ]
     },
     {
@@ -113,6 +165,13 @@
         "off by one",
         "pagesize+1",
         "extra row"
+      ],
+      "spans": [
+        {
+          "file": "documents.go",
+          "start": 111,
+          "end": 115
+        }
       ]
     }
   ]
