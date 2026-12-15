@@ -67,7 +67,26 @@ To compare review options, run a baseline and a variant with the same lgtmaybe v
 Each table shows the ten highest-scoring complete canonical runs for its suite on lgtmaybe 4.x. The `lgtmaybe` column identifies the version used. Scores from different suites are not comparable.
 
 <!-- BENCH_RESULTS_START -->
-No benchmark runs recorded.
+## Validated breadth with harder targets and decoys — top 10
+
+Complete `breadth-validated-v3` runs using `canonical-breadth`, ranked by median score across lgtmaybe versions. Where measured, the score is balanced F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Successful reflection and other non-finding stages are excluded. Scores are not comparable with long horizon. The first row is the leader.
+
+| date | provider | model | lgtmaybe | score | est. cost / small PR | completeness | balanced recall | precision | false positives | clean pass | adjudication | audit | settings |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.1 | 77.0% | $0.11 (best value) | 100.0% | 78.3% | 76.4% | 21 | 70.6% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.1 | 74.8% | $0.21 | 100.0% | 94.0% | 71.6% | 31 | 52.9% | 100.0% | no | — |
+| 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.1 | 72.8% | $0.042 (best value) | 100.0% | 77.1% | 71.7% | 26 | 70.6% | 100.0% | no | — |
+| 2026-12-15 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.1.1 | 67.2% | $0.0064 (best value) | 100.0% | 71.1% | 66.3% | 33 | 52.9% | 100.0% | no | — |
+| 2026-12-15 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.1.1 | 65.5% | $0.0024 (best value) | 100.0% | 86.7% | 61.7% | 46 | 41.2% | 100.0% | no | api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8 |
+| 2026-12-15 | openrouter | openai/gpt-6-luna | lgtmaybe 4.1.1 | 62.7% | $0.0036 | 100.0% | 56.6% | 64.5% | 28 | 70.6% | 100.0% | no | — |
+| 2026-12-15 | openrouter | deepseek/deepseek-v4.1-flash-1214 | lgtmaybe 4.1.1 | 62.0% | $0.0040 | 100.0% | 89.2% | 57.5% | 57 | 41.2% | 100.0% | no | — |
+| 2026-12-15 | openrouter | openai/gpt-6.2-sol | lgtmaybe 4.1.1 | 45.3% | $0.069 | 100.0% | 79.5% | 40.8% | 99 | 23.5% | 100.0% | no | — |
+
+Costs are estimates from OpenRouter list prices recorded on 2026-12-15. `best value` marks a run that no other run here beats on both score and cost. `ukisai/Swift-Qwen4-35B-A3B` is priced as `qwen/qwen4-35b-a3b`.
+
+## Validated long horizon
+
+No complete `long-horizon-validated` runs yet.
 <!-- BENCH_RESULTS_END -->
 
 ## Further results
