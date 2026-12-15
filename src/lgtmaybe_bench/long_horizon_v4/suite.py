@@ -2,6 +2,6 @@
 
 from __future__ import annotations
 
-from lgtmaybe_bench.long_horizon_v4 import small
+from lgtmaybe_bench.long_horizon_v4 import clean_medium, large, medium, small, xlarge
 
-CASES = (small.CASE,)
+CASES = (small.CASE, medium.CASE, large.CASE, xlarge.CASE, clean_medium.CASE)

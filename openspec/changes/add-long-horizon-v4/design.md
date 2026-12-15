@@ -22,7 +22,11 @@ A bug whose parts fall in different batches, or in unchanged code more than 20 l
 
 **Authored cases, not a template generator.** Each case is one plausible feature written with a coding agent, then edited by hand to plant bugs and decoys. Template filler is easy to dismiss, and it created the v3 import cycles. The cost is that cases are no longer reproducible from a script; the committed files are the source.
 
-**Every bug fits in one batch.** The 5,000-line case will span several batches. All parts of each bug must land in the same batch, confirmed from lgtmaybe's output rather than estimated. Every case stays at or below 50 changed files.
+**Every bug fits in one batch.** lgtmaybe reports batch numbers but not which files share one, so `scripts/check_review_batches.py` runs the real CLI against a local stand-in endpoint and checks that one prompt holds every place of each bug. It needs no key. All five cases fit in a single batch, including the 5,000-line one. It is mostly new files, while v3 edits existing ones and carries far more unchanged context. Every case stays at or below 50 changed files.
+
+**Line numbers come from names.** Each case's bugs are described in `src/lgtmaybe_bench/long_horizon_v4/` by the functions they depend on, with a demo that must misbehave. A script resolves those to line spans in `case.json`, and a test fails if the two disagree.
+
+**Blind audits before the pilot.** A reviewer who did not write a case reads its diff without the bug list and reports every defect. Accidental defects are fixed and giveaway wording is removed.
 
 **Checks before publication.** Pilot results are stored outside `results/raw/`, so cases can still be fixed after the pilot. Two checks run on them without model names: findings that point to a real unplanted defect lead to a change in the case, and correct findings the matcher rejected lead to new keywords.
 
@@ -52,5 +56,4 @@ Claude Fable 5.2, the dearest finished v3 run, would cost about $230 for a full 
 
 ## Open Questions
 
-- Which lgtmaybe output shows batch membership reliably enough to test?
 - Should the 5,000-line case count towards the score, or be reported beside it? This draft counts it.
