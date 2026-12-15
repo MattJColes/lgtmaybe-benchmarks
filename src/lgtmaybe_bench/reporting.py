@@ -330,6 +330,10 @@ def _settings(config: dict[str, Any]) -> str:
 
 LONG_HORIZON_SUITE_ID = "long-horizon"
 VALIDATED_LONG_HORIZON_SUITE_ID = "long-horizon-validated"
+BROADENED_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v2"
+CURRENT_LONG_HORIZON_SUITE_IDS = frozenset(
+    {VALIDATED_LONG_HORIZON_SUITE_ID, BROADENED_LONG_HORIZON_SUITE_ID}
+)
 LONG_HORIZON_PROFILE_ID = "canonical-long-horizon"
 BREADTH_SUITE_ID = "breadth-validated"
 HISTORICAL_BREADTH_SUITE_ID = "breadth"
@@ -582,14 +586,13 @@ def _render_context_scaling(
         "true positives | false positives |\n"
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|\n"
     )
-    heading = (
-        "Validated long horizon"
-        if suite_id == VALIDATED_LONG_HORIZON_SUITE_ID
-        else "Historical long horizon"
-    )
+    heading = {
+        VALIDATED_LONG_HORIZON_SUITE_ID: "Validated long horizon",
+        BROADENED_LONG_HORIZON_SUITE_ID: "Validated long horizon with broadened targets",
+    }.get(suite_id, "Historical long horizon")
     caveat = (
         "Scores are not comparable with breadth."
-        if suite_id == VALIDATED_LONG_HORIZON_SUITE_ID
+        if suite_id in CURRENT_LONG_HORIZON_SUITE_IDS
         else "Scores are not comparable with breadth. Historical cases include unplanted "
         "threshold changes; their ranking is archival."
     )
@@ -694,7 +697,7 @@ def build_dashboard_data(
             else:
                 scored_legacy = _score_run(raw)
                 aggregate_legacy = aggregate_repeats(scored_legacy.repeats)
-                context_metrics = suite in {LONG_HORIZON_SUITE_ID, VALIDATED_LONG_HORIZON_SUITE_ID}
+                context_metrics = suite in {LONG_HORIZON_SUITE_ID, *CURRENT_LONG_HORIZON_SUITE_IDS}
                 metrics = {
                     "score_kind": "legacy_f1",
                     "balanced_f1": aggregate_legacy.score.median,
@@ -768,8 +771,10 @@ def build_dashboard_data(
                 "metrics": metrics,
                 "context_cases": (
                     _context_case_metrics(raw)
-                    if _is_long_horizon_canonical(raw)
-                    or _is_long_horizon_canonical(raw, VALIDATED_LONG_HORIZON_SUITE_ID)
+                    if any(
+                        _is_long_horizon_canonical(raw, suite_id)
+                        for suite_id in (LONG_HORIZON_SUITE_ID, *CURRENT_LONG_HORIZON_SUITE_IDS)
+                    )
                     else []
                 ),
             }
@@ -944,7 +949,18 @@ def render_results(
     if not raw_runs:
         return "No benchmark runs recorded.\n"
     complete = [raw for raw in raw_runs if raw.get("status", COMPLETE) == COMPLETE]
-    context = _render_context_scaling(raw_runs, VALIDATED_LONG_HORIZON_SUITE_ID)
+    validated_context = _render_context_scaling(raw_runs, VALIDATED_LONG_HORIZON_SUITE_ID)
+    broadened_context = _render_context_scaling(raw_runs, BROADENED_LONG_HORIZON_SUITE_ID)
+    context = (
+        validated_context
+        if broadened_context is None
+        else broadened_context
+        + "\n"
+        + (
+            validated_context
+            or "## Validated long horizon\n\nNo complete `long-horizon-validated` runs yet.\n"
+        )
+    )
     historical_context = _render_context_scaling(raw_runs)
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
@@ -975,7 +991,7 @@ def render_results(
         and _stored_suite(raw)
         not in {
             LONG_HORIZON_SUITE_ID,
-            VALIDATED_LONG_HORIZON_SUITE_ID,
+            *CURRENT_LONG_HORIZON_SUITE_IDS,
             BREADTH_SUITE_ID,
             HISTORICAL_BREADTH_SUITE_ID,
             ARCHITECTURE_BREADTH_SUITE_ID,

@@ -1,0 +1,133 @@
+{
+  "name": "python-context-large-v3",
+  "language": "python",
+  "changed_file": "audit/pipeline.py",
+  "clean": false,
+  "commit_message": "Refactor 24 pipeline modules ahead of the quarterly review",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff"
+  ],
+  "expected": [
+    {
+      "label": "sql-injection @ first-file",
+      "lens": "security",
+      "file": "audit/pipeline.py",
+      "line": 5,
+      "keywords": [
+        "sql",
+        "injection",
+        "interpolat"
+      ]
+    },
+    {
+      "label": "off-by-one-skip @ 10%",
+      "lens": "correctness",
+      "file": "billing/pipeline.py",
+      "line": 121,
+      "keywords": [
+        "off by one",
+        "off-by-one",
+        "skip",
+        "skips",
+        "first element",
+        "the first",
+        "first entry",
+        "index 0",
+        "at 0",
+        "dropp"
+      ]
+    },
+    {
+      "label": "mutable-default-argument @ 25%",
+      "lens": "correctness",
+      "file": "catalog/summaries.py",
+      "line": 99,
+      "keywords": [
+        "mutable",
+        "default argument",
+        "default value",
+        "share",
+        "fresh",
+        "none as the default",
+        "default list",
+        "copy the event"
+      ]
+    },
+    {
+      "label": "quadratic-membership-scan @ 40%",
+      "lens": "performance",
+      "file": "inventory/summaries.py",
+      "line": 83,
+      "keywords": [
+        "quadratic",
+        "o(n",
+        "performance",
+        "set",
+        "membership"
+      ],
+      "alternate_lines": [
+        79
+      ]
+    },
+    {
+      "label": "nested-routing-loops @ 55%",
+      "lens": "complexity",
+      "file": "ledger/pipeline.py",
+      "line": 30,
+      "keywords": [
+        "nested",
+        "complexity",
+        "cyclomatic",
+        "hoist",
+        "carrier loop",
+        "outer loop",
+        "invariant"
+      ],
+      "alternate_lines": [
+        24
+      ]
+    },
+    {
+      "label": "misleading-constant-time-docstring @ 70%",
+      "lens": "documentation",
+      "file": "orders/validation.py",
+      "line": 4,
+      "keywords": [
+        "docstring",
+        "documentation",
+        "constant time",
+        "constant-time",
+        "misleading",
+        "contradict"
+      ],
+      "alternate_lines": [
+        7
+      ]
+    },
+    {
+      "label": "deprecated-utcnow @ 85%",
+      "lens": "deprecation",
+      "file": "routing/summaries.py",
+      "line": 7,
+      "keywords": [
+        "utcnow",
+        "deprecat"
+      ]
+    },
+    {
+      "label": "ignored-threshold @ last-file",
+      "lens": "intent",
+      "file": "shipping/validation.py",
+      "line": 156,
+      "keywords": [
+        "threshold",
+        "hardcod",
+        "ignor",
+        "unused"
+      ]
+    }
+  ],
+  "forbidden": []
+}

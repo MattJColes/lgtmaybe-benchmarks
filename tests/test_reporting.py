@@ -1335,3 +1335,46 @@ def test_v2_feature_completeness_recall_is_its_own_lens_beside_call_completeness
     assert metrics["per_lens"]["feature-completeness"] == 1.0
     assert "completeness" in metrics
     assert "completeness" not in metrics["per_lens"]
+
+
+def _long_horizon_v2_run(model: str) -> dict[str, object]:
+    return context_raw(
+        "2026-12-16T00:00:00Z",
+        model,
+        suite="long-horizon-validated-v2",
+        profile="canonical-long-horizon",
+    )
+
+
+def test_long_horizon_v2_runs_get_their_own_section() -> None:
+    published = context_raw(
+        "2026-12-07T00:00:00Z",
+        "published",
+        suite="long-horizon-validated",
+        profile="canonical-long-horizon",
+    )
+
+    rendered = render_results([published, _long_horizon_v2_run("broadened")])
+
+    v2_heading = "## Validated long horizon with broadened targets — top 10"
+    v1_heading = "## Validated long horizon — top 10"
+    assert v2_heading in rendered
+    assert v1_heading in rendered
+    v2_section, _, v1_section = rendered.partition(v1_heading)
+    assert "| broadened |" in v2_section
+    assert "| broadened |" not in v1_section
+    assert "| published |" in v1_section
+    assert "`long-horizon-validated-v2`" in v2_section
+
+
+def test_long_horizon_v2_run_alone_keeps_the_published_placeholder() -> None:
+    rendered = render_results([_long_horizon_v2_run("broadened")])
+
+    assert "## Validated long horizon with broadened targets — top 10" in rendered
+    assert "No complete `long-horizon-validated` runs yet." in rendered
+
+
+def test_long_horizon_v2_dashboard_data_has_context_cases() -> None:
+    data = build_dashboard_data([_long_horizon_v2_run("broadened")])
+
+    assert data["runs"][0]["context_cases"]
