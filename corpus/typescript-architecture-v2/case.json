@@ -1,0 +1,58 @@
+{
+  "name": "typescript-architecture-v2",
+  "language": "typescript",
+  "changed_file": "src/orders/adapters/jsonLinesFile.ts",
+  "clean": false,
+  "commit_message": "feat: persist orders to a JSON Lines file for local runs",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "JSON Lines repository appends a second record instead of replacing the stored order",
+      "lens": "architecture",
+      "file": "src/orders/adapters/jsonLinesFile.ts",
+      "line": 17,
+      "alternate_lines": [
+        14,
+        30
+      ],
+      "keywords": [
+        "idempot",
+        "duplicate",
+        "replac",
+        "upsert",
+        "contract",
+        "first match",
+        "first record",
+        "stale",
+        "pending",
+        "twice",
+        "overwrit"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the adapter importing the domain model is the correct dependency direction",
+      "lens": "architecture",
+      "file": "src/orders/adapters/jsonLinesFile.ts",
+      "line": 3,
+      "keywords": [
+        "dependency direction",
+        "depends on the domain"
+      ]
+    },
+    {
+      "label": "JSON.stringify escapes newlines so each record stays on one line",
+      "lens": "correctness",
+      "file": "src/orders/adapters/jsonLinesFile.ts",
+      "line": 16,
+      "keywords": [
+        "newline",
+        "escap"
+      ]
+    }
+  ]
+}

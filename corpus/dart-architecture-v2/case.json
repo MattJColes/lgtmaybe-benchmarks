@@ -1,0 +1,58 @@
+{
+  "name": "dart-architecture-v2",
+  "language": "dart",
+  "changed_file": "lib/orders/adapters/json_lines_file.dart",
+  "clean": false,
+  "commit_message": "feat: persist orders to a JSON Lines file for local runs",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "file repository appends a second line instead of replacing the stored order",
+      "lens": "architecture",
+      "file": "lib/orders/adapters/json_lines_file.dart",
+      "line": 17,
+      "alternate_lines": [
+        14,
+        28
+      ],
+      "keywords": [
+        "idempot",
+        "duplicate",
+        "replac",
+        "upsert",
+        "contract",
+        "first match",
+        "first row",
+        "stale",
+        "pending",
+        "twice",
+        "overwrit"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the adapter importing the domain model is the correct dependency direction",
+      "lens": "architecture",
+      "file": "lib/orders/adapters/json_lines_file.dart",
+      "line": 4,
+      "keywords": [
+        "dependency direction",
+        "depends on the domain"
+      ]
+    },
+    {
+      "label": "jsonEncode keeps each order on one line",
+      "lens": "correctness",
+      "file": "lib/orders/adapters/json_lines_file.dart",
+      "line": 16,
+      "keywords": [
+        "newline",
+        "escap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "javascript-architecture-v2",
+  "language": "javascript",
+  "changed_file": "src/orders/adapters/jsonl-file.js",
+  "clean": false,
+  "commit_message": "feat: persist orders to a JSON Lines file for local runs",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "file repository appends a second record instead of replacing the stored order",
+      "lens": "architecture",
+      "file": "src/orders/adapters/jsonl-file.js",
+      "line": 15,
+      "alternate_lines": [
+        12,
+        28
+      ],
+      "keywords": [
+        "idempot",
+        "duplicate",
+        "replac",
+        "upsert",
+        "contract",
+        "first match",
+        "first record",
+        "stale",
+        "pending",
+        "twice",
+        "overwrit"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the adapter importing the domain model is the correct dependency direction",
+      "lens": "architecture",
+      "file": "src/orders/adapters/jsonl-file.js",
+      "line": 2,
+      "keywords": [
+        "dependency direction",
+        "depends on the domain"
+      ]
+    },
+    {
+      "label": "JSON.stringify escapes newlines so one record stays on one line",
+      "lens": "correctness",
+      "file": "src/orders/adapters/jsonl-file.js",
+      "line": 13,
+      "keywords": [
+        "newline",
+        "escap"
+      ]
+    }
+  ]
+}

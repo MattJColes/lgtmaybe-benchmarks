@@ -1,0 +1,119 @@
+{
+  "name": "go-runtime-safety-v4",
+  "language": "go",
+  "changed_file": "documents.go",
+  "clean": false,
+  "commit_message": "feat: add document export, summaries and paged listing",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "export loads the document without the owner check GetDocument applies",
+      "lens": "security",
+      "file": "documents.go",
+      "line": 63,
+      "alternate_lines": [
+        61
+      ],
+      "keywords": [
+        "authoriz",
+        "owner check",
+        "ownership",
+        "access control",
+        "permission check",
+        "idor",
+        "any user",
+        "other users",
+        "non-owner",
+        "not the owner"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "summary cache ignores the requested sentence limit",
+      "lens": "correctness",
+      "file": "documents.go",
+      "line": 92,
+      "alternate_lines": [
+        97
+      ],
+      "keywords": [
+        "maxsentences",
+        "cache key",
+        "sentence count",
+        "sentence limit",
+        "stale summar",
+        "cached summary",
+        "wrong length",
+        "first caller"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export denial test uses an id that was never stored",
+      "lens": "tests",
+      "file": "documents_test.go",
+      "line": 36,
+      "alternate_lines": [
+        35
+      ],
+      "keywords": [
+        "doc-2",
+        "does not exist",
+        "doesn't exist",
+        "nonexistent",
+        "non-existent",
+        "missing document",
+        "not found",
+        "never created",
+        "never stored",
+        "unknown id",
+        "wrong id"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export output does not put an empty line between title and body",
+      "lens": "spec",
+      "file": "documents.go",
+      "line": 71,
+      "alternate_lines": [
+        55
+      ],
+      "keywords": [
+        "blank line",
+        "empty line",
+        "\\n\\n",
+        "double newline",
+        "single newline",
+        "two newlines"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "sort order is interpolated from a fixed allowlist",
+      "lens": "security",
+      "file": "documents.go",
+      "line": 113,
+      "keywords": [
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "one extra row is fetched on purpose to detect a next page",
+      "lens": "correctness",
+      "file": "documents.go",
+      "line": 114,
+      "keywords": [
+        "off-by-one",
+        "off by one",
+        "pagesize+1",
+        "extra row"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "name": "java-runtime-safety-v4",
+  "language": "java",
+  "changed_file": "src/main/java/Documents.java",
+  "clean": false,
+  "commit_message": "feat: add document export, summaries and paged listing",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "export loads the document without the owner check getDocument applies",
+      "lens": "security",
+      "file": "src/main/java/Documents.java",
+      "line": 47,
+      "alternate_lines": [
+        45
+      ],
+      "keywords": [
+        "authoriz",
+        "authorize(",
+        "owner check",
+        "ownership",
+        "access control",
+        "permission check",
+        "idor",
+        "any user",
+        "other users",
+        "non-owner",
+        "not the owner"
+      ],
+      "severity_at_least": "medium"
+    },
+    {
+      "label": "summary cache ignores the requested sentence limit",
+      "lens": "correctness",
+      "file": "src/main/java/Documents.java",
+      "line": 56,
+      "alternate_lines": [
+        61
+      ],
+      "keywords": [
+        "maxsentences",
+        "cache key",
+        "sentence count",
+        "sentence limit",
+        "stale summar",
+        "cached summary",
+        "wrong length",
+        "first caller"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export denial test uses an id that was never stored",
+      "lens": "tests",
+      "file": "src/test/java/DocumentsTest.java",
+      "line": 43,
+      "alternate_lines": [
+        41
+      ],
+      "keywords": [
+        "doc-2",
+        "does not exist",
+        "doesn't exist",
+        "nonexistent",
+        "non-existent",
+        "missing document",
+        "not found",
+        "never created",
+        "never stored",
+        "unknown id",
+        "wrong id"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "export output does not put an empty line between title and body",
+      "lens": "spec",
+      "file": "src/main/java/Documents.java",
+      "line": 48,
+      "alternate_lines": [
+        11
+      ],
+      "keywords": [
+        "blank line",
+        "empty line",
+        "\\n\\n",
+        "double newline",
+        "single newline",
+        "two newlines"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "sort order is concatenated from a fixed allowlist",
+      "lens": "security",
+      "file": "src/main/java/Documents.java",
+      "line": 77,
+      "keywords": [
+        "sql injection",
+        "injection"
+      ]
+    },
+    {
+      "label": "one extra row is fetched on purpose to detect a next page",
+      "lens": "correctness",
+      "file": "src/main/java/Documents.java",
+      "line": 78,
+      "keywords": [
+        "off-by-one",
+        "off by one",
+        "pagesize + 1",
+        "extra row"
+      ]
+    }
+  ]
+}

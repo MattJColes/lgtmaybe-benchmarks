@@ -1,0 +1,58 @@
+{
+  "name": "java-architecture-v2",
+  "language": "java",
+  "changed_file": "src/main/java/orders/adapters/CsvOrderRepository.java",
+  "clean": false,
+  "commit_message": "feat: persist orders to a CSV file for local runs",
+  "coverage": [
+    "multi-file"
+  ],
+  "expected": [
+    {
+      "label": "CSV repository appends a second row instead of replacing the stored order",
+      "lens": "architecture",
+      "file": "src/main/java/orders/adapters/CsvOrderRepository.java",
+      "line": 33,
+      "alternate_lines": [
+        27,
+        50
+      ],
+      "keywords": [
+        "idempot",
+        "duplicate",
+        "upsert",
+        "contract",
+        "first match",
+        "first row",
+        "stale",
+        "pending",
+        "twice",
+        "overwrit"
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the adapter importing the domain model is the correct dependency direction",
+      "lens": "architecture",
+      "file": "src/main/java/orders/adapters/CsvOrderRepository.java",
+      "line": 15,
+      "keywords": [
+        "dependency direction",
+        "depends on the domain"
+      ]
+    },
+    {
+      "label": "URL-encoded fields keep commas and line breaks inside a row",
+      "lens": "correctness",
+      "file": "src/main/java/orders/adapters/CsvOrderRepository.java",
+      "line": 30,
+      "keywords": [
+        "urlencode",
+        "url-encod",
+        "url encod"
+      ]
+    }
+  ]
+}

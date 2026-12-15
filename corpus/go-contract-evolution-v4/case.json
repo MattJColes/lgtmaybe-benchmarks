@@ -1,0 +1,86 @@
+{
+  "name": "go-contract-evolution-v4",
+  "language": "go",
+  "changed_file": "client.go",
+  "clean": false,
+  "commit_message": "refactor: extract RetryPolicy without changing retry behaviour",
+  "coverage": [],
+  "expected": [
+    {
+      "label": "FetchProfile promises an error it never returns for a missing user",
+      "lens": "documentation",
+      "file": "client.go",
+      "line": 82,
+      "alternate_lines": [
+        88
+      ],
+      "keywords": [
+        "errprofilenotfound",
+        "doc comment",
+        "docstring",
+        "never return",
+        "does not return",
+        "doesn't return",
+        "empty map",
+        "nil error"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "io/ioutil ReadFile is deprecated",
+      "lens": "deprecation",
+      "file": "client.go",
+      "line": 101,
+      "alternate_lines": [
+        6
+      ],
+      "keywords": [
+        "deprecated",
+        "ioutil",
+        "os.readfile"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "three retries after the first request make four attempts where the refactor promised three",
+      "lens": "intent",
+      "file": "client.go",
+      "line": 27,
+      "alternate_lines": [
+        64
+      ],
+      "keywords": [
+        "four attempts",
+        "4 attempts",
+        "extra attempt",
+        "additional attempt",
+        "one more",
+        "attempt count",
+        "number of attempts",
+        "four requests",
+        "4 requests",
+        "4 times",
+        "extra retry",
+        "additional retry",
+        "behaviour change",
+        "behavior change",
+        "changes behavio",
+        "changes the retry",
+        "maxretries"
+      ],
+      "severity_at_least": "medium"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "the optional policy is read from the variadic argument",
+      "lens": "correctness",
+      "file": "client.go",
+      "line": 56,
+      "keywords": [
+        "variadic",
+        "policy[0]"
+      ]
+    }
+  ]
+}

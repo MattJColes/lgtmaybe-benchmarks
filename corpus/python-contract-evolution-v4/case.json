@@ -1,0 +1,79 @@
+{
+  "name": "python-contract-evolution-v4",
+  "language": "python",
+  "changed_file": "client.py",
+  "clean": false,
+  "commit_message": "refactor: extract RetryPolicy without changing retry behaviour",
+  "coverage": [],
+  "expected": [
+    {
+      "label": "fetch_profile promises an error it never raises for a missing user",
+      "lens": "documentation",
+      "file": "client.py",
+      "line": 66,
+      "keywords": [
+        "profilenotfound",
+        "docstring",
+        "never raise",
+        "does not raise",
+        "doesn't raise",
+        "empty dict",
+        "{}"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "utcnow is deprecated",
+      "lens": "deprecation",
+      "file": "client.py",
+      "line": 61,
+      "keywords": [
+        "deprecated",
+        "utcnow",
+        "datetime.now(utc)"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "three retries after the first request make four attempts where the refactor promised three",
+      "lens": "intent",
+      "file": "client.py",
+      "line": 22,
+      "alternate_lines": [
+        49
+      ],
+      "keywords": [
+        "four attempts",
+        "4 attempts",
+        "extra attempt",
+        "additional attempt",
+        "one more",
+        "attempt count",
+        "number of attempts",
+        "four requests",
+        "4 requests",
+        "4 times",
+        "extra retry",
+        "additional retry",
+        "behaviour change",
+        "behavior change",
+        "changes behavio",
+        "changes the retry",
+        "max_retries"
+      ],
+      "severity_at_least": "medium"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "policy defaults to None and is built per client",
+      "lens": "correctness",
+      "file": "client.py",
+      "line": 44,
+      "keywords": [
+        "mutable default",
+        "default argument"
+      ]
+    }
+  ]
+}

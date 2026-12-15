@@ -1,0 +1,84 @@
+{
+  "name": "typescript-contract-evolution-v4",
+  "language": "typescript",
+  "changed_file": "client.ts",
+  "clean": false,
+  "commit_message": "refactor: extract RetryPolicy without changing retry behaviour",
+  "coverage": [],
+  "expected": [
+    {
+      "label": "fetchProfile promises an error it never raises for a missing user",
+      "lens": "documentation",
+      "file": "client.ts",
+      "line": 76,
+      "keywords": [
+        "profilenotfound",
+        "jsdoc",
+        "docstring",
+        "never reject",
+        "does not reject",
+        "doesn't reject",
+        "never throw",
+        "does not throw",
+        "empty object",
+        "{}"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "substr is deprecated",
+      "lens": "deprecation",
+      "file": "client.ts",
+      "line": 70,
+      "keywords": [
+        "deprecated",
+        "substr",
+        "slice(",
+        "substring"
+      ],
+      "severity_at_least": "low"
+    },
+    {
+      "label": "three retries after the first request make four attempts where the refactor promised three",
+      "lens": "intent",
+      "file": "client.ts",
+      "line": 15,
+      "alternate_lines": [
+        53
+      ],
+      "keywords": [
+        "four attempts",
+        "4 attempts",
+        "extra attempt",
+        "additional attempt",
+        "one more",
+        "attempt count",
+        "number of attempts",
+        "four requests",
+        "4 requests",
+        "4 times",
+        "extra retry",
+        "additional retry",
+        "behaviour change",
+        "behavior change",
+        "changes behavio",
+        "changes the retry",
+        "maxretries"
+      ],
+      "severity_at_least": "medium"
+    }
+  ],
+  "forbidden": [
+    {
+      "label": "default policy is created per call and never shared",
+      "lens": "correctness",
+      "file": "client.ts",
+      "line": 44,
+      "keywords": [
+        "mutable default",
+        "default argument",
+        "shared instance"
+      ]
+    }
+  ]
+}
