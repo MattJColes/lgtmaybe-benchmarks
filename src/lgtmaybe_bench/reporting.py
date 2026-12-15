@@ -1174,6 +1174,44 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
     }
 
 
+def run_quality(raw: dict[str, Any], adjudications: dict[str, str] | None = None) -> dict[str, Any]:
+    """Median recall, precision, false positives, clean pass rate and per-lens recall.
+
+    Scored with the suite's leaderboard scorer, so the values mean what a published
+    score means. The clean pass rate is the share of clean-case observations with
+    no findings, per repeat.
+    """
+    suite = resolve_suite_id(str(raw["configuration"].get("suite", "legacy-v1")))
+    if suite in SUITE_SCORED_IDS:
+        aggregate = _score_suite_run(raw, adjudications).aggregate
+        return {
+            "recall": aggregate.balanced_recall.median,
+            "precision": aggregate.precision.median,
+            "false_positives": aggregate.false_positives.median,
+            "clean_pass_rate": aggregate.clean_pass_rate.median,
+            "per_lens": {lens: value.median for lens, value in aggregate.per_lens.items()},
+        }
+    scored = _score_run(raw)
+    legacy = aggregate_repeats(scored.repeats)
+    clean_rates: list[float] = []
+    for repeat in sorted({int(observation["repeat"]) for observation in raw["observations"]}):
+        clean = [
+            not observation["findings"]
+            for observation in raw["observations"]
+            if int(observation["repeat"]) == repeat
+            and not parse_case(observation["ground_truth"]).expected
+        ]
+        if clean:
+            clean_rates.append(sum(clean) / len(clean))
+    return {
+        "recall": legacy.recall.median,
+        "precision": legacy.precision.median,
+        "false_positives": legacy.false_positives.median,
+        "clean_pass_rate": median(clean_rates) if clean_rates else None,
+        "per_lens": {lens: value.median for lens, value in sorted(scored.per_lens.items())},
+    }
+
+
 def render_detailed_results(data: dict[str, Any]) -> str:
     runs = [run for run in data["runs"] if run["status"] == COMPLETE]
     if not runs:
@@ -1340,7 +1378,7 @@ def _write_atomic(path: Path, content: str) -> None:
     temporary.replace(path)
 
 
-def regenerate_reports(root: Path) -> None:
+def _stored_raw_runs(root: Path) -> list[dict[str, Any]]:
     raw_dir = root / "results" / "raw"
     raw_runs: list[dict[str, Any]] = []
     if raw_dir.exists():
@@ -1348,12 +1386,29 @@ def regenerate_reports(root: Path) -> None:
             raw = json.loads(path.read_text(encoding="utf-8"))
             raw["_source_path"] = path.relative_to(root).as_posix()
             raw_runs.append(raw)
+    return raw_runs
+
+
+def _finding_adjudications(root: Path, raw_runs: list[dict[str, Any]]) -> dict[str, str]:
     history = load_adjudications(root, raw_runs)
-    adjudications = {
+    return {
         event.evidence_id: event.classification
         for event in history.current.values()
         if event.evidence_kind == "finding"
     }
+
+
+def stored_finding_adjudications(root: Path, raw: dict[str, Any]) -> dict[str, str]:
+    """The current finding adjudications the reports apply, with ``raw`` among the runs."""
+    raw_runs = _stored_raw_runs(root)
+    if not any(stored.get("run_id") == raw.get("run_id") for stored in raw_runs):
+        raw_runs.append(raw)
+    return _finding_adjudications(root, raw_runs)
+
+
+def regenerate_reports(root: Path) -> None:
+    raw_runs = _stored_raw_runs(root)
+    adjudications = _finding_adjudications(root, raw_runs)
     reported = [raw for raw in raw_runs if reported_version(raw)]
     rendered = render_results(reported, adjudications)
     dashboard_data = build_dashboard_data(raw_runs, adjudications)

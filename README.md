@@ -52,6 +52,14 @@ The `diagnostic-full-v1`, `diagnostic-4k-v1`, and `diagnostic-large-diff-v1` pro
 
 Every profile runs lgtmaybe unfiltered: `--min-confidence 0 --keep-broad-findings`. Newer lgtmaybe releases drop low-confidence and broad findings by default, which would hide part of what each lens reports. Pinning both keeps the leaderboard measuring each lens's own output, and comparable with runs on earlier releases. A release that does not list one of these options gets no flag, and the run records that setting as `unsupported`. To measure the filters, add `--min-confidence 5` or `--drop-broad-findings` to a run; that makes it a diagnostic run. A release that lacks the option stops the run before any model call.
 
+To measure the filters without a second run, replay them on a stored unfiltered run:
+
+```bash
+uv run bench replay-filters --run results/raw/<run>.json
+```
+
+Every stored finding records the `confidence` and `broad` values both filters read, so the replay drops what lgtmaybe would drop, with no model call. It applies `--min-confidence 5` and drops broad findings outside intent, spec and feature completeness, as lgtmaybe does by default. `--min-confidence 0` or `--keep-broad-findings` turns one filter off, so you can measure the other alone. It prints JSON: recall, precision, false positives, clean pass rate and per-lens recall, unfiltered and filtered, scored as the leaderboard scores them. It also counts each dropped finding by filter, category and how the scorer classed it. One gap: lgtmaybe applies the confidence floor before it settles opposing advice, so in an unfiltered run a low-confidence finding can remove a nearby ponytail finding that a filtered run would keep. The replay cannot restore it, so filtered ponytail counts can read slightly low. It refuses a run that was already filtered or did not complete, and writes nothing.
+
 To compare review options, run a baseline and a variant with the same lgtmaybe version, model, and cases, changing one of `--preset`, `--reflect`, `--recursive`, `--static-analysis`, `--mid-review-retrieval`, `--feature-completeness`, `--min-confidence`, `--drop-broad-findings`, or `--triage-model` at a time. `--suite review-options` provides small cross-file retrieval and triage probes. Then use `uv run bench compare --baseline results/raw/<baseline>.json --variant results/raw/<variant>.json`. The comparison checks pairing and reports recall, false positives, completeness, tokens, time, and cost when the raw runs contain it. These diagnostics never enter either leaderboard.
 
 ## Results
