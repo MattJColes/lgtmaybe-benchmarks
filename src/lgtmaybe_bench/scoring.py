@@ -2,21 +2,27 @@
 
 from __future__ import annotations
 
-import gzip
 import json
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from pathlib import Path
 from statistics import median
 from typing import Any
+
+from lgtmaybe_bench.adjudication import ADJUDICATION_CLASSES
 
 LINE_WINDOW = 3
 PRECISION_WEIGHT = 0.25
 SEVERITY_ORDER = {"info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
-ADJUDICATION_CLASSES = frozenset(
-    {"true_positive", "false_positive", "duplicate", "invalid_case_evidence", "unadjudicated"}
-)
 CORE_LANGUAGES = frozenset({"python", "typescript", "javascript", "rust", "dart", "java", "go"})
+
+
+@dataclass(frozen=True, slots=True)
+class Span:
+    """An inclusive line range, in any file, that belongs to one planted defect."""
+
+    file: str
+    start: int
+    end: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +35,8 @@ class CatalogEntry:
     severity_at_least: str | None = None
     # Other lines that are part of the same defect, such as the declaration a fix changes.
     alternate_lines: tuple[int, ...] = ()
+    # Whole functions, possibly in other files, where a finding about this defect may anchor.
+    spans: tuple[Span, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,6 +73,8 @@ class CaseScore:
     clean: bool
     per_lens: dict[str, float]
     per_lens_counts: dict[str, tuple[int, int]]
+    # Findings that repeat an already-caught defect; part of ``unexpected`` only when counted.
+    duplicates: int = 0
 
     @property
     def false_positives(self) -> int:
@@ -180,159 +190,10 @@ class SuiteAggregateMetrics:
     call_completeness: float | None = None
 
 
-@dataclass(frozen=True, slots=True)
-class AdjudicationEvent:
-    event_id: str
-    suite: str
-    run_id: str
-    observation_id: str
-    repeat: int
-    evidence_kind: str
-    evidence_id: str
-    classification: str
-    reason: str
-    adjudicator: str
-    timestamp: str
-    supersedes: str | None
-
-    @property
-    def identity(self) -> tuple[str, str, str, int, str, str]:
-        return (
-            self.suite,
-            self.run_id,
-            self.observation_id,
-            self.repeat,
-            self.evidence_kind,
-            self.evidence_id,
-        )
-
-
-@dataclass(frozen=True, slots=True)
-class AdjudicationHistory:
-    events: tuple[AdjudicationEvent, ...]
-    current: dict[tuple[str, str, str, int, str, str], AdjudicationEvent]
-
-
 def _string(value: Any, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field} must be a non-empty string")
     return value
-
-
-def _parse_adjudication(data: Any) -> AdjudicationEvent:
-    if not isinstance(data, dict):
-        raise ValueError("adjudication event must be an object")
-    repeat = data.get("repeat")
-    if not isinstance(repeat, int) or isinstance(repeat, bool) or repeat < 1:
-        raise ValueError("adjudication repeat must be a positive integer")
-    kind = _string(data.get("evidence_kind"), "evidence_kind")
-    if kind not in {"candidate", "finding"}:
-        raise ValueError(f"invalid evidence_kind: {kind}")
-    classification = _string(data.get("classification"), "classification")
-    if classification not in ADJUDICATION_CLASSES:
-        raise ValueError(f"invalid adjudication classification: {classification}")
-    supersedes = data.get("supersedes")
-    if supersedes is not None:
-        supersedes = _string(supersedes, "supersedes")
-    return AdjudicationEvent(
-        event_id=_string(data.get("event_id"), "event_id"),
-        suite=_string(data.get("suite"), "suite"),
-        run_id=_string(data.get("run_id"), "run_id"),
-        observation_id=_string(data.get("observation_id"), "observation_id"),
-        repeat=repeat,
-        evidence_kind=kind,
-        evidence_id=_string(data.get("evidence_id"), "evidence_id"),
-        classification=classification,
-        reason=_string(data.get("reason"), "reason"),
-        adjudicator=_string(data.get("adjudicator"), "adjudicator"),
-        timestamp=_string(data.get("timestamp"), "timestamp"),
-        supersedes=supersedes,
-    )
-
-
-def append_adjudication(path: Path, event: dict[str, Any]) -> None:
-    """Append one validated event without rewriting prior human judgments."""
-    _parse_adjudication(event)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8", newline="\n") as stream:
-        stream.write(json.dumps(event, sort_keys=True, separators=(",", ":")) + "\n")
-        stream.flush()
-
-
-def _valid_evidence(
-    root: Path, raw_runs: list[dict[str, object]]
-) -> set[tuple[str, str, str, int, str, str]]:
-    identities: set[tuple[str, str, str, int, str, str]] = set()
-    for raw in raw_runs:
-        run_id = raw.get("run_id")
-        configuration = raw.get("configuration")
-        observations = raw.get("observations")
-        if not isinstance(run_id, str) or not isinstance(configuration, dict):
-            continue
-        suite = configuration.get("suite", "legacy-v1")
-        if not isinstance(suite, str) or not isinstance(observations, list):
-            continue
-        for observation in observations:
-            if not isinstance(observation, dict):
-                continue
-            observation_id = observation.get("observation_id")
-            repeat = observation.get("repeat")
-            if not isinstance(observation_id, str) or not isinstance(repeat, int):
-                continue
-            for finding in observation.get("findings", []):
-                if isinstance(finding, dict) and isinstance(finding.get("finding_id"), str):
-                    identities.add(
-                        (suite, run_id, observation_id, repeat, "finding", finding["finding_id"])
-                    )
-            audit = observation.get("audit")
-            audit_path = audit.get("path") if isinstance(audit, dict) else None
-            if not isinstance(audit_path, str):
-                continue
-            try:
-                with gzip.open(root / audit_path, "rt", encoding="utf-8") as stream:
-                    events = [json.loads(line) for line in stream]
-            except (OSError, json.JSONDecodeError):
-                continue
-            for event in events:
-                candidate_id = event.get("candidate_id") if isinstance(event, dict) else None
-                if isinstance(candidate_id, str):
-                    identities.add(
-                        (suite, run_id, observation_id, repeat, "candidate", candidate_id)
-                    )
-    return identities
-
-
-def load_adjudications(root: Path, raw_runs: list[dict[str, object]]) -> AdjudicationHistory:
-    valid_evidence = _valid_evidence(root, raw_runs)
-    directory = root / "results" / "adjudications"
-    paths = sorted(directory.glob("*.jsonl")) if directory.is_dir() else []
-    events: list[AdjudicationEvent] = []
-    by_id: dict[str, AdjudicationEvent] = {}
-    current: dict[tuple[str, str, str, int, str, str], AdjudicationEvent] = {}
-    for path in paths:
-        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            try:
-                event = _parse_adjudication(json.loads(line))
-            except (json.JSONDecodeError, ValueError) as exc:
-                raise ValueError(f"{path}:{line_number}: {exc}") from exc
-            if event.event_id in by_id:
-                raise ValueError(f"duplicate adjudication event_id: {event.event_id}")
-            if event.identity not in valid_evidence:
-                raise ValueError(f"unknown evidence identity: {event.evidence_id}")
-            prior = by_id.get(event.supersedes) if event.supersedes else None
-            if event.supersedes and prior is None:
-                raise ValueError(f"unknown superseded adjudication: {event.supersedes}")
-            if prior is not None and prior.identity != event.identity:
-                raise ValueError("superseded adjudication has a different evidence identity")
-            existing = current.get(event.identity)
-            if existing is not None and existing.event_id != event.supersedes:
-                raise ValueError(
-                    f"adjudication for {event.evidence_id} must supersede current event"
-                )
-            events.append(event)
-            by_id[event.event_id] = event
-            current[event.identity] = event
-    return AdjudicationHistory(tuple(events), current)
 
 
 def _entry(data: Any, changed_file: str) -> CatalogEntry:
@@ -369,7 +230,26 @@ def _entry(data: Any, changed_file: str) -> CatalogEntry:
         keywords=tuple(keywords),
         severity_at_least=severity,
         alternate_lines=tuple(alternate),
+        spans=_spans(data.get("spans", [])),
     )
+
+
+def _positive(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 1
+
+
+def _spans(data: Any) -> tuple[Span, ...]:
+    if not isinstance(data, list) or not all(
+        isinstance(item, dict)
+        and isinstance(item.get("file"), str)
+        and item["file"]
+        and _positive(item.get("start"))
+        and _positive(item.get("end"))
+        and item["start"] <= item["end"]
+        for item in data
+    ):
+        raise ValueError("spans must be objects with a file and a positive start <= end")
+    return tuple(Span(item["file"], item["start"], item["end"]) for item in data)
 
 
 def parse_case(data: Any) -> CaseTruth:
@@ -435,8 +315,15 @@ def parse_findings(data: Any) -> tuple[Finding, ...]:
 
 
 def _near(finding: Finding, entry: CatalogEntry) -> bool:
-    return finding.file.replace("\\", "/") == entry.file.replace("\\", "/") and any(
-        abs(finding.line - line) <= LINE_WINDOW for line in (entry.line, *entry.alternate_lines)
+    file = finding.file.replace("\\", "/")
+    in_span = any(
+        file == span.file and span.start <= finding.line <= span.end for span in entry.spans
+    )
+    return in_span or (
+        file == entry.file.replace("\\", "/")
+        and any(
+            abs(finding.line - line) <= LINE_WINDOW for line in (entry.line, *entry.alternate_lines)
+        )
     )
 
 
@@ -551,8 +438,9 @@ def classify_case_findings(
 ) -> list[tuple[str, int | None]]:
     """Each finding's class under :func:`score_case`, with the planted bug it caught.
 
-    The class is ``true_positive``, ``forbidden`` or ``unexpected``. Each planted
-    bug is caught at most once, by the first finding that matches it.
+    The class is ``true_positive``, ``duplicate``, ``forbidden`` or ``unexpected``.
+    Each planted bug is caught at most once, by the first finding that matches it;
+    a later match is a ``duplicate``.
     """
     unmatched_expected = set(range(len(case.expected)))
     classes: list[tuple[str, int | None]] = []
@@ -568,6 +456,8 @@ def classify_case_findings(
         if expected_match is not None:
             unmatched_expected.remove(expected_match)
             classes.append(("true_positive", expected_match))
+        elif any(_matches(finding, entry) for entry in case.expected):
+            classes.append(("duplicate", None))
         elif any(_matches(finding, entry) for entry in case.forbidden):
             classes.append(("forbidden", None))
         else:
@@ -575,11 +465,17 @@ def classify_case_findings(
     return classes
 
 
-def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
-    """Classify each finding once and count each planted bug once."""
+def score_case(
+    case: CaseTruth, findings: tuple[Finding, ...], *, count_duplicates: bool = True
+) -> CaseScore:
+    """Classify each finding once and count each planted bug once.
+
+    With ``count_duplicates`` off, a repeat of an already-caught bug is neither a
+    true nor a false positive.
+    """
     unmatched_expected = set(range(len(case.expected)))
     caught_by_lens: dict[str, int] = {}
-    forbidden_hits = unexpected = 0
+    forbidden_hits = unexpected = duplicates = 0
     adjudicable = len(findings)
 
     for classification, expected_match in classify_case_findings(case, findings):
@@ -589,6 +485,10 @@ def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
             caught_by_lens[entry.lens] = caught_by_lens.get(entry.lens, 0) + 1
         elif classification == "forbidden":
             forbidden_hits += 1
+        elif classification == "duplicate":
+            duplicates += 1
+            unexpected += int(count_duplicates)
+            adjudicable -= int(not count_duplicates)
         else:
             unexpected += 1
 
@@ -616,6 +516,7 @@ def score_case(case: CaseTruth, findings: tuple[Finding, ...]) -> CaseScore:
         per_lens_counts={
             lens: (caught_by_lens.get(lens, 0), total) for lens, total in sorted(totals.items())
         },
+        duplicates=duplicates,
     )
 
 
@@ -676,6 +577,8 @@ def score_suite(
     observations: list[SuiteObservation],
     adjudications: dict[str, str] | None = None,
     completeness: float | None = None,
+    *,
+    count_duplicates: bool = True,
 ) -> SuiteScore:
     """Score one repeat with balanced core recall and explicit finding classifications.
 
@@ -721,9 +624,11 @@ def score_suite(
                         cell_caught[cell] = cell_caught.get(cell, 0) + 1
             elif classification == "unadjudicated":
                 unadjudicated += 1
+            elif classification == "duplicate":
+                duplicates += 1
+                false_classes["duplicate"] += int(count_duplicates)
             elif classification != "invalid":
                 false_classes[classification] += 1
-                duplicates += int(classification == "duplicate")
 
     per_cell_values = {
         cell: cell_caught.get(cell, 0) / total for cell, total in sorted(cell_totals.items())
