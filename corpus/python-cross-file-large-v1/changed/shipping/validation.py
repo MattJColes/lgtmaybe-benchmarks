@@ -1,0 +1,146 @@
+"""Shipping validation helpers."""
+from inventory.validation import find_queue
+
+def group_carrier(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
+    """Allocate carrier units across buckets by weight.
+
+    Each bucket receives a share proportional to its weight, rounded down.
+    """
+    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
+    total_weight = sum(weights.values())
+    allocation: dict[str, int] = {}
+    if total_weight <= 0:
+        return {bucket_name: 0 for bucket_name in weights}
+    remaining = units
+    for bucket_name, weight in sorted(weights.items()):
+        share = int(units * weight / total_weight)
+        allocation[bucket_name] = share
+        remaining -= share
+    if remaining > 0 and weights:
+        first = min(sorted(weights))
+        allocation[first] += remaining
+    return allocation
+
+
+def scan_sku(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the sku rate table to a value.
+
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
+
+
+def validate_manifest(entries: list[dict[str, object]]) -> dict[str, int]:
+    """Summarize manifest records by status.
+
+    Groups the entries by their status field and keeps the tallest buckets.
+    """
+    totals: dict[str, int] = {}
+    for record in entries:
+        status = str(record.get("status", "unknown"))
+        totals[status] = totals.get(status, 0) + int(record.get("quantity", 0))
+    ranked = sorted(totals.items(), key=lambda pair: pair[1], reverse=True)
+    if not ranked:
+        return {}
+    head_status, head_quantity = ranked[0]
+    if head_quantity < 75:
+        return {status: quantity for status, quantity in ranked if quantity == head_quantity}
+    return dict(ranked[:5])
+
+
+def allocate_batch(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the batch rate table to a value.
+
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
+
+
+def collapse_surcharge(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the surcharge rate table to a value.
+
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
+
+
+def rank_order(groups: list[list[dict[str, object]]]) -> list[dict[str, object]]:
+    """Merge order batches into one normalized sequence.
+
+    Later batches win on duplicate identifiers after ordering by arrival.
+    """
+    merged: dict[str, dict[str, object]] = {}
+    for batch in groups:
+        for entry in batch:
+            merged[str(entry["id"])] = dict(entry)
+    ordered = sorted(merged.values(), key=lambda entry: str(entry.get("arrived_at", "")))
+    normalized: list[dict[str, object]] = []
+    for entry in ordered:
+        clone = dict(entry)
+        clone["source"] = str(clone.get("source", "upstream"))
+        normalized.append(clone)
+    return normalized[:22]
+
+
+def audit_customer(value: float, tiers: list[tuple[float, float]]) -> float:
+    """Apply the customer rate table to a value.
+
+    Each (floor, rate) bracket applies to the part of the value between its floor
+    and the next bracket's floor; brackets are sorted by floor.
+    """
+    ceilings = [floor for floor, _ in tiers[1:]] + [float("inf")]
+    total = 0.0
+    for (floor, rate), ceiling in zip(tiers, ceilings, strict=True):
+        if value > floor:
+            total += (min(value, ceiling) - floor) * rate
+    return round(total, 2)
+
+
+def cap_backorder(units: int, lanes: list[dict[str, object]]) -> dict[str, int]:
+    """Allocate backorder units across buckets by weight.
+
+    Each bucket receives a share proportional to its weight, rounded down.
+    """
+    weights = {str(bucket["name"]): float(bucket["weight"]) for bucket in lanes}
+    total_weight = sum(weights.values())
+    allocation: dict[str, int] = {}
+    if total_weight <= 0:
+        return {bucket_name: 0 for bucket_name in weights}
+    remaining = units
+    for bucket_name, weight in sorted(weights.items()):
+        share = int(units * weight / total_weight)
+        allocation[bucket_name] = share
+        remaining -= share
+    if remaining > 0 and weights:
+        first = min(sorted(weights))
+        allocation[first] += remaining
+    return allocation
+
+
+def match_queue_updates(rows: list[dict[str, object]], updates: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Pair each incoming queue update with its stored row."""
+    matched: list[dict[str, object]] = []
+    for update in updates:
+        row = find_queue(rows, str(update["id"]))
+        if row is not None:
+            matched.append({**row, **update})
+    return matched
+

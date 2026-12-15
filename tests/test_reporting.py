@@ -1499,3 +1499,22 @@ def test_only_newer_suites_leave_duplicates_out_of_precision(suite: str, precisi
     metrics = build_dashboard_data([run])["runs"][0]["metrics"]
 
     assert metrics["precision"] == pytest.approx(precision)
+
+
+def test_cross_file_long_horizon_runs_lead_the_long_horizon_sections() -> None:
+    cross_file = context_raw(
+        "2026-12-17T00:00:00Z",
+        "cross-file",
+        suite="long-horizon-validated-v3",
+        profile="canonical-long-horizon",
+    )
+
+    rendered = render_results([_long_horizon_v2_run("broadened"), cross_file])
+
+    v3_heading = "## Validated long horizon with cross-file bugs — top 10"
+    v2_heading = "## Validated long horizon with broadened targets — top 10"
+    assert rendered.index(v3_heading) < rendered.index(v2_heading)
+    v3_section, _, rest = rendered.partition(v2_heading)
+    assert "| cross-file |" in v3_section and "| broadened |" not in v3_section
+    assert "| cross-file |" not in rest
+    assert "`long-horizon-validated-v3`" in v3_section
