@@ -1,0 +1,346 @@
+{
+  "name": "python-long-chain-large-v1",
+  "language": "python",
+  "changed_file": "shop/pricing.py",
+  "clean": false,
+  "commit_message": "Import supplier feeds into the catalogue: read CSV and JSON files, draft new products, price from cost, count supplier stock, copy pictures, track orders, take warehouse counts, follow changes on the marketplace and report on each import",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [
+    {
+      "label": "yen-cost-converted-as-if-it-had-pence",
+      "lens": "correctness",
+      "file": "shop/pricing.py",
+      "line": 47,
+      "keywords": [
+        "jpy",
+        "yen",
+        "zero-decimal",
+        "zero decimal",
+        "no decimals",
+        "minor unit",
+        "minor-unit",
+        "major unit",
+        "minor_digits",
+        "whole unit",
+        "100x",
+        "factor of 100",
+        "100 times"
+      ],
+      "spans": [
+        {
+          "file": "shop/pricing.py",
+          "start": 47,
+          "end": 49
+        },
+        {
+          "file": "shop/money.py",
+          "start": 10,
+          "end": 10
+        },
+        {
+          "file": "shop/rates.py",
+          "start": 16,
+          "end": 33
+        },
+        {
+          "file": "shop/feeds/rows.py",
+          "start": 61,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "label": "rest-of-a-revision-never-sent-to-channel",
+      "lens": "correctness",
+      "file": "shop/price_log.py",
+      "line": 21,
+      "keywords": [
+        "same revision",
+        "share a revision",
+        "shares a revision",
+        "share one revision",
+        "share the same",
+        "shares the same",
+        "shared revision",
+        "one revision",
+        "single revision",
+        "within a revision",
+        "mid-revision",
+        "middle of a revision",
+        "splits a revision",
+        "revision is not unique",
+        "non-unique",
+        "revision > ?",
+        "page boundary",
+        "more than 200",
+        "page_size"
+      ],
+      "spans": [
+        {
+          "file": "shop/price_log.py",
+          "start": 21,
+          "end": 28
+        },
+        {
+          "file": "shop/sync.py",
+          "start": 53,
+          "end": 66
+        },
+        {
+          "file": "shop/prices.py",
+          "start": 25,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "label": "stock-count-leaves-category-pages-stale",
+      "lens": "correctness",
+      "file": "shop/stock_count.py",
+      "line": 43,
+      "keywords": [
+        "category page",
+        "category pages",
+        "category listing",
+        "category tag",
+        "categories' pages",
+        "product.category",
+        "stale"
+      ],
+      "spans": [
+        {
+          "file": "shop/stock_count.py",
+          "start": 43,
+          "end": 45
+        },
+        {
+          "file": "shop/page_cache.py",
+          "start": 23,
+          "end": 27
+        },
+        {
+          "file": "shop/pages.py",
+          "start": 50,
+          "end": 53
+        }
+      ]
+    },
+    {
+      "label": "uncounted-supplier-stock-subtracts-a-unit",
+      "lens": "correctness",
+      "file": "shop/availability.py",
+      "line": 18,
+      "keywords": [
+        "not_counted",
+        "-1",
+        "sentinel",
+        "unlimited",
+        "made to order",
+        "made-to-order",
+        "uncounted",
+        "negative quantit"
+      ],
+      "spans": [
+        {
+          "file": "shop/availability.py",
+          "start": 18,
+          "end": 22
+        },
+        {
+          "file": "shop/offers.py",
+          "start": 80,
+          "end": 86
+        },
+        {
+          "file": "shop/feeds/rows.py",
+          "start": 73,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "label": "import-again-skips-newly-linked-rows",
+      "lens": "correctness",
+      "file": "shop/importer.py",
+      "line": 49,
+      "keywords": [
+        "unlinked",
+        "not linked",
+        "no link",
+        "newly linked",
+        "linked later",
+        "after linking",
+        "link them",
+        "once linked",
+        "drafted",
+        "draft row",
+        "import again",
+        "import this file again",
+        "re-import",
+        "reimport"
+      ],
+      "spans": [
+        {
+          "file": "shop/importer.py",
+          "start": 49,
+          "end": 77
+        },
+        {
+          "file": "shop/intake.py",
+          "start": 36,
+          "end": 52
+        },
+        {
+          "file": "shop/offers.py",
+          "start": 30,
+          "end": 48
+        },
+        {
+          "file": "shop/report.py",
+          "start": 39,
+          "end": 45
+        }
+      ]
+    },
+    {
+      "label": "order-total-repeats-lines-with-shared-codes",
+      "lens": "correctness",
+      "file": "shop/report.py",
+      "line": 77,
+      "keywords": [
+        "fan-out",
+        "fan out",
+        "fans out",
+        "fanned",
+        "more than one product",
+        "more than one sku",
+        "multiple products",
+        "multiple skus",
+        "several products",
+        "several skus",
+        "two products",
+        "two skus",
+        "many products",
+        "one row per",
+        "once per",
+        "per linked",
+        "each linked",
+        "double-count",
+        "double count",
+        "counted twice",
+        "inflat",
+        "overstat"
+      ],
+      "spans": [
+        {
+          "file": "shop/report.py",
+          "start": 77,
+          "end": 79
+        },
+        {
+          "file": "shop/purchasing.py",
+          "start": 52,
+          "end": 60
+        },
+        {
+          "file": "shop/links.py",
+          "start": 12,
+          "end": 17
+        }
+      ]
+    },
+    {
+      "label": "picture-name-decoded-after-its-check",
+      "lens": "security",
+      "file": "shop/image_names.py",
+      "line": 19,
+      "keywords": [
+        "traversal",
+        "%2f",
+        "%2e",
+        "unquote",
+        "percent-decod",
+        "percent decod",
+        "percent-encod",
+        "percent encod",
+        "url-decod",
+        "url-encod",
+        "after decoding",
+        "decoded name",
+        "outside the",
+        "arbitrary file",
+        "arbitrary path"
+      ],
+      "spans": [
+        {
+          "file": "shop/image_names.py",
+          "start": 19,
+          "end": 28
+        },
+        {
+          "file": "shop/images.py",
+          "start": 47,
+          "end": 48
+        },
+        {
+          "file": "shop/feeds/rows.py",
+          "start": 85,
+          "end": 93
+        }
+      ]
+    },
+    {
+      "label": "category-map-parsed-for-every-draft",
+      "lens": "performance",
+      "file": "shop/drafts.py",
+      "line": 27,
+      "keywords": [
+        "every row",
+        "each row",
+        "per row",
+        "per-row",
+        "for every draft",
+        "each draft",
+        "per draft",
+        "re-pars",
+        "repars",
+        "parsed again",
+        "parses the",
+        "every access",
+        "each access",
+        "every time",
+        "repeatedly",
+        "recomput",
+        "rebuil",
+        "in the loop",
+        "inside the loop",
+        "o(n",
+        "o(rows",
+        "quadratic"
+      ],
+      "spans": [
+        {
+          "file": "shop/drafts.py",
+          "start": 27,
+          "end": 37
+        },
+        {
+          "file": "shop/suppliers.py",
+          "start": 39,
+          "end": 41
+        },
+        {
+          "file": "shop/categories.py",
+          "start": 17,
+          "end": 26
+        }
+      ]
+    }
+  ],
+  "forbidden": []
+}
