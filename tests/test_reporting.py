@@ -1310,6 +1310,63 @@ def test_diagnostic_comparison_accepts_the_feature_completeness_switch() -> None
     assert comparison["setting"] == "feature_completeness"
 
 
+def _filter_run(min_confidence: object, drop_broad: object) -> dict[str, object]:
+    run = v2_raw("2026-01-01T00:00:00Z", "filter-switch", profile="diagnostic-custom-v1")
+    config = run["configuration"]
+    assert isinstance(config, dict)
+    config.update(
+        {
+            "base_profile": "canonical-breadth",
+            "min_confidence": min_confidence,
+            "drop_broad_findings": drop_broad,
+            "resolved_profile": {"min_confidence": 0, "drop_broad_findings": False},
+        }
+    )
+    return run
+
+
+def test_turned_on_review_filters_are_named_in_settings() -> None:
+    settings = build_dashboard_data([_filter_run(5, True)])["runs"][0]["settings"]
+
+    assert "min confidence 5" in settings
+    assert "broad findings dropped" in settings
+
+
+@pytest.mark.parametrize(
+    ("min_confidence", "drop_broad"), [(0, False), ("unsupported", "unsupported")]
+)
+def test_unfiltered_or_unsupported_review_filters_are_not_a_setting(
+    min_confidence: object, drop_broad: object
+) -> None:
+    settings = build_dashboard_data([_filter_run(min_confidence, drop_broad)])["runs"][0][
+        "settings"
+    ]
+
+    assert "confidence" not in settings
+    assert "broad" not in settings
+
+
+@pytest.mark.parametrize(
+    ("setting", "baseline_value", "variant_value"),
+    [("min_confidence", 0, 5), ("drop_broad_findings", False, True)],
+)
+def test_diagnostic_comparison_accepts_one_review_filter(
+    setting: str, baseline_value: object, variant_value: object
+) -> None:
+    baseline = v2_raw("2026-02-01T00:00:00Z", "paired")
+    baseline["configuration"]["repeats"] = 1
+    baseline["configuration"]["min_confidence"] = 0
+    baseline["configuration"]["drop_broad_findings"] = False
+    variant = deepcopy(baseline)
+    variant["run_id"] = "run-variant"
+    baseline["configuration"][setting] = baseline_value
+    variant["configuration"][setting] = variant_value
+
+    comparison = compare_diagnostic_runs(baseline, variant)
+
+    assert comparison["setting"] == setting
+
+
 def test_v2_feature_completeness_recall_is_its_own_lens_beside_call_completeness() -> None:
     case = json.loads(
         Path("corpus/python-feature-completeness-gap-v1/case.json").read_text(encoding="utf-8")

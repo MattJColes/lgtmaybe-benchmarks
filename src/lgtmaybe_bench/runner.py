@@ -31,6 +31,8 @@ RAW_INELIGIBLE = "ineligible"
 # Seconds to wait before re-probing a version that came back unknown (e.g. a network blip).
 VERSION_PROBE_RETRY_DELAYS = (10, 30, 90)
 FEATURE_COMPLETENESS_OPTION = "--feature-completeness"
+MIN_CONFIDENCE_OPTION = "--min-confidence"
+DROP_BROAD_FINDINGS_OPTION = "--drop-broad-findings"
 
 # A full-corpus run under either of these profiles publishes a result only when every
 # observation is failure-free, so it has nothing left to earn after its first failure.
@@ -56,6 +58,9 @@ class RunConfig:
     triage_model: str | None = None
     # True or False when the release lists the option; "unsupported" when it predates the lens.
     feature_completeness: bool | str = True
+    # The value passed when the release lists the option; "unsupported" when it predates it.
+    min_confidence: int | str = 0
+    drop_broad_findings: bool | str = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -146,6 +151,12 @@ def _command(
     if isinstance(config.feature_completeness, bool):
         command.append(
             "--feature-completeness" if config.feature_completeness else "--no-feature-completeness"
+        )
+    if not isinstance(config.min_confidence, str):
+        command.extend((MIN_CONFIDENCE_OPTION, str(config.min_confidence)))
+    if isinstance(config.drop_broad_findings, bool):
+        command.append(
+            DROP_BROAD_FINDINGS_OPTION if config.drop_broad_findings else "--keep-broad-findings"
         )
     if audit_path is not None:
         command.extend(("--audit-jsonl", str(audit_path)))
@@ -384,6 +395,17 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
             f"{FEATURE_COMPLETENESS_OPTION}; upgrade lgtmaybe, or run the previous suite with "
             "--suite breadth-validated"
         )
+    confidence_supported = _review_option_supported(executable_parts, MIN_CONFIDENCE_OPTION)
+    broad_supported = _review_option_supported(executable_parts, DROP_BROAD_FINDINGS_OPTION)
+    for supported, option, value, unfiltered in (
+        (confidence_supported, MIN_CONFIDENCE_OPTION, profile.min_confidence, 0),
+        (broad_supported, DROP_BROAD_FINDINGS_OPTION, profile.drop_broad_findings, False),
+    ):
+        if not supported and value != unfiltered:
+            raise ValueError(
+                f"{profile.id} asks for {option} but lgtmaybe {version} does not list it; "
+                "upgrade lgtmaybe, or drop the filter override"
+            )
     config = RunConfig(
         provider=args.provider,
         model=args.model,
@@ -401,6 +423,8 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
         mid_review_retrieval=profile.mid_review_retrieval,
         triage_model=profile.triage_model,
         feature_completeness=profile.feature_completeness if lens_supported else "unsupported",
+        min_confidence=profile.min_confidence if confidence_supported else "unsupported",
+        drop_broad_findings=profile.drop_broad_findings if broad_supported else "unsupported",
     )
     audit_supported = _audit_supported(executable_parts)
     profile_json_supported = _profile_json_supported(executable_parts)
