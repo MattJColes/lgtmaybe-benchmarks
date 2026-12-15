@@ -11,6 +11,7 @@ import time
 from argparse import Namespace
 from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -1265,7 +1266,11 @@ def test_version_unknown_from_the_start_is_not_retried(
 ) -> None:
     fake = _bench_workspace(tmp_path)
     monkeypatch.setattr(runner, "_lgtmaybe_version", lambda _: "unknown")
-    monkeypatch.setattr(time, "sleep", lambda _: pytest.fail("probe was retried"))
+    # Patch only the runner's clock: test workers have threads of their own that sleep.
+    runner_clock = SimpleNamespace(
+        perf_counter=time.perf_counter, sleep=lambda _: pytest.fail("probe was retried")
+    )
+    monkeypatch.setattr(runner, "time", runner_clock)
 
     raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
 
@@ -1793,3 +1798,74 @@ def test_case_jobs_must_be_positive(
         main(["run", "--provider", "ollama", "--model", "fake", "--case-jobs", "0"])
 
     assert "--case-jobs must be at least 1" in capsys.readouterr().err
+
+
+RATE_LIMITED = (
+    "    sys.stderr.write('Error: review incomplete: every review call failed (RateLimitError: "
+    "litellm.RateLimitError: qwen/qwen3.8-flash is temporarily rate-limited upstream)\\n')\n"
+    "    sys.exit(1)\n"
+)
+FIRST_REVIEW_RATE_LIMITED = (
+    "    if log.read_text(encoding='utf-8').count('review') == 1:\n"
+    + RATE_LIMITED.replace("    ", "        ", 2)
+    + "    print(json.dumps([]))\n"
+    f"    print({PROFILE!r})\n"
+)
+PARTLY_RATE_LIMITED = (
+    "    sys.stderr.write('RateLimitError on security; review incomplete\\n')\n    sys.exit(1)\n"
+)
+
+
+@pytest.fixture
+def no_retry_wait(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(runner, "RATE_LIMIT_RETRY_DELAYS", (0, 0, 0))
+
+
+@pytest.mark.usefixtures("no_retry_wait")
+def test_a_fully_rate_limited_review_is_retried(tmp_path: Path) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, FIRST_REVIEW_RATE_LIMITED)
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    observation = raw["observations"][0]
+    assert _reviews(tmp_path) == 2
+    assert raw["status"] == "complete"
+    assert observation["failures"] == 0
+    assert len(observation["rate_limit_retries"]) == 1
+    retry = observation["rate_limit_retries"][0]
+    assert retry["exit_code"] == 1
+    assert "RateLimitError" in retry["error"]
+
+
+@pytest.mark.usefixtures("no_retry_wait")
+def test_a_canonical_run_stops_when_rate_limit_retries_run_out(tmp_path: Path) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, RATE_LIMITED)
+
+    with pytest.raises(ValueError, match="canonical run stopped"):
+        execute_benchmark(
+            tmp_path,
+            _full_corpus_args("long-horizon", "canonical-long-horizon"),
+            [sys.executable, str(fake)],
+        )
+
+    raw = json.loads(next((tmp_path / "results" / "raw").glob("*.json")).read_text("utf-8"))
+    assert _reviews(tmp_path) == 4
+    assert raw["status"] == "ineligible"
+    assert len(raw["observations"][0]["rate_limit_retries"]) == 3
+
+
+@pytest.mark.usefixtures("no_retry_wait")
+@pytest.mark.parametrize("body", [ALWAYS_FAILS, PARTLY_RATE_LIMITED])
+def test_other_failures_are_not_retried(tmp_path: Path, body: str) -> None:
+    _bench_workspace(tmp_path)
+    fake = _failing_fake(tmp_path, body)
+
+    raw_path = execute_benchmark(tmp_path, _bench_args(), [sys.executable, str(fake)])
+
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    assert _reviews(tmp_path) == 1
+    assert raw["observations"][0]["failures"] == 1
+    assert raw["observations"][0]["rate_limit_retries"] == []

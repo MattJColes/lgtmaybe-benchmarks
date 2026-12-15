@@ -31,6 +31,8 @@ RAW_COMPLETE = "complete"
 RAW_INELIGIBLE = "ineligible"
 # Seconds to wait before re-probing a version that came back unknown (e.g. a network blip).
 VERSION_PROBE_RETRY_DELAYS = (10, 30, 90)
+# Seconds to wait before rerunning a review whose every call the provider rate-limited.
+RATE_LIMIT_RETRY_DELAYS = (120, 300, 600)
 FEATURE_COMPLETENESS_OPTION = "--feature-completeness"
 MIN_CONFIDENCE_OPTION = "--min-confidence"
 DROP_BROAD_FINDINGS_OPTION = "--drop-broad-findings"
@@ -288,6 +290,24 @@ def save_raw_result(directory: Path, timestamp: str, slug: str, data: dict[str, 
     return write_raw_result(reserve_raw_result_path(directory, timestamp, slug), data)
 
 
+def _fully_rate_limited(observation: Observation) -> bool:
+    """Whether lgtmaybe gave up because the provider rate-limited every review call."""
+    return (
+        observation.failures > 0
+        and "every review call failed" in observation.stderr
+        and "RateLimitError" in observation.stderr
+    )
+
+
+def _rate_limited_attempt(observation: Observation) -> dict[str, Any]:
+    lines = [line for line in observation.stderr.splitlines() if line.strip()]
+    return {
+        "exit_code": observation.exit_code,
+        "wall_seconds": observation.wall_seconds,
+        "error": lines[-1] if lines else "",
+    }
+
+
 def _jsonable_observation(
     observation: Observation, observation_id: str, audit: dict[str, Any]
 ) -> dict[str, Any]:
@@ -470,7 +490,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     schedule = [(repeat, case) for repeat in range(1, profile.repeats + 1) for case in cases]
     completed: dict[int, dict[str, Any]] = {}
 
-    def review(case: CorpusCase) -> Observation:
+    def attempt(case: CorpusCase) -> Observation:
         observed_version = _lgtmaybe_version(executable_parts)
         for delay in VERSION_PROBE_RETRY_DELAYS:
             if observed_version != "unknown" or version == "unknown":
@@ -494,6 +514,19 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                 profile_json_path=profile_json_path,
             )
 
+    def review(case: CorpusCase) -> tuple[Observation, list[dict[str, Any]]]:
+        # A review the provider rate-limited throughout produced no model output, so it is
+        # rerun after a wait rather than counted against the model.
+        retries: list[dict[str, Any]] = []
+        observation = attempt(case)
+        for delay in RATE_LIMIT_RETRY_DELAYS:
+            if not _fully_rate_limited(observation):
+                break
+            retries.append(_rate_limited_attempt(observation))
+            time.sleep(delay)
+            observation = attempt(case)
+        return observation, retries
+
     def checkpoint(status: str, termination: dict[str, Any] | None = None) -> None:
         # Observations are written in schedule order, whatever order they finished in.
         observations[:] = [completed[index] for index in sorted(completed)]
@@ -501,7 +534,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
 
     # Only this thread stores audits and writes the raw file; workers just review.
     with ThreadPoolExecutor(max_workers=case_jobs) as pool:
-        pending: dict[Future[Observation], int] = {}
+        pending: dict[Future[tuple[Observation, list[dict[str, Any]]]], int] = {}
         upcoming = iter(enumerate(schedule))
 
         def submit_next() -> None:
@@ -516,7 +549,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
             for future in sorted(done, key=pending.__getitem__):
                 index = pending.pop(future)
                 repeat, case = schedule[index]
-                observation = future.result()
+                observation, retries = future.result()
                 observation_id = f"{run_id}:repeat:{repeat}:case:{case.truth.name}"
                 completed[index] = {
                     "repeat": repeat,
@@ -527,6 +560,7 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
                         observation_id,
                         store_audit(root, observation_id, observation.audit),
                     ),
+                    "rate_limit_retries": retries,
                 }
                 if fail_fast and observation.failures:
                     termination = {
