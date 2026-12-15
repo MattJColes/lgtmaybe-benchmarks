@@ -13,6 +13,7 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
+from lgtmaybe_bench.corrections import suite_case
 from lgtmaybe_bench.reporting import (
     STRICT_SCORING_SUITE_IDS,
     SUITE_SCORED_IDS,
@@ -23,7 +24,6 @@ from lgtmaybe_bench.runner import RAW_COMPLETE
 from lgtmaybe_bench.scoring import (
     classify_case_findings,
     classify_suite_findings,
-    parse_case,
     parse_findings,
 )
 
@@ -109,7 +109,7 @@ def replay_filters(
     filtered = deepcopy(raw)
     dropped: dict[str, dict[str, dict[str, int]]] = {CONFIDENCE: {}, BROAD: {}}
     for observation in filtered["observations"]:
-        case = parse_case(observation["ground_truth"])
+        case = suite_case(suite, observation["ground_truth"])
         findings = parse_findings(observation["findings"])
         classes = (
             classify_suite_findings(

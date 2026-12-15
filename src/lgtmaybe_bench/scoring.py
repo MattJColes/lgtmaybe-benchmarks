@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from statistics import median
 from typing import Any
 
@@ -48,6 +48,8 @@ class CaseTruth:
     language: str | None = None
     clean: bool = False
     clean_trap: str | None = None
+    # Real issues that were not planted: naming one in a title is neither right nor wrong.
+    neutral: tuple[CatalogEntry, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -438,7 +440,8 @@ def classify_case_findings(
 ) -> list[tuple[str, int | None]]:
     """Each finding's class under :func:`score_case`, with the planted bug it caught.
 
-    The class is ``true_positive``, ``duplicate``, ``forbidden`` or ``unexpected``.
+    The class is ``true_positive``, ``duplicate``, ``forbidden``, ``neutral`` or
+    ``unexpected``.
     Each planted bug is caught at most once, by the first finding that matches it;
     a later match is a ``duplicate``.
     """
@@ -460,6 +463,8 @@ def classify_case_findings(
             classes.append(("duplicate", None))
         elif any(_matches(finding, entry) for entry in case.forbidden):
             classes.append(("forbidden", None))
+        elif any(_matches(replace(finding, body=""), entry) for entry in case.neutral):
+            classes.append(("neutral", None))
         else:
             classes.append(("unexpected", None))
     return classes
@@ -489,6 +494,8 @@ def score_case(
             duplicates += 1
             unexpected += int(count_duplicates)
             adjudicable -= int(not count_duplicates)
+        elif classification == "neutral":
+            adjudicable -= 1
         else:
             unexpected += 1
 
