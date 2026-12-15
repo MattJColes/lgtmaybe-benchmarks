@@ -792,8 +792,39 @@ def test_suite_duplicates_can_be_left_out_of_precision() -> None:
     )
 
     counted = score_suite([SuiteObservation(case, findings)])
-    neutral = score_suite([SuiteObservation(case, findings)], count_duplicates=False)
+    neutral = score_suite([SuiteObservation(case, findings)], strict=True)
 
     assert counted.precision == 0.5
     assert neutral.precision == 1.0
     assert neutral.duplicates == 1
+
+
+def test_closed_world_suite_scoring_counts_distant_findings_as_false_positives() -> None:
+    case = _suite_case("python", "security")
+    findings = (
+        _scored_finding("a", 10, "python-security"),
+        _scored_finding("b", 90, "Unrelated naming nit"),
+    )
+
+    open_world = score_suite([SuiteObservation(case, findings)])
+    closed = score_suite([SuiteObservation(case, findings)], strict=True)
+
+    assert open_world.unadjudicated == 1 and open_world.precision == 1.0
+    assert "unexpected_far" not in open_world.false_positive_classes
+    assert closed.unadjudicated == 0 and closed.provisional is False
+    assert closed.false_positive_classes["unexpected_far"] == 1
+    assert closed.precision == 0.5
+
+
+def test_adjudication_still_overrides_a_closed_world_false_positive() -> None:
+    case = _suite_case("python", "security")
+    findings = (
+        _scored_finding("a", 10, "python-security"),
+        _scored_finding("b", 90, "Unrelated naming nit"),
+    )
+
+    score = score_suite(
+        [SuiteObservation(case, findings)], {"b": "invalid_case_evidence"}, strict=True
+    )
+
+    assert score.precision == 1.0

@@ -13,7 +13,12 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
-from lgtmaybe_bench.reporting import SUITE_SCORED_IDS, resolve_suite_id, run_quality
+from lgtmaybe_bench.reporting import (
+    STRICT_SCORING_SUITE_IDS,
+    SUITE_SCORED_IDS,
+    resolve_suite_id,
+    run_quality,
+)
 from lgtmaybe_bench.runner import RAW_COMPLETE
 from lgtmaybe_bench.scoring import (
     classify_case_findings,
@@ -31,7 +36,7 @@ CONFIDENCE = "confidence"
 BROAD = "broad"
 #: Scorer classes reported as false positives in a replay's drop counts.
 _FALSE_POSITIVE_CLASSES = frozenset(
-    {"forbidden", "clean_case", "unexpected_near", "adjudicated", "unexpected"}
+    {"forbidden", "clean_case", "unexpected_near", "unexpected_far", "adjudicated", "unexpected"}
 )
 
 
@@ -99,16 +104,17 @@ def replay_filters(
     catches the same bug; the filtered metrics show that net effect.
     """
     _check_replayable(raw)
-    suite_scored = (
-        resolve_suite_id(str(raw["configuration"].get("suite", "legacy-v1"))) in SUITE_SCORED_IDS
-    )
+    suite = resolve_suite_id(str(raw["configuration"].get("suite", "legacy-v1")))
+    suite_scored = suite in SUITE_SCORED_IDS
     filtered = deepcopy(raw)
     dropped: dict[str, dict[str, dict[str, int]]] = {CONFIDENCE: {}, BROAD: {}}
     for observation in filtered["observations"]:
         case = parse_case(observation["ground_truth"])
         findings = parse_findings(observation["findings"])
         classes = (
-            classify_suite_findings(case, findings, adjudications)
+            classify_suite_findings(
+                case, findings, adjudications, closed_world=suite in STRICT_SCORING_SUITE_IDS
+            )
             if suite_scored
             else classify_case_findings(case, findings)
         )

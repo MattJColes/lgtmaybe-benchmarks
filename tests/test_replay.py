@@ -253,3 +253,12 @@ def test_cli_prints_the_replay_as_json(
     assert report["filters"] == {"min_confidence": 5, "drop_broad_findings": False}
     assert report["dropped"]["broad"] == {}
     assert report["run_id"] == "run-replay"
+
+
+def test_replay_labels_distant_findings_as_false_positives_in_strict_suites() -> None:
+    run = _breadth_run()
+    run["configuration"]["suite"] = "breadth-validated-v3"
+
+    report = replay_filters(run)
+
+    assert report["dropped"]["broad"]["architecture"] == {"false_positive": 1}
