@@ -948,7 +948,7 @@ def test_compatible_cli_writes_one_hashed_gzip_audit_artifact_per_observation(
     fake.write_text(
         "import json, pathlib, sys\n"
         "if '--version' in sys.argv:\n"
-        "    print('lgtmaybe fake-2.0')\n"
+        "    print('lgtmaybe 4.0.0+fake')\n"
         "elif '--help' in sys.argv:\n"
         "    print('--audit-jsonl FILE')\n"
         "else:\n"
@@ -1002,7 +1002,7 @@ def _bench_workspace(tmp_path: Path) -> Path:
     fake.write_text(
         "import json, pathlib, sys\n"
         "if '--version' in sys.argv:\n"
-        "    print('lgtmaybe fake-1.0')\n"
+        "    print('lgtmaybe 4.0.0+fake')\n"
         "elif '--help' in sys.argv:\n"
         "    print('--audit-jsonl FILE\\n--profile-json PATH')\n"
         "else:\n"
@@ -1327,7 +1327,7 @@ def _failing_fake(tmp_path: Path, review_body: str) -> Path:
     fake.write_text(
         "import json, pathlib, sys\n"
         "if '--version' in sys.argv:\n"
-        "    print('lgtmaybe fake-1.0')\n"
+        "    print('lgtmaybe 4.0.0+fake')\n"
         "elif '--help-all' in sys.argv:\n"
         "    sys.exit(2)\n"
         "elif '--help' in sys.argv:\n"
@@ -1446,7 +1446,7 @@ def test_full_fake_cli_run_records_full_corpus_scope(tmp_path: Path) -> None:
     fake.write_text(
         "import sys\n"
         "if '--version' in sys.argv:\n"
-        "    print('lgtmaybe fake-1.0')\n"
+        "    print('lgtmaybe 4.0.0+fake')\n"
         "else:\n"
         "    print('[]')\n"
         f"    print({PROFILE!r})\n",
@@ -1516,7 +1516,7 @@ def _switch_fake(tmp_path: Path, *, supports_lens: bool) -> Path:
     fake.write_text(
         "import json, pathlib, sys\n"
         "if '--version' in sys.argv:\n"
-        "    print('lgtmaybe fake-1.0')\n"
+        "    print('lgtmaybe 4.0.0+fake')\n"
         "elif '--help-all' in sys.argv:\n"
         "    sys.exit(2)\n"
         "elif '--help' in sys.argv:\n"
@@ -1583,7 +1583,7 @@ def test_feature_completeness_cases_need_a_release_with_the_lens(
         execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
 
     message = str(failure.value)
-    assert "lgtmaybe fake-1.0" in message
+    assert "lgtmaybe 4.0.0+fake" in message
     assert "--feature-completeness" in message
     assert "--suite breadth-validated" in message
     assert _reviews(tmp_path) == 0

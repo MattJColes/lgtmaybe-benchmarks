@@ -121,7 +121,7 @@ def test_validated_long_horizon_keeps_only_planted_behavior_changes() -> None:
                     continue
                 if any(
                     entry.file == relative.as_posix()
-                    and function.lineno <= entry.line <= function.end_lineno
+                    and function.lineno <= entry.line <= (function.end_lineno or function.lineno)
                     for entry in case.truth.expected
                 ):
                     continue
@@ -130,7 +130,9 @@ def test_validated_long_horizon_keeps_only_planted_behavior_changes() -> None:
                     return [
                         value.value
                         for value in ast.walk(node)
-                        if isinstance(value, ast.Constant) and type(value.value) in (int, float)
+                        if isinstance(value, ast.Constant)
+                        and isinstance(value.value, int | float)
+                        and not isinstance(value.value, bool)
                     ]
 
                 assert numbers(function) == numbers(original[function.name])
