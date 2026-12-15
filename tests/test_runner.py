@@ -1711,8 +1711,8 @@ def test_a_filter_the_release_cannot_apply_fails_before_any_review(
     )
 
 
-def test_output_keeps_a_pilot_out_of_published_results(tmp_path: Path) -> None:
-    root, output = tmp_path / "repo", tmp_path / "pilot"
+def test_output_keeps_a_trial_out_of_published_results(tmp_path: Path) -> None:
+    root, output = tmp_path / "repo", tmp_path / "trial"
     root.mkdir()
     fake = _bench_workspace(root)
     before = {path for path in root.rglob("*") if path.is_file()}
@@ -1726,7 +1726,7 @@ def test_output_keeps_a_pilot_out_of_published_results(tmp_path: Path) -> None:
 
 def test_output_cannot_be_the_published_results_directory(tmp_path: Path) -> None:
     fake = _bench_workspace(tmp_path)
-    args = _bench_args(output=tmp_path / "results" / "raw" / "pilot")
+    args = _bench_args(output=tmp_path / "results" / "raw" / "trial")
 
     with pytest.raises(ValueError, match="outside results/raw"):
         execute_benchmark(tmp_path, args, [sys.executable, str(fake)])

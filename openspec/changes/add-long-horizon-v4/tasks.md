@@ -10,15 +10,15 @@
 - [x] 2.3 Confirm that all places of each bug fall in one batch
 - [x] 2.4 Have a reviewer who did not write the cases audit them for unplanted defects
 
-## 3. Pilot (paid; needs approval before it starts)
+## 3. Trial
 
-- [ ] 3.1 Run Muse Ember first (about $1) and stop if it reaches 85%; otherwise run all five models once each, with `bench run --output <directory outside the repository> --repeats 1`
-- [ ] 3.2 Review findings without model names; fix unplanted defects, missing keywords and findings credited to the wrong bug
-- [ ] 3.3 Apply the stop rule, and repeat the pilot if the bugs change
+- [ ] 3.1 Run one model over the whole suite with `bench run --output <directory outside the repository>`
+- [ ] 3.2 Review its findings; fix unplanted defects, missing keywords and findings credited to the wrong bug
 
 ## 4. Reporting and docs
 
 - [x] 4.1 Test and add the v4 leaderboard section, separate from v3, with its cost column
 - [x] 4.2 Document the suite in the README as not yet in use
 - [x] 4.3 Run pytest, ruff, ruff format and mypy, and confirm `bench report` changes no existing result
-- [ ] 4.4 After the pilot passes, point the README run commands at v4
+- [x] 4.4 Test and add the pass mark column to the v4 section
+- [ ] 4.5 Point the README run commands at v4

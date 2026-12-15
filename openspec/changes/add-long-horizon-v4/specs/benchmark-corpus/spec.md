@@ -19,12 +19,15 @@ Every place a planted bug depends on SHALL be in the changed hunks or their supp
 - **THEN** all places of each planted bug are in one of those batches
 
 ### Requirement: Checks before a long-horizon suite is published
-From `long-horizon-validated-v4` on, a long-horizon suite SHALL be piloted before any result is published. Pilot results SHALL be stored outside `results/raw/` and never reported. Pilot findings SHALL be reviewed without model names for unplanted defects and for correct findings the matcher rejected.
+From `long-horizon-validated-v4` on, a long-horizon suite SHALL have at least one complete trial run before any result is published. Trial results SHALL be stored outside `results/raw/` and never reported. Trial findings SHALL be reviewed for unplanted defects, for correct findings the matcher rejected and for wrong findings it credited.
 
-#### Scenario: The pilot finds an unplanted defect
-- **WHEN** a pilot finding describes a real defect that was not planted
+#### Scenario: The trial finds an unplanted defect
+- **WHEN** a trial finding describes a real defect that was not planted
 - **THEN** the case is corrected before the suite is published
 
-#### Scenario: The pilot is too easy
-- **WHEN** the best pilot score is 85% or higher
-- **THEN** the suite is not published until its bugs are harder and the pilot has been repeated
+### Requirement: Long-horizon v4 pass mark
+The v4 leaderboard SHALL show whether each model handles large pull requests: its median recall across repeats is at least 75% in every case with planted bugs. The pass mark SHALL NOT change a score or rank.
+
+#### Scenario: A model misses too much at one size
+- **WHEN** a model finds 8 of 8 bugs in three cases and 5 of 8 in the fourth
+- **THEN** the leaderboard shows that it does not handle large pull requests

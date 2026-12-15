@@ -1546,6 +1546,38 @@ def test_long_chain_runs_are_ranked_apart_from_cross_file_runs() -> None:
     assert "est. cost / 1k lines" in v4_section
 
 
+@pytest.mark.parametrize(("caught_at_largest", "passes"), [(6, "yes"), (5, "no")])
+def test_long_chain_runs_pass_only_by_finding_enough_bugs_at_every_size(
+    caught_at_largest: int, passes: str
+) -> None:
+    run = context_raw(
+        "2026-12-17T00:00:00Z",
+        "reviewer",
+        suite="long-horizon-validated-v4",
+        profile="canonical-long-horizon",
+    )
+    template = next(o for o in run["observations"] if o["ground_truth"]["expected"])
+    entry, found = template["ground_truth"]["expected"][0], template["findings"][0]
+    places = [10 * number for number in range(1, 9)]
+    run["observations"] = [
+        {
+            **template,
+            "case": name,
+            "ground_truth": {
+                **template["ground_truth"],
+                "name": name,
+                "expected": [{**entry, "label": str(line), "line": line} for line in places],
+            },
+            "findings": [{**found, "line": line} for line in places[:caught]],
+        }
+        for name, caught in (("small", 8), ("largest", caught_at_largest))
+    ]
+
+    row = next(line for line in render_results([run]).splitlines() if "| reviewer |" in line)
+
+    assert row.split(" | ")[5] == passes
+
+
 @pytest.mark.parametrize(
     ("suite", "precision"), [("breadth-validated-v2", 1.0), ("breadth-validated-v3", 0.5)]
 )

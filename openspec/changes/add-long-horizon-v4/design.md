@@ -10,9 +10,9 @@ A bug whose parts fall in different batches, or in unchanged code more than 20 l
 
 ## Goals / Non-Goals
 
-**Goals:** separate the strongest models, make recall depend on diff size, and stay representative of large AI-written pull requests.
+**Goals:** show which models cope with a large, multi-file pull request that includes its own tests, and stay representative of AI-written ones.
 
-**Non-Goals:** testing lgtmaybe's batching or retrieval. Matching the typical pull request, which is far smaller; `breadth` covers small diffs.
+**Non-Goals:** ranking the strongest models finely. Testing lgtmaybe's batching or retrieval. Matching the typical pull request, which is far smaller; `breadth` covers small diffs.
 
 ## Decisions
 
@@ -26,35 +26,33 @@ A bug whose parts fall in different batches, or in unchanged code more than 20 l
 
 **Line numbers come from names.** Each case's bugs are described in `src/lgtmaybe_bench/long_horizon_v4/` by the functions they depend on, with a demo that must misbehave. A script resolves those to line spans in `case.json`, and a test fails if the two disagree.
 
-**Blind audits before the pilot.** A reviewer who did not write a case reads its diff without the bug list and reports every defect. Accidental defects are fixed and giveaway wording is removed.
+**Blind audits before the trial.** A reviewer who did not write a case reads its diff without the bug list and reports every defect. Accidental defects are fixed and giveaway wording is removed.
 
 **Credit locations are separate from the chain.** A correct finding may land on a function the chain does not need, such as a caller. Each bug lists those places apart, so they earn credit without counting as links. No decoy sits where a bug earns credit, and a set of right and wrong example findings is scored in the tests.
 
-**Checks before publication.** Pilot results are stored outside `results/raw/` with `bench run --output`, so cases can still be fixed after the pilot. Two checks run on them without model names: findings that point to a real unplanted defect lead to a change in the case, and correct findings the matcher rejected lead to new keywords.
+**Checks before publication.** Trial results are stored outside `results/raw/` with `bench run --output`, so cases can still be fixed after the trial. Two checks run on them: findings that point to a real unplanted defect lead to a change in the case, and correct findings the matcher rejected, or wrong ones it credited, lead to keyword changes.
 
-**A stop rule.** If the best pilot score is 85% or higher, the bugs are made harder and the pilot is repeated. If every pilot model scores below 20%, the bugs are too obscure.
+**A pass mark, not a difficulty target.** An earlier draft published the suite only if the best score stayed below 85%. That rule was dropped. F0.5 favours precision, so finding 17 of 32 bugs with no false positives already reaches 85%. Strong models coping with large diffs is also a result worth reporting, not a fault to design away. Instead, a model passes when it finds at least 6 of the 8 bugs at every size. One rule per size stops a strong result on small diffs from hiding a weak one on large diffs. The 75% level is a judgement: it allows two misses per case.
 
 ## Cost
 
 Estimates scale each model's v3 cost per 1,000 changed lines to about 11,000 changed lines per repeat. Longer diffs may not scale exactly in line.
 
-| Model | Pilot, one repeat | Full run, three repeats |
-|---|---|---|
-| Gemini 4 Neon | $32 | $97 |
-| Claude Sonnet 5.5 | $16 | $49 |
-| Muse Ember | $1 | $3 |
-| Claude Haiku 5.5 | $1 | $3 |
-| DeepSeek V4.1 Flash | $1 | $3 |
-| **Total** | **about $51** | **about $155** |
+| Model | Full run, three repeats |
+|---|---|
+| Gemini 4 Neon | $97 |
+| Claude Sonnet 5.5 | $49 |
+| Muse Ember | $3 |
+| Claude Haiku 5.5 | $3 |
+| DeepSeek V4.1 Flash | $3 |
 
 Claude Fable 5.2, the dearest finished v3 run, would cost about $230 for a full run.
 
 ## Risks / Trade-offs
 
-- **The suite may still be too easy.** Blind reviewers that could run code found 7 or 8 of the 8 bugs in every defect case. The pilot starts with one cheap, strong model to test this before the rest is paid for.
-- **Authored code may contain accidental bugs.** The audit and the pilot check both look for them, and the planted code is run by tests.
-- **A pilot of one repeat is noisy.** It decides only whether the suite is hard enough, not how models rank.
-- **Tuning on pilot models may favour or penalise them.** Keyword changes are made without model names, and pilot models are run again after the cases are final.
+- **Many strong models may pass.** Blind reviewers that could run code found 7 or 8 of the 8 bugs in every defect case. That is acceptable for a pass mark; cost and false positives then decide between them.
+- **Authored code may contain accidental bugs.** The audit and the trial check both look for them, and the planted code is run by tests.
+- **Tuning on the trial model may favour it.** Changes must apply to any correct wording, and that model is run again once the cases are final.
 - **Recall may stay flat with size.** If so, report that diff length up to 5,000 lines does not limit these models, rather than adding lines until it does.
 
 ## Open Questions

@@ -17,9 +17,11 @@ Each suite has its own leaderboard below.
 
 ### Next: `long-horizon-validated-v4`
 
-`long-horizon-validated-v3` no longer separates the strongest models: two reach 100%, and recall does not fall as its diffs grow. `long-horizon-validated-v4` replaces its cases and is not in use yet. It has four Python cases with planted bugs, of about 750, 1,600, 2,500 and 4,800 changed lines, and a clean one of about 1,600. Each is written as one plausible pull request rather than generated from a template. Each defect case plants eight bugs of the same eight kinds, such as a unit mismatch or a stale cache, but all 32 are separate bugs with their own cause. Each depends on at least three places in the diff. Every case has decoys that look wrong but are correct.
+On `long-horizon-validated-v3`, recall does not fall as diffs grow, and the strongest models find every bug. Ranking those models more finely would say little, so `long-horizon-validated-v4` asks a simpler question: can a model handle a large, realistic pull request? A model passes when it finds at least 6 of the 8 planted bugs at every size. Among models that pass, compare false positives and cost.
 
-Before any result is published, the suite is piloted on five models, with `bench run --output` keeping its results outside `results/raw/` and the reports. It is published only if the best pilot score is below 85%. v4 scores are never ranked with v3 scores.
+The suite has four Python cases with planted bugs, of about 750, 1,600, 2,500 and 4,800 changed lines, and a clean one of about 1,600. Each is written as one plausible pull request, with its own tests, rather than generated from a template. Each bug depends on at least three places in the diff. The four cases plant the same eight kinds of bug, such as a unit mismatch or a stale cache, but all 32 are separate bugs with their own cause. Every case has decoys that look wrong but are correct.
+
+It has no published results yet. Before the first, a trial run's findings are reviewed to check the cases and scoring, with `bench run --output` keeping that run outside `results/raw/` and the reports. v4 scores are never ranked with v3 scores.
 
 `uv run python scripts/check_review_batches.py long-horizon-validated-v4` runs the installed `lgtmaybe` against a local stand-in endpoint and confirms that one prompt shows every place of each bug. It costs nothing. After editing a case, run `uv run python scripts/write_long_horizon_v4.py` to update its line numbers.
 

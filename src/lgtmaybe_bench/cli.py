@@ -53,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--output",
         type=Path,
-        help="store results under this directory instead, and leave the reports alone (for pilots)",
+        help="store results under this directory instead, and leave the reports alone (for trial runs)",
     )
     run.add_argument("--lgtmaybe", help=argparse.SUPPRESS)
     subparsers.add_parser("report", help="regenerate Markdown from stored raw results")
