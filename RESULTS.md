@@ -8,6 +8,8 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | est. cost | priced as | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 59.6% | $0.0081 / small PR | qwen/qwen3.8-flash-next | 99.3% | 97.1% | 79.5% | 56.8% | 68.0 | 51.0 | 41.2% | 100.0% | no | [raw](results/raw/20261216-220636-openai-compatible-ukisai-swift-1-5-qwen3-8-flash-next-gguf-iq4-xs.json) | — | api base http://127.0.0.1:8080/v1; concurrency 8 |
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | long-horizon-validated-v3 | canonical-long-horizon | lgtmaybe 4.1.1 | complete | 34.8% | $0.13 / 1k lines | qwen/qwen3.8-flash-next | 62.0% | 47.1% | 75.0% | 60.0% | 24.0 | 16.0 | — | — | no | [raw](results/raw/20261216-040251-openai-compatible-ukisai-swift-1-5-qwen3-8-flash-next-gguf-iq4-xs.json) | — | api base http://127.0.0.1:8080/v1; concurrency 8 |
 | 2026-12-15 | openrouter | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 62.0% | $0.0040 / small PR | deepseek/deepseek-v4.1-flash-1214 | 100.0% | 97.2% | 89.2% | 57.5% | 76.0 | 57.0 | 41.2% | 100.0% | no | [raw](results/raw/20261215-082414-openrouter-deepseek-deepseek-v4-1-flash-1214.json) | — | — |
 | 2026-12-15 | openrouter | z-ai/glm-5.4 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 72.8% | $0.042 / small PR | z-ai/glm-5.4 | 100.0% | 99.6% | 77.1% | 71.7% | 66.0 | 26.0 | 70.6% | 100.0% | no | [raw](results/raw/20261215-082413-openrouter-z-ai-glm-5-4.json) | — | — |
 | 2026-12-15 | openrouter | openai/gpt-6-luna | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 62.7% | $0.0036 / small PR | openai/gpt-6-luna | 100.0% | 100.0% | 56.6% | 64.5% | 49.0 | 28.0 | 70.6% | 100.0% | no | [raw](results/raw/20261215-082410-openrouter-openai-gpt-6-luna.json) | — | — |
@@ -83,6 +85,11 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-small-v1 | 75.0% | 60.0% | 10 | 198,674 | 193,795 | yes | 4371.5 |
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-medium-v1 | 87.5% | 70.0% | 10 | 351,048 | 222,465 | yes | 5096.8 |
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-large-v1 | 62.5% | 75.0% | 8 | 677,437 | 146,916 | yes | 4029.0 |
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-xlarge-v1 | 100.0% | 72.7% | 10 | 867,337 | 117,396 | yes | 4475.6 |
+| 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-clean-large-v1 | — | 0.0% | 4 | 681,138 | 121,734 | yes | 3914.1 |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5 | python-cross-file-small-v1 | 87.5% | 77.8% | 11 | 218,945 | 67,917 | no | 295.6 |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5 | python-cross-file-medium-v1 | 100.0% | 88.9% | 10 | 398,943 | 74,580 | no | 305.0 |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5 | python-cross-file-large-v1 | 100.0% | 80.0% | 10 | 1,047,568 | 94,638 | yes | 428.0 |
@@ -243,6 +250,8 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | stage | failures |
 |---|---|---|---:|
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | reflect | 2 |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | reflect | 2 |
 | qwen/qwen3.5-9b | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.0 | reflect | 53 |
 | qwen/qwen3.5-9b | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.0 | reflect | 14 |
 | qwen/qwen3.8-27b | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.0 | reflect | 1 |
@@ -255,6 +264,13 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 81.8% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 58.3% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 83.3% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 83.3% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 83.3% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 75.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 83.3% |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 90.9% |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 83.3% |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 91.7% |
@@ -526,6 +542,21 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 85.7% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 71.4% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 71.4% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 0.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 85.7% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 42.9% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 100.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 85.7% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | correctness | 79.2% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | performance | 50.0% |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | security | 100.0% |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 100.0% |
@@ -1083,6 +1114,12 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 16.0 |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 1.0 |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 14.0 |
+| ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 22.0 |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 21.0 |
 | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
