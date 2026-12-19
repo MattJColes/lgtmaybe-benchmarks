@@ -1,0 +1,20 @@
+{
+  "name": "python-long-chain-clean-medium-v2",
+  "language": "python",
+  "changed_file": "eventbox/__init__.py",
+  "clean": true,
+  "commit_message": "Send events to webhooks: subscriptions, signed requests, retries with backoff, a dead-letter list with replay, and a delivery report; document client deadlines for webhooks",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [],
+  "forbidden": [],
+  "clean_trap": "Units, cache invalidation, access checks, address checks and inclusive dates look wrong where they are used but are handled correctly in another file. The priority timeout has an unchanged test, and the acknowledgement deadline is checked exactly.",
+  "related_test_file": "tests/test_limits.py",
+  "spec_file": "openspec/specs/eventbox/spec.md",
+  "assertion_file": "tests/test_policy.py",
+  "branch_file": "eventbox/acknowledgement.py"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "python-related-tests-gap-v1",
+  "language": "python",
+  "changed_file": "shipping.py",
+  "related_test_file": "tests/test_shipping.py",
+  "clean": false,
+  "coverage": [
+    "related-tests"
+  ],
+  "expected": [
+    {
+      "label": "No test exercises premium free shipping at the reduced threshold",
+      "lens": "tests",
+      "file": "shipping.py",
+      "line": 5,
+      "keywords": [
+        "premium",
+        "2500",
+        "2,500",
+        "2499",
+        "2,499",
+        "reduced threshold",
+        "lower threshold"
+      ],
+      "spans": [
+        {
+          "file": "shipping.py",
+          "start": 1,
+          "end": 6
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: lower free shipping for premium members to 2500 cents, keeping standard shipping free from 5000 cents and charging 500 cents otherwise"
+}

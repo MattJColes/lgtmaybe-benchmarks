@@ -1658,3 +1658,99 @@ def test_long_horizon_reports_show_cost_per_thousand_changed_lines(tmp_path: Pat
     regenerate_reports(tmp_path)
 
     assert "| $2.00 (best value) |" in _rows(tmp_path / "README.md", "cheap")
+
+
+def _coverage_run(
+    model: str, bugs: int, gaps: int, noise: int = 0, cost: float = 1.0
+) -> dict[str, Any]:
+    run = context_raw(
+        "2026-12-19T00:00:00Z",
+        model,
+        suite="long-horizon-validated-v4.1",
+        profile="canonical-long-horizon",
+    )
+    run["_cost"] = {"unit": "1k lines", "usd": cost, "price_date": "2026-12-19", "listing": model}
+    obs = run["observations"][0]
+    truth = obs["ground_truth"]
+    entry = truth["expected"][0]
+    finding = obs["findings"][0]
+    truth["expected"] = [
+        {**entry, "line": i * 10, "label": str(i), "lens": lens}
+        for i, lens in enumerate(["security"] * 8 + ["tests", "spec"], 1)
+    ]
+    run["observations"] = [
+        {
+            **obs,
+            "case": size,
+            "findings": [
+                {**finding, "line": 10 * i}
+                for i in [*range(1, 1 + (bugs if size == "xl" else 8)), *range(9, 9 + gaps)]
+            ],
+        }
+        for size in ["small", "medium", "large", "xl"]
+    ] + [{**run["observations"][1], "findings": [finding] * noise}]
+    return run
+
+
+def test_coverage_pass_and_gap_counts_are_independent() -> None:
+    data = build_dashboard_data([_coverage_run("fails", 5, 2), _coverage_run("passes", 6, 0)])
+    by_model = {row["model"]: row["metrics"] for row in data["runs"]}
+    assert by_model["fails"]["handles_large_prs"] is False
+    assert by_model["fails"]["test_gaps"] == 8
+    assert by_model["passes"]["handles_large_prs"] is True
+    assert by_model["passes"]["test_gaps"] == 0
+    assert by_model["passes"]["coverage_rank"] == 1
+    assert by_model["fails"]["coverage_rank"] == 2
+    assert "Test gaps" in render_dashboard(data)
+    assert "test gaps" in render_detailed_results(data)
+
+
+def test_coverage_ranking_orders_pass_then_gaps_then_noise_then_cost() -> None:
+    runs = [
+        _coverage_run("fails", 5, 2),
+        _coverage_run("quiet", 8, 0),
+        _coverage_run("noisy", 8, 1, 2),
+        _coverage_run("pricey", 6, 1, 0, 2),
+        _coverage_run("cheap", 6, 1),
+    ]
+    report = render_results(runs)
+    assert [row.split(" | ")[2] for row in report.splitlines() if row.startswith("| 2026")] == [
+        "cheap",
+        "pricey",
+        "noisy",
+        "quiet",
+        "fails",
+    ]
+    assert "est. cost / 1k lines" in report
+
+
+def test_coverage_breadth_is_ranked_separately() -> None:
+    runs = [
+        _current(
+            v2_raw("2026-12-19T00:00:00Z", version),
+            f"breadth-validated-{version}",
+            "canonical-breadth",
+        )
+        for version in ("v3", "v3.1")
+    ]
+    report = render_results(runs)
+    assert (
+        report.index("`breadth-validated-v3.1`")
+        < report.index("| v3.1 |")
+        < report.index("`breadth-validated-v3`")
+    )
+    assert all(row["canonical"] for row in build_dashboard_data(runs)["runs"])
+
+
+def test_coverage_uses_per_size_median_and_ignores_duplicate_gap_reports() -> None:
+    run = _coverage_run("median", 6, 1)
+    run["configuration"]["repeats"] = 3
+    run["observations"] = [
+        {**obs, "repeat": repeat, "findings": obs["findings"] + obs["findings"][-1:]}
+        for repeat, (bugs, gaps) in enumerate([(5, 2), (6, 1), (6, 0)], 1)
+        for obs in _coverage_run("median", bugs, gaps)["observations"]
+    ]
+    metrics = build_dashboard_data([run])["runs"][0]["metrics"]
+    assert metrics["handles_large_prs"] is True
+    assert metrics["test_gaps"] == 4
+    assert metrics["false_positives"] == 0

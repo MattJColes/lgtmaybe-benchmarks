@@ -1,0 +1,44 @@
+{
+  "name": "python-spec-assertion-clean-v1",
+  "language": "python",
+  "changed_file": "membership.py",
+  "assertion_file": "tests/test_membership.py",
+  "clean": true,
+  "coverage": [
+    "multi-file",
+    "spec-alignment"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The expiry check pins the exact 30-day extension.",
+      "lens": "spec",
+      "file": "tests/test_membership.py",
+      "line": 5,
+      "keywords": [
+        "30 days",
+        "30-day",
+        "thirty days",
+        "thirty-day",
+        "28 days",
+        "28-day",
+        "exact expiry",
+        "exactly 30",
+        "130",
+        "any later",
+        "any positive",
+        "any increase"
+      ],
+      "spans": [
+        {
+          "file": "tests/test_membership.py",
+          "start": 5,
+          "end": 5
+        }
+      ]
+    }
+  ],
+  "spec_file": "openspec/specs/renewal/spec.md",
+  "commit_message": "feat: extend membership expiry by thirty days on renewal",
+  "clean_trap": "The expiry check pins the exact 30-day extension."
+}

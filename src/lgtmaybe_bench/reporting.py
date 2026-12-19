@@ -66,6 +66,7 @@ class ScoredRun:
     repeats: list[RepeatMetrics]
     per_lens: dict[str, Range]
     clean: bool
+    coverage: dict[str, Any]
 
 
 @dataclass(frozen=True, slots=True)
@@ -123,10 +124,22 @@ def _score_run(raw: dict[str, Any]) -> ScoredRun:
         grouped.setdefault(int(observation["repeat"]), []).append(observation)
     repeats: list[RepeatMetrics] = []
     lens_values: dict[str, list[float]] = {}
+    bugs_by_size: dict[str, list[int]] = {}
+    gaps: list[int] = []
     clean = True
     max_tokens = raw["configuration"].get("max_tokens")
     for repeat_observations in grouped.values():
         scores = [_score_observation(raw, obs) for obs in repeat_observations]
+        if _stored_suite(raw) == COVERAGE_LONG_HORIZON_SUITE_ID:
+            caught = 0
+            for obs, score in zip(repeat_observations, scores, strict=True):
+                if score.planted:
+                    gap_count = sum(
+                        score.per_lens_counts.get(lens, (0, 0))[0] for lens in ("spec", "tests")
+                    )
+                    bugs_by_size.setdefault(obs["case"], []).append(score.caught - gap_count)
+                    caught += gap_count
+            gaps.append(caught)
         completeness = lens_completeness(repeat_observations)
         combined = _combine(scores, completeness)
         clean = clean and combined.clean
@@ -176,6 +189,13 @@ def _score_run(raw: dict[str, Any]) -> ScoredRun:
             for lens, values in lens_values.items()
         },
         clean,
+        {
+            "handles_large_prs": len(bugs_by_size) == 4
+            and all(median(counts) >= 6 for counts in bugs_by_size.values()),
+            "test_gaps": median(gaps),
+        }
+        if gaps and _is_long_horizon_canonical(raw, COVERAGE_LONG_HORIZON_SUITE_ID)
+        else {},
     )
 
 
@@ -355,12 +375,14 @@ VALIDATED_LONG_HORIZON_SUITE_ID = "long-horizon-validated"
 BROADENED_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v2"
 CROSS_FILE_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v3"
 LONG_CHAIN_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v4"
+COVERAGE_LONG_HORIZON_SUITE_ID = "long-horizon-validated-v4.1"
 CURRENT_LONG_HORIZON_SUITE_IDS = frozenset(
     {
         VALIDATED_LONG_HORIZON_SUITE_ID,
         BROADENED_LONG_HORIZON_SUITE_ID,
         CROSS_FILE_LONG_HORIZON_SUITE_ID,
         LONG_CHAIN_LONG_HORIZON_SUITE_ID,
+        COVERAGE_LONG_HORIZON_SUITE_ID,
     }
 )
 #: The share of a case's planted bugs a model must find, at every size, to pass v4.
@@ -373,13 +395,25 @@ BREADTH_SUITE_ID = "breadth-validated"
 HISTORICAL_BREADTH_SUITE_ID = "breadth"
 ARCHITECTURE_BREADTH_SUITE_ID = "breadth-validated-v2"
 HARDER_BREADTH_SUITE_ID = "breadth-validated-v3"
+COVERAGE_BREADTH_SUITE_ID = "breadth-validated-v3.1"
 CURRENT_BREADTH_SUITE_IDS = frozenset(
-    {BREADTH_SUITE_ID, ARCHITECTURE_BREADTH_SUITE_ID, HARDER_BREADTH_SUITE_ID}
+    {
+        BREADTH_SUITE_ID,
+        ARCHITECTURE_BREADTH_SUITE_ID,
+        HARDER_BREADTH_SUITE_ID,
+        COVERAGE_BREADTH_SUITE_ID,
+    }
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
 CANONICAL_PROFILE_IDS = frozenset({"canonical-breadth"})
 STRICT_SCORING_SUITE_IDS = frozenset(
-    {CROSS_FILE_LONG_HORIZON_SUITE_ID, LONG_CHAIN_LONG_HORIZON_SUITE_ID, HARDER_BREADTH_SUITE_ID}
+    {
+        CROSS_FILE_LONG_HORIZON_SUITE_ID,
+        LONG_CHAIN_LONG_HORIZON_SUITE_ID,
+        HARDER_BREADTH_SUITE_ID,
+        COVERAGE_LONG_HORIZON_SUITE_ID,
+        COVERAGE_BREADTH_SUITE_ID,
+    }
 )
 
 #: Suite and profile IDs recorded by runs stored before a rename. Published raw results are
@@ -524,6 +558,7 @@ def _render_breadth_canonical(
         ARCHITECTURE_BREADTH_SUITE_ID: (
             "Validated breadth with architecture and feature completeness"
         ),
+        COVERAGE_BREADTH_SUITE_ID: "Validated breadth with test coverage",
         HARDER_BREADTH_SUITE_ID: "Validated breadth with harder targets and decoys",
     }.get(suite_id, "Historical breadth")
     caveat = (
@@ -636,6 +671,15 @@ def _handles_large_prs(raw: dict[str, Any]) -> bool:
     return bool(recalls) and min(recalls) >= LARGE_PR_PASS_RECALL
 
 
+def _coverage_order(
+    coverage: dict[str, Any], false_positives: float, cost: dict[str, Any] | None
+) -> tuple[float, ...]:
+    """Order passing runs by gaps caught, then fewer false alarms and lower cost."""
+    if not coverage.get("handles_large_prs"):
+        return (0,) if coverage else ()
+    return (1, coverage["test_gaps"], -false_positives, -cost["usd"] if cost else float("-inf"))
+
+
 def _render_context_scaling(
     raw_runs: list[dict[str, Any]], suite_id: str = LONG_HORIZON_SUITE_ID
 ) -> str | None:
@@ -656,11 +700,15 @@ def _render_context_scaling(
         scored = _score_run(raw)
         metrics = aggregate_repeats(scored.repeats)
         summaries.append((raw, scored, metrics))
-    has_pass_mark = suite_id == LONG_CHAIN_LONG_HORIZON_SUITE_ID
+    coverage = suite_id == COVERAGE_LONG_HORIZON_SUITE_ID
+    has_pass_mark = coverage or suite_id == LONG_CHAIN_LONG_HORIZON_SUITE_ID
     summary_rows: list[str] = []
     ranked = sorted(
         summaries,
         key=lambda item: (
+            *_coverage_order(
+                item[1].coverage, item[2].false_positives.median, item[0].get("_cost")
+            ),
             item[2].score.median,
             str(item[0]["timestamp"]),
             str(item[0].get("run_id", "")),
@@ -679,7 +727,16 @@ def _render_context_scaling(
                     str(config.get("model", "")),
                     str(raw["lgtmaybe_version"]),
                     _score_label(metrics.score, len(scored.repeats)),
-                    *(["yes" if _handles_large_prs(raw) else "no"] if has_pass_mark else []),
+                    *(
+                        [
+                            "yes" if scored.coverage["handles_large_prs"] else "no",
+                            f"{scored.coverage['test_gaps']:g}/8",
+                        ]
+                        if coverage
+                        else ["yes" if _handles_large_prs(raw) else "no"]
+                        if has_pass_mark
+                        else []
+                    ),
                     cost_label,
                     _completeness_label(metrics.completeness),
                     _median(metrics.recall, percent=True),
@@ -693,16 +750,19 @@ def _render_context_scaling(
     summary_header = (
         "| date | provider | model | lgtmaybe | score | "
         + ("handles large PRs | " if has_pass_mark else "")
+        + ("test gaps caught | " if coverage else "")
         + "est. cost / 1k lines | "
         "completeness | recall | precision | true positives | false positives |\n"
         "|---|---|---|---|---:|"
         + ("---|" if has_pass_mark else "")
+        + ("---:|" if coverage else "")
         + "---:|---:|---:|---:|---:|---:|\n"
     )
     heading = {
         VALIDATED_LONG_HORIZON_SUITE_ID: "Validated long horizon",
         BROADENED_LONG_HORIZON_SUITE_ID: "Validated long horizon with broadened targets",
         CROSS_FILE_LONG_HORIZON_SUITE_ID: "Validated long horizon with cross-file bugs",
+        COVERAGE_LONG_HORIZON_SUITE_ID: "Validated long horizon with test coverage",
         LONG_CHAIN_LONG_HORIZON_SUITE_ID: "Validated long horizon with longer bug chains",
     }.get(suite_id, "Historical long horizon")
     caveat = (
@@ -717,6 +777,18 @@ def _render_context_scaling(
         if has_pass_mark
         else ""
     )
+    ordering = "ranked by median score across lgtmaybe versions"
+    targets = "32 planted bugs in four cases"
+    if coverage:
+        ordering = (
+            "ranked first by passing, then among passing runs by more test gaps caught, "
+            "fewer false positives and lower cost"
+        )
+        targets = "32 implementation bugs and eight test gaps across four cases"
+        pass_mark = (
+            " Passing requires at least six of eight implementation bugs at each size "
+            "by median count. Test gaps never count toward this threshold."
+        )
     correction = (
         "Historical scores were recalculated from unchanged raw evidence. "
         if suite_id == LONG_HORIZON_SUITE_ID
@@ -724,11 +796,11 @@ def _render_context_scaling(
     )
     return (
         f"## {heading} — top 10\n\n"
-        f"Complete `{suite_id}` runs using `canonical-long-horizon`, ranked by median score "
-        "across lgtmaybe versions. Scores show the median across repeats; `(1 run)` marks a "
+        f"Complete `{suite_id}` runs using `canonical-long-horizon`, {ordering}. "
+        "Scores show the median across repeats; `(1 run)` marks a "
         "run recorded before the profile moved to three repeats, "
         "which is noisier. "
-        "Recall covers 32 planted bugs in four cases; a fifth case is clean. Where measured, "
+        f"Recall covers {targets}; a fifth case is clean. Where measured, "
         "the score is F0.5 multiplied by `completeness`, the share of review lenses that returned "
         f"parseable findings after lgtmaybe's retries. {correction}"
         f"{caveat}{pass_mark}\n\n"
@@ -824,6 +896,7 @@ def build_dashboard_data(
                 aggregate_legacy = aggregate_repeats(scored_legacy.repeats)
                 context_metrics = suite in {LONG_HORIZON_SUITE_ID, *CURRENT_LONG_HORIZON_SUITE_IDS}
                 metrics = {
+                    **scored_legacy.coverage,
                     "score_kind": "legacy_f1",
                     "balanced_f1": aggregate_legacy.score.median,
                     "score_min": aggregate_legacy.score.minimum,
@@ -882,7 +955,7 @@ def build_dashboard_data(
                 "model": config.get("model"),
                 "status": status,
                 "focused": focused,
-                "canonical": canonical,
+                "canonical": canonical or bool(metrics and "test_gaps" in metrics),
                 "audit": _audit_label(raw),
                 "audit_paths": sorted(
                     {
@@ -905,6 +978,16 @@ def build_dashboard_data(
                 ),
             }
         )
+    ranked = [row for row in rows if "test_gaps" in (row["metrics"] or {})]
+    ranked.sort(
+        key=lambda row: (
+            *_coverage_order(row["metrics"], row["metrics"]["false_positives"], row["cost"]),
+            row["metrics"]["balanced_f1"],
+        ),
+        reverse=True,
+    )
+    for rank, row in enumerate(ranked, 1):
+        row["metrics"]["coverage_rank"] = rank
     return {"schema_version": 1, "runs": rows}
 
 
@@ -1026,6 +1109,9 @@ def render_dashboard(data: dict[str, Any]) -> str:
         && (!controls.lens.value || controls.lens.value in (run.metrics?.per_lens || {}));
     }
     function compare(a, b) {
+      if (controls.suite.value && sortKey === 'balanced_f1' && (a.metrics?.coverage_rank || b.metrics?.coverage_rank)) {
+        return ((b.metrics?.coverage_rank ?? Infinity) - (a.metrics?.coverage_rank ?? Infinity)) * sortDirection;
+      }
       const left = value(a, sortKey);
       const right = value(b, sortKey);
       if (left == null && right == null) return 0;
@@ -1040,7 +1126,7 @@ def render_dashboard(data: dict[str, Any]) -> str:
       document.querySelector('#results-table tbody').innerHTML = filtered.map(run => `<tr>
         <td>${escapeHtml(run.date)}</td><td>${escapeHtml(run.provider)}</td><td>${escapeHtml(run.model)}</td>
         <td>${escapeHtml(run.suite)}</td><td>${escapeHtml(run.profile)}</td><td>${escapeHtml(run.lgtmaybe_version)}</td>
-        <td class="numeric">${score(run)}</td><td class="numeric">${usd(run, 'cost_lines')}</td><td class="numeric">${usd(run, 'cost_pr')}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
+        <td class="numeric">${score(run)}${run.metrics?.test_gaps == null ? '' : ` · #${escapeHtml(run.metrics.coverage_rank)} · ${run.metrics.handles_large_prs ? 'Pass' : 'Fail'} · Test gaps ${escapeHtml(run.metrics.test_gaps)}/8`}</td><td class="numeric">${usd(run, 'cost_lines')}</td><td class="numeric">${usd(run, 'cost_pr')}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'call_completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'balanced_recall'))}</td>
         <td class="numeric">${percent(metric(run, 'precision'))}</td><td class="numeric">${escapeHtml(metric(run, 'true_positives'))}</td>
@@ -1083,19 +1169,24 @@ def render_results(
     validated_context = _render_context_scaling(raw_runs, VALIDATED_LONG_HORIZON_SUITE_ID)
     broadened_context = _render_context_scaling(raw_runs, BROADENED_LONG_HORIZON_SUITE_ID)
     cross_file = _render_context_scaling(raw_runs, CROSS_FILE_LONG_HORIZON_SUITE_ID)
+    coverage_context = _render_context_scaling(raw_runs, COVERAGE_LONG_HORIZON_SUITE_ID)
     long_chain = _render_context_scaling(raw_runs, LONG_CHAIN_LONG_HORIZON_SUITE_ID)
     legacy = (broadened_context, validated_context or NO_VALIDATED_LONG_HORIZON)
     older = legacy if broadened_context else (validated_context,)
-    context = "\n".join(part for part in (long_chain, cross_file, *older) if part) or None
+    context = (
+        "\n".join(part for part in (coverage_context, long_chain, cross_file, *older) if part)
+        or None
+    )
     historical_context = _render_context_scaling(raw_runs)
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
     architecture = _render_breadth_canonical(raw_runs, adjudications, ARCHITECTURE_BREADTH_SUITE_ID)
+    coverage = _render_breadth_canonical(raw_runs, adjudications, COVERAGE_BREADTH_SUITE_ID)
     harder = _render_breadth_canonical(raw_runs, adjudications, HARDER_BREADTH_SUITE_ID)
-    current = "\n".join(part for part in (harder, architecture, breadth) if part) or (
+    current = "\n".join(part for part in (coverage, harder, architecture, breadth) if part) or (
         "## Validated breadth\n\nNo complete `breadth-validated` canonical runs yet.\n"
     )
-    if any(part is not None for part in (historical, breadth, architecture, harder)):
+    if any(part is not None for part in (historical, breadth, architecture, harder, coverage)):
         sections = [current]
         if historical is not None:
             sections.append(historical)
@@ -1309,6 +1400,7 @@ def run_quality(raw: dict[str, Any], adjudications: dict[str, str] | None = None
         if clean:
             clean_rates.append(sum(clean) / len(clean))
     return {
+        **scored.coverage,
         "recall": legacy.recall.median,
         "precision": legacy.precision.median,
         "false_positives": legacy.false_positives.median,
@@ -1363,6 +1455,12 @@ def render_detailed_results(data: dict[str, Any]) -> str:
                                 metrics["balanced_f1"], metrics["score_min"], metrics["score_max"]
                             ),
                             metrics["repeats"],
+                        )
+                        + (
+                            f" · {'Pass' if metrics['handles_large_prs'] else 'Fail'}"
+                            f" · test gaps {metrics['test_gaps']:g}/8"
+                            if "test_gaps" in metrics
+                            else ""
                         )
                         if metrics
                         else "—"

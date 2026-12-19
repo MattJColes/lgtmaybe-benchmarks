@@ -113,6 +113,9 @@
         && (!controls.lens.value || controls.lens.value in (run.metrics?.per_lens || {}));
     }
     function compare(a, b) {
+      if (controls.suite.value && sortKey === 'balanced_f1' && (a.metrics?.coverage_rank || b.metrics?.coverage_rank)) {
+        return ((b.metrics?.coverage_rank ?? Infinity) - (a.metrics?.coverage_rank ?? Infinity)) * sortDirection;
+      }
       const left = value(a, sortKey);
       const right = value(b, sortKey);
       if (left == null && right == null) return 0;
@@ -127,7 +130,7 @@
       document.querySelector('#results-table tbody').innerHTML = filtered.map(run => `<tr>
         <td>${escapeHtml(run.date)}</td><td>${escapeHtml(run.provider)}</td><td>${escapeHtml(run.model)}</td>
         <td>${escapeHtml(run.suite)}</td><td>${escapeHtml(run.profile)}</td><td>${escapeHtml(run.lgtmaybe_version)}</td>
-        <td class="numeric">${score(run)}</td><td class="numeric">${usd(run, 'cost_lines')}</td><td class="numeric">${usd(run, 'cost_pr')}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
+        <td class="numeric">${score(run)}${run.metrics?.test_gaps == null ? '' : ` · #${escapeHtml(run.metrics.coverage_rank)} · ${run.metrics.handles_large_prs ? 'Pass' : 'Fail'} · Test gaps ${escapeHtml(run.metrics.test_gaps)}/8`}</td><td class="numeric">${usd(run, 'cost_lines')}</td><td class="numeric">${usd(run, 'cost_pr')}</td><td class="numeric">${percent(metric(run, 'completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'call_completeness'))}</td>
         <td class="numeric">${percent(metric(run, 'balanced_recall'))}</td>
         <td class="numeric">${percent(metric(run, 'precision'))}</td><td class="numeric">${escapeHtml(metric(run, 'true_positives'))}</td>
