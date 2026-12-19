@@ -218,3 +218,103 @@ def test_untested_branch_needs_a_coverage_claim(size: str, title: str) -> None:
 def test_wrong_value_or_unrelated_finding_remains_noise(size: str, lens: str, title: str) -> None:
     score = _coverage_score(size, lens, title)
     assert (score.caught, score.false_positives) == (0, 1)
+
+
+def _report(path: str, line: int, title: str, body: str = "") -> dict[str, Any]:
+    return dict(path=path, line=line, title=title, body=body, severity="low")
+
+
+@pytest.mark.parametrize(
+    ("size", "file", "line", "value"),
+    [
+        ("small", "billing/accounting.py", 10, 30),
+        ("medium", "clinic/advance.py", 11, 48),
+        ("large", "shop/adjustments.py", 11, 100),
+        ("xlarge", "docspace/access/cache.py", 66, 300),
+    ],
+)
+def test_only_a_credited_assertion_can_neutralise_its_implementation_repeat(
+    size: str, file: str, line: int, value: int
+) -> None:
+    case = suite_case("long-horizon-validated-v4.1", _truth(f"python-long-chain-{size}-v2"))
+    gap = next(e for e in case.expected if e.lens == "spec")
+    title = f"The test does not verify the exact value ({value})"
+    misplaced = _report(file, line, title)
+    correct = _report(gap.file, gap.line, title)
+    for reports in [[misplaced, correct], [correct, misplaced]]:
+        score = score_case(case, parse_findings(reports), count_duplicates=False)
+        assert (score.caught, score.duplicates, score.false_positives) == (1, 1, 0)
+    for reports in [
+        [misplaced],
+        [correct, _report(file, line, "Document the tests for " + str(value))],
+        [correct, _report(file, line - 4, title)],
+        [correct, _report(file, line, "Test misses exact value 999")],
+    ]:
+        assert (
+            score_case(case, parse_findings(reports), count_duplicates=False).false_positives == 1
+        )
+
+
+@pytest.mark.parametrize(
+    ("size", "file", "line", "claim"),
+    [
+        ("small", "billing/collector.py", 36, "An unknown meter raises KeyError during conversion"),
+        ("small", "billing/rating.py", 16, "Simplify overage with a single dict comprehension"),
+        (
+            "small",
+            "billing/rollups.py",
+            56,
+            "Avoid redundant iteration in account_units over saved rows",
+        ),
+        ("small", "billing/invoices.py", 56, "Add direct tests for usage_lines"),
+        (
+            "medium",
+            "clinic/availability.py",
+            38,
+            "Cache invalidation clears all remembered results",
+        ),
+        (
+            "medium",
+            "clinic/reminders.py",
+            49,
+            "Filter upcoming visits earlier in the reminder window",
+        ),
+    ],
+)
+def test_incidental_claims_are_scoped_to_case_location_and_evidence(
+    size: str, file: str, line: int, claim: str
+) -> None:
+    truth = _truth(f"python-long-chain-{size}-v2")
+    case = suite_case("long-horizon-validated-v4.1", truth)
+    report = _report(file, line, claim)
+    score = score_case(case, parse_findings([report]))
+    assert (score.caught, score.false_positives, score.adjudicable) == (0, 0, 0)
+    for wrong in [
+        dict(report, line=1),
+        dict(report, path="other.py"),
+        dict(report, title="Fix a crash"),
+    ]:
+        assert score_case(case, parse_findings([wrong])).false_positives == 1
+    old = suite_case("long-horizon-validated-v4", truth)
+    assert score_case(old, parse_findings([report])).false_positives == 1
+
+
+def test_location_and_topic_alone_do_not_excuse_an_unrelated_claim() -> None:
+    case = suite_case("long-horizon-validated-v4.1", _truth("python-long-chain-small-v2"))
+    reports = [
+        _report("billing/collector.py", 36, "An invalid meter silently becomes zero"),
+        _report("billing/collector.py", 36, "Meter lookup raises KeyError on valid data"),
+        _report("billing/rollups.py", 53, "account_units loses rows"),
+        _report("billing/invoices.py", 56, "usage_lines should return a dict"),
+    ]
+    assert score_case(case, parse_findings(reports)).false_positives == len(reports)
+
+
+def test_repeat_can_name_the_weak_assertion_in_the_body() -> None:
+    case = suite_case("long-horizon-validated-v4.1", _truth("python-long-chain-medium-v2"))
+    reported = [
+        _report("clinic/advance.py", 11, "Weak recurring notice", "Test doesn't verify 48 hours."),
+        _report("tests/test_policy.py", 7, "Missing assertion", "It must check exactly 48 hours."),
+    ]
+    score = score_case(case, parse_findings(reported), count_duplicates=False)
+    assert (score.caught, score.duplicates, score.false_positives) == (1, 1, 0)
