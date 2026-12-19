@@ -8,6 +8,8 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | suite | profile | lgtmaybe | status | score | est. cost | priced as | completeness | call completeness | balanced recall | precision | true positives | false positives | clean pass | adjudication | audit | raw | traces | settings |
 |---|---|---|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 69.3% | $0.011 / small PR | meta/muse-glimmer-1.5 | 100.0% | 100.0% | 79.5% | 67.0% | 68.0 | 34.0 | 64.7% | 100.0% | no | [raw](results/raw/20261219-075424-openai-compatible-meta-models-muse-glimmer-1-5-30b-nvfp4.json) | — | api base http://localhost:8000/v1; concurrency 8 |
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | long-horizon-validated-v3 | canonical-long-horizon | lgtmaybe 4.1.1 | complete | 96.9% | $0.21 / 1k lines | meta/muse-glimmer-1.5 | 100.0% | 91.1% | 96.9% | 96.9% | 31.0 | 1.0 | — | — | no | [raw](results/raw/20261219-023634-openai-compatible-meta-models-muse-glimmer-1-5-30b-nvfp4.json) | — | api base http://localhost:8000/v1; concurrency 8 |
 | 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 59.6% | $0.0081 / small PR | qwen/qwen3.8-flash-next | 99.3% | 97.1% | 79.5% | 56.8% | 68.0 | 51.0 | 41.2% | 100.0% | no | [raw](results/raw/20261216-220636-openai-compatible-ukisai-swift-1-5-qwen3-8-flash-next-gguf-iq4-xs.json) | — | api base http://127.0.0.1:8080/v1; concurrency 8 |
 | 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | long-horizon-validated-v3 | canonical-long-horizon | lgtmaybe 4.1.1 | complete | 34.8% | $0.13 / 1k lines | qwen/qwen3.8-flash-next | 62.0% | 47.1% | 75.0% | 60.0% | 24.0 | 16.0 | — | — | no | [raw](results/raw/20261216-040251-openai-compatible-ukisai-swift-1-5-qwen3-8-flash-next-gguf-iq4-xs.json) | — | api base http://127.0.0.1:8080/v1; concurrency 8 |
 | 2026-12-15 | openrouter | deepseek/deepseek-v4.1-flash-1214 | breadth-validated-v3 | canonical-breadth | lgtmaybe 4.1.1 | complete | 62.0% | $0.0040 / small PR | deepseek/deepseek-v4.1-flash-1214 | 100.0% | 97.2% | 89.2% | 57.5% | 76.0 | 57.0 | 41.2% | 100.0% | no | [raw](results/raw/20261215-082414-openrouter-deepseek-deepseek-v4-1-flash-1214.json) | — | — |
@@ -85,6 +87,11 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | date | provider | model | case | recall | precision | findings | input tokens | output tokens | truncated | wall (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | python-cross-file-small-v1 | 100.0% | 100.0% | 8 | 146,850 | 108,922 | yes | 901.4 |
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | python-cross-file-medium-v1 | 100.0% | 100.0% | 8 | 269,163 | 118,376 | yes | 1227.1 |
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | python-cross-file-large-v1 | 100.0% | 100.0% | 9 | 635,798 | 105,891 | yes | 1769.5 |
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | python-cross-file-xlarge-v1 | 100.0% | 100.0% | 8 | 1,004,734 | 85,111 | yes | 2059.7 |
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | python-cross-file-clean-large-v1 | — | 100.0% | 0 | 488,384 | 29,363 | no | 420.7 |
 | 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-small-v1 | 75.0% | 60.0% | 10 | 198,674 | 193,795 | yes | 4371.5 |
 | 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-medium-v1 | 87.5% | 70.0% | 10 | 351,048 | 222,465 | yes | 5096.8 |
 | 2026-12-16 | openai-compatible | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | python-cross-file-large-v1 | 62.5% | 75.0% | 8 | 677,437 | 146,916 | yes | 4029.0 |
@@ -264,6 +271,13 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | language | recall |
 |---|---|---|---:|
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 63.6% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 83.3% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 91.7% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | javascript | 83.3% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | python | 83.3% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | rust | 66.7% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | typescript | 83.3% |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | dart | 81.8% |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | go | 58.3% |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | java | 83.3% |
@@ -542,6 +556,21 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | lens | recall |
 |---|---|---|---:|
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 85.7% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | deprecation | 71.4% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | documentation | 42.9% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | feature-completeness | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | intent | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | performance | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | ponytail | 14.3% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | security | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | spec | 85.7% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | tests | 57.1% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | correctness | 100.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | performance | 75.0% |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | long-horizon-validated-v3 / canonical-long-horizon / lgtmaybe 4.1.1 | security | 100.0% |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | architecture | 100.0% |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | complexity | 100.0% |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | correctness | 85.7% |
@@ -1114,6 +1143,12 @@ Canonical, diagnostic, focused, and legacy completed runs are retained here. His
 
 | model | comparison key | class | median count |
 |---|---|---|---:|
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 11.0 |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | forbidden | 0.0 |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_far | 11.0 |
+| meta-models/Muse-Glimmer-1.5-30B-NVFP4 | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | unexpected_near | 12.0 |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | adjudicated | 0.0 |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | clean_case | 16.0 |
 | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF-IQ4_XS | breadth-validated-v3 / canonical-breadth / lgtmaybe 4.1.1 | duplicate | 0.0 |
