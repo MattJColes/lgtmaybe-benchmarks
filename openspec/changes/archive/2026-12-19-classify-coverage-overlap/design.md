@@ -1,0 +1,1 @@
+Apply exceptions after ordinary matching, once the credited labels are known. Require both an exact source span and case-insensitive textual evidence. No new path earns credit. Keep the original title-only cycle handling for v3.

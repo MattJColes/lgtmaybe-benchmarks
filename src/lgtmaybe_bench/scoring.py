@@ -43,6 +43,15 @@ class CatalogEntry:
 
 
 @dataclass(frozen=True, slots=True)
+class IncidentalFinding:
+    """A verified exception that can never earn a catch."""
+
+    span: Span
+    evidence: tuple[str, ...]
+    duplicate_of: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class CaseTruth:
     name: str
     changed_file: str
@@ -53,6 +62,7 @@ class CaseTruth:
     clean_trap: str | None = None
     # Real issues that were not planted: naming one in a title is neither right nor wrong.
     neutral: tuple[CatalogEntry, ...] = ()
+    incidental: tuple[IncidentalFinding, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -472,7 +482,29 @@ def classify_case_findings(
             classes.append(("neutral", None))
         else:
             classes.append(("unexpected", None))
+    # An implementation-side observation can precede the credited test finding.
+    if case.incidental:
+        caught = {case.expected[i].label for _, i in classes if i is not None}
+        for index, finding in enumerate(findings):
+            if classes[index][0] == "unexpected":
+                classes[index] = (_incidental_class(case, finding, caught), None)
     return classes
+
+
+def _incidental_class(case: CaseTruth, finding: Finding, caught: set[str]) -> str:
+    text = f"{finding.title}\n{finding.body}".casefold()
+    for rule in case.incidental:
+        span = rule.span
+        if (
+            finding.file.replace("\\", "/") != span.file
+            or not span.start <= finding.line <= span.end
+        ):
+            continue
+        if rule.duplicate_of is not None and rule.duplicate_of not in caught:
+            continue
+        if all(re.search(pattern, text) for pattern in rule.evidence):
+            return "duplicate" if rule.duplicate_of else "neutral"
+    return "unexpected"
 
 
 def score_case(

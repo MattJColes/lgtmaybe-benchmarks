@@ -17,7 +17,7 @@ import re
 from dataclasses import replace
 from typing import Any
 
-from lgtmaybe_bench.scoring import CaseTruth, CatalogEntry, parse_case
+from lgtmaybe_bench.scoring import CaseTruth, CatalogEntry, IncidentalFinding, Span, parse_case
 
 CORRECTED_SUITE_ID = "long-horizon-validated-v3"
 
@@ -107,11 +107,79 @@ def _coverage_entry(entry: CatalogEntry) -> CatalogEntry:
     return replace(entry, evidence_patterns=(target, concern))
 
 
+# Only the implementation of the function whose assertion was already caught.
+_ASSERTED_FUNCTIONS = {
+    "usage-dispute-window-assertion-too-weak": Span("billing/accounting.py", 10, 11),
+    "recurring-notice-assertion-too-weak": Span("clinic/advance.py", 11, 14),
+    "manual-review-threshold-assertion-too-weak": Span("shop/adjustments.py", 10, 11),
+    "folder-listing-lifetime-assertion-too-weak": Span("docspace/access/cache.py", 66, 68),
+}
+
+# These are observable properties of the fixture, outside its planted defects.
+# Require both the subject and a specific concern, never a category alone.
+_INCIDENTAL = {
+    "python-long-chain-small-v2": (
+        IncidentalFinding(
+            Span("billing/collector.py", 31, 36),
+            (r"\bmeter\b", r"\bkeyerror\b", r"unknown|invalid|validat|not a known"),
+        ),
+        IncidentalFinding(
+            Span("billing/rating.py", 16, 19),
+            (r"\boverage\b", r"single (?:dict(?:ionary)? )?comprehension"),
+        ),
+        IncidentalFinding(
+            Span("billing/rollups.py", 53, 56),
+            (
+                r"account_units",
+                r"\brows\b",
+                r"redundant iteration|double[ -]iteration|iterates? .*twice",
+            ),
+        ),
+        IncidentalFinding(
+            Span("billing/invoices.py", 56, 63),
+            (r"usage_lines", r"direct(?:ly)? test|test .*directly"),
+        ),
+    ),
+    "python-long-chain-medium-v2": (
+        IncidentalFinding(
+            Span("clinic/availability.py", 38, 40),
+            (r"\bcache\b", r"clear(?:s|ing)? (?:all|the entire)", r"remembered|selective"),
+        ),
+        IncidentalFinding(
+            Span("clinic/reminders.py", 49, 58),
+            (r"upcoming visits", r"reminder window", r"filter|due soon"),
+        ),
+    ),
+}
+
+
+def _incidental_findings(case: CaseTruth) -> tuple[IncidentalFinding, ...]:
+    repeats = tuple(
+        IncidentalFinding(
+            _ASSERTED_FUNCTIONS[entry.label],
+            (
+                _WEAK_ASSERTION.pattern,
+                rf"(?<!\w)(?<!\d\.){_COVERAGE_VALUES[entry.label]}(?!\w|\.\d)",
+                r"only (?:assert|check)|does(?: not|n't) verify|weak assertion|"
+                r"misses (?:the )?exact|smoke test|too loose",
+            ),
+            duplicate_of=entry.label,
+        )
+        for entry in case.expected
+        if entry.label in _ASSERTED_FUNCTIONS
+    )
+    return _INCIDENTAL.get(case.name, ()) + repeats
+
+
 def suite_case(suite: str, ground_truth: Any) -> CaseTruth:
     """Parse stored ground truth, with the corrections that apply to its suite."""
     case = parse_case(ground_truth)
     if suite == "long-horizon-validated-v4.1":
-        return replace(case, expected=tuple(map(_coverage_entry, case.expected)))
+        return replace(
+            case,
+            expected=tuple(map(_coverage_entry, case.expected)),
+            incidental=_incidental_findings(case),
+        )
     if suite != CORRECTED_SUITE_ID:
         return case
     return replace(
