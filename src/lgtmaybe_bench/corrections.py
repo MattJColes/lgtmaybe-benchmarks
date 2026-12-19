@@ -107,6 +107,62 @@ def _coverage_entry(entry: CatalogEntry) -> CatalogEntry:
     return replace(entry, evidence_patterns=(target, concern))
 
 
+# Require the failure mechanism as well as the subject. A currency validation
+# error, for example, can mention JPY on the exact line that converts a price.
+_IMPLEMENTATION_EVIDENCE = {
+    "negotiated-price-shared-between-accounts": (
+        r"cach|memoiz|memois|same key|reuse|shared price",
+        r"negotiat|unit_cents|different rates|across accounts|another account|per.account",
+        r"key|omit|stale|wrong|incorrect|different|reus|shar|another|across|leak|colli",
+    ),
+    "unlimited-meter-charged-in-full": (
+        r"unlimited|unmetered|no limit|not limit|without an allowance|\bnone\b",
+        r"bill|charg|pay for|default.{0,16}(?:zero|\b0\b)|full usage|as zero",
+    ),
+    "yen-cost-converted-as-if-it-had-pence": (
+        r"\bjpy\b|\byen\b|zero.decimal|whole units?|minor_digits|no decimals",
+        r"100\s*(?:x|×|times|fold)|factor of (?:a hundred|100)|hundredth|pence|pennies|"
+        r"(?:assum|treat|convert|scal).{0,35}two.decimal|divide.{0,10}100|"
+        r"underpric|overpric|wrong scale|major units?",
+    ),
+    "waitlist-compares-slots-with-minutes": (
+        r"slots?|unit mismatch|different units?|wrong units?",
+        r"minutes?|too short|too long|unit mismatch|different units?|wrong units?",
+        r"compar|next_for|opening|entry\.size|fit|too short|too long",
+    ),
+    "open-times-shared-despite-access-needs": (
+        r"cach|\bkey\b|reus|shar",
+        r"features|access (?:needs?|requirements?)|patient.access|step.free|"
+        r"wheelchair|different patient",
+        r"omit|ignor|miss|without|not include|reus|shar|same key|only|exclude",
+    ),
+    "refused-offer-loses-waitlist-place": (
+        r"claim|waitlist|queue|entry|offer",
+        r"\bbook(?:ing|ed|s)?\b|desk\.book|visit.{0,30}(?:sav|fail)",
+        r"pop|remov|delet|los[et]|losing|rollback|roll back|restore|gone",
+        r"before|fail|rais|exception|reject|refus|rollback|roll back|without restor",
+    ),
+}
+
+_SUPPORTING_SPANS = {
+    "open-times-shared-despite-access-needs": (Span("clinic/availability.py", 46, 53),),
+    "refused-offer-loses-waitlist-place": (
+        Span("clinic/api.py", 185, 187),
+        Span("clinic/waitlist.py", 62, 62),
+    ),
+}
+
+
+def _correct_entry(entry: CatalogEntry) -> CatalogEntry:
+    if patterns := _IMPLEMENTATION_EVIDENCE.get(entry.label):
+        return replace(
+            entry,
+            spans=entry.spans + _SUPPORTING_SPANS.get(entry.label, ()),
+            evidence_patterns=tuple(map(re.compile, patterns)),
+        )
+    return _coverage_entry(entry)
+
+
 # Only the implementation of the function whose assertion was already caught.
 _ASSERTED_FUNCTIONS = {
     "usage-dispute-window-assertion-too-weak": Span("billing/accounting.py", 10, 11),
@@ -177,7 +233,7 @@ def suite_case(suite: str, ground_truth: Any) -> CaseTruth:
     if suite == "long-horizon-validated-v4.1":
         return replace(
             case,
-            expected=tuple(map(_coverage_entry, case.expected)),
+            expected=tuple(map(_correct_entry, case.expected)),
             incidental=_incidental_findings(case),
         )
     if suite != CORRECTED_SUITE_ID:

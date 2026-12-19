@@ -1,0 +1,2 @@
+- [x] 1.1 Test and correct v4.1 implementation matching.
+- [x] 1.2 Verify suite isolation and rescore both recorded comparisons offline.
