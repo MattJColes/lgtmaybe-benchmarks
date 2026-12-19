@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
 from statistics import median
@@ -37,6 +38,8 @@ class CatalogEntry:
     alternate_lines: tuple[int, ...] = ()
     # Whole functions, possibly in other files, where a finding about this defect may anchor.
     spans: tuple[Span, ...] = ()
+    # Suite corrections can require several independent kinds of textual evidence.
+    evidence_patterns: tuple[re.Pattern[str], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -335,9 +338,11 @@ def _matches(finding: Finding, entry: CatalogEntry) -> bool:
         entry.severity_at_least is None
         or SEVERITY_ORDER[finding.severity] >= SEVERITY_ORDER[entry.severity_at_least]
     )
-    return (
-        _near(finding, entry) and severity_ok and any(k.casefold() in text for k in entry.keywords)
-    )
+    if not severity_ok or not _near(finding, entry):
+        return False
+    if entry.evidence_patterns:
+        return all(pattern.search(text) for pattern in entry.evidence_patterns)
+    return any(k.casefold() in text for k in entry.keywords)
 
 
 def lens_completeness(observations: Iterable[dict[str, Any]]) -> float | None:
