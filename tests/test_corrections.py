@@ -318,3 +318,116 @@ def test_repeat_can_name_the_weak_assertion_in_the_body() -> None:
     ]
     score = score_case(case, parse_findings(reported), count_duplicates=False)
     assert (score.caught, score.duplicates, score.false_positives) == (1, 1, 0)
+
+
+@pytest.mark.parametrize(
+    ("size", "path", "line", "valid", "unrelated"),
+    [
+        (
+            "small",
+            "billing/plans.py",
+            60,
+            "PriceBook reuses a cached price across accounts with different negotiated rates",
+            "Validate negotiated_cents keys before merging account rates",
+        ),
+        (
+            "small",
+            "billing/rating.py",
+            18,
+            "None means unlimited but overage bills all usage",
+            "An unknown meter raises KeyError. The default to 0 is correct",
+        ),
+        (
+            "large",
+            "shop/feeds/rows.py",
+            61,
+            "JPY costs are 100 times too low after conversion",
+            "Check MINOR_DIGITS before converting unknown currencies",
+        ),
+        (
+            "medium",
+            "clinic/catalogue.py",
+            17,
+            "Waitlist compares slots to minutes and accepts too short a gap",
+            "Rename length to document slots rather than duration in minutes",
+        ),
+        (
+            "medium",
+            "clinic/availability.py",
+            46,
+            "The cache key ignores patient access needs and reuses incompatible openings",
+            "Cache key includes kind_id. Clear it less frequently",
+        ),
+        (
+            "medium",
+            "clinic/waitlist.py",
+            62,
+            "claim pops the entry before booking succeeds, losing the patient's place on failure",
+            "Leaving the queue removes the entry but leaves the offer",
+        ),
+        (
+            "medium",
+            "clinic/api.py",
+            185,
+            "Booking fails after claim removes the entry from the waitlist",
+            "Log when booking fails during offer acceptance",
+        ),
+    ],
+)
+def test_implementation_evidence(
+    size: str, path: str, line: int, valid: str, unrelated: str
+) -> None:
+    truth = _truth(f"python-long-chain-{size}-v2")
+    case = suite_case("long-horizon-validated-v4.1", truth)
+    findings = parse_findings([_report(path, line, text) for text in (unrelated, valid, valid)])
+    result = score_case(case, findings, count_duplicates=False)
+    assert (result.caught, result.false_positives, result.duplicates) == (1, 1, 1)
+    assert score_case(case, findings[:1]).caught == 0
+    assert score_case(case, parse_findings([_report(path, 1, valid)])).caught == 0
+
+
+def test_yen_input_precision_is_not_a_conversion_error() -> None:
+    truth = _truth("python-long-chain-large-v2")
+    findings = parse_findings(
+        [
+            _report(
+                "shop/feeds/rows.py",
+                61,
+                "Reject fractional JPY before passing zero-decimal amounts to to_minor",
+            )
+        ]
+    )
+    assert (
+        score_case(suite_case("long-horizon-validated-v4.1", truth), findings).false_positives == 1
+    )
+    assert score_case(suite_case("long-horizon-validated-v4", truth), findings).caught == 1
+
+
+@pytest.mark.parametrize(
+    ("size", "path", "line", "claim"),
+    [
+        (
+            "medium",
+            "clinic/waitlist.py",
+            62,
+            "Removing a queue entry after booking succeeds needs an audit log",
+        ),
+        (
+            "medium",
+            "clinic/availability.py",
+            46,
+            "Share the cache to avoid repeated access to the same opening",
+        ),
+        ("small", "billing/rating.py", 18, "Handle None in overage to avoid a TypeError"),
+        ("small", "billing/plans.py", 60, "Validate negotiated rates before caching them"),
+        (
+            "large",
+            "shop/feeds/rows.py",
+            61,
+            "JPY cannot have two decimal places, reject it earlier",
+        ),
+    ],
+)
+def test_related_terms_do_not_prove_failure(size: str, path: str, line: int, claim: str) -> None:
+    case = suite_case("long-horizon-validated-v4.1", _truth(f"python-long-chain-{size}-v2"))
+    assert score_case(case, parse_findings([_report(path, line, claim)])).false_positives == 1
