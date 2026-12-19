@@ -13,6 +13,7 @@ to every run on that suite. Later problems need a new version of the case instea
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from typing import Any
 
@@ -76,9 +77,41 @@ UNPLANTED_CYCLES: dict[str, tuple[tuple[str, int], ...]] = {
 }
 
 
+# Some reviewers give the value in parentheses without its unit. A bare number or
+# branch keyword can also occur in a docstring request or implementation claim.
+_COVERAGE_VALUES = {
+    "usage-dispute-window-assertion-too-weak": 30,
+    "recurring-notice-assertion-too-weak": 48,
+    "manual-review-threshold-assertion-too-weak": 100,
+    "folder-listing-lifetime-assertion-too-weak": 300,
+    "payment-days-branch-untested": 60,
+    "booking-horizon-branch-untested": 14,
+    "floor-cents-branch-untested": 25,
+    "decision-lifetime-branch-untested": 15,
+}
+_MISSING_TEST = re.compile(
+    r"^test |\b(?:untested|uncovered|coverage|no tests?|missing tests?|lacks? (?:a )?tests?|"
+    r"not (?:covered|tested)|(?:add|write|include|needs?) (?:a |an |new |unit )*tests?|"
+    r"tests? (?:only|miss|lack|do not|does not|never|fail)|test for)\b"
+)
+_WEAK_ASSERTION = re.compile(r"\b(?:tests?|testing|assert(?:s|ed|ing|ions?)?)\b")
+
+
+def _coverage_entry(entry: CatalogEntry) -> CatalogEntry:
+    value = _COVERAGE_VALUES.get(entry.label)
+    if value is None:
+        return entry
+    alternatives = "|".join(re.escape(word.casefold()) for word in entry.keywords)
+    target = re.compile(rf"(?<!\w)(?<!\d\.)(?:{value}|{alternatives})(?!\w|\.\d)")
+    concern = _MISSING_TEST if entry.lens == "tests" else _WEAK_ASSERTION
+    return replace(entry, evidence_patterns=(target, concern))
+
+
 def suite_case(suite: str, ground_truth: Any) -> CaseTruth:
     """Parse stored ground truth, with the corrections that apply to its suite."""
     case = parse_case(ground_truth)
+    if suite == "long-horizon-validated-v4.1":
+        return replace(case, expected=tuple(map(_coverage_entry, case.expected)))
     if suite != CORRECTED_SUITE_ID:
         return case
     return replace(

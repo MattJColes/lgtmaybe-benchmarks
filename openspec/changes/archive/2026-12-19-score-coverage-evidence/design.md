@@ -1,0 +1,1 @@
+Use the existing suite_case correction boundary. Require both target wording and a test concern in the title or body. Keep proximity and severity checks. Do not require a particular reporting lens, since multiple lenses can find the same defect.

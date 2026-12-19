@@ -141,3 +141,80 @@ def test_neutral_cycles_are_exactly_the_real_ones(size: str) -> None:
     }
 
     assert set(UNPLANTED_CYCLES.get(name, ())) == in_cycle
+
+
+def _coverage_score(size: str, lens: str, title: str, body: str = "") -> CaseScore:
+    truth = _truth(f"python-long-chain-{size}-v2")
+    case = suite_case("long-horizon-validated-v4.1", truth)
+    target = next(e for e in case.expected if e.lens == lens)
+    finding = {
+        "path": target.file,
+        "line": target.line,
+        "severity": "low",
+        "title": title,
+        "body": body,
+    }
+    return score_case(case, parse_findings([finding]))
+
+
+@pytest.mark.parametrize(
+    ("size", "title", "body"),
+    [
+        (
+            "small",
+            "Replace smoke test",
+            "The test checks for a positive value, not the correct value (30).",
+        ),
+        (
+            "medium",
+            "Test does not verify cancellation notice",
+            "It misses the actual values (48 and 24 hours).",
+        ),
+        ("large", "Assertion is too loose", "The upper bound allows 99 instead of 100."),
+        (
+            "xlarge",
+            "Assert the exact lifetime",
+            "The test should require `300`, not just a lower bound.",
+        ),
+    ],
+)
+def test_assertion_gaps_accept_expected_numbers_without_units(
+    size: str, title: str, body: str
+) -> None:
+    assert _coverage_score(size, "spec", title, body).caught == 1
+
+
+@pytest.mark.parametrize(
+    ("size", "title"),
+    [
+        ("small", "Add coverage for enterprise accounts"),
+        ("medium", "The new-patient branch is untested (14)"),
+        ("medium", "Test the new patient branch"),
+        ("large", "No test exercises clearance stock"),
+        ("xlarge", "Add test for guest decision lifetime"),
+    ],
+)
+def test_untested_branch_needs_a_coverage_claim(size: str, title: str) -> None:
+    assert _coverage_score(size, "tests", title).caught == 1
+
+
+@pytest.mark.parametrize(
+    ("size", "lens", "title"),
+    [
+        ("small", "tests", "Document the enterprise parameter"),
+        ("small", "tests", "Document the enterprise parameter as shown in tests"),
+        ("medium", "tests", "Add tests for the 114-day limit"),
+        ("xlarge", "tests", "Add tests covering the 150-second limit"),
+        ("xlarge", "tests", "Add tests covering a 15.5-second limit"),
+        ("medium", "tests", "booking_horizon does not return 14 days for new patients"),
+        ("large", "tests", "Clearance stock should cost 25 cents"),
+        ("xlarge", "tests", "Guest parameter breaks the spec"),
+        ("small", "spec", "Smoke test should require 300 days"),
+        ("medium", "spec", "Update docs to say 48 hours"),
+        ("large", "spec", "Add more tests"),
+        ("xlarge", "spec", "Document the 300-second limit"),
+    ],
+)
+def test_wrong_value_or_unrelated_finding_remains_noise(size: str, lens: str, title: str) -> None:
+    score = _coverage_score(size, lens, title)
+    assert (score.caught, score.false_positives) == (0, 1)
