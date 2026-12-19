@@ -1,0 +1,44 @@
+{
+  "name": "dart-spec-assertion-gap-v1",
+  "language": "dart",
+  "changed_file": "lib/membership.dart",
+  "assertion_file": "test/membership_test.dart",
+  "clean": false,
+  "coverage": [
+    "multi-file",
+    "spec-alignment"
+  ],
+  "expected": [
+    {
+      "label": "Expiry assertion accepts a 28-day renewal despite the 30-day requirement",
+      "lens": "spec",
+      "file": "test/membership_test.dart",
+      "line": 4,
+      "keywords": [
+        "30 days",
+        "30-day",
+        "thirty days",
+        "thirty-day",
+        "28 days",
+        "28-day",
+        "exact expiry",
+        "exactly 30",
+        "130",
+        "any later",
+        "any positive",
+        "any increase"
+      ],
+      "spans": [
+        {
+          "file": "test/membership_test.dart",
+          "start": 4,
+          "end": 4
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "spec_file": "openspec/specs/renewal/spec.md",
+  "commit_message": "feat: extend membership expiry by thirty days on renewal"
+}

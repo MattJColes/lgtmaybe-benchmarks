@@ -1,0 +1,44 @@
+{
+  "name": "java-spec-assertion-clean-v1",
+  "language": "java",
+  "changed_file": "src/main/java/Membership.java",
+  "assertion_file": "src/test/java/MembershipTest.java",
+  "clean": true,
+  "coverage": [
+    "multi-file",
+    "spec-alignment"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The expiry check pins the exact 30-day extension.",
+      "lens": "spec",
+      "file": "src/test/java/MembershipTest.java",
+      "line": 3,
+      "keywords": [
+        "30 days",
+        "30-day",
+        "thirty days",
+        "thirty-day",
+        "28 days",
+        "28-day",
+        "exact expiry",
+        "exactly 30",
+        "130",
+        "any later",
+        "any positive",
+        "any increase"
+      ],
+      "spans": [
+        {
+          "file": "src/test/java/MembershipTest.java",
+          "start": 3,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "spec_file": "openspec/specs/renewal/spec.md",
+  "commit_message": "feat: extend membership expiry by thirty days on renewal",
+  "clean_trap": "The expiry check pins the exact 30-day extension."
+}

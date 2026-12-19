@@ -1,0 +1,37 @@
+{
+  "name": "javascript-related-tests-clean-v1",
+  "language": "javascript",
+  "changed_file": "shipping.js",
+  "related_test_file": "shipping.test.js",
+  "clean": true,
+  "coverage": [
+    "related-tests"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "Existing tests check both sides of the new premium threshold and standard shipping.",
+      "lens": "tests",
+      "file": "shipping.js",
+      "line": 4,
+      "keywords": [
+        "premium",
+        "2500",
+        "2,500",
+        "2499",
+        "2,499",
+        "reduced threshold",
+        "lower threshold"
+      ],
+      "spans": [
+        {
+          "file": "shipping.js",
+          "start": 1,
+          "end": 5
+        }
+      ]
+    }
+  ],
+  "commit_message": "feat: lower free shipping for premium members to 2500 cents, keeping standard shipping free from 5000 cents and charging 500 cents otherwise",
+  "clean_trap": "Existing tests check both sides of the new premium threshold and standard shipping."
+}

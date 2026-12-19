@@ -1,0 +1,1 @@
+Use the installed reviewer against two-commit repositories. Verify evidence in the actual prompts before trials. Preserve equal weight per language and lens by averaging within each cell. Keep implementation recall independent of test findings. Retain earlier leaderboards for comparison within each version.

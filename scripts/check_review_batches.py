@@ -16,8 +16,8 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from lgtmaybe_bench.corpus import CorpusCase, load_suite
-from lgtmaybe_bench.profiles import LONG_HORIZON_PROFILE_ID, get_profile
+from lgtmaybe_bench.corpus import CorpusCase, load_suite, missing_evidence
+from lgtmaybe_bench.profiles import CANONICAL_PROFILE_ID, LONG_HORIZON_PROFILE_ID, get_profile
 from lgtmaybe_bench.runner import RunConfig, build_case_repo, run_review
 from lgtmaybe_bench.scoring import Span
 
@@ -67,10 +67,10 @@ def shows(prompt: str, changed: Path, span: Span) -> bool:
     return all(line in shown for line in lines[span.start - 1 : span.end])
 
 
-def check_case(case: CorpusCase, api_base: str) -> list[str]:
+def check_case(case: CorpusCase, api_base: str, profile_id: str) -> list[str]:
     """Review one case and return the labels no single prompt shows whole."""
     Recorder.prompts = []
-    profile = get_profile(LONG_HORIZON_PROFILE_ID)
+    profile = get_profile(profile_id)
     config = RunConfig(
         provider="openai-compatible",
         model="stand-in",
@@ -93,7 +93,7 @@ def check_case(case: CorpusCase, api_base: str) -> list[str]:
     batches = {call.batch for call in observation.calls}
     print(f"{case.truth.name}: {len(batches)} batch(es), {len(Recorder.prompts)} prompts")
     changed = case.path / "changed"
-    return [
+    return missing_evidence(case, Recorder.prompts) + [
         entry.label
         for entry in case.truth.expected
         if not any(all(shows(p, changed, s) for s in entry.spans) for p in Recorder.prompts)
@@ -105,8 +105,14 @@ def main() -> int:
     server = ThreadingHTTPServer(("127.0.0.1", 0), Recorder)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     split = 0
-    for case in load_suite(ROOT / "corpus", sys.argv[1]).cases:
-        missing = check_case(case, f"http://127.0.0.1:{server.server_port}/v1")
+    suite = load_suite(ROOT / "corpus", sys.argv[1])
+    breadth = suite.id.startswith("breadth")
+    profile_id = CANONICAL_PROFILE_ID if breadth else LONG_HORIZON_PROFILE_ID
+    for case in suite.cases:
+        # Only the new pairs have evidence metadata. Legacy sibling sites are off-diff.
+        if breadth and not ("related_test_file" in case.raw or "spec_file" in case.raw):
+            continue
+        missing = check_case(case, f"http://127.0.0.1:{server.server_port}/v1", profile_id)
         split += len(missing)
         for label in missing:
             print(f"  not shown whole in any one prompt: {label}")

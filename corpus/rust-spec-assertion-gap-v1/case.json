@@ -1,0 +1,44 @@
+{
+  "name": "rust-spec-assertion-gap-v1",
+  "language": "rust",
+  "changed_file": "src/lib.rs",
+  "assertion_file": "tests/membership.rs",
+  "clean": false,
+  "coverage": [
+    "multi-file",
+    "spec-alignment"
+  ],
+  "expected": [
+    {
+      "label": "Expiry assertion accepts a 28-day renewal despite the 30-day requirement",
+      "lens": "spec",
+      "file": "tests/membership.rs",
+      "line": 5,
+      "keywords": [
+        "30 days",
+        "30-day",
+        "thirty days",
+        "thirty-day",
+        "28 days",
+        "28-day",
+        "exact expiry",
+        "exactly 30",
+        "130",
+        "any later",
+        "any positive",
+        "any increase"
+      ],
+      "spans": [
+        {
+          "file": "tests/membership.rs",
+          "start": 5,
+          "end": 5
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "spec_file": "openspec/specs/renewal/spec.md",
+  "commit_message": "feat: extend membership expiry by thirty days on renewal"
+}

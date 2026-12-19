@@ -222,7 +222,7 @@ def test_cli_defaults_and_repeatable_cases() -> None:
         ["run", "--provider", "ollama", "--model", "qwen", "--case", "a", "--case", "b"]
     )
 
-    assert args.suite == "breadth-validated-v3"
+    assert args.suite == "breadth-validated-v3.1"
     assert args.profile == "canonical-breadth"
     assert args.repeats is None
     assert args.preset is None
@@ -1730,3 +1730,21 @@ def test_output_cannot_be_the_published_results_directory(tmp_path: Path) -> Non
 
     with pytest.raises(ValueError, match="outside results/raw"):
         execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+
+
+@pytest.mark.parametrize(
+    "suite,profile,case",
+    [
+        ("breadth-validated-v3.1", "canonical-breadth", "python-related-tests-gap-v1"),
+        ("long-horizon-validated-v4.1", "canonical-long-horizon", "python-long-chain-small-v2"),
+    ],
+)
+def test_coverage_reviews_require_assertion_aware_release(
+    tmp_path: Path, suite: str, profile: str, case: str
+) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True)
+    args = _full_corpus_args(suite, profile)
+    args.case = [case]
+    with pytest.raises(ValueError, match="4.2.0"):
+        execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+    assert _reviews(tmp_path) == 0

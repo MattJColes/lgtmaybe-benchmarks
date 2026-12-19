@@ -41,7 +41,16 @@ LANGUAGES = {
 CORE_LANGUAGES = frozenset({"python", "typescript", "javascript", "rust", "dart", "java", "go"})
 CROSS_CUTTING = frozenset({"github-actions", "terraform"})
 TEN_LENSES = frozenset(LENSES - {"architecture", "feature-completeness"})
-_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 6: "six", 7: "seven"}
+_COUNT_WORDS = {
+    1: "one",
+    2: "two",
+    3: "three",
+    4: "four",
+    6: "six",
+    7: "seven",
+    9: "nine",
+    11: "eleven",
+}
 
 
 FEATURE_COMPLETENESS = "feature-completeness"
@@ -125,6 +134,9 @@ class BreadthShape:
     # Language/lens cells the suite cannot measure; an entry in one is an error.
     exempt_cells: frozenset[tuple[str, str]] = frozenset()
 
+    case_overrides: Mapping[str, int] = field(default_factory=dict)
+    paired_cells: frozenset[tuple[str, str]] = frozenset()
+
     def clean_for(self, language: str) -> int:
         return self.clean_overrides.get(language, self.clean_per_language)
 
@@ -145,6 +157,20 @@ BREADTH_SHAPES = {
     "breadth-validated-v2": _ALL_LENS_SHAPE,
     # v3 hardens the saturated lenses' cases and keeps v2's matrix.
     "breadth-validated-v3": _ALL_LENS_SHAPE,
+    "breadth-validated-v3.1": BreadthShape(
+        79,
+        11,
+        4,
+        frozenset(LENSES),
+        exempt_cells=_ALL_LENS_SHAPE.exempt_cells,
+        case_overrides={"dart": 9},
+        paired_cells=frozenset(
+            (language, lens)
+            for language in CORE_LANGUAGES
+            for lens in ("spec", "tests")
+            if (language, lens) != ("dart", "tests")
+        ),
+    ),
 }
 
 
@@ -322,9 +348,10 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
         has_single_file |= "multi-file" not in raw_tags
 
     for language in sorted(CORE_LANGUAGES):
-        if cases_by_language[language] != shape.cases_per_language:
+        required = shape.case_overrides.get(language, shape.cases_per_language)
+        if cases_by_language[language] != required:
             raise ValueError(
-                f"breadth requires {_COUNT_WORDS[shape.cases_per_language]} {language} cases, "
+                f"breadth requires {_COUNT_WORDS[required]} {language} cases, "
                 f"found {cases_by_language[language]}"
             )
         if clean_by_language[language] != shape.clean_for(language):
@@ -341,9 +368,10 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
             if (language, lens) in shape.exempt_cells:
                 continue
             count = cells[(language, lens)]
-            if count > 1:
+            expected = 2 if (language, lens) in shape.paired_cells else 1
+            if count > expected:
                 raise ValueError(f"duplicate language/lens cell: {language}/{lens}")
-            if count == 0:
+            if count < expected:
                 raise ValueError(f"missing language/lens cell: {language}/{lens}")
     if "multi-file" not in coverage_tags:
         raise ValueError("breadth requires multi-file coverage")
@@ -351,12 +379,48 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
         raise ValueError("breadth requires documented large-diff coverage")
 
     return MatrixCoverage(
-        language_lens_cells=sum(cells.values()),
+        language_lens_cells=len(cells),
         clean_language_cases=sum(clean_by_language[language] for language in CORE_LANGUAGES),
         cross_cutting_cases=sum(cases_by_language[technology] for technology in CROSS_CUTTING),
-        has_spec_cases=all(cells[(language, "spec")] == 1 for language in CORE_LANGUAGES),
-        has_test_cases=all(cells[(language, "tests")] == 1 for language in CORE_LANGUAGES),
+        has_spec_cases=all(cells[(language, "spec")] >= 1 for language in CORE_LANGUAGES),
+        has_test_cases=all(cells[(language, "tests")] >= 1 for language in CORE_LANGUAGES),
         has_single_file=has_single_file,
         has_multi_file="multi-file" in coverage_tags,
         has_large_diff="large-diff" in coverage_tags,
     )
+
+
+def missing_evidence(case: CorpusCase, prompts: list[str]) -> list[str]:
+    """Require the full evidence block alongside its changed file, including controls."""
+    missing = []
+    for family, evidence, target in (
+        ("SPEC", "spec_file", "assertion_file"),
+        ("TESTS", "related_test_file", "branch_file"),
+    ):
+        path = case.raw.get(evidence)
+        if not path:
+            continue
+        target_path = case.raw.get(target, case.truth.changed_file)
+        text = (case.path / "changed" / path).read_text(encoding="utf-8").strip()
+        source = (case.path / "changed" / target_path).read_text(encoding="utf-8").splitlines()
+        targets = {
+            "+" + source[entry.line - 1]
+            for entry in (*case.truth.expected, *case.truth.forbidden)
+            if entry.file == target_path and entry.lens == family.lower()
+        }
+        for prompt in prompts:
+            _, header, diff = prompt.partition(f"+++ b/{target_path}\n")
+            section = diff.partition("\n+++ b/")[0]
+            _, start, rest = prompt.partition(f"==={family}_START===")
+            block, end, _ = rest.partition(f"==={family}_END===")
+            if (
+                start
+                and end
+                and f"--- {path} ---\n{text}" in block
+                and header
+                and targets.issubset(section.splitlines())
+            ):
+                break
+        else:
+            missing.append(f"{family} evidence {path} alongside {target_path}")
+    return missing

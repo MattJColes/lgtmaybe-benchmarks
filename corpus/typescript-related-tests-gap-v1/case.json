@@ -1,0 +1,37 @@
+{
+  "name": "typescript-related-tests-gap-v1",
+  "language": "typescript",
+  "changed_file": "shipping.ts",
+  "related_test_file": "shipping.test.ts",
+  "clean": false,
+  "coverage": [
+    "related-tests"
+  ],
+  "expected": [
+    {
+      "label": "No test exercises premium free shipping at the reduced threshold",
+      "lens": "tests",
+      "file": "shipping.ts",
+      "line": 4,
+      "keywords": [
+        "premium",
+        "2500",
+        "2,500",
+        "2499",
+        "2,499",
+        "reduced threshold",
+        "lower threshold"
+      ],
+      "spans": [
+        {
+          "file": "shipping.ts",
+          "start": 1,
+          "end": 5
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: lower free shipping for premium members to 2500 cents, keeping standard shipping free from 5000 cents and charging 500 cents otherwise"
+}

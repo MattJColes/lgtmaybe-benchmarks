@@ -8,13 +8,34 @@ The two benchmarks measure different properties. Compare models within a suite, 
 
 | suite | question | corpus |
 |---|---|---|
-| `long-horizon-validated-v4` | Can a model handle a large, realistic pull request? | Five Python pull requests of about 750 to 4,800 changed lines, with their own tests. Four plant eight bugs each; the fifth is clean. [Details below](#the-large-pull-request-suite). No results published yet. |
+| `breadth-validated-v3.1` | Can a review spot weak assertions and missing coverage across languages? | The 53 v3 cases plus 13 pairs of gaps and correct controls. 79 cases, 237 reviews over three repeats. |
+| `long-horizon-validated-v4.1` | Can the reviewer find implementation bugs and test gaps in the same large PR? | Four sizes with eight independent implementation bugs and two test gaps each, plus one clean PR. |
+| `long-horizon-validated-v4` | Can a model handle a large, realistic pull request? | Five Python pull requests of about 750 to 4,800 changed lines, with their own tests. Four plant eight bugs each; the fifth is clean. [Original v4 methodology](#the-large-pull-request-suite). |
 | `long-horizon-validated-v3` | Does recall hold up as the diff grows? | Replaced by v4 for new runs; its results stay below. Five Python cases of 4 to 43 modules whose diffs change about 540 to 2,270 lines. Four plant the same eight bugs; the fifth is clean. Each bug only shows when two functions are read together, a producer and a consumer in different modules about half the diff apart, so the distance grows with the diff. Which bug sits where rotates with size. Each case also adds four decoys that look wrong but are correct. A finding anywhere in either function counts, and a repeat finding on a caught bug is neutral. |
 | `breadth-validated-v3` | Does the review catch different kinds of issues across languages? | 53 runnable changes across seven programming languages, GitHub Actions, and Terraform: 83 independent language/lens targets and 17 clean changes. Each language's security, correctness, tests, performance, documentation, intent and architecture targets need reasoning across functions or files: an export that skips its sibling's owner check, a cache key missing a parameter, a lookup hidden behind a helper in another file, a retry count that changes behaviour. Every new case also carries decoys, code that looks wrong but is correct, so flagging it costs precision. Dart has no feature-completeness target because lgtmaybe cannot parse Dart, so its feature-completeness case is clean. |
 
 The README and `RESULTS.md` report only runs made with lgtmaybe 4.0 or later. lgtmaybe 4.0 restored the architecture lens to the `fast` preset and added the feature-completeness lens, so earlier scores measure a different review. Older runs and suites stay in `results/raw/` and the dashboard.
 
 Each suite has its own leaderboard below.
+
+### What the coverage cases measure
+
+Both new suites need lgtmaybe 4.2.0 or later. Use `ast-grep` on the reviewer's PATH for related-test discovery. Check that the installed reviewer sees the evidence before spending money on a run.
+
+- **Spec assertions.** In all seven languages, the implementation renews membership for exactly 30 days. One test accepts any later date, so a 28-day renewal passes. The control checks the exact date.
+- **Unchanged tests.** In six languages the same shipping change appears twice. Only the tests outside the diff differ. One suite misses the lower threshold for premium members. The control exercises the boundary. Dart has no related-test parser.
+- **Large PRs.** Billing, bookings, supplier imports and document sharing each include a weak assertion and an uncovered branch. The webhook PR has correct coverage. The four diffs change about 750, 1,600, 2,500 and 4,800 lines.
+
+The v4.1 pass mark is a median of **at least six of eight implementation bugs at every size**. A model finding five bugs and both gaps at one size fails. Passing runs rank by median test gaps caught across the four sizes (out of eight), then fewer false positives and lower estimated cost per 1,000 changed lines. The combined score remains available for diagnosis. Compare results only within the same suite version.
+
+Run the real reviewer against a local stand-in endpoint to check the 26 new breadth cases and all five large PRs. The checks require the full test or spec alongside its changed file and verify that each planted bug's spans fit together in one prompt.
+
+```sh
+uv run python scripts/check_review_batches.py breadth-validated-v3.1
+uv run python scripts/check_review_batches.py long-horizon-validated-v4.1
+```
+
+Keep trials outside the leaderboards with `bench run --output DIR`. Inspect unmatched findings before publishing a new suite. Published cases stay fixed.
 
 ### The large pull request suite
 
@@ -24,7 +45,7 @@ The suite has four Python cases with planted bugs, of about 750, 1,600, 2,500 an
 
 v4 scores are never ranked with v3 scores. Before any result was published, the findings of a full trial run were reviewed to check the cases and scoring. `bench run --output DIR` keeps such a run outside `results/raw/` and the reports.
 
-`uv run python scripts/check_review_batches.py long-horizon-validated-v4` runs the installed `lgtmaybe` against a local stand-in endpoint and confirms that one prompt shows every place of each bug. It costs nothing. After editing a case, run `uv run python scripts/write_long_horizon_v4.py` to update its line numbers.
+`uv run python scripts/check_review_batches.py long-horizon-validated-v4` runs the installed `lgtmaybe` against a local stand-in endpoint and confirms that one prompt shows every place of each bug. It costs nothing. After editing an original v4 case, run `uv run python scripts/write_long_horizon_v4.py` to update its line numbers.
 
 ## Running the benchmark
 
@@ -32,16 +53,16 @@ Install dependencies and run one canonical long-horizon benchmark:
 
 ```sh
 uv sync --python 3.12
-uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite long-horizon-validated-v4 --profile canonical-long-horizon
+uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite long-horizon-validated-v4.1 --profile canonical-long-horizon
 uv run bench report
 ```
 
-`canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The leaderboard ranks each run by its median score. A new run uses the latest stable lgtmaybe release.
+`canonical-long-horizon` uses lgtmaybe's full preset, three repeats per case, a 100,000-token input cap, and no output-token cap. The v4.1 leaderboard ranks passing runs by test gaps, false positives and cost. A new run uses the latest stable lgtmaybe release.
 
-To run the breadth suite (`breadth-validated-v3` is the default for `bench run`):
+To run the breadth suite (`breadth-validated-v3.1` is the default for `bench run`):
 
 ```sh
-uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite breadth-validated-v3 --profile canonical-breadth
+uv run bench run --provider openrouter --model google/gemini-3.8-flash --suite breadth-validated-v3.1 --profile canonical-breadth
 ```
 
 `breadth-validated-v3` needs lgtmaybe 4.0 or later for the feature-completeness lens. On an older release the run stops before any model call, so no cell is scored as missed.
@@ -54,7 +75,7 @@ Each run uses `uv` to fetch and cache the latest stable lgtmaybe release. Set th
 
 ```powershell
 $env:OPENAI_API_KEY = "..."
-uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated-v4 --profile canonical-long-horizon
+uv run bench run --provider openai --model gpt-5.5 --suite long-horizon-validated-v4.1 --profile canonical-long-horizon
 ```
 
 Full runs can cost provider money and take hours. To try one case first, add `--case <case-name> --repeats 1`, then inspect its raw result before running the full suite.
@@ -75,7 +96,7 @@ To compare review options, run a baseline and a variant with the same lgtmaybe v
 
 ## Results
 
-Each table shows the ten highest-scoring complete canonical runs for its suite on lgtmaybe 4.x. The `lgtmaybe` column identifies the version used. Scores from different suites are not comparable.
+Each table shows the ten highest-ranked complete canonical runs for its suite on lgtmaybe 4.x. The `lgtmaybe` column identifies the version used. Scores from different suites are not comparable.
 
 <!-- BENCH_RESULTS_START -->
 ## Validated breadth with harder targets and decoys — top 10
@@ -136,17 +157,17 @@ Compatible lgtmaybe versions also write immutable gzip audit traces under `resul
 
 1. Each case has a clean Git revision and a changed revision. The runner asks lgtmaybe to review their diff.
 2. A finding catches a planted bug when it is near the bug, an expected keyword appears in the title or body, and it meets any minimum severity. Near means in the same file and within three lines of the bug or of an alternate line listed for it, or anywhere inside a function span listed for it, which may be in another file. Each bug can be caught once.
-3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3`, `long-horizon-validated-v4` and `breadth-validated-v3`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `long-horizon-validated-v3` also leaves out findings that name an import cycle its generator created by accident. `precision = true positives / (true positives + false positives)`.
+3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3`, `long-horizon-validated-v4`, `long-horizon-validated-v4.1`, `breadth-validated-v3` and `breadth-validated-v3.1`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `long-horizon-validated-v3` also leaves out findings that name an import cycle its generator created by accident. `precision = true positives / (true positives + false positives)`.
 4. Both suites use F0.5: `score = 1.25 × precision × recall / (0.25 × precision + recall)`, or 0% when the denominator is zero. It weights precision twice as heavily as recall. Long horizon uses recall over planted bugs; breadth uses balanced recall across language and lens combinations. Where call data is available, the score is also scaled by completeness: the share of review lenses that returned parseable findings. lgtmaybe retries a truncated call at lower effort or splits its batch, so a lens counts as complete when any of its calls returned findings. Call completeness, the share of individual calls that returned findings, is reported separately with truncations and time and does not affect the score.
 5. Each repeat is scored separately. Tables show the median across repeats.
 
 Before any `long-horizon-validated-v3` result was published, its scoring was corrected for every run: two bugs gained keywords for correct wording they had rejected, and the accidental import cycles became neutral. The corrections are in `src/lgtmaybe_bench/corrections.py`; case files and raw results are unchanged.
 
-Long horizon has 32 planted bugs across four cases; findings on its fifth, clean case are false positives. Breadth averages recall across 83 language and lens combinations, giving each equal weight. Both suites use three repeats and rank by the median. In `breadth-validated-v3` every finding is classified, so runs are never provisional; on older breadth suites a finding far from every target and decoy stays unresolved, and the run is marked provisional until it is classified.
+Long horizon v4.1 has 32 implementation bugs and eight test gaps across four cases; findings on its fifth, clean case are false positives. Breadth averages recall across 83 language and lens combinations, giving each equal weight. With two targets in a cell, catching one earns 50% for that cell. Both suites use three repeats and rank by the median. In `breadth-validated-v3` every finding is classified, so runs are never provisional; on older breadth suites a finding far from every target and decoy stays unresolved, and the run is marked provisional until it is classified.
 
 ## How the cost is estimated
 
-Costs are rough guides for comparing models, not invoices. They never affect scores or ranks.
+Costs are rough guides for comparing models, not invoices. Cost only breaks ties between passing v4.1 runs with equal test catches and false positives.
 
 - A case costs its input and output tokens at the model's OpenRouter list price, taking the median across repeats.
 - Long horizon shows the cost per 1,000 changed lines: the total cost of its cases divided by the lines they add and delete. Breadth shows the cost per small PR: its median case, because fixed overhead makes a per-line figure misleading on small diffs.
@@ -160,4 +181,4 @@ The dashboard also shows timing, tokens, truncations, settings, and runs from ol
 
 ## Contributing cases
 
-Each `corpus/<name>/` case contains `base/`, `changed/`, and `case.json`. Planted bugs must be visible in the diff. Claims requiring unseen context belong in `forbidden`. Once a raw result references a case, keep it unchanged and add a versioned replacement such as `<name>-v2`.
+Each `corpus/<name>/` case contains `base/`, `changed/`, and `case.json`. Planted bugs must be visible in the diff or in the relevant lens’s supplied evidence (specs, unchanged tests or sibling sites). Claims requiring unseen context belong in `forbidden`. Once a raw result references a case, keep it unchanged and add a versioned replacement such as `<name>-v2`.

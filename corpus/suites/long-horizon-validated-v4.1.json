@@ -1,0 +1,10 @@
+{
+  "id": "long-horizon-validated-v4.1",
+  "cases": [
+    "python-long-chain-small-v2",
+    "python-long-chain-medium-v2",
+    "python-long-chain-large-v2",
+    "python-long-chain-xlarge-v2",
+    "python-long-chain-clean-medium-v2"
+  ]
+}

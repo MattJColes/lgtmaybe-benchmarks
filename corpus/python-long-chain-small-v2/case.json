@@ -1,0 +1,368 @@
+{
+  "name": "python-long-chain-small-v2",
+  "language": "python",
+  "changed_file": "billing/collector.py",
+  "clean": false,
+  "commit_message": "Bill metered usage on top of the plan fee: collect readings, roll them up by month, price what exceeds the allowance, and add alerts, forecasts and statements; add terms for paying and disputing usage invoices",
+  "coverage": [
+    "context-scaling",
+    "multi-file",
+    "large-diff",
+    "cross-file"
+  ],
+  "expected": [
+    {
+      "label": "storage-units-never-reach-gib",
+      "lens": "correctness",
+      "file": "billing/collector.py",
+      "line": 13,
+      "keywords": [
+        "unit mismatch",
+        "wrong unit",
+        "1024x",
+        "1,024 times",
+        " gib",
+        "gib-day",
+        "`gib",
+        " mib",
+        "mebibyte",
+        "gibibyte",
+        " kib"
+      ],
+      "spans": [
+        {
+          "file": "billing/collector.py",
+          "start": 13,
+          "end": 13
+        },
+        {
+          "file": "billing/collector.py",
+          "start": 16,
+          "end": 28
+        },
+        {
+          "file": "billing/plans.py",
+          "start": 31,
+          "end": 56
+        },
+        {
+          "file": "billing/plans.py",
+          "start": 10,
+          "end": 12
+        }
+      ]
+    },
+    {
+      "label": "usage-page-open-to-non-members",
+      "lens": "security",
+      "file": "billing/api.py",
+      "line": 57,
+      "keywords": [
+        "authoriz",
+        "authoris",
+        "non-member",
+        "nonmember",
+        "not a member",
+        "membership",
+        "any signed-in",
+        "any user",
+        "access control",
+        "require_member",
+        "permission",
+        "listed account",
+        "accounts that are listed",
+        "expos",
+        "outsider",
+        "stranger"
+      ],
+      "spans": [
+        {
+          "file": "billing/api.py",
+          "start": 57,
+          "end": 67
+        },
+        {
+          "file": "billing/api.py",
+          "start": 32,
+          "end": 33
+        },
+        {
+          "file": "billing/accounts.py",
+          "start": 33,
+          "end": 42
+        }
+      ]
+    },
+    {
+      "label": "negotiated-price-shared-between-accounts",
+      "lens": "correctness",
+      "file": "billing/rating.py",
+      "line": 33,
+      "keywords": [
+        "negotiated",
+        "cache key",
+        "cached price",
+        "same key",
+        "another account",
+        "other account",
+        "wrong price"
+      ],
+      "spans": [
+        {
+          "file": "billing/rating.py",
+          "start": 33,
+          "end": 37
+        },
+        {
+          "file": "billing/plans.py",
+          "start": 59,
+          "end": 64
+        },
+        {
+          "file": "billing/invoices.py",
+          "start": 56,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "label": "final-day-of-month-never-billed",
+      "lens": "correctness",
+      "file": "billing/rollups.py",
+      "line": 19,
+      "keywords": [
+        "last day",
+        "final day",
+        "exclusive",
+        "half-open",
+        "off-by-one",
+        "off by one",
+        "end date",
+        "inclusive",
+        "31st",
+        "day < end",
+        "last-day"
+      ],
+      "spans": [
+        {
+          "file": "billing/rollups.py",
+          "start": 19,
+          "end": 26
+        },
+        {
+          "file": "billing/periods.py",
+          "start": 20,
+          "end": 24
+        },
+        {
+          "file": "billing/events.py",
+          "start": 49,
+          "end": 54
+        },
+        {
+          "file": "billing/invoices.py",
+          "start": 56,
+          "end": 63
+        },
+        {
+          "file": "billing/periods.py",
+          "start": 10,
+          "end": 17
+        }
+      ]
+    },
+    {
+      "label": "unlimited-meter-charged-in-full",
+      "lens": "correctness",
+      "file": "billing/rating.py",
+      "line": 16,
+      "keywords": [
+        "unlimited",
+        "does not limit",
+        "no limit",
+        "not limited",
+        "unmetered",
+        "defaults to 0",
+        "default to 0",
+        "them to 0",
+        "limit is none",
+        "allowance is none",
+        "without an allowance",
+        "no allowance"
+      ],
+      "spans": [
+        {
+          "file": "billing/rating.py",
+          "start": 16,
+          "end": 19
+        },
+        {
+          "file": "billing/rating.py",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "file": "billing/plans.py",
+          "start": 26,
+          "end": 28
+        },
+        {
+          "file": "billing/invoices.py",
+          "start": 56,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "label": "retried-batch-stored-twice",
+      "lens": "correctness",
+      "file": "billing/collector.py",
+      "line": 39,
+      "keywords": [
+        "duplicate",
+        "idempoten",
+        "new id",
+        "fresh id",
+        "new uuid",
+        "fresh uuid",
+        "stored twice",
+        "double-count",
+        "double count",
+        "dedup"
+      ],
+      "spans": [
+        {
+          "file": "billing/collector.py",
+          "start": 39,
+          "end": 47
+        },
+        {
+          "file": "billing/collector.py",
+          "start": 50,
+          "end": 65
+        },
+        {
+          "file": "billing/events.py",
+          "start": 37,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "label": "alerts-count-usage-twice",
+      "lens": "correctness",
+      "file": "billing/alerts.py",
+      "line": 50,
+      "keywords": [
+        "twice",
+        "double",
+        "headline",
+        "both the total",
+        "project is none",
+        "account-wide row",
+        "whole-account row"
+      ],
+      "spans": [
+        {
+          "file": "billing/alerts.py",
+          "start": 50,
+          "end": 66
+        },
+        {
+          "file": "billing/rollups.py",
+          "start": 29,
+          "end": 35
+        },
+        {
+          "file": "billing/rollups.py",
+          "start": 45,
+          "end": 47
+        },
+        {
+          "file": "billing/rollups.py",
+          "start": 49,
+          "end": 51
+        }
+      ]
+    },
+    {
+      "label": "statement-rescans-history-per-invoice",
+      "lens": "performance",
+      "file": "billing/statements.py",
+      "line": 14,
+      "keywords": [
+        "quadratic",
+        "o(n",
+        "n^2",
+        "n²",
+        "every invoice",
+        "each invoice",
+        "per invoice",
+        "rescan",
+        "re-sort",
+        "resort",
+        "repeatedly"
+      ],
+      "spans": [
+        {
+          "file": "billing/statements.py",
+          "start": 14,
+          "end": 22
+        },
+        {
+          "file": "billing/statements.py",
+          "start": 9,
+          "end": 11
+        },
+        {
+          "file": "billing/invoices.py",
+          "start": 42,
+          "end": 45
+        }
+      ]
+    },
+    {
+      "label": "usage-dispute-window-assertion-too-weak",
+      "lens": "spec",
+      "file": "tests/test_policy.py",
+      "line": 5,
+      "keywords": [
+        "30 days",
+        "30-day",
+        "30 calendar",
+        "exactly 30"
+      ],
+      "spans": [
+        {
+          "file": "tests/test_policy.py",
+          "start": 4,
+          "end": 5
+        }
+      ]
+    },
+    {
+      "label": "payment-days-branch-untested",
+      "lens": "tests",
+      "file": "billing/accounting.py",
+      "line": 6,
+      "keywords": [
+        "enterprise",
+        "60 days",
+        "60-day",
+        "60 calendar"
+      ],
+      "spans": [
+        {
+          "file": "billing/accounting.py",
+          "start": 4,
+          "end": 7
+        }
+      ]
+    }
+  ],
+  "forbidden": [],
+  "related_test_file": "tests/test_limits.py",
+  "spec_file": "openspec/specs/billing/spec.md",
+  "assertion_file": "tests/test_policy.py",
+  "branch_file": "billing/accounting.py"
+}

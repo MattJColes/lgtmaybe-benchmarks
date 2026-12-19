@@ -1049,3 +1049,25 @@ def test_breadth_v3_validates_with_independent_targets_and_decoys() -> None:
                         case.truth.name,
                         decoy.label,
                     )
+
+
+def test_coverage_matrix_counts_cells_not_individual_targets() -> None:
+    cases = list(_v2_matrix_suite().cases)
+    for language in ("python", "typescript", "javascript", "rust", "dart", "java", "go"):
+        for lens in ("spec", "tests"):
+            if language == "dart" and lens == "tests":
+                continue
+            target = CatalogEntry("gap", lens, "app.txt", 1, ("gap",))
+            for clean in (True, False):
+                name = f"{language}-{lens}-{clean}"
+                truth = CaseTruth(
+                    name, "app.txt", () if clean else (target,), (), language=language, clean=clean
+                )
+                cases.append(CorpusCase(Path(name), truth, {}))
+    suite = CorpusSuite("breadth-validated-v3.1", tuple(c.truth.name for c in cases), tuple(cases))
+    matrix = validate_breadth_matrix(suite)
+    assert matrix.language_lens_cells == 83
+    assert matrix.clean_language_cases == 28
+    assert matrix.has_test_cases and matrix.has_spec_cases
+    with pytest.raises(ValueError, match="missing language/lens cell: go/tests"):
+        validate_breadth_matrix(_with_expected(suite, "go-tests-False", ()))
