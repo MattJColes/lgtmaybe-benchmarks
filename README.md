@@ -129,15 +129,15 @@ Complete `long-horizon-validated-v3` runs using `canonical-long-horizon`, ranked
 | 2026-12-15 | openrouter | google/gemini-4-neon | lgtmaybe 4.1.0 | 100.0% | $2.94 (best value) | 100.0% | 100.0% | 100.0% | 32 | 0 |
 | 2026-12-15 | openrouter | google/gemini-4-carbon | lgtmaybe 4.1.0 | 100.0% | $3.17 | 100.0% | 100.0% | 100.0% | 32 | 0 |
 | 2026-12-15 | openrouter | meta/muse-ember | lgtmaybe 4.1.0 | 98.0% | $0.086 (best value) | 100.0% | 100.0% | 100.0% | 32 | 0 |
+| 2026-12-19 | openai-compatible | meta-models/Muse-Glimmer-1.5-30B-NVFP4 | lgtmaybe 4.1.1 | 96.9% | $0.21 | 100.0% | 96.9% | 96.9% | 31 | 1 |
 | 2026-12-15 | openrouter | anthropic/claude-fable-5.2 | lgtmaybe 4.1.0 | 95.2% | $6.85 | 100.0% | 100.0% | 94.1% | 32 | 2 |
 | 2026-12-15 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.1.0 | 93.8% | $1.47 | 100.0% | 93.8% | 93.8% | 30 | 2 |
 | 2026-12-15 | openrouter | anthropic/claude-opus-5.5 | lgtmaybe 4.1.0 | 92.3% | $2.90 | 100.0% | 100.0% | 91.2% | 32 | 3 |
 | 2026-12-15 | openrouter | moonshotai/kimi-k3.1-pro | lgtmaybe 4.1.0 | 88.9% | $0.77 | 100.0% | 100.0% | 86.5% | 32 | 5 |
 | 2026-12-15 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.1.0 | 88.8% | $0.077 (best value) | 100.0% | 84.4% | 90.0% | 27 | 3 |
 | 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.0 | 87.5% | $1.38 | 100.0% | 90.6% | 87.5% | 29 | 4 |
-| 2026-12-15 | openrouter | openai/gpt-6-luna | lgtmaybe 4.1.0 | 86.5% | $0.048 (best value) | 100.0% | 84.4% | 87.1% | 27 | 4 |
 
-Costs are estimates from OpenRouter list prices recorded on 2026-12-15. `best value` marks a run that no other run here beats on both score and cost.
+Costs are estimates from OpenRouter list prices recorded on 2026-12-15, 2026-12-19. `best value` marks a run that no other run here beats on both score and cost. `meta-models/Muse-Glimmer-1.5-30B-NVFP4` is priced as `meta/muse-glimmer-1.5`.
 <!-- BENCH_RESULTS_END -->
 
 ## Further results
