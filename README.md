@@ -105,11 +105,11 @@ Complete `breadth-validated-v3.1` runs using `canonical-breadth`, ranked by medi
 
 | date | provider | model | lgtmaybe | score | est. cost / small PR | completeness | balanced recall | precision | false positives | clean pass | adjudication | audit | settings |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2026-12-20 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.8.1 | 73.3% | $0.10 (best value) | 100.0% | 80.7% | 71.4% | 33 | 53.3% | 100.0% | yes | — |
-| 2026-12-20 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.8.1 | 63.7% | $0.0063 (best value) | 100.0% | 75.9% | 61.3% | 48 | 30.0% | 100.0% | yes | — |
-| 2026-12-20 | openrouter | deepseek/deepseek-v4.1-flash-1214 | lgtmaybe 4.8.1 | 61.9% | $0.0052 (best value) | 100.0% | 89.2% | 57.5% | 65 | 40.0% | 100.0% | yes | — |
-| 2026-12-20 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.8.1 | 58.8% | $0.0013 (best value) | 100.0% | 80.7% | 55.1% | 66 | 33.3% | 100.0% | yes | api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8 |
-| 2026-12-20 | openrouter | openai/gpt-6-luna | lgtmaybe 4.8.1 | 58.6% | $0.0035 | 100.0% | 63.3% | 57.5% | 47 | 63.3% | 100.0% | yes | — |
+| 2026-12-20 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.8.1 | 77.1% | $0.10 (best value) | 100.0% | 80.7% | 75.2% | 27 | 63.3% | 100.0% | yes | — |
+| 2026-12-20 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.8.1 | 68.3% | $0.0063 (best value) | 100.0% | 75.9% | 66.7% | 38 | 46.7% | 100.0% | yes | — |
+| 2026-12-20 | openrouter | deepseek/deepseek-v4.1-flash-1214 | lgtmaybe 4.8.1 | 67.2% | $0.0052 (best value) | 100.0% | 89.2% | 63.3% | 51 | 43.3% | 100.0% | yes | — |
+| 2026-12-20 | openrouter | openai/gpt-6-luna | lgtmaybe 4.8.1 | 63.1% | $0.0035 (best value) | 100.0% | 63.3% | 63.1% | 37 | 70.0% | 100.0% | yes | — |
+| 2026-12-20 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.8.1 | 62.9% | $0.0013 (best value) | 100.0% | 80.7% | 59.6% | 55 | 40.0% | 100.0% | yes | api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8 |
 
 Costs are estimates from OpenRouter list prices recorded on 2026-12-15, 2026-12-20. `best value` marks a run that no other run here beats on both score and cost. `ukisai/Swift-Qwen4-35B-A3B` is priced as `qwen/qwen4-35b-a3b`.
 
