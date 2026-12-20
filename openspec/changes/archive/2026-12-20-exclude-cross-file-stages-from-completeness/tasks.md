@@ -1,0 +1,2 @@
+- [x] 1.1 Test and correct stage classification.
+- [x] 1.2 Regenerate reports and verify that every earlier run keeps its metrics.

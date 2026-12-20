@@ -427,8 +427,16 @@ def _review_calls(observation: dict[str, Any]) -> Iterator[tuple[str, bool]]:
             yield label, call.get("findings") is not None
 
 
+# lgtmaybe 4.8 added the cross-file and duplicate checks, which run after the lenses and
+# report no finding count. An unlisted stage would count as a lens that failed.
+NON_FINDING_STAGES = frozenset(
+    {"reflect", "triage", "cross-file-duplicate", "review-duplicates", "confirm-duplicate"}
+)
+NON_FINDING_STAGE_PREFIXES = ("repair:", "focus-", "verify-", "recheck-", "compare-")
+
+
 def _is_non_finding_stage(label: str) -> bool:
-    return label in {"reflect", "triage"} or label.startswith("repair:")
+    return label in NON_FINDING_STAGES or label.startswith(NON_FINDING_STAGE_PREFIXES)
 
 
 def stage_failures(observations: Iterable[dict[str, Any]]) -> dict[str, int]:

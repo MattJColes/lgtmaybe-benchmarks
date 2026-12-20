@@ -567,6 +567,27 @@ class TestCallCompleteness:
         assert call_completeness(observations) == 1.0
         assert stage_failures(observations) == {}
 
+    @pytest.mark.parametrize(
+        "label",
+        [
+            "focus-values",
+            "verify-currency",
+            "recheck-paths",
+            "compare-values",
+            "cross-file-duplicate",
+            "review-duplicates",
+            "confirm-duplicate",
+        ],
+    )
+    def test_cross_file_stages_are_not_review_lenses(self, label: str) -> None:
+        """lgtmaybe 4.8 runs these after the lenses and never gives them a finding count."""
+        lens = {"label": "security", "findings": 1, "error": None}
+        stage = {"label": label, "findings": None, "error": None}
+        assert lens_completeness([{"calls": [lens, stage]}]) == 1.0
+        failed = [{"calls": [lens, {**stage, "error": "timeout"}]}]
+        assert lens_completeness(failed) == 1.0
+        assert stage_failures(failed) == {label: 1}
+
     def test_failed_review_and_stage_are_reported_separately(self) -> None:
         observations = [
             {
