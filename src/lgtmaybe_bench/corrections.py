@@ -227,9 +227,32 @@ def _incidental_findings(case: CaseTruth) -> tuple[IncidentalFinding, ...]:
     return _INCIDENTAL.get(case.name, ()) + repeats
 
 
+# Each breadth v3.1 spec-assertion change deletes its file's only comment and adds an
+# undocumented public function, so asking for documentation there is reasonable.
+_SPEC_ASSERTION_CASE = re.compile(r"-spec-assertion-(?:gap|clean)-v1$")
+_DOCUMENTATION_REQUEST = re.compile(r"doc|comment")
+
+
+def _breadth_v3_1_case(case: CaseTruth) -> CaseTruth:
+    if not _SPEC_ASSERTION_CASE.search(case.name):
+        return case
+    request = CatalogEntry(
+        label="undocumented-new-function",
+        lens="documentation",
+        file=case.changed_file,
+        line=1,
+        keywords=(),
+        spans=(Span(case.changed_file, 1, 10**6),),
+        evidence_patterns=(_DOCUMENTATION_REQUEST,),
+    )
+    return replace(case, neutral=case.neutral + (request,))
+
+
 def suite_case(suite: str, ground_truth: Any) -> CaseTruth:
     """Parse stored ground truth, with the corrections that apply to its suite."""
     case = parse_case(ground_truth)
+    if suite == "breadth-validated-v3.1":
+        return _breadth_v3_1_case(case)
     if suite == "long-horizon-validated-v4.1":
         return replace(
             case,

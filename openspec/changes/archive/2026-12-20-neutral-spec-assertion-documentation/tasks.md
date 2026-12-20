@@ -1,0 +1,2 @@
+- [x] 1.1 Test and add neutral documentation requests for breadth v3.1 spec-assertion cases.
+- [x] 1.2 Rescore and verify that every other suite keeps its metrics.

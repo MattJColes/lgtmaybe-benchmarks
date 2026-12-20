@@ -431,3 +431,46 @@ def test_yen_input_precision_is_not_a_conversion_error() -> None:
 def test_related_terms_do_not_prove_failure(size: str, path: str, line: int, claim: str) -> None:
     case = suite_case("long-horizon-validated-v4.1", _truth(f"python-long-chain-{size}-v2"))
     assert score_case(case, parse_findings([_report(path, line, claim)])).false_positives == 1
+
+
+SPEC_ASSERTION_PAIRS = [
+    f"{language}-spec-assertion-{kind}-v1"
+    for language in ("python", "go", "java", "javascript", "typescript", "rust", "dart")
+    for kind in ("gap", "clean")
+]
+
+
+def _breadth(name: str, title: str, suite: str = "breadth-validated-v3.1", line: int = 1) -> Any:
+    from lgtmaybe_bench.scoring import SuiteObservation, score_suite
+
+    truth = _truth(name)
+    finding = {"path": truth["changed_file"], "line": line, "severity": "low", "title": title}
+    observation = SuiteObservation(suite_case(suite, truth), parse_findings([finding]))
+    return score_suite([observation], strict=True)
+
+
+@pytest.mark.parametrize("name", SPEC_ASSERTION_PAIRS)
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Restore the module docstring and document renewal_expiry",
+        "Add a doc comment to the exported RenewalExpiry function",
+        "Document the unit of the day parameter in renewalExpiry",
+    ],
+)
+def test_asking_to_document_the_new_function_is_neutral(name: str, title: str) -> None:
+    """The change deletes the file's only comment, so asking for one is not wrong."""
+    score = _breadth(name, title)
+    assert score.false_positives == 0
+    assert score.clean_pass_rate == 1.0
+
+
+@pytest.mark.parametrize("name", ["python-spec-assertion-clean-v1", "go-spec-assertion-gap-v1"])
+def test_other_claims_on_the_new_function_stay_false_positives(name: str) -> None:
+    assert _breadth(name, "Guard renewal_expiry against integer overflow").false_positives == 1
+
+
+def test_documentation_neutrality_is_limited_to_breadth_v3_1() -> None:
+    title = "Document the new renewal_expiry function"
+    score = _breadth("python-spec-assertion-clean-v1", title, "breadth-validated-v3")
+    assert score.false_positives == 1
