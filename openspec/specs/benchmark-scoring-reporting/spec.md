@@ -167,3 +167,10 @@ The scorer SHALL require evidence of the specific failure for negotiated pricing
 #### Scenario: Lost queue position
 - **WHEN** a report on offer acceptance describes removing the entry before booking can fail
 - **THEN** the scorer credits the queue loss once
+
+### Requirement: Cross-file stages and completeness
+The scorer SHALL exclude lgtmaybe's cross-file and duplicate-check stages from lens and call completeness, and SHALL report their errors as stage failures.
+
+#### Scenario: Stage without a finding count
+- **WHEN** every lens returns findings and a `focus-values` stage reports no finding count
+- **THEN** completeness is 100%
