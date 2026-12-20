@@ -582,7 +582,7 @@ def classify_suite_findings(
     """Each finding's class under :func:`score_suite`, with the planted bug it caught.
 
     The class is ``true_positive``, ``duplicate``, ``forbidden``, ``unexpected_near``,
-    ``clean_case``, ``adjudicated``, ``invalid`` or ``unadjudicated``; a stored
+    ``clean_case``, ``neutral``, ``adjudicated``, ``invalid`` or ``unadjudicated``; a stored
     adjudication overrides the matcher. A planted bug is caught at most once. With
     ``closed_world``, a finding far from every entry is ``unexpected_far`` instead.
     """
@@ -596,7 +596,11 @@ def classify_suite_findings(
         available_match = next(
             (index for index in matching_expected if index not in matched_expected), None
         )
-        if case.clean:
+        if not matching_expected and any(
+            _matches(replace(finding, body=""), entry) for entry in case.neutral
+        ):
+            classification = "neutral"
+        elif case.clean:
             classification = "clean_case"
         elif available_match is not None:
             classification = "true_positive"
@@ -669,17 +673,18 @@ def score_suite(
     for observation in observations:
         case = observation.case
         planted += len(case.expected)
+        classes = classify_suite_findings(
+            case, observation.findings, overrides, closed_world=strict
+        )
         if case.clean:
             clean_cases += 1
-            clean_passes += int(not observation.findings)
+            clean_passes += all(classification == "neutral" for classification, _ in classes)
         for entry in case.expected:
             if case.language in CORE_LANGUAGES:
                 cell = (case.language, entry.lens)
                 cell_totals[cell] = cell_totals.get(cell, 0) + 1
 
-        for classification, caught_match in classify_suite_findings(
-            case, observation.findings, overrides, closed_world=strict
-        ):
+        for classification, caught_match in classes:
             if classification == "true_positive":
                 true_positives += 1
                 if caught_match is not None:
@@ -693,7 +698,7 @@ def score_suite(
             elif classification == "duplicate":
                 duplicates += 1
                 false_classes["duplicate"] += int(not strict)
-            elif classification != "invalid":
+            elif classification not in {"invalid", "neutral"}:
                 false_classes[classification] += 1
 
     cell_recall = {

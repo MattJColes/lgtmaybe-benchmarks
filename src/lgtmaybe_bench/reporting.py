@@ -210,7 +210,10 @@ def _score_suite_run(
     for repeat_observations in grouped.values():
         score = score_suite(
             [
-                SuiteObservation(parse_case(obs["ground_truth"]), parse_findings(obs["findings"]))
+                SuiteObservation(
+                    suite_case(_stored_suite(raw), obs["ground_truth"]),
+                    parse_findings(obs["findings"]),
+                )
                 for obs in repeat_observations
             ],
             adjudications,
