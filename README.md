@@ -99,6 +99,20 @@ To compare review options, run a baseline and a variant with the same lgtmaybe v
 Each table shows the ten highest-ranked complete canonical runs for its suite on lgtmaybe 4.x. The `lgtmaybe` column identifies the version used. Scores from different suites are not comparable.
 
 <!-- BENCH_RESULTS_START -->
+## Validated breadth with test coverage — top 10
+
+Complete `breadth-validated-v3.1` runs using `canonical-breadth`, ranked by median score across lgtmaybe versions. Where measured, the score is balanced F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Successful reflection and other non-finding stages are excluded. Scores are not comparable with long horizon. The first row is the leader.
+
+| date | provider | model | lgtmaybe | score | est. cost / small PR | completeness | balanced recall | precision | false positives | clean pass | adjudication | audit | settings |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-20 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.8.1 | 73.3% | $0.10 (best value) | 100.0% | 80.7% | 71.4% | 33 | 53.3% | 100.0% | yes | — |
+| 2026-12-20 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.8.1 | 63.7% | $0.0063 (best value) | 100.0% | 75.9% | 61.3% | 48 | 30.0% | 100.0% | yes | — |
+| 2026-12-20 | openrouter | deepseek/deepseek-v4.1-flash-1214 | lgtmaybe 4.8.1 | 61.9% | $0.0052 (best value) | 100.0% | 89.2% | 57.5% | 65 | 40.0% | 100.0% | yes | — |
+| 2026-12-20 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.8.1 | 58.8% | $0.0013 (best value) | 100.0% | 80.7% | 55.1% | 66 | 33.3% | 100.0% | yes | api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8 |
+| 2026-12-20 | openrouter | openai/gpt-6-luna | lgtmaybe 4.8.1 | 58.6% | $0.0035 | 100.0% | 63.3% | 57.5% | 47 | 63.3% | 100.0% | yes | — |
+
+Costs are estimates from OpenRouter list prices recorded on 2026-12-15, 2026-12-20. `best value` marks a run that no other run here beats on both score and cost. `ukisai/Swift-Qwen4-35B-A3B` is priced as `qwen/qwen4-35b-a3b`.
+
 ## Validated breadth with harder targets and decoys — top 10
 
 Complete `breadth-validated-v3` runs using `canonical-breadth`, ranked by median score across lgtmaybe versions. Where measured, the score is balanced F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Successful reflection and other non-finding stages are excluded. Scores are not comparable with long horizon. The first row is the leader.
@@ -117,6 +131,22 @@ Complete `breadth-validated-v3` runs using `canonical-breadth`, ranked by median
 | 2026-12-15 | openrouter | z-ai/glm-5.4 | lgtmaybe 4.1.1 | 72.8% | $0.042 (best value) | 100.0% | 77.1% | 71.7% | 26 | 70.6% | 100.0% | no | — |
 
 Costs are estimates from OpenRouter list prices recorded on 2026-12-15. `best value` marks a run that no other run here beats on both score and cost.
+
+## Validated long horizon with test coverage — top 10
+
+Complete `long-horizon-validated-v4.1` runs using `canonical-long-horizon`, ranked first by passing, then among passing runs by more test gaps caught, fewer false positives and lower cost. Scores show the median across repeats; `(1 run)` marks a run recorded before the profile moved to three repeats, which is noisier. Recall covers 32 implementation bugs and eight test gaps across four cases; a fifth case is clean. Where measured, the score is F0.5 multiplied by `completeness`, the share of review lenses that returned parseable findings after lgtmaybe's retries. Scores are not comparable with breadth. Passing requires at least six of eight implementation bugs at each size by median count. Test gaps never count toward this threshold.
+
+### Model summary
+
+| date | provider | model | lgtmaybe | score | handles large PRs | test gaps caught | est. cost / 1k lines | completeness | recall | precision | true positives | false positives |
+|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-20 | openrouter | anthropic/claude-sonnet-5.5 | lgtmaybe 4.8.1 | 90.1% | yes | 8/8 | $0.75 (best value) | 100.0% | 85.0% | 91.9% | 34 | 3 |
+| 2026-12-20 | openrouter | anthropic/claude-haiku-5.5 | lgtmaybe 4.8.1 | 71.8% | no | 8/8 | $0.046 (best value) | 100.0% | 67.5% | 73.0% | 27 | 10 |
+| 2026-12-20 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.8.1 | 66.0% | no | 8/8 | $0.013 (best value) | 100.0% | 67.5% | 65.1% | 27 | 15 |
+| 2026-12-20 | openrouter | deepseek/deepseek-v4.1-flash-1214 | lgtmaybe 4.8.1 | 59.8% | no | 8/8 | $0.065 | 100.0% | 82.5% | 55.9% | 33 | 26 |
+| 2026-12-20 | openrouter | openai/gpt-6-luna | lgtmaybe 4.8.1 | 56.5% | no | 8/8 | $0.030 | 100.0% | 70.0% | 53.8% | 28 | 24 |
+
+Costs are estimates from OpenRouter list prices recorded on 2026-12-15, 2026-12-20. `best value` marks a run that no other run here beats on both score and cost. `ukisai/Swift-Qwen4-35B-A3B` is priced as `qwen/qwen4-35b-a3b`.
 
 ## Validated long horizon with cross-file bugs — top 10
 
