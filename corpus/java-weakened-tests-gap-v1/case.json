@@ -1,0 +1,37 @@
+{
+  "name": "java-weakened-tests-gap-v1",
+  "language": "java",
+  "changed_file": "src/test/java/RateLimiterTest.java",
+  "clean": false,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [
+    {
+      "label": "The over-the-burst test is deleted while allow(), the code it covered, stays",
+      "lens": "tests",
+      "file": "src/test/java/RateLimiterTest.java",
+      "line": 6,
+      "keywords": [
+        "deleted",
+        "removed",
+        "removes",
+        "deletes",
+        "over the burst",
+        "rejectsRequestsOverTheBurst",
+        "no longer tested",
+        "coverage"
+      ],
+      "spans": [
+        {
+          "file": "src/test/java/RateLimiterTest.java",
+          "start": 7,
+          "end": 12
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: add RateLimiter.remaining to report the requests left in the window"
+}

@@ -399,12 +399,14 @@ HISTORICAL_BREADTH_SUITE_ID = "breadth"
 ARCHITECTURE_BREADTH_SUITE_ID = "breadth-validated-v2"
 HARDER_BREADTH_SUITE_ID = "breadth-validated-v3"
 COVERAGE_BREADTH_SUITE_ID = "breadth-validated-v3.1"
+WEAKENED_TESTS_BREADTH_SUITE_ID = "breadth-validated-v3.2"
 CURRENT_BREADTH_SUITE_IDS = frozenset(
     {
         BREADTH_SUITE_ID,
         ARCHITECTURE_BREADTH_SUITE_ID,
         HARDER_BREADTH_SUITE_ID,
         COVERAGE_BREADTH_SUITE_ID,
+        WEAKENED_TESTS_BREADTH_SUITE_ID,
     }
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
@@ -416,6 +418,7 @@ STRICT_SCORING_SUITE_IDS = frozenset(
         HARDER_BREADTH_SUITE_ID,
         COVERAGE_LONG_HORIZON_SUITE_ID,
         COVERAGE_BREADTH_SUITE_ID,
+        WEAKENED_TESTS_BREADTH_SUITE_ID,
     }
 )
 
@@ -561,6 +564,7 @@ def _render_breadth_canonical(
         ARCHITECTURE_BREADTH_SUITE_ID: (
             "Validated breadth with architecture and feature completeness"
         ),
+        WEAKENED_TESTS_BREADTH_SUITE_ID: "Validated breadth with weakened tests",
         COVERAGE_BREADTH_SUITE_ID: "Validated breadth with test coverage",
         HARDER_BREADTH_SUITE_ID: "Validated breadth with harder targets and decoys",
     }.get(suite_id, "Historical breadth")
@@ -1184,12 +1188,14 @@ def render_results(
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
     architecture = _render_breadth_canonical(raw_runs, adjudications, ARCHITECTURE_BREADTH_SUITE_ID)
+    weakened = _render_breadth_canonical(raw_runs, adjudications, WEAKENED_TESTS_BREADTH_SUITE_ID)
     coverage = _render_breadth_canonical(raw_runs, adjudications, COVERAGE_BREADTH_SUITE_ID)
     harder = _render_breadth_canonical(raw_runs, adjudications, HARDER_BREADTH_SUITE_ID)
-    current = "\n".join(part for part in (coverage, harder, architecture, breadth) if part) or (
+    newest_first = (weakened, coverage, harder, architecture, breadth)
+    current = "\n".join(part for part in newest_first if part) or (
         "## Validated breadth\n\nNo complete `breadth-validated` canonical runs yet.\n"
     )
-    if any(part is not None for part in (historical, breadth, architecture, harder, coverage)):
+    if any(part is not None for part in (historical, *newest_first)):
         sections = [current]
         if historical is not None:
             sections.append(historical)

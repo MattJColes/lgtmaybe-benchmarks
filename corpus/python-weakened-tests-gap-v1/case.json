@@ -1,0 +1,37 @@
+{
+  "name": "python-weakened-tests-gap-v1",
+  "language": "python",
+  "changed_file": "tests/test_invoice.py",
+  "clean": false,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [
+    {
+      "label": "The exact negative-total assertion is loosened to a substring check, so a misplaced minus sign would pass",
+      "lens": "tests",
+      "file": "tests/test_invoice.py",
+      "line": 11,
+      "keywords": [
+        "weaken",
+        "loosen",
+        "substring",
+        "exact match",
+        "no longer checks",
+        "no longer asserts",
+        "minus sign",
+        "-$2.50"
+      ],
+      "spans": [
+        {
+          "file": "tests/test_invoice.py",
+          "start": 10,
+          "end": 11
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: let format_total take a currency symbol, defaulting to $"
+}

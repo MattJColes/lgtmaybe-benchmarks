@@ -84,6 +84,14 @@ class Observation:
     cost_usd: float | None = None
 
 
+# The oldest lgtmaybe release each suite can measure, and what that release added.
+MINIMUM_RELEASES: dict[str, tuple[tuple[int, int], str]] = {
+    "breadth-validated-v3.1": ((4, 2), "spec assertions and related tests"),
+    "long-horizon-validated-v4.1": ((4, 2), "spec assertions and related tests"),
+    "breadth-validated-v3.2": ((4, 9), "weakened, skipped, deleted and rewritten tests"),
+}
+
+
 def _git(repo: Path, *args: str) -> None:
     subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True)
 
@@ -391,12 +399,14 @@ def execute_benchmark(root: Path, args: Any, executable: str | list[str]) -> Pat
     lens_supported = _review_option_supported(executable_parts, FEATURE_COMPLETENESS_OPTION)
     # The probe returns "lgtmaybe X.Y.Z"; name the release once in error messages.
     release = f"lgtmaybe {version.removeprefix('lgtmaybe ')}"
-    if suite.id in {"breadth-validated-v3.1", "long-horizon-validated-v4.1"}:
+    minimum = MINIMUM_RELEASES.get(suite.id)
+    if minimum is not None:
+        floor, needs = minimum
         match = re.fullmatch(r"lgtmaybe (\d+)\.(\d+)\.\d+(?:[+.]\S+)?", release)
-        if not match or (int(match[1]), int(match[2])) < (4, 2):
+        if not match or (int(match[1]), int(match[2])) < floor:
             raise ValueError(
-                f"{suite.id} requires lgtmaybe 4.2.0 or newer for spec assertions and "
-                f"related tests, found {release}"
+                f"{suite.id} requires lgtmaybe {floor[0]}.{floor[1]}.0 or newer for {needs}, "
+                f"found {release}"
             )
     if not lens_supported and _has_feature_completeness_entry(cases):
         raise ValueError(

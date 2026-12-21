@@ -7,7 +7,7 @@ import math
 import re
 from collections import Counter
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -46,10 +46,12 @@ _COUNT_WORDS = {
     2: "two",
     3: "three",
     4: "four",
+    5: "five",
     6: "six",
     7: "seven",
     9: "nine",
     11: "eleven",
+    13: "thirteen",
 }
 
 
@@ -136,9 +138,15 @@ class BreadthShape:
 
     case_overrides: Mapping[str, int] = field(default_factory=dict)
     paired_cells: frozenset[tuple[str, str]] = frozenset()
+    # Extra targets a cell holds beyond its single or paired count.
+    extra_cells: Mapping[tuple[str, str], int] = field(default_factory=dict)
 
     def clean_for(self, language: str) -> int:
         return self.clean_overrides.get(language, self.clean_per_language)
+
+    def cell_count(self, language: str, lens: str) -> int:
+        base = 2 if (language, lens) in self.paired_cells else 1
+        return base + self.extra_cells.get((language, lens), 0)
 
 
 # lgtmaybe cannot parse Dart, so it can never show a Dart sibling site: Dart's
@@ -151,25 +159,38 @@ _ALL_LENS_SHAPE = BreadthShape(
     clean_overrides={"dart": 3},
     exempt_cells=frozenset({("dart", "feature-completeness")}),
 )
+_COVERAGE_SHAPE = BreadthShape(
+    79,
+    11,
+    4,
+    frozenset(LENSES),
+    exempt_cells=_ALL_LENS_SHAPE.exempt_cells,
+    case_overrides={"dart": 9},
+    paired_cells=frozenset(
+        (language, lens)
+        for language in CORE_LANGUAGES
+        for lens in ("spec", "tests")
+        if (language, lens) != ("dart", "tests")
+    ),
+)
+# The lens each language's weakened-test target is caught by: an edited expectation
+# is an intent mismatch, every other weakened test is a tests finding.
+WEAKENED_TEST_LENSES = {language: "tests" for language in CORE_LANGUAGES} | {"javascript": "intent"}
 BREADTH_SHAPES = {
     "breadth": BreadthShape(32, 4, 1, TEN_LENSES),
     "breadth-validated": BreadthShape(32, 4, 1, TEN_LENSES),
     "breadth-validated-v2": _ALL_LENS_SHAPE,
     # v3 hardens the saturated lenses' cases and keeps v2's matrix.
     "breadth-validated-v3": _ALL_LENS_SHAPE,
-    "breadth-validated-v3.1": BreadthShape(
-        79,
-        11,
-        4,
-        frozenset(LENSES),
-        exempt_cells=_ALL_LENS_SHAPE.exempt_cells,
-        case_overrides={"dart": 9},
-        paired_cells=frozenset(
-            (language, lens)
-            for language in CORE_LANGUAGES
-            for lens in ("spec", "tests")
-            if (language, lens) != ("dart", "tests")
-        ),
+    "breadth-validated-v3.1": _COVERAGE_SHAPE,
+    # v3.2 adds a weakened-test target and a legitimate-edit control per core language.
+    "breadth-validated-v3.2": replace(
+        _COVERAGE_SHAPE,
+        cases=93,
+        cases_per_language=13,
+        clean_per_language=5,
+        case_overrides={"dart": 11},
+        extra_cells={(language, lens): 1 for language, lens in WEAKENED_TEST_LENSES.items()},
     ),
 }
 
@@ -368,7 +389,7 @@ def validate_breadth_matrix(suite: CorpusSuite) -> MatrixCoverage:
             if (language, lens) in shape.exempt_cells:
                 continue
             count = cells[(language, lens)]
-            expected = 2 if (language, lens) in shape.paired_cells else 1
+            expected = shape.cell_count(language, lens)
             if count > expected:
                 raise ValueError(f"duplicate language/lens cell: {language}/{lens}")
             if count < expected:

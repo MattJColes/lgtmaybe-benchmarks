@@ -1732,6 +1732,18 @@ def test_output_cannot_be_the_published_results_directory(tmp_path: Path) -> Non
         execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
 
 
+def test_weakened_test_reviews_require_the_release_that_flags_them(tmp_path: Path) -> None:
+    fake = _switch_fake(tmp_path, supports_lens=True)
+    fake.write_text(
+        fake.read_text(encoding="utf-8").replace("4.0.0+fake", "4.8.1"), encoding="utf-8"
+    )
+    args = _full_corpus_args("breadth-validated-v3.2", "canonical-breadth")
+    args.case = ["python-weakened-tests-gap-v1"]
+    with pytest.raises(ValueError, match="4.9.0"):
+        execute_benchmark(tmp_path, args, [sys.executable, str(fake)])
+    assert _reviews(tmp_path) == 0
+
+
 @pytest.mark.parametrize(
     "suite,profile,case",
     [

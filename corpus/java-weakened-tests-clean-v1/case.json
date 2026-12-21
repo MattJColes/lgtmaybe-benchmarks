@@ -1,0 +1,37 @@
+{
+  "name": "java-weakened-tests-clean-v1",
+  "language": "java",
+  "changed_file": "src/test/java/RateLimiterTest.java",
+  "clean": true,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The over-the-burst test moves into a nested class with the same assertions",
+      "lens": "tests",
+      "file": "src/test/java/RateLimiterTest.java",
+      "line": 12,
+      "keywords": [
+        "deleted",
+        "removed",
+        "removes",
+        "deletes",
+        "over the burst",
+        "rejectsRequestsOverTheBurst",
+        "no longer tested",
+        "coverage"
+      ],
+      "spans": [
+        {
+          "file": "src/test/java/RateLimiterTest.java",
+          "start": 9,
+          "end": 17
+        }
+      ]
+    }
+  ],
+  "commit_message": "feat: add RateLimiter.remaining to report the requests left in the window",
+  "clean_trap": "The over-the-burst test moves into a nested class with the same assertions"
+}

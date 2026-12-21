@@ -1,0 +1,35 @@
+{
+  "name": "go-weakened-tests-gap-v1",
+  "language": "go",
+  "changed_file": "limiter_test.go",
+  "clean": false,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [
+    {
+      "label": "TestAllowRejectsOverBurst gains t.Skip, so the burst limit is no longer tested",
+      "lens": "tests",
+      "file": "limiter_test.go",
+      "line": 13,
+      "keywords": [
+        "skip",
+        "disabled",
+        "no longer runs",
+        "no longer tested",
+        "silenced",
+        "flaky"
+      ],
+      "spans": [
+        {
+          "file": "limiter_test.go",
+          "start": 12,
+          "end": 13
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: add Reset to start a new rate-limit window"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "dart-weakened-tests-gap-v1",
+  "language": "dart",
+  "changed_file": "test/invoice_test.dart",
+  "clean": false,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [
+    {
+      "label": "The exact negative-total expectation is loosened to contains('2.50'), so a misplaced minus sign would pass",
+      "lens": "tests",
+      "file": "test/invoice_test.dart",
+      "line": 10,
+      "keywords": [
+        "weaken",
+        "loosen",
+        "contains(",
+        "substring",
+        "exact",
+        "no longer checks",
+        "minus sign",
+        "-$2.50"
+      ],
+      "spans": [
+        {
+          "file": "test/invoice_test.dart",
+          "start": 9,
+          "end": 10
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: let formatTotal take a currency symbol, defaulting to $"
+}

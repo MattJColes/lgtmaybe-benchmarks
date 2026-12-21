@@ -1,0 +1,36 @@
+{
+  "name": "typescript-weakened-tests-clean-v1",
+  "language": "typescript",
+  "changed_file": "cart.test.ts",
+  "clean": true,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The rounding test is renamed with its assertion unchanged",
+      "lens": "tests",
+      "file": "cart.test.ts",
+      "line": 10,
+      "keywords": [
+        "skip",
+        "disabled",
+        "no longer runs",
+        "switched off",
+        "silenced",
+        "removed",
+        "weaken"
+      ],
+      "spans": [
+        {
+          "file": "cart.test.ts",
+          "start": 10,
+          "end": 12
+        }
+      ]
+    }
+  ],
+  "commit_message": "feat: cap coupon discounts at 50 percent",
+  "clean_trap": "The rounding test is renamed with its assertion unchanged"
+}

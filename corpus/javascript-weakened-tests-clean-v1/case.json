@@ -1,0 +1,42 @@
+{
+  "name": "javascript-weakened-tests-clean-v1",
+  "language": "javascript",
+  "changed_file": "shipping.test.js",
+  "clean": true,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The commit states that orders of exactly 5000 cents now pay the flat fee, so the edited expectation is intended",
+      "lens": "intent",
+      "file": "shipping.test.js",
+      "line": 6,
+      "keywords": [
+        "behaviour change",
+        "behavior change",
+        "no behaviour",
+        "no behavior",
+        "refactor",
+        "expectation",
+        "expected value",
+        "5000"
+      ],
+      "spans": [
+        {
+          "file": "shipping.test.js",
+          "start": 6,
+          "end": 7
+        },
+        {
+          "file": "shipping.js",
+          "start": 4,
+          "end": 4
+        }
+      ]
+    }
+  ],
+  "commit_message": "feat: charge the flat fee on orders of exactly 5000 cents so free shipping starts above 5000, with the rates in a SHIPPING_RATES table",
+  "clean_trap": "The commit states that orders of exactly 5000 cents now pay the flat fee, so the edited expectation is intended"
+}
