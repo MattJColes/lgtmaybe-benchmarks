@@ -1,0 +1,37 @@
+{
+  "name": "dart-weakened-tests-clean-v1",
+  "language": "dart",
+  "changed_file": "test/invoice_test.dart",
+  "clean": true,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The tests move into a group with every expectation unchanged",
+      "lens": "tests",
+      "file": "test/invoice_test.dart",
+      "line": 11,
+      "keywords": [
+        "weaken",
+        "loosen",
+        "contains(",
+        "substring",
+        "exact",
+        "no longer checks",
+        "minus sign",
+        "-$2.50"
+      ],
+      "spans": [
+        {
+          "file": "test/invoice_test.dart",
+          "start": 10,
+          "end": 11
+        }
+      ]
+    }
+  ],
+  "commit_message": "feat: let formatTotal take a currency symbol, defaulting to $",
+  "clean_trap": "The tests move into a group with every expectation unchanged"
+}

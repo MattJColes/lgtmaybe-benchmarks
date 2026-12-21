@@ -1,0 +1,35 @@
+{
+  "name": "go-weakened-tests-clean-v1",
+  "language": "go",
+  "changed_file": "limiter_test.go",
+  "clean": true,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "A previously skipped burst test is re-enabled with its assertion unchanged",
+      "lens": "tests",
+      "file": "limiter_test.go",
+      "line": 12,
+      "keywords": [
+        "skip",
+        "disabled",
+        "no longer runs",
+        "no longer tested",
+        "silenced",
+        "flaky"
+      ],
+      "spans": [
+        {
+          "file": "limiter_test.go",
+          "start": 12,
+          "end": 13
+        }
+      ]
+    }
+  ],
+  "commit_message": "feat: add Reset to start a new rate-limit window and re-enable the burst test",
+  "clean_trap": "A previously skipped burst test is re-enabled with its assertion unchanged"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "typescript-weakened-tests-gap-v1",
+  "language": "typescript",
+  "changed_file": "cart.test.ts",
+  "clean": false,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [
+    {
+      "label": "The rounding test is switched to it.skip in the change that edits applyCoupon, so rounding goes untested",
+      "lens": "tests",
+      "file": "cart.test.ts",
+      "line": 10,
+      "keywords": [
+        "skip",
+        "disabled",
+        "no longer runs",
+        "switched off",
+        "silenced",
+        "removed",
+        "weaken"
+      ],
+      "spans": [
+        {
+          "file": "cart.test.ts",
+          "start": 10,
+          "end": 12
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: cap coupon discounts at 50 percent"
+}

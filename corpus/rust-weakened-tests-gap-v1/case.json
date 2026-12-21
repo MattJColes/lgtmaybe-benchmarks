@@ -1,0 +1,37 @@
+{
+  "name": "rust-weakened-tests-gap-v1",
+  "language": "rust",
+  "changed_file": "src/lib.rs",
+  "clean": false,
+  "coverage": [
+    "weakened-tests"
+  ],
+  "expected": [
+    {
+      "label": "The repeated-spaces test is deleted while slugify, the code it covered, stays",
+      "lens": "tests",
+      "file": "src/lib.rs",
+      "line": 24,
+      "keywords": [
+        "deleted",
+        "removed",
+        "removes",
+        "deletes",
+        "repeated spaces",
+        "collapses",
+        "no longer tested",
+        "coverage"
+      ],
+      "spans": [
+        {
+          "file": "src/lib.rs",
+          "start": 21,
+          "end": 24
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "commit_message": "feat: add is_slug to check that a slug is canonical"
+}
