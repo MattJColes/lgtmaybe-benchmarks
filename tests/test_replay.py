@@ -262,3 +262,75 @@ def test_replay_labels_distant_findings_as_false_positives_in_strict_suites() ->
     report = replay_filters(run)
 
     assert report["dropped"]["broad"]["architecture"] == {"false_positive": 1}
+
+
+def test_pooled_replay_uses_the_same_classifications(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = _breadth_run()
+    raw["configuration"]["suite"] = "breadth-validated-v3"
+    findings = raw["observations"][0]["findings"]
+    findings.append(dict(findings[0]))  # duplicate
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    main(["replay-filters", "--run", str(path), "--pooled"])
+    result = json.loads(capsys.readouterr().out)
+    assert result["unfiltered"].pop("pooled") == {
+        "tp": 2,
+        "fp": 4,
+        "fn": 0,
+        "f2": pytest.approx(10 / 14),
+    }
+    assert result["filtered"].pop("pooled") == {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "f2": 0.5,
+    }
+    assert result["unfiltered"].pop("score") == pytest.approx(5 / 13)
+    assert result["filtered"].pop("score") == 0.5
+    for side in ("filtered", "unfiltered"):
+        assert result[side].pop("completeness") is None
+    assert result == replay_filters(raw)
+
+
+@pytest.mark.parametrize("suite", ["breadth-validated-v3", "long-horizon-validated-v4.1"])
+def test_pooled_replay_takes_the_median_after_scoring_each_repeat(suite: str) -> None:
+    hit = _observation(BUGGY, _breadth_run()["observations"][0]["findings"][:2])
+    run = _run(suite, [hit, dict(hit, findings=[], repeat=2)], repeats=2, cases=[BUGGY["name"]])
+    result = replay_filters(run, pooled=True)
+    assert result["unfiltered"]["score"] == 0.5
+    assert result["unfiltered"]["pooled"] == {"tp": 1, "fp": 0, "fn": 1, "f2": 0.5}
+
+    repeats = [hit, dict(hit, repeat=2), dict(hit, findings=[], repeat=3)]
+    run = _run(suite, repeats, repeats=3, cases=[BUGGY["name"]])
+    result = replay_filters(run, pooled=True)
+    assert result["unfiltered"]["pooled"] == {"tp": 2, "fp": 0, "fn": 0, "f2": 1.0}
+
+
+def test_pooled_replay_refuses_partial_or_unpaired_counts() -> None:
+    run = _breadth_run()
+    with pytest.raises(ValueError, match="strict"):
+        replay_filters(run, pooled=True)
+    run["configuration"]["suite"] = "breadth-validated-v3"
+    for verdict in ("true_positive", "unadjudicated"):
+        with pytest.raises(ValueError, match="adjudication"):
+            replay_filters(run, pooled=True, adjudications={"architecture-finding": verdict})
+    run["observations"].append(run["observations"][0])
+    with pytest.raises(ValueError, match="case and repeat"):
+        replay_filters(run, pooled=True)
+    del run["observations"][-2:]
+    with pytest.raises(ValueError, match="case and repeat"):
+        replay_filters(run, pooled=True)
+
+
+def test_pooled_replay_requires_fixed_nonempty_targets() -> None:
+    clean = _observation(CLEAN, [])
+    run = _run("long-horizon-validated-v4.1", [clean])
+    with pytest.raises(ValueError, match="planted"):
+        replay_filters(run, pooled=True)
+    run["configuration"]["repeats"] = 2
+    run["observations"].append(dict(clean, repeat=2, ground_truth=BUGGY))
+    with pytest.raises(ValueError, match="ground truth"):
+        replay_filters(run, pooled=True)

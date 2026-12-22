@@ -92,6 +92,7 @@ def _bucket(classification: str) -> str:
 def replay_filters(
     raw: dict[str, Any],
     *,
+    pooled: bool = False,
     min_confidence: int = DEFAULT_MIN_CONFIDENCE,
     drop_broad_findings: bool = True,
     adjudications: dict[str, str] | None = None,
@@ -105,6 +106,22 @@ def replay_filters(
     """
     _check_replayable(raw)
     suite = resolve_suite_id(str(raw["configuration"].get("suite", "legacy-v1")))
+    if pooled:
+        if suite not in STRICT_SCORING_SUITE_IDS:
+            raise ValueError("pooled replay requires a strict scoring suite")
+        config = raw["configuration"]
+        expected = {
+            (case, repeat) for case in config["cases"] for repeat in range(1, config["repeats"] + 1)
+        }
+        observations = raw["observations"]
+        observed = {(obs["case"], obs["repeat"]) for obs in observations}
+        if len(observations) != len(expected) or observed != expected:
+            raise ValueError("pooled replay requires one observation per case and repeat")
+        truth = {obs["case"]: obs["ground_truth"] for obs in observations}
+        if any(obs["ground_truth"] != truth[obs["case"]] for obs in observations):
+            raise ValueError("pooled replay requires the same ground truth across repeats")
+        if not any(case["expected"] for case in truth.values()):
+            raise ValueError("pooled replay requires at least one planted issue")
     suite_scored = suite in SUITE_SCORED_IDS
     filtered = deepcopy(raw)
     dropped: dict[str, dict[str, dict[str, int]]] = {CONFIDENCE: {}, BROAD: {}}
@@ -138,8 +155,8 @@ def replay_filters(
         "model": config.get("model"),
         "lgtmaybe_version": raw.get("lgtmaybe_version"),
         "filters": {"min_confidence": min_confidence, "drop_broad_findings": drop_broad_findings},
-        "unfiltered": run_quality(raw, adjudications),
-        "filtered": run_quality(filtered, adjudications),
+        "unfiltered": run_quality(raw, adjudications, pooled=pooled),
+        "filtered": run_quality(filtered, adjudications, pooled=pooled),
         "dropped": {
             reason: {
                 category: dict(sorted(counts.items())) for category, counts in sorted(by.items())
