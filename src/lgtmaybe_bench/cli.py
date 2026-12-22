@@ -64,6 +64,9 @@ def build_parser() -> argparse.ArgumentParser:
         "replay-filters", help="score one unfiltered raw run as if lgtmaybe's filters were on"
     )
     replay.add_argument("--run", type=Path, required=True)
+    replay.add_argument(
+        "--pooled", action="store_true", help="include pooled TP, FP, FN and F2 for strict suites"
+    )
     replay.add_argument("--min-confidence", type=int, choices=range(11), metavar="0-10", default=5)
     replay.add_argument(
         "--drop-broad-findings", dest="drop_broad_findings", action="store_true", default=True
@@ -139,6 +142,7 @@ def main(argv: list[str] | None = None) -> None:
             raw = json.loads(args.run.read_text(encoding="utf-8"))
             report = replay_filters(
                 raw,
+                pooled=args.pooled,
                 min_confidence=args.min_confidence,
                 drop_broad_findings=args.drop_broad_findings,
                 adjudications=stored_finding_adjudications(root, raw),

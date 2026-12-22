@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from functools import cache
 from pathlib import Path
@@ -30,6 +31,7 @@ from lgtmaybe_bench.scoring import (
     SuiteAggregateMetrics,
     SuiteObservation,
     SuiteRepeatMetrics,
+    SuiteScore,
     aggregate_repeats,
     aggregate_suite_repeats,
     call_completeness,
@@ -1379,7 +1381,27 @@ def compare_diagnostic_runs(baseline: dict[str, Any], variant: dict[str, Any]) -
     }
 
 
-def run_quality(raw: dict[str, Any], adjudications: dict[str, str] | None = None) -> dict[str, Any]:
+def _pooled(
+    scores: Sequence[CaseScore | SuiteScore], score_median: float, completeness: float | None
+) -> dict[str, Any]:
+    """Pool cases within each repeat, then take medians. Never use balanced recall here."""
+    for score in scores:
+        if isinstance(score, SuiteScore) and (
+            score.unadjudicated or score.true_positives != score.caught
+        ):
+            raise ValueError("adjudication leaves findings without a one-to-one classification")
+    pooled = {
+        "tp": median(s.caught for s in scores),
+        "fp": median(s.false_positives for s in scores),
+        "fn": median(s.planted - s.caught for s in scores),
+        "f2": median(5 * s.caught / (4 * s.planted + s.caught + s.false_positives) for s in scores),
+    }
+    return {"score": score_median, "completeness": completeness, "pooled": pooled}
+
+
+def run_quality(
+    raw: dict[str, Any], adjudications: dict[str, str] | None = None, *, pooled: bool = False
+) -> dict[str, Any]:
     """Median recall, precision, false positives, clean pass rate and per-lens recall.
 
     Scored with the suite's leaderboard scorer, so the values mean what a published
@@ -1387,9 +1409,18 @@ def run_quality(raw: dict[str, Any], adjudications: dict[str, str] | None = None
     no findings, per repeat.
     """
     suite = resolve_suite_id(str(raw["configuration"].get("suite", "legacy-v1")))
+    extra: dict[str, Any] = {}
     if suite in SUITE_SCORED_IDS:
-        aggregate = _score_suite_run(raw, adjudications).aggregate
+        scored_suite = _score_suite_run(raw, adjudications)
+        aggregate = scored_suite.aggregate
+        if pooled:
+            extra = _pooled(
+                [r.score for r in scored_suite.repeats],
+                aggregate.balanced_f1.median,
+                aggregate.completeness,
+            )
         return {
+            **extra,
             "recall": aggregate.balanced_recall.median,
             "precision": aggregate.precision.median,
             "false_positives": aggregate.false_positives.median,
@@ -1408,8 +1439,11 @@ def run_quality(raw: dict[str, Any], adjudications: dict[str, str] | None = None
         ]
         if clean:
             clean_rates.append(sum(clean) / len(clean))
+    if pooled:
+        extra = _pooled([r.score for r in scored.repeats], legacy.score.median, legacy.completeness)
     return {
         **scored.coverage,
+        **extra,
         "recall": legacy.recall.median,
         "precision": legacy.precision.median,
         "false_positives": legacy.false_positives.median,
