@@ -402,6 +402,7 @@ ARCHITECTURE_BREADTH_SUITE_ID = "breadth-validated-v2"
 HARDER_BREADTH_SUITE_ID = "breadth-validated-v3"
 COVERAGE_BREADTH_SUITE_ID = "breadth-validated-v3.1"
 WEAKENED_TESTS_BREADTH_SUITE_ID = "breadth-validated-v3.2"
+ISSUE_BREADTH_SUITE_ID = "breadth-validated-v3.3"
 CURRENT_BREADTH_SUITE_IDS = frozenset(
     {
         BREADTH_SUITE_ID,
@@ -409,6 +410,7 @@ CURRENT_BREADTH_SUITE_IDS = frozenset(
         HARDER_BREADTH_SUITE_ID,
         COVERAGE_BREADTH_SUITE_ID,
         WEAKENED_TESTS_BREADTH_SUITE_ID,
+        ISSUE_BREADTH_SUITE_ID,
     }
 )
 SUITE_SCORED_IDS = CURRENT_BREADTH_SUITE_IDS | {HISTORICAL_BREADTH_SUITE_ID, "review-options"}
@@ -421,6 +423,7 @@ STRICT_SCORING_SUITE_IDS = frozenset(
         COVERAGE_LONG_HORIZON_SUITE_ID,
         COVERAGE_BREADTH_SUITE_ID,
         WEAKENED_TESTS_BREADTH_SUITE_ID,
+        ISSUE_BREADTH_SUITE_ID,
     }
 )
 
@@ -566,6 +569,7 @@ def _render_breadth_canonical(
         ARCHITECTURE_BREADTH_SUITE_ID: (
             "Validated breadth with architecture and feature completeness"
         ),
+        ISSUE_BREADTH_SUITE_ID: "Validated breadth with issue snapshots",
         WEAKENED_TESTS_BREADTH_SUITE_ID: "Validated breadth with weakened tests",
         COVERAGE_BREADTH_SUITE_ID: "Validated breadth with test coverage",
         HARDER_BREADTH_SUITE_ID: "Validated breadth with harder targets and decoys",
@@ -1190,10 +1194,11 @@ def render_results(
     breadth = _render_breadth_canonical(raw_runs, adjudications)
     historical = _render_breadth_canonical(raw_runs, adjudications, HISTORICAL_BREADTH_SUITE_ID)
     architecture = _render_breadth_canonical(raw_runs, adjudications, ARCHITECTURE_BREADTH_SUITE_ID)
+    issues = _render_breadth_canonical(raw_runs, adjudications, ISSUE_BREADTH_SUITE_ID)
     weakened = _render_breadth_canonical(raw_runs, adjudications, WEAKENED_TESTS_BREADTH_SUITE_ID)
     coverage = _render_breadth_canonical(raw_runs, adjudications, COVERAGE_BREADTH_SUITE_ID)
     harder = _render_breadth_canonical(raw_runs, adjudications, HARDER_BREADTH_SUITE_ID)
-    newest_first = (weakened, coverage, harder, architecture, breadth)
+    newest_first = (issues, weakened, coverage, harder, architecture, breadth)
     current = "\n".join(part for part in newest_first if part) or (
         "## Validated breadth\n\nNo complete `breadth-validated` canonical runs yet.\n"
     )

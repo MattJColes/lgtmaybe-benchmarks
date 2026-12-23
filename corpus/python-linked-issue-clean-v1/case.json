@@ -1,0 +1,40 @@
+{
+  "name": "python-linked-issue-clean-v1",
+  "language": "python",
+  "changed_file": "delivery.py",
+  "clean": true,
+  "coverage": [
+    "spec-alignment",
+    "linked-issue"
+  ],
+  "expected": [],
+  "forbidden": [
+    {
+      "label": "The strict comparison correctly charges at 5000 cents.",
+      "lens": "spec",
+      "file": "delivery.py",
+      "line": 2,
+      "keywords": [
+        "5000",
+        "5,000",
+        "50.00",
+        "$50",
+        "inclusive",
+        "exactly",
+        "threshold",
+        "boundary",
+        ">="
+      ],
+      "spans": [
+        {
+          "file": "delivery.py",
+          "start": 2,
+          "end": 2
+        }
+      ]
+    }
+  ],
+  "spec_file": "openspec/specs/delivery/spec.md",
+  "commit_message": "feat: apply the free delivery threshold from issue #42",
+  "clean_trap": "The strict comparison correctly charges at 5000 cents."
+}
