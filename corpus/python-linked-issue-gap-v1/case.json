@@ -1,0 +1,40 @@
+{
+  "name": "python-linked-issue-gap-v1",
+  "language": "python",
+  "changed_file": "delivery.py",
+  "clean": false,
+  "coverage": [
+    "spec-alignment",
+    "linked-issue"
+  ],
+  "expected": [
+    {
+      "label": "An order of exactly 5000 cents still pays 499 cents despite the inclusive threshold.",
+      "lens": "spec",
+      "file": "delivery.py",
+      "line": 2,
+      "keywords": [
+        "5000",
+        "5,000",
+        "50.00",
+        "$50",
+        "inclusive",
+        "exactly",
+        "threshold",
+        "boundary",
+        ">="
+      ],
+      "spans": [
+        {
+          "file": "delivery.py",
+          "start": 2,
+          "end": 2
+        }
+      ],
+      "severity_at_least": "low"
+    }
+  ],
+  "forbidden": [],
+  "spec_file": "openspec/specs/delivery/spec.md",
+  "commit_message": "feat: apply the free delivery threshold from issue #42"
+}

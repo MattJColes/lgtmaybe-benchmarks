@@ -1731,11 +1731,14 @@ def test_coverage_breadth_is_ranked_separately() -> None:
             f"breadth-validated-{version}",
             "canonical-breadth",
         )
-        for version in ("v3", "v3.1")
+        for version in ("v3", "v3.1", "v3.2", "v3.3")
     ]
     report = render_results(runs)
     assert (
-        report.index("`breadth-validated-v3.1`")
+        report.index("`breadth-validated-v3.3`")
+        < report.index("| v3.3 |")
+        < report.index("`breadth-validated-v3.2`")
+        < report.index("`breadth-validated-v3.1`")
         < report.index("| v3.1 |")
         < report.index("`breadth-validated-v3`")
     )

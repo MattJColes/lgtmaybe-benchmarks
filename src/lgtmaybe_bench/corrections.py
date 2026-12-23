@@ -251,8 +251,8 @@ def _breadth_v3_1_case(case: CaseTruth) -> CaseTruth:
 def suite_case(suite: str, ground_truth: Any) -> CaseTruth:
     """Parse stored ground truth, with the corrections that apply to its suite."""
     case = parse_case(ground_truth)
-    if suite in {"breadth-validated-v3.1", "breadth-validated-v3.2"}:
-        # v3.2 carries v3.1's spec-assertion cases unchanged, so their correction too.
+    if suite in {"breadth-validated-v3.1", "breadth-validated-v3.2", "breadth-validated-v3.3"}:
+        # v3.2 and v3.3 carry v3.1's spec-assertion cases unchanged, so their correction too.
         return _breadth_v3_1_case(case)
     if suite == "long-horizon-validated-v4.1":
         return replace(

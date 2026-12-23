@@ -8,6 +8,7 @@ The two benchmarks measure different properties. Compare models within a suite, 
 
 | suite | question | corpus |
 |---|---|---|
+| `breadth-validated-v3.3` | Can the reviewer distinguish a missed requirement from a deliberate scope decision? | The 93 v3.2 cases plus four issue snapshots. 97 cases, 291 reviews over three repeats. |
 | `breadth-validated-v3.1` | Can a review spot weak assertions and missing coverage across languages? | The 53 v3 cases plus 13 pairs of gaps and correct controls. 79 cases, 237 reviews over three repeats. |
 | `long-horizon-validated-v4.1` | Can the reviewer find implementation bugs and test gaps in the same large PR? | Four sizes with eight independent implementation bugs and two test gaps each, plus one clean PR. |
 | `long-horizon-validated-v4` | Can a model handle a large, realistic pull request? | Five Python pull requests of about 750 to 4,800 changed lines, with their own tests. Four plant eight bugs each; the fifth is clean. [Original v4 methodology](#the-large-pull-request-suite). |
@@ -17,6 +18,19 @@ The two benchmarks measure different properties. Compare models within a suite, 
 The README and `RESULTS.md` report only runs made with lgtmaybe 4.0 or later. lgtmaybe 4.0 restored the architecture lens to the `fast` preset and added the feature-completeness lens, so earlier scores measure a different review. Older runs and suites stay in `results/raw/` and the dashboard.
 
 Each suite has its own leaderboard below.
+
+### Issue snapshots in breadth v3.3
+
+The four new cases share one delivery fee patch and commit message. Only the issue
+changes. The patch misses an inclusive threshold. It meets an exclusive threshold,
+leaves a follow-up for later and uses an alternative to the suggested helper in
+the three clean controls.
+
+These synthetic snapshots are stored as unchanged OpenSpec files for the spec lens.
+This exercises interpretation of the evidence. It cannot measure GitHub issue
+retrieval or the improvement from enabling it. Use lgtmaybe 4.9.0 or newer for
+the inherited v3.2 cases. Check the prompts locally with
+`uv run python scripts/check_review_batches.py breadth-validated-v3.3`.
 
 ### What the coverage cases measure
 
@@ -193,7 +207,7 @@ Compatible lgtmaybe versions also write immutable gzip audit traces under `resul
 
 1. Each case has a clean Git revision and a changed revision. The runner asks lgtmaybe to review their diff.
 2. A finding catches a planted bug when it is near the bug, an expected keyword appears in the title or body, and it meets any minimum severity. Near means in the same file and within three lines of the bug or of an alternate line listed for it, or anywhere inside a function span listed for it, which may be in another file. Each bug can be caught once.
-3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3`, `long-horizon-validated-v4`, `long-horizon-validated-v4.1`, `breadth-validated-v3` and `breadth-validated-v3.1`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `long-horizon-validated-v3` also leaves out findings that name an import cycle its generator created by accident. `precision = true positives / (true positives + false positives)`.
+3. Every other finding is a false positive, including plausible issues not listed in the corpus. The exception is in `long-horizon-validated-v3`, `long-horizon-validated-v4`, `long-horizon-validated-v4.1`, `breadth-validated-v3`, `breadth-validated-v3.1`, `breadth-validated-v3.2` and `breadth-validated-v3.3`: a second finding on a bug that was already caught is a duplicate and counts in neither term. `long-horizon-validated-v3` also leaves out findings that name an import cycle its generator created by accident. `precision = true positives / (true positives + false positives)`.
 4. Both suites use F0.5: `score = 1.25 × precision × recall / (0.25 × precision + recall)`, or 0% when the denominator is zero. It weights precision twice as heavily as recall. Long horizon uses recall over planted bugs; breadth uses balanced recall across language and lens combinations. Where call data is available, the score is also scaled by completeness: the share of review lenses that returned parseable findings. lgtmaybe retries a truncated call at lower effort or splits its batch, so a lens counts as complete when any of its calls returned findings. Call completeness, the share of individual calls that returned findings, is reported separately with truncations and time and does not affect the score.
 5. Each repeat is scored separately. Tables show the median across repeats.
 

@@ -49,9 +49,11 @@ _COUNT_WORDS = {
     5: "five",
     6: "six",
     7: "seven",
+    8: "eight",
     9: "nine",
     11: "eleven",
     13: "thirteen",
+    17: "seventeen",
 }
 
 
@@ -193,6 +195,15 @@ BREADTH_SHAPES = {
         extra_cells={(language, lens): 1 for language, lens in WEAKENED_TEST_LENSES.items()},
     ),
 }
+
+_v32 = BREADTH_SHAPES["breadth-validated-v3.2"]
+BREADTH_SHAPES["breadth-validated-v3.3"] = replace(
+    _v32,
+    cases=97,
+    case_overrides={**_v32.case_overrides, "python": 17},
+    clean_overrides={"python": 8},
+    extra_cells={**_v32.extra_cells, ("python", "spec"): 1},
+)
 
 
 @dataclass(frozen=True, slots=True)

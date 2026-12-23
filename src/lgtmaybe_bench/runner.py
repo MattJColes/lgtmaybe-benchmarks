@@ -89,6 +89,7 @@ MINIMUM_RELEASES: dict[str, tuple[tuple[int, int], str]] = {
     "breadth-validated-v3.1": ((4, 2), "spec assertions and related tests"),
     "long-horizon-validated-v4.1": ((4, 2), "spec assertions and related tests"),
     "breadth-validated-v3.2": ((4, 9), "weakened, skipped, deleted and rewritten tests"),
+    "breadth-validated-v3.3": ((4, 9), "the inherited weakened-test cases"),
 }
 
 
