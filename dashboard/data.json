@@ -2564,7 +2564,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261220-114541-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261220-114541-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "breadth-validated-v3.1",
       "timestamp": "2026-12-20T11:45:41Z"
@@ -4520,7 +4520,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261220-105259-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261220-105259-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "long-horizon-validated-v4.1",
       "timestamp": "2026-12-20T10:52:59Z"
@@ -5597,7 +5597,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261215-082358-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261215-082358-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "breadth-validated-v3",
       "timestamp": "2026-12-15T08:23:58Z"
@@ -6647,7 +6647,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261215-063158-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261215-063158-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "min confidence 5; broad findings dropped; api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "min confidence 5; broad findings dropped; api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "breadth-validated-v3",
       "timestamp": "2026-12-15T06:31:58Z"
@@ -8311,7 +8311,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261215-054435-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261215-054435-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "min confidence 5; broad findings dropped; api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "min confidence 5; broad findings dropped; api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "long-horizon-validated-v3",
       "timestamp": "2026-12-15T05:44:35Z"
@@ -9750,7 +9750,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261215-050913-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261215-050913-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "breadth-validated-v3",
       "timestamp": "2026-12-15T05:09:13Z"
@@ -11810,7 +11810,7 @@
       "provider": "openai-compatible",
       "raw_path": "results/raw/20261215-050235-openai-compatible-ukisai-swift-qwen4-35b-a3b.json",
       "run_id": "20261215-050235-openai-compatible-ukisai-swift-qwen4-35b-a3b",
-      "settings": "api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8",
+      "settings": "api base http://localhost:8000/v1; concurrency 8",
       "status": "complete",
       "suite": "long-horizon-validated-v3",
       "timestamp": "2026-12-15T05:02:35Z"

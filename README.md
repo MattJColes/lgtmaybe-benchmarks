@@ -128,7 +128,7 @@ Complete `breadth-validated-v3.1` runs using `canonical-breadth`, ranked by medi
 | 2026-12-23 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.12.0 | 67.5% | $0.0015 (best value) | 100.0% | 83.7% | 64.3% | 46 | 43.3% | 100.0% | yes | api base http://127.0.0.1:8000/v1; concurrency 8 |
 | 2026-12-20 | openrouter | deepseek/deepseek-v4.1-flash-1214 | lgtmaybe 4.8.1 | 67.2% | $0.0052 | 100.0% | 89.2% | 63.3% | 51 | 43.3% | 100.0% | yes | — |
 | 2026-12-20 | openrouter | openai/gpt-6-luna | lgtmaybe 4.8.1 | 63.1% | $0.0035 | 100.0% | 63.3% | 63.1% | 37 | 70.0% | 100.0% | yes | — |
-| 2026-12-20 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.8.1 | 62.9% | $0.0013 (best value) | 100.0% | 80.7% | 59.6% | 55 | 40.0% | 100.0% | yes | api base http://exodus.tail8c2509.ts.net:8000/v1; concurrency 8 |
+| 2026-12-20 | openai-compatible | ukisai/Swift-Qwen4-35B-A3B | lgtmaybe 4.8.1 | 62.9% | $0.0013 (best value) | 100.0% | 80.7% | 59.6% | 55 | 40.0% | 100.0% | yes | api base http://localhost:8000/v1; concurrency 8 |
 
 Costs are estimates from OpenRouter list prices recorded on 2026-12-15, 2026-12-19, 2026-12-20, 2026-12-22. `best value` marks a run that no other run here beats on both score and cost. `Muse Glimmer 1.5 30B NVFP4` is priced as `meta/muse-glimmer-1.5`. `ukisai/Swift-Qwen4-35B-A3B` is priced as `qwen/qwen4-35b-a3b`.
 
