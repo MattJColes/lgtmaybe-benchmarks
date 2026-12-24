@@ -1,6 +1,6 @@
 {
   "configuration": {
-    "api_base": "http://exodus.tail8c2509.ts.net:8000/v1",
+    "api_base": "http://localhost:8000/v1",
     "audit_available": false,
     "base_profile": "canonical-breadth",
     "cases": [
