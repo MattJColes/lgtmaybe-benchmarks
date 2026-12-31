@@ -186,6 +186,11 @@
         "date": "2026-12-29",
         "input_per_million": 0.015,
         "output_per_million": 0.06
+      },
+      {
+        "date": "2026-12-31",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2
       }
     ],
     "google/gemini-3.1-pro-preview": [
@@ -243,6 +248,11 @@
         "date": "2026-12-24",
         "input_per_million": 0.06375,
         "output_per_million": 0.19125
+      },
+      {
+        "date": "2026-12-31",
+        "input_per_million": 0.0455,
+        "output_per_million": 0.221
       }
     ],
     "google/gemma-4-31b-it": [
@@ -255,6 +265,11 @@
         "date": "2026-12-29",
         "input_per_million": 0.103,
         "output_per_million": 0.173
+      },
+      {
+        "date": "2026-12-31",
+        "input_per_million": 0.076,
+        "output_per_million": 0.127
       }
     ],
     "meta/muse-ember": [
@@ -663,6 +678,11 @@
         "date": "2026-12-29",
         "input_per_million": 0.45,
         "output_per_million": 2.0
+      },
+      {
+        "date": "2026-12-31",
+        "input_per_million": 0.0774,
+        "output_per_million": 1.554
       }
     ],
     "z-ai/glm-5.3-flash": [
